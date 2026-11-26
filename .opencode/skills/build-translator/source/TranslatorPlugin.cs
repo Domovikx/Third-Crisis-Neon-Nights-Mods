@@ -310,6 +310,79 @@ namespace NeonTranslatorDX
 
             _reflectionReady = true;
             Log("Refl: ready");
+            DumpLanguageManagerApi();
+            DumpLanguageValues();
+        }
+
+        /// <summary>Значения языковых полей: какие языки игра знает и какой выбран.</summary>
+        private static void DumpLanguageValues()
+        {
+            try
+            {
+                const BindingFlags sf = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+                foreach (var name in new[] { "Languages", "avaliableLanguages", "languageKeys", "languageOption", "LANG_SETTING" })
+                {
+                    var f = _lmType.GetField(name, sf);
+                    if (f == null) continue;
+                    object v = null;
+                    try { v = f.GetValue(null); } catch { }
+                    var dict = v as IDictionary;
+                    if (dict != null)
+                    {
+                        var parts = new List<string>();
+                        foreach (DictionaryEntry e in dict) parts.Add(Convert.ToString(e.Key) + "=" + Convert.ToString(e.Value));
+                        Log("LM " + name + ": " + string.Join(" | ", parts));
+                    }
+                    else
+                    {
+                        Log("LM " + name + " = " + Convert.ToString(v));
+                    }
+                }
+                var prop = _lmType.GetProperty("SerializedSelectedLanguage", sf);
+                if (prop != null) Log("LM selected = " + Convert.ToString(prop.GetValue(null, null)));
+                var avail = _lmType.GetMethod("GetAvaliableLanguages", sf);
+                if (avail != null)
+                {
+                    var list = avail.Invoke(null, null);
+                    var en = list as IEnumerable;
+                    if (en != null)
+                    {
+                        var parts = new List<string>();
+                        foreach (object item in en) parts.Add(Convert.ToString(item));
+                        Log("LM available: " + string.Join(",", parts));
+                    }
+                }
+            }
+            catch (Exception ex) { Log("LM values error: " + ex.Message); }
+        }
+
+        /// <summary>Диагностика: какие методы/свойства у LanguageManager и какие языки он знает.</summary>
+        private static void DumpLanguageManagerApi()
+        {
+            try
+            {
+                const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic |
+                    BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+                foreach (var m in _lmType.GetMethods(all))
+                {
+                    string n = m.Name.ToLowerInvariant();
+                    if (n.Contains("lang") || n.Contains("translat") || n.Contains("local"))
+                        Log("LM method: " + m.Name + " static=" + m.IsStatic + " args=" + m.GetParameters().Length);
+                }
+                foreach (var p in _lmType.GetProperties(all))
+                {
+                    string n = p.Name.ToLowerInvariant();
+                    if (n.Contains("lang") || n.Contains("translat") || n.Contains("local"))
+                        Log("LM prop: " + p.Name + " set=" + (p.GetSetMethod(true) != null));
+                }
+                foreach (var f in _lmType.GetFields(all))
+                {
+                    string n = f.Name.ToLowerInvariant();
+                    if (n.Contains("lang") || n.Contains("translat") || n.Contains("local"))
+                        Log("LM field: " + f.Name + " static=" + f.IsStatic);
+                }
+            }
+            catch (Exception ex) { Log("LM dump error: " + ex.Message); }
         }
 
         private static IDictionary GetOrCreateGuidDict()
@@ -717,6 +790,9 @@ namespace NeonTranslatorDX
             {
                 var outer = GetOrCreateGuidDict();
                 if (outer == null) return;
+                var langs = new List<string>();
+                foreach (object k in outer.Keys) langs.Add(Convert.ToString(k));
+                Log("LM languages: " + string.Join(",", langs));
                 IDictionary ruDict = outer.Contains("Russian") ? outer["Russian"] as IDictionary : null;
                 IDictionary enDict = outer.Contains("English") ? outer["English"] as IDictionary : null;
                 if (ruDict == null && enDict == null) return;

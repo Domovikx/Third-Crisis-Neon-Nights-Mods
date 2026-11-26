@@ -42,7 +42,8 @@ namespace NeonTranslatorDX
         private const float PanelW = 360f;
         private const float PanelH = 436f;
         private const float Margin = 24f;
-        private const float MiniH = 40f;
+        private const float MiniW = 64f;
+        private const float MiniH = 28f;
         private const float RowH = 48f;
         private const float RowGap = 8f;
 
@@ -243,16 +244,18 @@ namespace NeonTranslatorDX
 
         private void BuildMiniButton(GameObject canvasGo)
         {
+            // Subtle by design: a dim translucent pill in the corner, not a
+            // white plate. The owner's reference is the TSSR language switch.
             RectTransform rt = NeonUiKit.Node("MiniButton", canvasGo.transform);
-            NeonUiKit.Place(rt, 1f, 0f, -Margin, Margin, 104f, MiniH);
+            NeonUiKit.Place(rt, 1f, 0f, -Margin, Margin, MiniW, MiniH);
             var bg = rt.gameObject.AddComponent<Image>();
             bg.sprite = NeonUiKit.Rounded(2, 64);
             bg.type = Image.Type.Sliced;
-            bg.color = Color.white;
+            bg.color = new Color(0.03f, 0.04f, 0.07f, 0.55f);
             var btn = rt.gameObject.AddComponent<Button>();
             var cb = btn.colors;
             cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(1.35f, 1.35f, 1.4f, 1f);
+            cb.highlightedColor = new Color(1.5f, 1.5f, 1.6f, 1f);
             cb.pressedColor = new Color(0.8f, 0.8f, 0.85f, 1f);
             cb.selectedColor = Color.white;
             cb.fadeDuration = 0.08f;
@@ -260,27 +263,27 @@ namespace NeonTranslatorDX
             btn.targetGraphic = bg;
             btn.onClick.AddListener(TogglePanel);
 
-            // Cyan hairline border, like the panel.
+            // Dim hairline, same family as the panel but at low alpha.
             RectTransform borderRt = NeonUiKit.Node("MiniButton Border", canvasGo.transform);
-            NeonUiKit.Place(borderRt, 1f, 0f, -Margin - 1.5f, Margin - 1.5f, 107f, MiniH + 3f);
+            NeonUiKit.Place(borderRt, 1f, 0f, -Margin - 1f, Margin - 1f, MiniW + 2f, MiniH + 2f);
             var border = borderRt.gameObject.AddComponent<Image>();
             border.sprite = NeonUiKit.Rounded(3, 64);
             border.type = Image.Type.Sliced;
-            border.color = new Color(0f, 0f, 0f, 0.9f);
+            border.color = new Color(0.35f, 0.85f, 1f, 0.28f);
             border.raycastTarget = false;
             borderRt.SetSiblingIndex(rt.GetSiblingIndex());
 
             RectTransform dotRt = NeonUiKit.Node("MiniDot", rt);
-            NeonUiKit.Place(dotRt, 0f, 0.5f, 12f, -4f, 8f, 8f);
+            NeonUiKit.Place(dotRt, 0f, 0.5f, 9f, -3f, 6f, 6f);
             _miniDot = dotRt.gameObject.AddComponent<Image>();
             _miniDot.sprite = NeonUiKit.Rounded(2, 32);
             _miniDot.type = Image.Type.Sliced;
-            _miniDot.color = NeonUiKit.Pink;
+            _miniDot.color = new Color(NeonUiKit.Pink.r, NeonUiKit.Pink.g, NeonUiKit.Pink.b, 0.65f);
             _miniDot.raycastTarget = false;
 
-            _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU", 20, Color.black,
-                TextAnchor.MiddleCenter, _fontBold, true);
-            NeonUiKit.Fill(_miniLabel.rectTransform).offsetMin = new Vector2(20f, 0f);
+            _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU", 14,
+                new Color(0.9f, 0.93f, 1f, 0.78f), TextAnchor.MiddleCenter, _fontBold, true);
+            NeonUiKit.Fill(_miniLabel.rectTransform).offsetMin = new Vector2(18f, 0f);
         }
 
         private void BuildPanel(GameObject canvasGo)
