@@ -238,13 +238,19 @@ namespace NeonTranslatorDX
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             _canvas.sortingOrder = 32767;
+            // Constant pixel size: ScaleWithScreenSize positioned the panel
+            // outside the window at non-16:9 resolutions. Scale by height so
+            // the card keeps its physical size on 1080p/1440p and stays visible.
             var scaler = canvasGo.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            // Screen already reports the game's internal resolution (e.g.
+            // 1920x1440); any scale > 1 pushes the panel off the canvas.
+            scaler.scaleFactor = 1f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
+            TranslatorPlugin.Log("Switcher: screen " + Screen.width + "x" + Screen.height
+                + " scale " + scaler.scaleFactor + " canvas " + canvasGo.GetComponent<RectTransform>().rect.width
+                + "x" + canvasGo.GetComponent<RectTransform>().rect.height);
             BuildMiniButton(canvasGo);
             BuildPanel(canvasGo);
         }

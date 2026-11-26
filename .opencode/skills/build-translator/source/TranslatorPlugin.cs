@@ -225,6 +225,7 @@ namespace NeonTranslatorDX
                 }
 
                 InitReflection();
+                ForceGameLanguageEnglish();
                 SceneManager.sceneLoaded += OnSceneLoaded;
                 Canvas.willRenderCanvases += OnPreRender;
 
@@ -383,6 +384,29 @@ namespace NeonTranslatorDX
                 }
             }
             catch (Exception ex) { Log("LM dump error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// База перевода — всегда английская: наши ключи английские, и если игра
+        /// стоит на своём (японский/польский), замены не совпадают. Панель
+        /// переключает НАШ язык, а язык игры держим English.
+        /// </summary>
+        private static void ForceGameLanguageEnglish()
+        {
+            if (!_reflectionReady) return;
+            try
+            {
+                const BindingFlags sf = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+                var prop = _lmType.GetProperty("SerializedSelectedLanguage", sf);
+                string current = prop != null ? Convert.ToString(prop.GetValue(null, null)) : null;
+                if (string.Equals(current, "English", StringComparison.OrdinalIgnoreCase)) return;
+                var method = _lmType.GetMethod("SetLanguage", sf, null,
+                    new Type[] { typeof(string) }, null);
+                if (method == null) { Log("ForceEn: SetLanguage(string) not found (current " + current + ")"); return; }
+                method.Invoke(null, new object[] { "English" });
+                Log("ForceEn: game language '" + current + "' -> English");
+            }
+            catch (Exception ex) { Log("ForceEn error: " + ex.Message); }
         }
 
         private static IDictionary GetOrCreateGuidDict()
@@ -733,6 +757,7 @@ namespace NeonTranslatorDX
                 _currentLang = lang;
                 _logDetailCount = 0;
                 _translations = TranslationLoader.Reload(lang);
+                ForceGameLanguageEnglish();
                 NeonFonts.ResetEnsured();
                 Log("Lang switched: " + lang + ", source: " + TranslationLoader.LoadedSource);
                 Log("Translations: " + (_translations != null ? _translations.Count.ToString() : "null"));
