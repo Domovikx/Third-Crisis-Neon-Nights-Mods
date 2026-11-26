@@ -1,0 +1,112 @@
+name: Bug report / Баг
+description: Ошибка перевода, установки, менеджера или сайта
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что сообщаете о проблеме. Чем точнее заполнено — тем быстрее починим.
+        Пожалуйста, не вставляйте ссылки на пиратские копии игры: проект работает только с официальной Steam-версией.
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Язык перевода
+      description: На каком языке выставлен мод в момент ошибки?
+      options:
+        - ru — Русский
+        - en — English (оригинал)
+        - zh — 中文
+        - es — Español
+        - pt — Português
+        - de — Deutsch
+        - ja — 日本語
+        - fr — Français
+        - pl — Polski
+        - ko — 한국어
+        - it — Italiano
+        - другой / не знаю
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия мода
+      description: Видна в менеджере и в имени архива (например, 2026.11.26-1).
+      placeholder: "2026.11.26-1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где проблема
+      options:
+        - Меню или интерфейс игры
+        - Диалог или мысли персонажа
+        - Длинный текст вылезает за рамки
+        - Шрифт или иероглифы (CJK)
+        - Установка (exe-менеджер)
+        - Обновление или удаление
+        - Сайт
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что видно на экране; можно приложить скриншот перетаскиванием.
+      placeholder: "Например: в меню настроек осталась английская подпись «Apply», хотя язык ru."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Как должно быть
+      placeholder: "Ожидал(а): «Применить»."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      description: Шаги по порядку, если ошибка воспроизводится.
+      placeholder: |
+        1. Запустить игру
+        2. Открыть настройки
+        3. ...
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Система и способ установки
+      placeholder: "Windows 11, Steam-версия, установка через exe-менеджер"
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Лог или вывод менеджера
+      description: Если есть — приложите `mods/NeonTranslatorDX/NeonTranslatorDX.log` или текст ошибки менеджера.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: У меня официальная копия игры в Steam
+          required: true
+        - label: Я проверил(а), что проблема не описана в FAQ сайта
+          required: false

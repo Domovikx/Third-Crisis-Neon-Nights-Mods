@@ -138,6 +138,8 @@ export function renderSite(lang: SiteLang, root: string = REPO_ROOT): string {
       .filter((r) => r.code !== "en")
       .map((r) => langCard(r, messages))
       .join("\n"),
+    FEEDBACK_URL:
+      "https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/issues/new?template=bug_report.yml",
   };
 
   for (const [key, value] of Object.entries(messages)) {

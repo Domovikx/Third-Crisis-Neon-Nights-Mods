@@ -15,6 +15,7 @@ const ru = {
   cancel: "Отмена",
   retry: "Повторить",
   mockBanner: "Демо-режим без Tauri: действия имитируются.",
+  feedbackReport: "Нашли ошибку? GitHub Issues",
 
   statusTitle: "Состояние мода",
   statusSearching: "Ищем игру и состояние мода…",
@@ -122,6 +123,7 @@ const en: Record<MessageKey, string> = {
   cancel: "Cancel",
   retry: "Retry",
   mockBanner: "Demo mode without Tauri: actions are simulated.",
+  feedbackReport: "Found a bug? GitHub Issues",
 
   statusTitle: "Mod status",
   statusSearching: "Looking for the game and mod status…",

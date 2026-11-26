@@ -261,6 +261,29 @@ fn verify_mod(game_dir: String) -> Result<VerifyResult, String> {
     Ok(result)
 }
 
+/// Открыть внешнюю ссылку в браузере. Разрешены только адреса проекта:
+/// вебвью не должен уметь запускать произвольные URL из UI/логов.
+#[tauri::command]
+fn open_url(url: String) -> Result<(), String> {
+    const ALLOWED: [&str; 2] = [
+        "https://github.com/Domovikx/",
+        "https://domovikx.github.io/",
+    ];
+    if !ALLOWED.iter().any(|prefix| url.starts_with(prefix)) {
+        return Err(format!("ссылка не разрешена: {url}"));
+    }
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", &url])
+            .spawn()
+            .map_err(|error| error.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("открытие ссылок поддерживается только на Windows".to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -274,7 +297,8 @@ pub fn run() {
             install_mod,
             update_mod,
             uninstall_mod,
-            verify_mod
+            verify_mod,
+            open_url
         ])
         .run(tauri::generate_context!())
         .expect("ошибка запуска NeonTranslatorDX Manager");

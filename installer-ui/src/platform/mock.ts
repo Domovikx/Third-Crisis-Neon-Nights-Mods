@@ -145,6 +145,9 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
       invalid: [],
       unlisted: [],
     }),
+    openExternal: async (url) => {
+      console.info("[mock] open", url);
+    },
     onProgress: (callback) => {
       progressListeners.push(callback);
       return () => {

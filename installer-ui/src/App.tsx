@@ -15,6 +15,10 @@ import { styles } from "./App.styles";
 /** Версия приложения — из package.json (одна с tauri.conf.json). */
 export const APP_VERSION = pkg.version;
 
+/** Обратная связь: форма бага на GitHub (шаблон `.github/ISSUE_TEMPLATE/bug_report.yml`). */
+export const FEEDBACK_URL =
+  "https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/issues/new?template=bug_report.yml";
+
 const defaultPlatform = createPlatform();
 
 export function App({ platform = defaultPlatform }: { platform?: InstallerPlatform }) {
@@ -119,6 +123,13 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           {tr("appTitle")} · v{APP_VERSION}
         </span>
         <span>{tr("winNote")}</span>
+        <Button
+          variant="ghost"
+          onClick={() => void platform.openExternal(FEEDBACK_URL)}
+          testId="App--feedback"
+        >
+          {tr("feedbackReport")}
+        </Button>
       </footer>
     </div>
   );

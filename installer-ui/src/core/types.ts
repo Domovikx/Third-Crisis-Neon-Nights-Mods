@@ -116,6 +116,8 @@ export interface InstallerPlatform {
   updateMod(gameDir: string): Promise<InstallResult>;
   uninstall(gameDir: string): Promise<UninstallResult>;
   verify(gameDir: string): Promise<VerifyResult>;
+  /** Открыть внешнюю ссылку в браузере (только https-адреса проекта). */
+  openExternal(url: string): Promise<void>;
   /** Подписка на прогресс установки/обновления; возвращает функцию отписки. */
   onProgress(callback: (progress: InstallProgress) => void): () => void;
 }

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Лендинг и инструкция
+    url: https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
+    about: Установка, языки, FAQ и скриншоты.
+  - name: Скачать последнюю версию
+    url: https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases
+    about: Менеджер (exe) и ручной архив.
+  - name: Поддержать автора
+    url: https://boosty.to/domovikx
+    about: Новости проекта и добровольная поддержка.

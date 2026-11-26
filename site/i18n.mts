@@ -18,6 +18,7 @@ const RU = {
   "nav.shots": "Скриншоты",
   "nav.install": "Установка",
   "nav.faq": "FAQ",
+  "nav.feedback": "Обратная связь",
   "nav.switch": "EN",
   "nav.switchTitle": "English version",
   "nav.label": "Разделы страницы",
@@ -100,6 +101,13 @@ const RU = {
   "install.steam.text":
     "Это ожидаемо: проверка целостности убирает файлы, которых нет в составе игры. Папка мода остаётся; повторно запустите install.ps1 или установщик — перевод снова на месте.",
 
+  "feedback.title": "Нашли ошибку?",
+  "feedback.lead":
+    "Напишите в GitHub Issues: язык, версия мода и что пошло не так. Приложите скриншот или лог — так починим быстрее.",
+  "feedback.btn": "Сообщить о проблеме",
+  "feedback.note":
+    "Открывается форма на GitHub; нужен аккаунт GitHub. Для вопросов без аккаунта — страница мода в Steam/Nexus или Boosty.",
+
   "faq.title": "Частые вопросы",
   "faq.av.q": "Антивирус ругается на dwmapi.dll. Это вирус?",
   "faq.av.a":
@@ -147,6 +155,7 @@ const EN: Record<SiteMessageKey, string> = {
   "nav.shots": "Screenshots",
   "nav.install": "Install",
   "nav.faq": "FAQ",
+  "nav.feedback": "Обратная связь",
   "nav.switch": "RU",
   "nav.switchTitle": "Русская версия",
   "nav.label": "Page sections",
@@ -232,6 +241,13 @@ const EN: Record<SiteMessageKey, string> = {
   "install.steam.title": "If Steam removed dwmapi.dll",
   "install.steam.text":
     "That is expected: file verification removes files that are not part of the game. The mod folder usually stays; run install.ps1 or the installer again and the translation is back.",
+
+  "feedback.title": "Found a bug?",
+  "feedback.lead":
+    "Open a GitHub issue: language, mod version and what went wrong. Attach a screenshot or the log — it speeds up the fix.",
+  "feedback.btn": "Report a problem",
+  "feedback.note":
+    "Opens a GitHub form; a GitHub account is required. Without an account, use the mod page or Boosty.",
 
   "faq.title": "Frequently asked questions",
   "faq.av.q": "My antivirus flags dwmapi.dll. Is it a virus?",

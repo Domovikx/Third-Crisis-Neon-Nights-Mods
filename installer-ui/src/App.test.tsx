@@ -13,6 +13,12 @@ describe("App (SSR-смоук)", () => {
     expect(markup).toContain('data-testid="App--locale-en"');
   });
 
+  it("обратная связь: кнопка ведёт на форму бага в GitHub Issues", () => {
+    const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
+    expect(markup).toContain('data-testid="App--feedback"');
+    expect(markup).toContain("GitHub Issues");
+  });
+
   it("окно менеджера: подзаголовок и переключатель языка", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
     expect(markup).toContain("Язык интерфейса");
