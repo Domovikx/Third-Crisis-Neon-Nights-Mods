@@ -761,6 +761,9 @@ namespace NeonTranslatorDX
                     if (kv.Key == null) { dead.Add(kv.Key); continue; }
                     if (IsSwitcherOwned(kv.Key)) continue;
                     SetTextFieldDirect(kv.Key, kv.Value);
+                    // Текст вернули — вернуть и родной шрифт (после кириллицы
+                    // у кнопок оставался клон с битым атласом).
+                    NeonFonts.RestoreFontFor(kv.Key);
                 }
                 foreach (var d in dead) _originalTexts.Remove(d);
             }

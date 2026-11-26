@@ -40,7 +40,14 @@ namespace NeonTranslatorDX
         // black shadow, white plate + black Orbitron text. Our panel uses the
         // same rhythm on an 8 px grid: row 48, gap 8, padding 16/24.
         private const float PanelW = 360f;
-        private const float PanelH = 436f;
+        private const float PadX = 16f;
+        private const float PadY = 14f;
+        private const float ColGap = 8f;
+        private const float TitleY = 24f;
+        private const float TitleH = 30f;
+        private const float HintH = 18f;
+        /** Заголовок + 12 + сетка + 12 + подсказка + отступы (считается в BuildPanel). */
+        private const float GridTop = 24f + 30f + 12f + 16f;
         private const float Margin = 24f;
         private const float MiniW = 64f;
         private const float MiniH = 28f;
@@ -294,17 +301,14 @@ namespace NeonTranslatorDX
             // Docked bottom-right. Height 392 keeps the top edge below the
             // menu buttons' right margin: the panel is right of x=0.79*W,
             // the buttons end at ~0.76*W at every tested aspect.
-            NeonUiKit.Place(panelRt, 1f, 0f, -Margin, Margin + MiniH + 20f, PanelW, PanelH);
+            int rowCount = (Langs.Length + 1) / 2;
+            float gridH = rowCount * RowH + (rowCount - 1) * RowGap;
+            float panelH = GridTop + gridH + 12f + HintH + PadY;
+            NeonUiKit.Place(panelRt, 1f, 0f, -Margin, Margin + MiniH + 20f, PanelW, panelH);
 
-            // Soft shadow behind the card.
-            RectTransform shRt = NeonUiKit.Node("Panel Shadow", _panel.transform);
-            var sh = shRt.gameObject.AddComponent<Image>();
-            sh.sprite = NeonUiKit.Shadow(14, 96, 10);
-            sh.type = Image.Type.Sliced;
-            sh.color = new Color(0f, 0f, 0f, 0.55f);
-            sh.raycastTarget = false;
-            NeonUiKit.Fill(shRt).offsetMin = new Vector2(-10f, -16f);
-            shRt.offsetMax = new Vector2(10f, 6f);
+            // No shadow: at the owner's resolution it landed 1-2 px off and
+            // looked square behind a rounded card. Removed until it can be
+            // drawn properly (sprite pivot/scale).
 
             // Card + neon hairline.
             var body = NeonUiKit.MakeCard("Panel Body", _panel.transform, NeonUiKit.PanelBg, 2);
@@ -321,13 +325,13 @@ namespace NeonTranslatorDX
             accentImg.raycastTarget = false;
 
             _title = NeonUiKit.Label("Title", _panel.transform, NeonUiStrings.Title(TranslatorPlugin.CurrentLanguage),
-                22, NeonUiKit.TextColor, TextAnchor.MiddleLeft, _fontBold, true);
-            NeonUiKit.Place(_title.rectTransform, 0f, 1f, 20f, -30f, 240f, 30f);
+                20, NeonUiKit.TextColor, TextAnchor.MiddleLeft, _fontBold, true);
+            NeonUiKit.Place(_title.rectTransform, 0f, 1f, PadX, -TitleY, PanelW - 2f * PadX - 44f, TitleH);
 
             var sub = NeonUiKit.Label("Sub", _panel.transform, "F9", 13,
                 new Color(NeonUiKit.Cyan.r, NeonUiKit.Cyan.g, NeonUiKit.Cyan.b, 0.9f),
-                TextAnchor.MiddleLeft, _font, false);
-            NeonUiKit.Place(sub.rectTransform, 0f, 1f, 128f, -32f, 120f, 24f);
+                TextAnchor.MiddleRight, _font, false);
+            NeonUiKit.Place(sub.rectTransform, 1f, 1f, -PadX - 34f, -TitleY, 34f, TitleH);
 
             BuildCloseButton();
 

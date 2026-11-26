@@ -716,11 +716,52 @@ namespace NeonTranslatorDX
         /// Give a translated label the best face: a clone of the game's own
         /// font when it can grow (Cyrillic), otherwise the game font plus the
         /// dynamic chain. Never touches the game's asset itself.
+        /// <summary>Оригинальные шрифт/материал компонента до нашей подмены.</summary>
+        private static readonly Dictionary<int, TMP_FontAsset> OriginalFont = new Dictionary<int, TMP_FontAsset>();
+        private static readonly Dictionary<int, Material> OriginalMaterial = new Dictionary<int, Material>();
+
+        /// <summary>Вернуть компоненту его родной шрифт (если мы его подменяли).</summary>
+        internal static void RestoreFont(TMP_Text text)
+        {
+            if (text == null) return;
+            int id = text.GetInstanceID();
+            TMP_FontAsset font;
+            if (OriginalFont.TryGetValue(id, out font) && font != null)
+            {
+                text.font = font;
+                OriginalFont.Remove(id);
+            }
+            Material material;
+            if (OriginalMaterial.TryGetValue(id, out material) && material != null)
+            {
+                text.fontSharedMaterial = material;
+                OriginalMaterial.Remove(id);
+            }
+        }
+
+        internal static void RestoreFontFor(Component component)
+        {
+            var text = component as TMP_Text;
+            if (text != null) RestoreFont(text);
+        }
+
+        private static void RememberOriginalFont(TMP_Text text)
+        {
+            if (text == null) return;
+            int id = text.GetInstanceID();
+            if (!OriginalFont.ContainsKey(id)) OriginalFont[id] = text.font;
+            if (text.fontSharedMaterial != null && !OriginalMaterial.ContainsKey(id))
+                OriginalMaterial[id] = text.fontSharedMaterial;
+        }
+
         internal static void AssignFace(TMP_Text text, string lang, string value, string path)
         {
             if (text == null || string.IsNullOrEmpty(value)) return;
             try
             {
+                // Сначала вернуть родной шрифт: иначе после смены языка на
+                // латиницу остаётся клон с чужим атласом (битые глифы).
+                RestoreFont(text);
                 TMP_FontAsset primary = text.font;
                 if (primary == null) return;
                 if (primary.name != null && primary.name.StartsWith("DXclone-", StringComparison.Ordinal))
@@ -758,6 +799,7 @@ namespace NeonTranslatorDX
                     AttachChainTo(clone, lang);
                     if (addedToClone > 0)
                     {
+                        RememberOriginalFont(text);
                         text.font = clone;
                         if (clone.material != null) text.fontSharedMaterial = clone.material;
                         if (AssignedReported.Add(text.GetInstanceID()))
