@@ -1,5 +1,5 @@
 /**
- * pot_invariants.mts — контракт `po/template.pot` (15 инвариантов).
+ * pot_invariants.mts — контракт `po/template.pot` (16 инвариантов).
  *
  * POT — корень пайплайна: его ошибки попадают во все языки (`po/<lang>.po` →
  * `.dat` → игра). Поэтому проверки собраны в одну функцию
@@ -9,7 +9,8 @@
  *   5 уникальность `(msgid, msgctxt)`, 6 порядок, 7 rich-разметка (форма и
  *   обрывки `rich-fragment`), 8 экранирование/round-trip, 10 кодировка,
  *   11 заголовок и шаблонность, 14 провенанс (`#. src:` из фиксированного
- *   списка), 15 skip-теги (`#, skip` + `#. skip: <id>` из политики).
+ *   списка), 15 skip-теги (`#, skip` + `#. skip: <id>` из политики),
+ *   16 тон диктора (`#. emotion:` — формат и только озвучиваемые записи).
  *
  * Что включается, когда передан `dumpPath` (сверка с источником):
  *   1 детерминизм (порядок элементов не влияет), 2 идемпотентность
@@ -93,6 +94,7 @@ export const INVARIANTS: Readonly<Record<number, string>> = {
   13: "устойчивость",
   14: "провенанс",
   15: "skip-теги",
+  16: "тон диктора",
 };
 
 /** `error` — POT испорчен (пострадают все языки); `warn` — дефект генерации. */
@@ -1275,6 +1277,87 @@ function addressOf(entry: RawEntry | undefined): string {
   return entry ? address(entry) : "нет записи";
 }
 
+/**
+ * Инвариант 16: тон диктора (`#. emotion:`).
+ *
+ * Правила (те же, что применяет Rust-оверлей, иначе данные и сборка разъедутся):
+ *   - один тон на запись; значение — одна строка `emotion: <тон>`;
+ *   - английский, 2–6 слов, с заглавной, без кавычек/точки, не `none`;
+ *   - только озвучиваемые записи: `src: dialog`, не `speaker-name`, без
+ *     `#, skip` (у остальных тон — мусор, а не инструкция).
+ *
+ * Смысл тона проверяет человек (аудит `scripts/emotion_audit.mts`), здесь —
+ * только структура и формат: инвариант обязан ловить разъехавшиеся данные.
+ */
+function checkEmotions(
+  entries: RawEntry[],
+  add: (
+    invariant: number,
+    code: string,
+    severity: ViolationSeverity,
+    where: string,
+    detail: string,
+  ) => void,
+): void {
+  for (const entry of entries) {
+    const id = entry.fields.msgid?.value;
+    if (id === undefined) continue;
+    const comments = entry.comments.filter(
+      (c) => c.text === "emotion" || c.text.startsWith("emotion:") || c.text.startsWith("emotion "),
+    );
+    if (comments.length === 0) continue;
+
+    if (comments.length > 1) {
+      add(
+        16,
+        "emotion-duplicate",
+        "error",
+        address(entry),
+        `несколько emotion: ${comments.length}`,
+      );
+    }
+    const c = comments[0];
+    if (!c.text.startsWith("emotion: ")) {
+      add(
+        16,
+        "emotion-syntax",
+        "error",
+        `строка ${c.line}`,
+        `ожидалось "#. emotion: <тон>", получено ${JSON.stringify(c.text.slice(0, 60))}`,
+      );
+      continue;
+    }
+    const value = c.text.slice("emotion: ".length).trim();
+    const words = value.split(/\s+/).filter(Boolean).length;
+    const problems: string[] = [];
+    if (!value) problems.push("пустой");
+    if (/^none$/i.test(value)) problems.push("none запрещён");
+    if (/[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF]/.test(value)) problems.push("не английский");
+    if (/["'«»]/.test(value)) problems.push("кавычки");
+    if (value.endsWith(".")) problems.push("точка в конце");
+    if (words < 2 || words > 6) problems.push(`слов ${words}, нужно 2–6`);
+    if (value && value !== value.charAt(0).toUpperCase() + value.slice(1))
+      problems.push("не с заглавной");
+    if (problems.length) {
+      add(16, "emotion-syntax", "error", address(entry), `${value || "∅"}: ${problems.join("; ")}`);
+    }
+
+    const src = entry.comments.find((x) => x.text.startsWith("src: "))?.text.slice(5);
+    if (entry.flags.includes("skip")) {
+      add(16, "emotion-on-skip", "error", address(entry), "тон на записи с `#, skip`");
+    }
+    if (src !== "dialog" || entry.fields.msgctxt?.value === "speaker-name") {
+      add(
+        16,
+        "emotion-on-non-dialog",
+        "error",
+        address(entry),
+        `тон только на src: dialog без speaker-name (здесь src: ${src ?? "—"}, msgctxt: ${entry.fields.msgctxt?.value ?? "—"})`,
+      );
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Публичный API
 // ---------------------------------------------------------------------------
@@ -1311,6 +1394,7 @@ export async function checkPotText(text: string, opts: PotCheckOptions = {}): Pr
         })()
       : opts.skipPolicy;
   checkSkipTags(entries, skipPolicy, push);
+  checkEmotions(entries, push);
 
   let sourceChars: Set<string> | null = null;
   if (opts.dumpPath) {

@@ -62,6 +62,8 @@ interface PotSeed {
   src?: string | null;
   /** Id правила skip-политики: пишет `#, skip` + `#. skip: <id>`. */
   skip?: string;
+  /** Тон диктора (`#. emotion: <тон>`) для инварианта 16. */
+  emotion?: string;
   /** Голые флаги (негатив: контракт разрешает только `skip`). */
   flags?: string[];
 }
@@ -76,6 +78,7 @@ function pot(entries: PotSeed[], header: string[] = potHeaderLines(CREATED)): st
     if (seed.src !== null) e.comments.push(`src: ${seed.src ?? "dialog"}`);
     if (seed.skip !== undefined) e.comments.push(`skip: ${seed.skip}`);
     if (seed.rich !== undefined) e.comments.push(`rich_text: ${seed.rich}`);
+    if (seed.emotion !== undefined) e.comments.push(`emotion: ${seed.emotion}`);
     if (seed.skip !== undefined) e.flags.push("skip");
     if (seed.flags) e.flags = [...seed.flags];
     return e;
@@ -174,10 +177,10 @@ async function generate(
 
 // ---------------------------------------------------------------------------
 
-test("набор инвариантов: 1–15 объявлены", () => {
+test("набор инвариантов: 1–16 объявлены", () => {
   assert.deepEqual(
     Object.keys(INVARIANTS).map(Number),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
   );
 });
 
@@ -700,4 +703,26 @@ test("skip-теги: протухшее правило — warn, а не тиш�
 test("контракт: флаг не-skip по-прежнему ошибка", async () => {
   const text = pot([{ id: "line", flags: ["fuzzy"] }]);
   expectCaught(await checkPotText(text, { skipPolicy: SKIP_POLICY }), 8, "flags");
+});
+
+test("инвариант 16: тон на диалоге и нарративе — чисто", async () => {
+  const text = pot([
+    { id: "Narration line here.", emotion: "Softly, as an inner thought" },
+    { id: "Welcome back, Sarah.", ctx: "speaker:Zoey", emotion: "Quietly observing" },
+  ]);
+  assert.deepEqual(await checkPotText(text), []);
+});
+
+test("инвариант 16: дубль, синтаксис, skip и не-диалог ловятся", async () => {
+  const text = pot([
+    { id: "Welcome back, Sarah.", ctx: "speaker:Zoey", emotion: "Quietly observing" },
+    { id: "Narration line here.", emotion: "none" },
+    { id: "Ask about her Arm", src: "raw:MonoBehaviour", emotion: "Curious and wary" },
+    { id: "Zoey", ctx: "speaker-name", emotion: "Warmly greeting" },
+    { id: "BACK", skip: "reviewed", emotion: "Flatly dismissive" },
+  ]);
+  const violations = await checkPotText(text);
+  expectCaught(violations, 16, "emotion-syntax");
+  expectCaught(violations, 16, "emotion-on-non-dialog");
+  expectCaught(violations, 16, "emotion-on-skip");
 });

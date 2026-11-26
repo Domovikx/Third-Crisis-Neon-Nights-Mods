@@ -300,10 +300,14 @@ const violations = await checkPot("po/template.pot", { dumpPath: "tmp/dump-new" 
   (`applied/skipped/unused`) и печатаются предупреждением.
 - **Пустой оверлей ничего не меняет:** POT байт-в-байт равен сборке без флага
   (проверено на реальном дампе, sha256 совпал).
-- **Ещё не сделано (следующий шаг):** инвариант 16 в `pot_invariants.mts`
+- **Сделано (2026-11-26):** инвариант 16 в `pot_invariants.mts`
   (`emotion-syntax`, `emotion-duplicate`, `emotion-on-skip`,
-  `emotion-on-non-dialog`), аудит формата/однородности и `config/emotions.json`
-  как закоммиченный артефакт — см. `tasks/2026-11-26-pot-voicing-plan.md` (4.3).
+  `emotion-on-non-dialog`), аудит данных `scripts/emotion_audit.mts`
+  (`npm run emotion:audit` — формат, покрытие, однородность) и закоммиченный
+  артефакт `config/emotions.json` (6 020 тонов, ключ — `msgid`).
+  POT: 18 445 записей, 2 069 906 байт, 6 021 строка `#. emotion:`
+  (один текст живёт в двух контекстах); золото обновлено осознанно,
+  мини-золото не изменилось, `po/*.po` побайтово прежние.
 
 ## Что проверки не покрывают
 

@@ -43,6 +43,7 @@ import {
   readdirSync,
   readFileSync,
   renameSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -155,8 +156,30 @@ const CHOICE_TYPE_PREFIX = "System.Collections.Generic.List`1[[Asuna.Dialogues.D
 export function choiceMsgids(dumpDir: string): Set<string> {
   const out = new Set<string>();
   if (!existsSync(dumpDir)) return out;
-  for (const name of readdirSync(dumpDir)) {
-    if (!name.endsWith(".jsonl") || name === "summaries.jsonl") continue;
+  const files = readdirSync(dumpDir).filter((n) => n.endsWith(".jsonl") && n !== "summaries.jsonl");
+  // Дамп читается за минуты, а спрашивают его на каждый прогон — кэш по отпечатку.
+  const fingerprint = files
+    .map((name) => {
+      const s = statSync(join(dumpDir, name));
+      return `${name}:${s.size}:${Math.trunc(s.mtimeMs)}`;
+    })
+    .join("|");
+  const cachePath = join(REPO_ROOT, "tmp", ".choice-msgids-cache.json");
+  if (existsSync(cachePath)) {
+    try {
+      const cached = JSON.parse(readFileSync(cachePath, "utf8")) as {
+        dump: string;
+        fingerprint: string;
+        texts: string[];
+      };
+      if (cached.dump === dumpDir && cached.fingerprint === fingerprint) {
+        return new Set(cached.texts);
+      }
+    } catch {
+      /* битый кэш — просто пересчитаем */
+    }
+  }
+  for (const name of files) {
     for (const line of readFileSync(join(dumpDir, name), "utf8").split("\n")) {
       if (!line.trim() || !line.includes("DialogueLineLogic")) continue;
       let object: { dialogues?: Array<{ text?: string }> };
@@ -175,6 +198,12 @@ export function choiceMsgids(dumpDir: string): Set<string> {
       }
     }
   }
+  mkdirSync(dirname(cachePath), { recursive: true });
+  writeFileSync(
+    `${cachePath}.part`,
+    `${JSON.stringify({ dump: dumpDir, fingerprint, texts: [...out].toSorted() })}\n`,
+  );
+  renameSync(`${cachePath}.part`, cachePath);
   return out;
 }
 
@@ -222,7 +251,10 @@ export function withContext(
 }
 
 /** Промпт одной строки: спикер/класс + соседи по сцене. */
-export function buildPrompt(c: Candidate, opts: { avoidFamily?: string } = {}): string {
+export function buildPrompt(
+  c: Candidate,
+  opts: { avoidFamily?: string; requireTwoWords?: boolean } = {},
+): string {
   const who = c.speaker ?? "Narrator (Zoey's inner voice)";
   const ctx = [
     `Speaker: ${who} | kind: ${c.kind}${c.parenthetical ? " (a thought in parentheses)" : ""}`,
@@ -234,7 +266,10 @@ export function buildPrompt(c: Candidate, opts: { avoidFamily?: string } = {}): 
     ? `\n- Avoid the ${opts.avoidFamily} register: recent lines already used it, ` +
       "this moment needs a different nuance.\n"
     : "";
-  return LLM_PROMPT + ctx.join("\n") + avoid;
+  const longer = opts.requireTwoWords
+    ? "\n- Two to six words: one word is not a delivery instruction.\n"
+    : "";
+  return LLM_PROMPT + ctx.join("\n") + avoid + longer;
 }
 
 /** Чистка ответа модели: кавычки/точка/регистр; null — ответ непригоден. */
@@ -427,6 +462,16 @@ export async function tagAll(
       });
       const family = answer ? toneFamily(answer) : null;
       const familyUsed = family ? recent.filter((tone) => toneFamily(tone) === family).length : 0;
+      if (answer && answer.split(/\s+/).filter(Boolean).length < 2) {
+        retries += 1;
+        const longer = await askLlm(
+          opts.baseUrl,
+          opts.model,
+          buildPrompt(candidate, { requireTwoWords: true }),
+          { fetchImpl: opts.fetchImpl },
+        );
+        if (longer) answer = longer;
+      }
       if (answer && family && familyUsed >= FAMILY_LIMIT) {
         retries += 1;
         const second = await askLlm(

@@ -62,6 +62,7 @@
     "rt:audit": "node scripts/rt_audit.mts",
     "rt:backfill": "node scripts/rt_backfill.mts",
     "rt:gate": "node scripts/rich_gate.mts",
+    "emotion:audit": "node scripts/emotion_audit.mts",
     "rt:pass": "node scripts/rich_pass.mts",
     "manual": "node installer-ui/scripts/build_manual_archive.mts"
   },

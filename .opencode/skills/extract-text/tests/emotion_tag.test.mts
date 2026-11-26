@@ -206,3 +206,21 @@ test("tagAll: семья переполнилась — один повтор с
   assert.equal(bodies.length, 5, "4 строки + один повтор");
   assert.ok(bodies[4].includes("Avoid the playful/teasing register"), bodies[4]);
 });
+
+test("tagAll: односложный ответ — повтор с требованием 2–6 слов", async () => {
+  const pot = `#. src: dialog\nmsgctxt "speaker:Zoey"\nmsgid "Hmph."\nmsgstr ""\n`;
+  const candidates = voicedEntries(pot);
+  const bodies: string[] = [];
+  let call = 0;
+  const fetchImpl = (async (_url: string, init?: { body?: string }) => {
+    bodies.push(init?.body ?? "");
+    call += 1;
+    const content = call === 1 ? "Mocking" : "Mocking and dry";
+    return { ok: true, json: async () => ({ choices: [{ message: { content } }] }) };
+  }) as unknown as typeof fetch;
+
+  const result = await tagAll(candidates, { baseUrl: "http://fake", model: "m", fetchImpl });
+  assert.equal(result.emotions["Hmph."], "Mocking and dry");
+  assert.equal(result.retries, 1);
+  assert.ok(bodies[1].includes("Two to six words"), bodies[1]);
+});
