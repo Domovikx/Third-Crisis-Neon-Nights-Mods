@@ -40913,7 +40913,7 @@ msgstr "Spiel laden"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Speicherspiel laden"
+msgstr "Spiel laden"
 
 #. src: us
 msgctxt "ui"

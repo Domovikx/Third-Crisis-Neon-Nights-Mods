@@ -40911,7 +40911,7 @@ msgstr "Carica partita"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Carica file di salvataggio"
+msgstr "Carica partita"
 
 #. src: us
 msgctxt "ui"

@@ -40905,7 +40905,7 @@ msgstr "Charger la partie"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Charger la sauvegarde"
+msgstr "Charger"
 
 #. src: us
 msgctxt "ui"

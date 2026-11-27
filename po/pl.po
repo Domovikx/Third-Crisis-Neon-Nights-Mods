@@ -40911,7 +40911,7 @@ msgstr "Wczytaj grę"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Załaduj zapisaną grę"
+msgstr "Wczytaj grę"
 
 #. src: us
 msgctxt "ui"

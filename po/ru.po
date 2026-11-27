@@ -40867,7 +40867,7 @@ msgstr "Загрузить игру"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Загрузить файл сохранения"
+msgstr "Загрузить игру"
 
 #. src: us
 msgctxt "ui"

@@ -40912,7 +40912,7 @@ msgstr "Cargar partida"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Cargar archivo de guardado"
+msgstr "Cargar partida"
 
 #. src: us
 msgctxt "ui"

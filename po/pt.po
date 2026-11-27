@@ -40905,7 +40905,7 @@ msgstr "Carregar jogo"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Load Save File"
-msgstr "Carregar Arquivo de Salvamento"
+msgstr "Carregar jogo"
 
 #. src: us
 msgctxt "ui"
