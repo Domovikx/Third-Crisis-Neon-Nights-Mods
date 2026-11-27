@@ -21,6 +21,7 @@ export interface UiStrings {
   bug: string;
   support: string;
   qa: string;
+  qaOn: string;
 }
 
 export interface UiLanguage {
@@ -92,7 +93,8 @@ export const UI_LANGUAGE_PAGE = {
       close: "Закрыть",
       bug: "Сообщить об ошибке",
       support: "Поддержать перевод",
-      qa: "QA",
+      qa: "Вести лог",
+      qaOn: "Лог включён",
     },
     en: {
       eyebrow: "Translation · Domovikx",
@@ -104,7 +106,8 @@ export const UI_LANGUAGE_PAGE = {
       close: "Close",
       bug: "Report a bug",
       support: "Support the translation",
-      qa: "QA",
+      qa: "Вести лог",
+      qaOn: "Лог включён",
     },
   } satisfies Record<string, UiStrings>,
 

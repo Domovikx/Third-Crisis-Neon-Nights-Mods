@@ -60,7 +60,8 @@
       "close": "Закрыть",
       "bug": "Сообщить об ошибке",
       "support": "Поддержать перевод",
-      "qa": "QA"
+      "qa": "Вести лог",
+      "qaOn": "Лог включён"
     },
     "en": {
       "eyebrow": "Translation · Domovikx",
@@ -72,7 +73,8 @@
       "close": "Close",
       "bug": "Report a bug",
       "support": "Support the translation",
-      "qa": "QA"
+      "qa": "Вести лог",
+      "qaOn": "Лог включён"
     }
   },
   "actions": [

@@ -84,10 +84,10 @@ export function writeHtml(): string {
   .primary:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
   .thanks { color:var(--muted); font-size:13px; margin:10px 0 0; }
   .bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:8px; flex-wrap:wrap; }
-  .qabtn { min-width:${P.sizes.qaMinWidth}px; height:${P.sizes.qaHeight}px; padding:0 12px; border-radius:4px;
-    border:1px solid rgba(234,242,255,.16); background:transparent; color:var(--muted); font:inherit;
-    font-size:13px; font-weight:600; letter-spacing:.08em; cursor:pointer; }
-  .qabtn[aria-checked="true"] { color:var(--ink); background:var(--pink); border-color:var(--pink); }
+  .qabtn { min-height:44px; padding:0 10px; border-radius:4px; border:0; background:transparent;
+    color:#a6aec2; font:inherit; font-size:15px; font-weight:500; cursor:pointer; }
+  .qabtn:hover { color:var(--cyan); }
+  .qabtn[aria-checked="true"] { color:var(--ink); background:var(--pink); }
   .qabtn:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
   .hotkey { color:var(--muted); font-size:12px; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
@@ -117,16 +117,16 @@ export function writeHtml(): string {
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="title">
     <div class="top">
       <div class="eyebrow" id="eyebrow"></div>
-      <div class="topright">
-        <button class="qabtn" id="qa" role="switch" aria-checked="false" title="Пишет qa_log.txt для отчёта об ошибке"></button>
-        <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
-      </div>
+      <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
     </div>
     <h1 id="title"></h1>
     <p class="sub" id="subtitle"></p>
     <div class="grid" role="radiogroup" aria-labelledby="title" id="grid"></div>
     <div class="footer">
-      <div class="actions" id="actions"></div>
+      <div class="actions">
+        <button class="qabtn" id="qa" role="switch" aria-checked="false" title="Пишет qa_log.txt для отчёта об ошибке"></button>
+        <span id="actions"></span>
+      </div>
     </div>
     <p class="thanks" id="thanks"></p>
     <div class="sr" aria-live="polite" id="live"></div>
@@ -198,7 +198,9 @@ function onKey(e, el) {
 select("ru", tiles.find((t) => t.dataset.code === "ru"));
 document.getElementById("close").onclick = () => {};
 document.getElementById("qa").onclick = function () {
-  this.setAttribute("aria-checked", this.getAttribute("aria-checked") === "true" ? "false" : "true");
+  const on = this.getAttribute("aria-checked") === "true";
+  this.setAttribute("aria-checked", String(!on));
+  this.textContent = on ? S.qa : S.qaOn;
 };
 </script>
 </body>
