@@ -83,6 +83,7 @@ namespace NeonTranslatorDX
             RegisterFontFile(dllDir, "NotoSansJP.ttf");
             RegisterFontFile(dllDir, "NotoSansKR.ttf");
             RegisterFontFile(dllDir, "NotoSansMarks.ttf");
+            RegisterFontFile(dllDir, "Rubik-Medium.ttf");
         }
 
         private static void PreloadTranslationCharset(TMP_FontAsset target)
@@ -400,11 +401,33 @@ namespace NeonTranslatorDX
                 const BindingFlags sf = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
                 var prop = _lmType.GetProperty("SerializedSelectedLanguage", sf);
                 string current = prop != null ? Convert.ToString(prop.GetValue(null, null)) : null;
-                if (string.Equals(current, "English", StringComparison.OrdinalIgnoreCase)) return;
-                var method = _lmType.GetMethod("SetLanguage", sf, null,
-                    new Type[] { typeof(string) }, null);
-                if (method == null) { Log("ForceEn: SetLanguage(string) not found (current " + current + ")"); return; }
-                method.Invoke(null, new object[] { "English" });
+                // Даже если поле уже English, игра могла остаться с локалью
+                // прошлой сессии (меню на польском при selected=English):
+                // принудительно перезагружаем английскую базу один раз.
+
+                var method = _lmType.GetMethod("SetLanguage", sf);
+                if (method == null || method.GetParameters().Length != 1)
+                {
+                    Log("ForceEn: SetLanguage not found (current " + current + ")");
+                    return;
+                }
+                Type param = method.GetParameters()[0].ParameterType;
+                object arg;
+                if (param == typeof(string)) arg = "English";
+                else
+                {
+                    // SetLanguage(LanguageData): берём значение из словаря
+                    // LanguageManager.Languages["English"].
+                    var langsField = _lmType.GetField("Languages", sf);
+                    var langs = langsField != null ? langsField.GetValue(null) as IDictionary : null;
+                    if (langs == null || !langs.Contains("English"))
+                    {
+                        Log("ForceEn: Languages[English] not found (param " + param.Name + ")");
+                        return;
+                    }
+                    arg = langs["English"];
+                }
+                method.Invoke(null, new object[] { arg });
                 Log("ForceEn: game language '" + current + "' -> English");
             }
             catch (Exception ex) { Log("ForceEn error: " + ex.Message); }
@@ -714,7 +737,14 @@ namespace NeonTranslatorDX
                     ApplyTypography(c, popPath, lookup);
                     replaced++;
                 }
-                else if (LooksHuman(lookup) && popPath.IndexOf("NeonTranslator", StringComparison.Ordinal) < 0)
+                else
+                {
+                    // English/native text also uses our readable face: the
+                    // whole patch is one typeface, not a mix with Orbitron.
+                    var nativeText = c as TMP_Text;
+                    if (nativeText != null && !string.IsNullOrEmpty(current))
+                        NeonFonts.AssignFace(nativeText, _currentLang, current, popPath);
+                    if (LooksHuman(lookup) && popPath.IndexOf("NeonTranslator", StringComparison.Ordinal) < 0)
                 {
                     // Не считаем промахом уже подставленный перевод (иначе на
                     // каждом кадре русский текст попадал бы в MISS).
@@ -722,6 +752,7 @@ namespace NeonTranslatorDX
                     bool alreadyTranslated = _originalTexts.TryGetValue(c, out original)
                         && original != current;
                     if (!alreadyTranslated) QaLog("MISS", popPath, lookup);
+                    }
                 }
             }
             if (replaced > 0)

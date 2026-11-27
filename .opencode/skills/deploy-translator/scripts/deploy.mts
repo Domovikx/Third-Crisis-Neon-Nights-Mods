@@ -80,7 +80,7 @@ export const CJK_FONTS = [
 ];
 
 /** Основной шрифт с кириллицей (обязателен). */
-export const MAIN_FONT = "RobotoCondensed-Regular.ttf";
+export const MAIN_FONT = "Rubik-Regular.ttf";
 
 /** Политика CJK-типографики: кладётся рядом со шрифтами, читается рантаймом. */
 export const TYPOGRAPHY = "typography.json";
@@ -165,6 +165,20 @@ export function planDeploy(
     kind: "copy",
     optional: false,
   });
+  // OFL требует, чтобы текст лицензии шрифта ехал вместе со шрифтом.
+  for (const license of [
+    "LICENSE-OFL-Rubik.txt",
+    "LICENSE-OFL-Noto.txt",
+    "LICENSE-OFL-NotoSans.txt",
+  ]) {
+    add({
+      what: `лицензия шрифта ${license}`,
+      from: join(repoRoot, "fonts", license),
+      to: join(fontsTarget, license),
+      kind: "copy",
+      optional: true,
+    });
+  }
   for (const font of CJK_FONTS) {
     add({
       what: `шрифт ${font} (CJK)`,

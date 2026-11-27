@@ -23,7 +23,7 @@ export const REPO_ROOT = resolve(import.meta.dirname, "..");
 
 /** Шрифты и их роль. Порядок = порядок фолбэк-цепочки. */
 export const FONT_CHAIN = [
-  "RobotoCondensed-Regular.ttf",
+  "Rubik-Regular.ttf",
   "NotoSansSC.ttf",
   "NotoSansJP.ttf",
   "NotoSansKR.ttf",
@@ -32,13 +32,13 @@ export const FONT_CHAIN = [
 
 /** Основной шрифт языка (первым в цепочке); остальные — фолбэк. */
 export const FACE_FOR_LANG: Record<string, string> = {
-  ru: "RobotoCondensed-Regular.ttf",
-  de: "RobotoCondensed-Regular.ttf",
-  es: "RobotoCondensed-Regular.ttf",
-  fr: "RobotoCondensed-Regular.ttf",
-  it: "RobotoCondensed-Regular.ttf",
-  pl: "RobotoCondensed-Regular.ttf",
-  pt: "RobotoCondensed-Regular.ttf",
+  ru: "Rubik-Regular.ttf",
+  de: "Rubik-Regular.ttf",
+  es: "Rubik-Regular.ttf",
+  fr: "Rubik-Regular.ttf",
+  it: "Rubik-Regular.ttf",
+  pl: "Rubik-Regular.ttf",
+  pt: "Rubik-Regular.ttf",
   zh: "NotoSansSC.ttf",
   ja: "NotoSansJP.ttf",
   ko: "NotoSansKR.ttf",

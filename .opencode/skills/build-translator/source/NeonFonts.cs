@@ -102,8 +102,11 @@ namespace NeonTranslatorDX
             switch (key)
             {
                 case "lat":
-                    f.File = Path.Combine(_fontsDir, "RobotoCondensed-Regular.ttf");
-                    f.Family = "Roboto Condensed";
+                    // Owner's choice 2026-11-27: Rubik for every Latin/Cyrillic
+                    // language — one readable face instead of the game's
+                    // display Orbitron (readability first).
+                    f.File = Path.Combine(_fontsDir, "Rubik-Regular.ttf");
+                    f.Family = "Rubik";
                     break;
                 case "zh":
                     f.File = Path.Combine(_fontsDir, "NotoSansSC.ttf");
@@ -216,6 +219,7 @@ namespace NeonTranslatorDX
                 SetField(a, "m_FreeGlyphRects", new List<GlyphRect> { new GlyphRect(0, 0, f.AtlasSize - 1, f.AtlasSize - 1) });
                 SetField(a, "m_UsedGlyphRects", new List<GlyphRect>());
                 a.material = MakeMaterial(primary, tex, padding, f.AtlasSize);
+                MakePlain(a.material);
                 a.ReadFontAssetDefinition();
 
                 f.Bytes = bytes;
@@ -684,6 +688,7 @@ namespace NeonTranslatorDX
                 {
                     mat.name = (game.material.name ?? game.name) + " (DX clone)";
                     if (baked != null) mat.SetTexture("_MainTex", baked);
+                    MakePlain(mat);
                     clone.material = mat;
                 }
                 if (baked != null)
@@ -763,10 +768,20 @@ namespace NeonTranslatorDX
                 // латиницу остаётся клон с чужим атласом (битые глифы).
                 RestoreFont(text);
                 TMP_FontAsset primary = text.font;
-                if (primary == null) return;
-                if (primary.name != null && primary.name.StartsWith("DXclone-", StringComparison.Ordinal))
+                // Readability first: every label uses our per-language face
+                // (Rubik for Latin/Cyrillic, Noto for CJK), never the game's
+                // display font.
+                TMP_FontAsset readable = AssetForLang(lang, primary);
+                if (readable != null && readable != primary)
                 {
-                    AttachChainTo(primary, lang);
+                    AttachChainTo(readable, lang);
+                    RememberOriginalFont(text);
+                    text.font = readable;
+                    text.fontStyle = FontStyles.Normal;
+                    if (readable.material != null) text.fontSharedMaterial = readable.material;
+                    if (AssignedReported.Add(text.GetInstanceID()))
+                        Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
+                            + "' on " + path);
                     return;
                 }
                 var missing = new List<uint>();
@@ -851,6 +866,29 @@ namespace NeonTranslatorDX
                 }
             }
             catch (Exception ex) { Log("Fonts: assign face error - " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Убрать тень/обводку/подложку: владелец требует чистый шрифт —
+        /// тени убивают читабельность. Правим только КЛОН материала, игровые
+        /// ассеты не трогаем.
+        /// </summary>
+        private static void MakePlain(Material mat)
+        {
+            if (mat == null) return;
+            try
+            {
+                if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth)) mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness)) mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_UnderlaySoftness)) mat.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_UnderlayDilate)) mat.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_UnderlayOffsetX)) mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_UnderlayOffsetY)) mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, 0f);
+                if (mat.HasProperty(ShaderUtilities.ID_UnderlayColor)) mat.SetColor(ShaderUtilities.ID_UnderlayColor, new Color(0f, 0f, 0f, 0f));
+                if (mat.HasProperty("_GlowPower")) mat.SetFloat("_GlowPower", 0f);
+                if (mat.HasProperty("_GlowColor")) mat.SetColor("_GlowColor", new Color(0f, 0f, 0f, 0f));
+            }
+            catch { }
         }
 
         private static TMP_FontAsset _gameLatin;
