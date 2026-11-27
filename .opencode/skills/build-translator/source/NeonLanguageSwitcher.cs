@@ -323,45 +323,27 @@ namespace NeonTranslatorDX
             // The game outlines plates with a BLACK hairline; no cyan glow.
             NeonUiKit.Border(body.rectTransform, new Color(0f, 0f, 0f, 0.9f), 1.5f);
 
-            // Accent stripe at the top of the card (pink -> cyan gradient is
-            // faked with two solid segments, no shaders).
-            RectTransform accent = NeonUiKit.Node("Accent", _panel.transform);
-            NeonUiKit.Place(accent, 0f, 1f, 0f, 0f, 108f, 3f);
-            var accentImg = accent.gameObject.AddComponent<Image>();
-            accentImg.color = NeonUiKit.Pink;
-            accentImg.raycastTarget = false;
-
             _title = NeonUiKit.Label("Title", _panel.transform, NeonUiStrings.Title(TranslatorPlugin.CurrentLanguage),
                 20, NeonUiKit.TextColor, TextAnchor.MiddleLeft, _fontBold, true);
-            NeonUiKit.Place(_title.rectTransform, 0f, 1f, PadX, -TitleY, PanelW - 2f * PadX - 44f, TitleH);
-
-            var sub = NeonUiKit.Label("Sub", _panel.transform, "F9", 13,
-                new Color(NeonUiKit.Cyan.r, NeonUiKit.Cyan.g, NeonUiKit.Cyan.b, 0.9f),
-                TextAnchor.MiddleRight, _font, false);
-            NeonUiKit.Place(sub.rectTransform, 1f, 1f, -PadX - 34f, -TitleY, 34f, TitleH);
+            NeonUiKit.Place(_title.rectTransform, 0f, 1f, PadX, -TitleY, PanelW - 2f * PadX - 72f, TitleH);
 
             BuildCloseButton();
             BuildQaButton();
 
-            // Two columns, six rows (11 languages max today).
-            float top = -68f;
-            float cellW = (PanelW - 2f * 16f - 8f) / 2f;
-            float cellH = RowH;
-            float gapY = RowGap;
+            // Two columns; the card height is derived from the row count so
+            // the rows always fit the card.
+            int rows = (Langs.Length + 1) / 2;
+            float cellW = (PanelW - 2f * PadX - ColGap) / 2f;
+            float top = -GridTop;
             for (int i = 0; i < Langs.Length; i++)
             {
                 string code = Langs[i][0];
                 int col = i % 2;
                 int row = i / 2;
-                float x = 16f + col * (cellW + 8f);
-                float y = top - row * (cellH + gapY);
-                BuildRow(code, x, y, cellW, cellH);
+                float x = PadX + col * (cellW + ColGap);
+                float y = top - row * (RowH + RowGap);
+                BuildRow(code, x, y, cellW, RowH);
             }
-
-            var hint = NeonUiKit.Label("Hint", _panel.transform,
-                "F9 \u2014 close  \u00b7  click to switch", 12, NeonUiKit.MutedColor,
-                TextAnchor.MiddleCenter, _font, false);
-            NeonUiKit.Place(_hint.rectTransform, 0f, 0f, 0f, 14f, PanelW, 18f);
 
             _panel.SetActive(false);
         }
