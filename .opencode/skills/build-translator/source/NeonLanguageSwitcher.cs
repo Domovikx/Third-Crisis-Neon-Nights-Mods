@@ -63,6 +63,7 @@ namespace NeonTranslatorDX
 
         private Canvas _canvas;
         private GameObject _panel;
+        private Text _qaLabel;
         private Text _miniLabel;
         private Image _miniDot;
         private Text _title;
@@ -340,6 +341,7 @@ namespace NeonTranslatorDX
             NeonUiKit.Place(sub.rectTransform, 1f, 1f, -PadX - 34f, -TitleY, 34f, TitleH);
 
             BuildCloseButton();
+            BuildQaButton();
 
             // Two columns, six rows (11 languages max today).
             float top = -68f;
@@ -362,6 +364,38 @@ namespace NeonTranslatorDX
             NeonUiKit.Place(_hint.rectTransform, 0f, 0f, 0f, 14f, PanelW, 18f);
 
             _panel.SetActive(false);
+        }
+
+        /// <summary>Переключатель QA-лога: пишет qa_log.txt (промахи и замены).</summary>
+        private void BuildQaButton()
+        {
+            RectTransform rt = NeonUiKit.Node("QaToggle", _panel.transform);
+            NeonUiKit.Place(rt, 1f, 1f, -56f, -20f, 28f, 30f);
+            var bg = rt.gameObject.AddComponent<Image>();
+            bg.sprite = NeonUiKit.Rounded(8, 64);
+            bg.type = Image.Type.Sliced;
+            bg.color = new Color(NeonUiKit.CardBg.r, NeonUiKit.CardBg.g, NeonUiKit.CardBg.b, 0.9f);
+            var btn = rt.gameObject.AddComponent<Button>();
+            var cb = btn.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.4f, 1.4f, 1.5f, 1f);
+            cb.pressedColor = new Color(0.7f, 0.7f, 0.75f, 1f);
+            cb.selectedColor = Color.white;
+            cb.fadeDuration = 0.08f;
+            btn.colors = cb;
+            btn.targetGraphic = bg;
+            btn.onClick.AddListener(delegate { TranslatorPlugin.ToggleQaMode(); UpdateQaLabel(); });
+
+            _qaLabel = NeonUiKit.Label("QaLabel", rt, "QA", 11, NeonUiKit.MutedColor,
+                TextAnchor.MiddleCenter, _fontBold, true);
+            NeonUiKit.Fill(_qaLabel.rectTransform);
+            UpdateQaLabel();
+        }
+
+        private void UpdateQaLabel()
+        {
+            if (_qaLabel == null) return;
+            _qaLabel.color = TranslatorPlugin.QaMode ? NeonUiKit.Pink : NeonUiKit.MutedColor;
         }
 
         private void BuildCloseButton()

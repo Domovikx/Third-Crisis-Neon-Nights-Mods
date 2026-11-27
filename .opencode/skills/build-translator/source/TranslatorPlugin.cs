@@ -226,6 +226,7 @@ namespace NeonTranslatorDX
 
                 InitReflection();
                 ForceGameLanguageEnglish();
+                LoadQaMode(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location));
                 SceneManager.sceneLoaded += OnSceneLoaded;
                 Canvas.willRenderCanvases += OnPreRender;
 
@@ -584,6 +585,68 @@ namespace NeonTranslatorDX
             return result;
         }
 
+        // ------------------------------------------------------------------
+        // QA-лог: включается файлом qa_mode.txt рядом с DLL (или кнопкой в
+        // панели языков). Пишет только промахи и замены — то, что нужно, чтобы
+        // пройти игру и собрать непереведённые строки без скриншотов.
+        // ------------------------------------------------------------------
+        private static bool _qaMode;
+        private static string _qaPath;
+        private static readonly HashSet<string> _qaSeen = new HashSet<string>();
+        private static int _qaLines;
+
+        internal static bool QaMode { get { return _qaMode; } }
+
+        internal static void LoadQaMode(string dllDir)
+        {
+            _qaPath = Path.Combine(dllDir, "qa_log.txt");
+            try { _qaMode = File.Exists(Path.Combine(dllDir, "qa_mode.txt")); }
+            catch { _qaMode = false; }
+        }
+
+        internal static void ToggleQaMode()
+        {
+            string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            _qaMode = !_qaMode;
+            try
+            {
+                string flag = Path.Combine(dllDir, "qa_mode.txt");
+                if (_qaMode) File.WriteAllText(flag, "1");
+                else if (File.Exists(flag)) File.Delete(flag);
+                Log("QA mode: " + (_qaMode ? "on" : "off"));
+            }
+            catch (Exception ex) { Log("QA mode error: " + ex.Message); }
+        }
+
+        internal static void QaLog(string kind, string path, string text)
+        {
+            if (!_qaMode || string.IsNullOrEmpty(_qaPath)) return;
+            string clean = (text ?? "").Replace("\n", " ").Replace("\r", " ").Replace("\t", " ");
+            string key = kind + "\u001f" + clean + "\u001f" + (kind == "MISS" ? "" : path);
+            lock (_qaSeen)
+            {
+                if (!_qaSeen.Add(key) || _qaLines >= 20000) return;
+                _qaLines++;
+                try { File.AppendAllText(_qaPath, kind + "\t" + path + "\t" + clean + "\n"); }
+                catch { }
+            }
+        }
+
+        private static bool LooksHuman(string s)
+        {
+            if (string.IsNullOrEmpty(s) || s.Length < 4) return false;
+            bool letter = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char ch = s[i];
+                if (char.IsLetter(ch)) { letter = true; break; }
+            }
+            if (!letter) return false;
+            // Идентификаторы/ассеты отсеиваем: пробел или пунктуация обязательны.
+            return s.IndexOf(' ') >= 0 || s.IndexOf('.') >= 0 || s.IndexOf('!') >= 0
+                || s.IndexOf('?') >= 0 || s.IndexOf(',') >= 0 || s.IndexOf('-') >= 0;
+        }
+
         private static Regex _richTagRx = new Regex("<[^>]+>", RegexOptions.Compiled);
 
         private static string StripRichTags(string s)
@@ -628,10 +691,12 @@ namespace NeonTranslatorDX
                     }
                 }
                 string translated;
+                string popPath = GetTransformPath(c.transform);
                 if (!_originalTexts.ContainsKey(c))
                     _originalTexts[c] = current;
                 if (_translations.TryGetValue(lookup, out translated) && translated != lookup)
                 {
+                    QaLog("REPLACED", popPath, lookup + " => " + translated);
                     if (_logDetailCount < 200)
                     {
                         _logDetailCount++;
@@ -639,7 +704,6 @@ namespace NeonTranslatorDX
                     }
                     // Missing glyphs (cyrillic, CJK, accents) come from our
                     // runtime faces through TMP's fallback chain.
-                    string popPath = GetTransformPath(c.transform);
                     var tmpComp = c as TMP_Text;
                     if (tmpComp != null)
                     {
@@ -649,6 +713,15 @@ namespace NeonTranslatorDX
                     SetTextFieldDirect(c, translated);
                     ApplyTypography(c, popPath, lookup);
                     replaced++;
+                }
+                else if (LooksHuman(lookup) && popPath.IndexOf("NeonTranslator", StringComparison.Ordinal) < 0)
+                {
+                    // Не считаем промахом уже подставленный перевод (иначе на
+                    // каждом кадре русский текст попадал бы в MISS).
+                    string original;
+                    bool alreadyTranslated = _originalTexts.TryGetValue(c, out original)
+                        && original != current;
+                    if (!alreadyTranslated) QaLog("MISS", popPath, lookup);
                 }
             }
             if (replaced > 0)
