@@ -51,9 +51,11 @@ export function writeHtml(): string {
     box-shadow:0 24px 80px rgba(0,0,0,.55); padding:${P.sizes.sheetPaddingTop}px var(--padx) ${P.sizes.sheetPaddingBottom}px; }
   .top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .topright { display:flex; align-items:center; gap:8px; }
   .iconbtn { width:${P.sizes.closeSize}px; height:${P.sizes.closeSize}px; display:grid; place-items:center;
     border-radius:2px; border:1px solid rgba(234,242,255,.14); background:transparent; color:var(--text);
     cursor:pointer; font-size:20px; line-height:1; }
+  .iconbtn.is-done { background:var(--pink); border-color:var(--pink); color:var(--ink); }
   .iconbtn:hover { background:#161c28; } .iconbtn:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
   h1 { font-size:clamp(26px,2.6vw,${P.sizes.titleSize}px); font-weight:600; line-height:1.15; margin:10px 0 6px; }
   .sub { font-size:${P.sizes.subtitleSize}px; color:var(--muted); margin:0 0 18px; }
@@ -65,7 +67,8 @@ export function writeHtml(): string {
     font:inherit; }
   .tile:hover { background:var(--plate-hover); } .tile:active { background:var(--plate-active); }
   .tile:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
-  .tile .name { font-size:var(--tile-name); font-weight:500; white-space:nowrap; overflow:hidden; }
+  .tile .name { font-size:var(--tile-name); font-weight:${P.sizes.tileNameWeightLatin}; white-space:nowrap; overflow:hidden; }
+  .tile[lang="zh"] .name, .tile[lang="ja"] .name, .tile[lang="ko"] .name { font-weight:${P.sizes.tileNameWeightCjk}; }
   .tile .tag { font-size:var(--tile-tag); font-weight:500; color:var(--code); letter-spacing:.12em; min-width:22px; text-align:right; }
   .tile[aria-checked="true"]::before { content:""; position:absolute; left:0; top:0; bottom:0; width:var(--bar); background:var(--pink); }
   .fill { width:calc((100% - ${(P.sizes.columns - 1) * P.sizes.tileGap}px)/${P.sizes.columns}); min-width:190px; height:0; }
@@ -114,20 +117,18 @@ export function writeHtml(): string {
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="title">
     <div class="top">
       <div class="eyebrow" id="eyebrow"></div>
-      <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
+      <div class="topright">
+        <button class="qabtn" id="qa" role="switch" aria-checked="false" title="Пишет qa_log.txt для отчёта об ошибке"></button>
+        <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
+      </div>
     </div>
     <h1 id="title"></h1>
     <p class="sub" id="subtitle"></p>
     <div class="grid" role="radiogroup" aria-labelledby="title" id="grid"></div>
     <div class="footer">
       <div class="actions" id="actions"></div>
-      <button class="primary" id="done"></button>
     </div>
     <p class="thanks" id="thanks"></p>
-    <div class="bottom">
-      <button class="qabtn" id="qa" role="switch" aria-checked="false" title="Пишет qa_log.txt для отчёта об ошибке"></button>
-      <span class="hotkey" id="hotkey"></span>
-    </div>
     <div class="sr" aria-live="polite" id="live"></div>
   </section>
 </div>
@@ -140,8 +141,6 @@ document.getElementById("eyebrow").textContent = S.eyebrow;
 document.getElementById("title").textContent = S.title;
 document.getElementById("subtitle").textContent = S.subtitle;
 document.getElementById("thanks").textContent = S.thanks;
-document.getElementById("hotkey").textContent = S.hotkey;
-document.getElementById("done").textContent = S.done;
 document.getElementById("qa").textContent = S.qa;
 
 const actions = document.getElementById("actions");
@@ -172,9 +171,19 @@ const tiles = SPEC.languages.map((l) => {
 });
 const fill = document.createElement("div"); fill.className = "fill"; fill.setAttribute("aria-hidden", "true"); grid.appendChild(fill);
 
+const initial = "ru";
+let changed = false;
+function updateDone() {
+  const b = document.getElementById("close");
+  b.textContent = changed ? "✓" : "×";
+  b.setAttribute("aria-label", changed ? S.done : S.close);
+  b.classList.toggle("is-done", changed);
+}
 function select(code, el) {
   for (const t of tiles) { const on = t === el; t.setAttribute("aria-checked", String(on)); t.tabIndex = on ? 0 : -1; }
   live.textContent = S.title + ": " + el.querySelector(".name").textContent;
+  changed = code !== initial;
+  updateDone();
 }
 function onKey(e, el) {
   const list = tiles;
@@ -188,7 +197,6 @@ function onKey(e, el) {
 }
 select("ru", tiles.find((t) => t.dataset.code === "ru"));
 document.getElementById("close").onclick = () => {};
-document.getElementById("done").onclick = () => {};
 document.getElementById("qa").onclick = function () {
   this.setAttribute("aria-checked", this.getAttribute("aria-checked") === "true" ? "false" : "true");
 };

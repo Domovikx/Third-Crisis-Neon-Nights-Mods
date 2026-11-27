@@ -17,6 +17,7 @@ export interface UiStrings {
   thanks: string;
   hotkey: string;
   done: string;
+  close: string;
   bug: string;
   support: string;
   qa: string;
@@ -66,6 +67,9 @@ export const UI_LANGUAGE_PAGE = {
     tileRadius: 2,
     tilePadX: 16,
     tileNameSize: 21,
+    /** Латинские имена легче: Rubik 500 рядом с Noto 500 выглядит жирнее. */
+    tileNameWeightLatin: 400,
+    tileNameWeightCjk: 500,
     tileTagSize: 13,
     /** CJK крупнее латиницы: иероглифы визуально мельче при том же кегле. */
     cjkScale: { zh: 1.08, ja: 1.07, ko: 1.04 },
@@ -85,6 +89,7 @@ export const UI_LANGUAGE_PAGE = {
       thanks: "Спасибо, что играете с нашим переводом.",
       hotkey: "F9 или Esc — закрыть",
       done: "Готово",
+      close: "Закрыть",
       bug: "Сообщить об ошибке",
       support: "Поддержать перевод",
       qa: "QA",
@@ -96,6 +101,7 @@ export const UI_LANGUAGE_PAGE = {
       thanks: "Thanks for playing with our translation.",
       hotkey: "F9 or Esc to close",
       done: "Done",
+      close: "Close",
       bug: "Report a bug",
       support: "Support the translation",
       qa: "QA",
