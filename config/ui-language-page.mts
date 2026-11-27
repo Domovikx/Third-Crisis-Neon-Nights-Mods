@@ -93,8 +93,8 @@ export const UI_LANGUAGE_PAGE = {
       close: "Закрыть",
       bug: "Сообщить об ошибке",
       support: "Поддержать перевод",
-      qa: "Вести лог",
-      qaOn: "Лог включён",
+      qa: "Включить логирование",
+      qaOn: "Выключить логирование",
     },
     en: {
       eyebrow: "Translation · Domovikx",
@@ -106,8 +106,8 @@ export const UI_LANGUAGE_PAGE = {
       close: "Close",
       bug: "Report a bug",
       support: "Support the translation",
-      qa: "Вести лог",
-      qaOn: "Лог включён",
+      qa: "Включить логирование",
+      qaOn: "Выключить логирование",
     },
   } satisfies Record<string, UiStrings>,
 
