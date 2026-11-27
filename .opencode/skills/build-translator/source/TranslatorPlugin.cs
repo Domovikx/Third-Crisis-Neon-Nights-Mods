@@ -416,21 +416,102 @@ namespace NeonTranslatorDX
                 if (param == typeof(string)) arg = "English";
                 else
                 {
-                    // SetLanguage(LanguageData): берём значение из словаря
-                    // LanguageManager.Languages["English"].
+                    // SetLanguage(LanguageData): Languages — это
+                    // Dictionary<enum Language, LanguageData>, а НЕ строковый
+                    // словарь (проверено 2026-11-27: Contains("English") всегда
+                    // false, поэтому база оставалась на языке прошлой сессии —
+                    // меню на польском при нашем переводе).
                     var langsField = _lmType.GetField("Languages", sf);
                     var langs = langsField != null ? langsField.GetValue(null) as IDictionary : null;
-                    if (langs == null || !langs.Contains("English"))
+                    arg = null;
+                    if (langs != null)
                     {
+                        foreach (DictionaryEntry e in langs)
+                        {
+                            if (string.Equals(Convert.ToString(e.Key), "English", StringComparison.OrdinalIgnoreCase))
+                            {
+                                arg = e.Value;
+                                break;
+                            }
+                        }
+                    }
+                    if (arg == null)
+                    {
+                        DumpLanguageApi();
                         Log("ForceEn: Languages[English] not found (param " + param.Name + ")");
                         return;
                     }
-                    arg = langs["English"];
                 }
                 method.Invoke(null, new object[] { arg });
+
+                // Зафиксировать выбор в настройке игры, иначе при смене сцены
+                // она вернёт язык прошлой сессии и наш перевод перестанет
+                // совпадать с оригиналом.
+                var selProp = _lmType.GetProperty("SerializedSelectedLanguage", sf);
+                if (selProp != null && selProp.CanWrite)
+                {
+                    try
+                    {
+                        // Свойство — enum Language, а не строка.
+                        object enumValue = Enum.Parse(selProp.PropertyType, "English", true);
+                        selProp.SetValue(null, enumValue, null);
+                    }
+                    catch (Exception ex2) { Log("ForceEn: cannot persist selected language - " + ex2.Message); }
+                }
                 Log("ForceEn: game language '" + current + "' -> English");
             }
             catch (Exception ex) { Log("ForceEn error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Диагностика API игры: какие у LanguageManager поля/свойства и что такое
+        /// `Languages`. Нужна, потому что игра отдаёт SetLanguage(LanguageData),
+        /// а не строку, и словарь языков лежит не там, где ожидалось.
+        /// </summary>
+        private static void DumpLanguageApi()
+        {
+            try
+            {
+                const BindingFlags sf = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+                foreach (FieldInfo fi in _lmType.GetFields(sf))
+                    Log("LM field: " + fi.Name + " : " + fi.FieldType.FullName);
+                foreach (PropertyInfo pi in _lmType.GetProperties(sf))
+                    Log("LM prop: " + pi.Name + " : " + pi.PropertyType.FullName);
+                foreach (MethodInfo mi in _lmType.GetMethods(sf))
+                {
+                    if (mi.Name.IndexOf("Language", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    var ps = mi.GetParameters();
+                    Log("LM method: " + mi.Name + "(" + (ps.Length > 0 ? ps[0].ParameterType.FullName : "") + ")");
+                }
+
+                var field = _lmType.GetField("Languages", sf);
+                object value = field != null ? field.GetValue(null) : null;
+                Log("LM Languages: field=" + (field != null ? field.FieldType.FullName : "null")
+                    + " value=" + (value != null ? value.GetType().FullName : "null"));
+                var en = value as System.Collections.IEnumerable;
+                if (en != null && !(value is string))
+                {
+                    int n = 0;
+                    foreach (object item in en)
+                    {
+                        if (item == null) continue;
+                        if (n == 0)
+                        {
+                            Log("LM Languages[0] type=" + item.GetType().FullName + " str=" + item);
+                            foreach (FieldInfo f in item.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                                Log("   item field: " + f.Name + " : " + f.FieldType.Name + " = " + f.GetValue(item));
+                            foreach (PropertyInfo pp in item.GetType().GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                            {
+                                try { Log("   item prop: " + pp.Name + " : " + pp.PropertyType.Name + " = " + pp.GetValue(item, null)); }
+                                catch { Log("   item prop: " + pp.Name + " (read failed)"); }
+                            }
+                        }
+                        n++;
+                    }
+                    Log("LM Languages count=" + n);
+                }
+            }
+            catch (Exception ex) { Log("LM dump error: " + ex.Message); }
         }
 
         private static IDictionary GetOrCreateGuidDict()
@@ -804,6 +885,7 @@ namespace NeonTranslatorDX
                 // gets the CJK size/line bonus but keeps its authored size.
                 bool plate = path != null && path.IndexOf("Main Menu") >= 0;
                 NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal);
+                NeonFit.StretchCategory(tmp, path);
                 ProveRender(tmp, path, tmp.text);
                 return;
             }

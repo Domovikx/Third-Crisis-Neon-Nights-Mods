@@ -19,6 +19,7 @@ import process from "node:process";
 import { spawnSync } from "node:child_process";
 
 import { GAME_DATA_FOLDER, checkGameDir, findGameDir } from "../../../../scripts/game_dir.mts";
+import { writeCs } from "../../../../scripts/ui_preview.mts";
 
 /** Корень репозитория: `scripts` → `build-translator` → `skills` → `.opencode` → корень. */
 export const REPO_ROOT = resolve(import.meta.dirname, "../../../..");
@@ -34,11 +35,14 @@ export const SOURCE_FILES = [
   "TranslatorPlugin.cs",
   "NeonLateUpdate.cs",
   "NeonLanguageSwitcher.cs",
+  "NeonLanguagePage.cs",
+  "NeonPageData.g.cs",
   "NeonFontCore.cs",
   "NeonFonts.cs",
   "NeonTypography.cs",
   "NeonFit.cs",
   "NeonUiKit.cs",
+  "NeonHover.cs",
   "NeonUiStrings.cs",
   "NeonFontDebug.cs",
   "NeonUiProbe.cs",
@@ -213,6 +217,10 @@ export interface BuildResult {
 export function buildRuntime(o: BuildOptions = {}): BuildResult {
   const repoRoot = o.repoRoot ?? REPO_ROOT;
   const sourceDir = o.sourceDir ?? SOURCE_DIR;
+
+  // Данные страницы языка генерируются из единого спека перед компиляцией:
+  // расхождения между HTML-превью и игрой невозможны.
+  writeCs();
 
   const missing = missingSources(sourceDir);
   if (missing.length) {

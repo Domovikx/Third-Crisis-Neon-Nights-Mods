@@ -36,38 +36,17 @@ namespace NeonTranslatorDX
             new string[] { "it", "Italiano", "Italian" },
         };
 
-        // Game metrics (docs/ui-kit.md): buttons 420x72, gap 9, sharp corners,
-        // black shadow, white plate + black Orbitron text. Our panel uses the
-        // same rhythm on an 8 px grid: row 48, gap 8, padding 16/24.
-        private const float PanelW = 360f;
-        private const float PadX = 16f;
-        private const float PadY = 14f;
-        private const float ColGap = 8f;
-        private const float TitleY = 24f;
-        private const float TitleH = 30f;
-        private const float HintH = 18f;
-        /** Заголовок + 12 + сетка + 12 + подсказка + отступы (считается в BuildPanel). */
-        private const float GridTop = 24f + 30f + 12f + 16f;
+        // The corner chip (bottom-right) opens the language page.
         private const float Margin = 24f;
-        private const float MiniW = 64f;
-        private const float MiniH = 28f;
-        private const float RowH = 48f;
-        private const float RowGap = 8f;
+        private const float MiniW = 80f;
+        private const float MiniH = 32f;
 
         private readonly KeyCode _toggleKey = KeyCode.F9;
         private readonly List<string> _available = new List<string>();
-        private readonly Dictionary<string, Button> _buttons = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, Image> _rowImgs = new Dictionary<string, Image>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, Text> _rowLabels = new Dictionary<string, Text>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, Image> _rowAccents = new Dictionary<string, Image>(StringComparer.OrdinalIgnoreCase);
-
         private Canvas _canvas;
-        private GameObject _panel;
-        private Text _qaLabel;
+        private NeonLanguagePage _page;
         private Text _miniLabel;
         private Image _miniDot;
-        private Text _title;
-        private Text _hint;
         private Font _font;
         private Font _fontBold;
 
@@ -109,9 +88,9 @@ namespace NeonTranslatorDX
         {
             try
             {
-                if (Input.GetKeyDown(KeyCode.Escape) && _panel != null && _panel.activeSelf)
+                if (Input.GetKeyDown(KeyCode.Escape) && _page != null && _page.IsOpen)
                 {
-                    _panel.SetActive(false);
+                    _page.Close();
                     return;
                 }
                 if (Input.GetKeyDown(_toggleKey)) TogglePanel();
@@ -227,8 +206,10 @@ namespace NeonTranslatorDX
             // Roboto Condensed is the game's dialogue face (bundled with the mod
             // and GDI-registered at init): latin + cyrillic here, Noto per row
             // for CJK.
-            _fontBold = Font.CreateDynamicFontFromOSFont("Roboto Condensed", 20);
+            _fontBold = Font.CreateDynamicFontFromOSFont("Rubik", 20);
             _font = _fontBold;
+            if (_font == null) _font = FindLegacyFont("Rubik");
+            if (_font == null) _font = Font.CreateDynamicFontFromOSFont("Roboto Condensed", 20);
             if (_font == null) _font = FindLegacyFont("Roboto-Condensed");
             if (_font == null) _font = Font.CreateDynamicFontFromOSFont("Arial", 18);
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("Arial.ttf");
@@ -238,22 +219,53 @@ namespace NeonTranslatorDX
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = 32767;
-            // Constant pixel size: ScaleWithScreenSize positioned the panel
-            // outside the window at non-16:9 resolutions. Scale by height so
-            // the card keeps its physical size on 1080p/1440p and stays visible.
+            // Above the game's overlay canvases (their orders are ~1000). Unity
+            // stores the order as int16: 100000 wraps to -31072 and the canvas
+            // lands UNDER the menu (incident 2026-11-27).
+            _canvas.sortingOrder = 32000;
+            // 1 unit = 1 px: страница повторяет HTML-превью 1:1, а свои кегли
+            // клампит сама (как CSS clamp) — масштаб не «плывёт» с размером окна.
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
-            // Screen already reports the game's internal resolution (e.g.
-            // 1920x1440); any scale > 1 pushes the panel off the canvas.
             scaler.scaleFactor = 1f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
+            DumpCanvases();
             TranslatorPlugin.Log("Switcher: screen " + Screen.width + "x" + Screen.height
                 + " scale " + scaler.scaleFactor + " canvas " + canvasGo.GetComponent<RectTransform>().rect.width
                 + "x" + canvasGo.GetComponent<RectTransform>().rect.height);
             BuildMiniButton(canvasGo);
-            BuildPanel(canvasGo);
+            _page = new NeonLanguagePage(canvasGo.transform, _font, _fontBold,
+                delegate { return TranslatorPlugin.CurrentLanguage; },
+                delegate(string code) { SetLanguageFromPage(code); },
+                new HashSet<string>(_available, StringComparer.OrdinalIgnoreCase));
+        }
+
+        private static string LayerName(int id)
+        {
+            try
+            {
+                foreach (SortingLayer sl in SortingLayer.layers)
+                    if (sl.id == id) return sl.name;
+            }
+            catch { }
+            return "?";
+        }
+
+        /// <summary>Диагностика: какие холсты игры выше/ниже нашего.</summary>
+        private static void DumpCanvases()
+        {
+            try
+            {
+                foreach (Canvas c in UnityEngine.Object.FindObjectsOfType<Canvas>())
+                {
+                    if (c == null || !c.isRootCanvas) continue;
+                    TranslatorPlugin.Log("Canvas: '" + c.gameObject.name + "' mode=" + c.renderMode
+                        + " layer='" + LayerName(c.sortingLayerID) + "'(" + c.sortingLayerID
+                        + ") order=" + c.sortingOrder + " active=" + c.isActiveAndEnabled);
+                }
+            }
+            catch { }
         }
 
         private void BuildMiniButton(GameObject canvasGo)
@@ -298,208 +310,24 @@ namespace NeonTranslatorDX
             _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU", 14,
                 new Color(0.9f, 0.93f, 1f, 0.78f), TextAnchor.MiddleCenter, _fontBold, true);
             NeonUiKit.Fill(_miniLabel.rectTransform).offsetMin = new Vector2(18f, 0f);
+
         }
 
-        private void BuildPanel(GameObject canvasGo)
-        {
-            _panel = new GameObject("Panel");
-            _panel.transform.SetParent(canvasGo.transform, false);
-            var panelRt = _panel.AddComponent<RectTransform>();
-            // Docked bottom-right. Height 392 keeps the top edge below the
-            // menu buttons' right margin: the panel is right of x=0.79*W,
-            // the buttons end at ~0.76*W at every tested aspect.
-            int rowCount = (Langs.Length + 1) / 2;
-            float gridH = rowCount * RowH + (rowCount - 1) * RowGap;
-            float panelH = GridTop + gridH + 12f + HintH + PadY;
-            NeonUiKit.Place(panelRt, 1f, 0f, -Margin, Margin + MiniH + 20f, PanelW, panelH);
-
-            // No shadow: at the owner's resolution it landed 1-2 px off and
-            // looked square behind a rounded card. Removed until it can be
-            // drawn properly (sprite pivot/scale).
-
-            // Card only: no drop shadow and no black halo. The previous
-            // `Border()` helper draws a radius-13 rounded rect 3 px larger
-            // behind a radius-2 card, which reads as a stray shadow.
-            var body = NeonUiKit.MakeCard("Panel Body", _panel.transform, NeonUiKit.PanelBg, 2);
-            NeonUiKit.Fill(body.rectTransform);
-
-            _title = NeonUiKit.Label("Title", _panel.transform, NeonUiStrings.Title(TranslatorPlugin.CurrentLanguage),
-                20, NeonUiKit.TextColor, TextAnchor.MiddleLeft, _fontBold, true);
-            NeonUiKit.Place(_title.rectTransform, 0f, 1f, PadX, -TitleY, PanelW - 2f * PadX - 72f, TitleH);
-
-            BuildCloseButton();
-            BuildQaButton();
-
-            // Two columns; the card height is derived from the row count so
-            // the rows always fit the card.
-            int rows = (Langs.Length + 1) / 2;
-            float cellW = (PanelW - 2f * PadX - ColGap) / 2f;
-            float top = -GridTop;
-            for (int i = 0; i < Langs.Length; i++)
-            {
-                string code = Langs[i][0];
-                int col = i % 2;
-                int row = i / 2;
-                float x = PadX + col * (cellW + ColGap);
-                float y = top - row * (RowH + RowGap);
-                BuildRow(code, x, y, cellW, RowH);
-            }
-
-            _panel.SetActive(false);
-        }
-
-        /// <summary>Переключатель QA-лога: пишет qa_log.txt (промахи и замены).</summary>
-        private void BuildQaButton()
-        {
-            RectTransform rt = NeonUiKit.Node("QaToggle", _panel.transform);
-            NeonUiKit.Place(rt, 1f, 1f, -56f, -20f, 28f, 30f);
-            var bg = rt.gameObject.AddComponent<Image>();
-            bg.sprite = NeonUiKit.Rounded(8, 64);
-            bg.type = Image.Type.Sliced;
-            bg.color = new Color(NeonUiKit.CardBg.r, NeonUiKit.CardBg.g, NeonUiKit.CardBg.b, 0.9f);
-            var btn = rt.gameObject.AddComponent<Button>();
-            var cb = btn.colors;
-            cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(1.4f, 1.4f, 1.5f, 1f);
-            cb.pressedColor = new Color(0.7f, 0.7f, 0.75f, 1f);
-            cb.selectedColor = Color.white;
-            cb.fadeDuration = 0.08f;
-            btn.colors = cb;
-            btn.targetGraphic = bg;
-            btn.onClick.AddListener(delegate { TranslatorPlugin.ToggleQaMode(); UpdateQaLabel(); });
-
-            _qaLabel = NeonUiKit.Label("QaLabel", rt, "QA", 11, NeonUiKit.MutedColor,
-                TextAnchor.MiddleCenter, _fontBold, true);
-            NeonUiKit.Fill(_qaLabel.rectTransform);
-            UpdateQaLabel();
-        }
-
-        private void UpdateQaLabel()
-        {
-            if (_qaLabel == null) return;
-            _qaLabel.color = TranslatorPlugin.QaMode ? NeonUiKit.Pink : NeonUiKit.MutedColor;
-        }
-
-        private void BuildCloseButton()
-        {
-            RectTransform rt = NeonUiKit.Node("Close", _panel.transform);
-            NeonUiKit.Place(rt, 1f, 1f, -20f, -20f, 30f, 30f);
-            var bg = rt.gameObject.AddComponent<Image>();
-            bg.sprite = NeonUiKit.Rounded(8, 64);
-            bg.type = Image.Type.Sliced;
-            bg.color = new Color(NeonUiKit.CardBg.r, NeonUiKit.CardBg.g, NeonUiKit.CardBg.b, 0.9f);
-            var btn = rt.gameObject.AddComponent<Button>();
-            var cb = btn.colors;
-            cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(1.6f, 0.75f, 0.95f, 1f);
-            cb.pressedColor = new Color(0.7f, 0.5f, 0.6f, 1f);
-            cb.selectedColor = Color.white;
-            cb.fadeDuration = 0.08f;
-            btn.colors = cb;
-            btn.targetGraphic = bg;
-            btn.onClick.AddListener(delegate { if (_panel != null) _panel.SetActive(false); });
-
-            var x = NeonUiKit.Label("CloseLabel", rt, "\u00d7", 20, NeonUiKit.MutedColor,
-                TextAnchor.MiddleCenter, _font, false);
-            NeonUiKit.Fill(x.rectTransform).offsetMin = new Vector2(0f, 2f);
-        }
-
-        private void BuildRow(string code, float x, float y, float w, float h)
-        {
-            bool available = _available.Contains(code);
-
-            RectTransform rt = NeonUiKit.Node("Lang " + code, _panel.transform);
-            NeonUiKit.Place(rt, 0f, 1f, x, y, w, h);
-            var bg = rt.gameObject.AddComponent<Image>();
-            bg.sprite = NeonUiKit.Rounded(2, 64);
-            bg.type = Image.Type.Sliced;
-            bg.color = available ? Color.white : new Color(1f, 1f, 1f, 0.35f);
-            var hair = rt.gameObject.AddComponent<Outline>();
-            hair.effectColor = new Color(0f, 0f, 0f, 0.85f);
-            hair.effectDistance = new Vector2(1.5f, -1.5f);
-
-            // Selected-state accent bar on the left (pink).
-            RectTransform accentRt = NeonUiKit.Node("Accent", rt);
-            accentRt.anchorMin = new Vector2(0f, 0f);
-            accentRt.anchorMax = new Vector2(0f, 1f);
-            accentRt.pivot = new Vector2(0f, 0.5f);
-            accentRt.offsetMin = new Vector2(0f, 7f);
-            accentRt.offsetMax = new Vector2(3f, -7f);
-            var accent = accentRt.gameObject.AddComponent<Image>();
-            accent.sprite = NeonUiKit.Rounded(2, 32);
-            accent.type = Image.Type.Sliced;
-            accent.color = new Color(NeonUiKit.Pink.r, NeonUiKit.Pink.g, NeonUiKit.Pink.b, 0f);
-            accent.raycastTarget = false;
-
-            string[] row = FindLang(code);
-            // Game menu text = 36 px on a 72 px plate; our row is 48 -> 24 px
-            // (CJK scale is applied on top by NeonFit).
-            var label = NeonUiKit.Label("Label", rt, row != null ? row[1] : code.ToUpperInvariant(),
-                Mathf.RoundToInt(RowH / 2f),
-                available ? Color.black : new Color(0f, 0f, 0f, 0.4f),
-                TextAnchor.MiddleLeft, RowFont(code, _font), false);
-            NeonUiKit.Fill(label.rectTransform).offsetMin = new Vector2(14f, 0f);
-            label.rectTransform.offsetMax = new Vector2(-34f, 0f);
-
-            var badge = NeonUiKit.Label("Code", rt, code.ToUpperInvariant(), 12, new Color(0f, 0f, 0f, 0.45f),
-                TextAnchor.MiddleRight, _font, false);
-            NeonUiKit.Fill(badge.rectTransform).offsetMax = new Vector2(-10f, 0f);
-            badge.rectTransform.offsetMin = new Vector2(0f, 0f);
-
-            if (available)
-            {
-                var btn = rt.gameObject.AddComponent<Button>();
-                var cb = btn.colors;
-                cb.normalColor = Color.white;
-                cb.highlightedColor = new Color(1.25f, 1.35f, 1.5f, 1f);
-                cb.pressedColor = new Color(0.75f, 0.8f, 0.9f, 1f);
-                cb.selectedColor = Color.white;
-                cb.fadeDuration = 0.08f;
-                btn.colors = cb;
-                btn.targetGraphic = bg;
-                string captured = code;
-                btn.onClick.AddListener(delegate { OnLangClicked(captured); });
-                _buttons[code] = btn;
-            }
-
-            _rowImgs[code] = bg;
-            _rowLabels[code] = label;
-            _rowAccents[code] = accent;
-        }
-
-        /// Open/close the panel. Row labels are fitted on open, when the layout
-        /// already has a width (they carry the per-language CJK scale).
         private void TogglePanel()
         {
-            if (_panel == null) return;
-            _panel.SetActive(!_panel.activeSelf);
-            if (_panel.activeSelf) FitRows();
+            if (_page != null) _page.Toggle();
         }
 
-        // Row labels are fitted once the layout has a width (first open).
-        private void FitRows()
-        {
-            foreach (var kv in _rowLabels)
-                if (kv.Value != null) NeonFit.ApplyLegacy(kv.Value, kv.Key);
-        }
-
-        private void OnLangClicked(string code)
+        /// <summary>Выбор языка на странице: применить и обновить чип/страницу.</summary>
+        internal void SetLanguageFromPage(string code)
         {
             try
             {
-                if (string.Equals(code, TranslatorPlugin.CurrentLanguage, StringComparison.OrdinalIgnoreCase))
-                {
-                    if (_panel != null) _panel.SetActive(false);
-                    return;
-                }
-                TranslatorPlugin.SetLanguage(code);
+                if (!string.Equals(code, TranslatorPlugin.CurrentLanguage, StringComparison.OrdinalIgnoreCase))
+                    TranslatorPlugin.SetLanguage(code);
                 RefreshHighlight();
-                FitRows();
             }
-            catch (Exception ex)
-            {
-                TranslatorPlugin.Log("Switcher click error: " + ex.Message);
-            }
+            catch (Exception ex) { TranslatorPlugin.Log("Switcher page select error: " + ex.Message); }
         }
 
         private void RefreshHighlight()
@@ -508,36 +336,9 @@ namespace NeonTranslatorDX
             {
                 string cur = TranslatorPlugin.CurrentLanguage ?? "en";
                 if (_miniLabel != null) _miniLabel.text = cur.ToUpperInvariant();
-                // Our own UI is localized too: the game gives the word for
-                // "Language"; hint/apply live in NeonUiStrings.
-                if (_title != null) _title.text = NeonUiStrings.Title(cur);
-                if (_hint != null) _hint.text = NeonUiStrings.Hint(cur);
                 if (_miniDot != null)
                     _miniDot.color = IsCjk(cur) ? NeonUiKit.Cyan : NeonUiKit.Pink;
-
-                foreach (var kv in _rowImgs)
-                {
-                    bool selected = string.Equals(kv.Key, cur, StringComparison.OrdinalIgnoreCase);
-                    bool available = _available.Contains(kv.Key);
-                    var img = kv.Value;
-                    if (img != null)
-                    {
-                        Color baseColor = available ? Color.white : new Color(1f, 1f, 1f, 0.35f);
-                        img.color = selected ? new Color(1f, 0.94f, 0.97f, 1f) : baseColor;
-                    }
-                    Image accent;
-                    if (_rowAccents.TryGetValue(kv.Key, out accent) && accent != null)
-                        accent.color = new Color(NeonUiKit.Pink.r, NeonUiKit.Pink.g, NeonUiKit.Pink.b, selected ? 1f : 0f);
-
-                    Text label;
-                    if (_rowLabels.TryGetValue(kv.Key, out label) && label != null)
-                    {
-                        label.color = selected ? new Color(0.78f, 0.06f, 0.35f)
-                            : available ? Color.black
-                            : new Color(0f, 0f, 0f, 0.4f);
-                        label.fontStyle = selected ? FontStyle.Bold : FontStyle.Normal;
-                    }
-                }
+                if (_page != null) _page.Refresh();
             }
             catch { }
         }

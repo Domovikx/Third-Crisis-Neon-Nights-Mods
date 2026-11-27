@@ -54,3 +54,6 @@ voice-refs/**/*.mp3
 voice-refs/**/*.flac
 voice-refs/**/*.ogg
 voice-refs/**/*.opus
+
+# generated from config/ui-language-page.mts by scripts/ui_preview.mts
+.opencode/skills/build-translator/source/NeonPageData.g.cs

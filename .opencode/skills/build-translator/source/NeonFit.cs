@@ -48,6 +48,40 @@ namespace NeonTranslatorDX
         /// Typography for a TMP label: CJK size/line always, the fit rule only
         /// for fixed-width plates (`allowFit`) — dialogue and centred labels
         /// wrap freely and must keep their authored size.
+        /// <summary>
+        /// Вкладки настроек (OptionsCanvas/.../CategoryButton(Clone)): игра
+        /// держит фиксированную ширину и включает auto-size, поэтому длинные
+        /// переводы сжимаются. Отключаем auto-size и растягиваем кнопку под
+        /// текст; раскладка (LayoutGroup) сама сдвинет соседей.
+        /// </summary>
+        internal static void StretchCategory(TMP_Text text, string path)
+        {
+            if (text == null || string.IsNullOrEmpty(path)) return;
+            if (path.IndexOf("CategoryButton", StringComparison.OrdinalIgnoreCase) < 0) return;
+            try
+            {
+                Transform parent = text.transform.parent;
+                if (parent == null) return;
+                bool auto = text.enableAutoSizing;
+                text.enableAutoSizing = false;
+                if (auto && text.fontSizeMax > 0) text.fontSize = text.fontSizeMax;
+                float w = text.GetPreferredValues(text.text, 0f, 0f).x + 30f;
+                var le = parent.GetComponent<LayoutElement>();
+                if (le == null) le = parent.gameObject.AddComponent<LayoutElement>();
+                le.preferredWidth = w;
+                le.minWidth = w;
+                var rt = parent.GetComponent<RectTransform>();
+                if (rt != null) rt.sizeDelta = new Vector2(w, rt.sizeDelta.y);
+                if (parent.parent != null)
+                {
+                    var layout = parent.parent.GetComponent<LayoutGroup>();
+                    if (layout != null) LayoutRebuilder.MarkLayoutForRebuild(parent.parent as RectTransform);
+                }
+                TranslatorPlugin.Log("Tabs: '" + text.text + "' -> " + Mathf.RoundToInt(w) + " (auto " + auto + ")");
+            }
+            catch (Exception ex) { TranslatorPlugin.Log("Tabs: error - " + ex.Message); }
+        }
+
         internal static void ApplyTmp(TMP_Text text, string lang, bool allowFit, string englishOriginal)
         {
             if (text == null) return;

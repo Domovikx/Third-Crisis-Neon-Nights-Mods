@@ -37,6 +37,34 @@ namespace NeonTranslatorDX
         internal static string Apply(string lang) { return Row(lang)[1]; }
         internal static string Close(string lang) { return Row(lang)[2]; }
 
+        // Full-screen page texts (thanks + footer actions).
+        private static readonly Dictionary<string, string[]> Page =
+            new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "en", new[] { "Thank you for choosing our patch!", "Report a bug", "Rate on Steam" } },
+            { "ru", new[] { "Спасибо, что выбрали наш патч!", "Сообщить об ошибке", "Оценить в Steam" } },
+            { "zh", new[] { "感谢您选择我们的补丁！", "报告问题", "在 Steam 上评分" } },
+            { "ja", new[] { "私たちのパッチを選んでくれてありがとう！", "不具合を報告", "Steamで評価" } },
+            { "ko", new[] { "저희 패치를 선택해 주셔서 감사합니다!", "버그 신고", "Steam에서 평가" } },
+            { "de", new[] { "Danke, dass du unseren Patch gewählt hast!", "Fehler melden", "Auf Steam bewerten" } },
+            { "es", new[] { "¡Gracias por elegir nuestro parche!", "Reportar un error", "Valorar en Steam" } },
+            { "fr", new[] { "Merci d'avoir choisi notre patch !", "Signaler un bug", "Noter sur Steam" } },
+            { "it", new[] { "Grazie per aver scelto la nostra patch!", "Segnala un bug", "Valuta su Steam" } },
+            { "pl", new[] { "Dziękujemy, że wybrałeś naszą łatkę!", "Zgłoś błąd", "Oceń na Steam" } },
+            { "pt", new[] { "Obrigado por escolher o nosso patch!", "Reportar um erro", "Avaliar na Steam" } },
+        };
+
+        private static string[] PageRow(string lang)
+        {
+            string[] row;
+            if (lang != null && Page.TryGetValue(lang, out row)) return row;
+            return Page["en"];
+        }
+
+        internal static string Thanks(string lang) { return PageRow(lang)[0]; }
+        internal static string Bug(string lang) { return PageRow(lang)[1]; }
+        internal static string Steam(string lang) { return PageRow(lang)[2]; }
+
         /// Panel title: the game's own word for "Language" (all po files have
         /// it), upper-cased for the neon header; falls back to "LANGUAGE".
         internal static string Title(string lang)
