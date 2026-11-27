@@ -317,11 +317,11 @@ namespace NeonTranslatorDX
             // looked square behind a rounded card. Removed until it can be
             // drawn properly (sprite pivot/scale).
 
-            // Card + neon hairline.
+            // Card only: no drop shadow and no black halo. The previous
+            // `Border()` helper draws a radius-13 rounded rect 3 px larger
+            // behind a radius-2 card, which reads as a stray shadow.
             var body = NeonUiKit.MakeCard("Panel Body", _panel.transform, NeonUiKit.PanelBg, 2);
             NeonUiKit.Fill(body.rectTransform);
-            // The game outlines plates with a BLACK hairline; no cyan glow.
-            NeonUiKit.Border(body.rectTransform, new Color(0f, 0f, 0f, 0.9f), 1.5f);
 
             _title = NeonUiKit.Label("Title", _panel.transform, NeonUiStrings.Title(TranslatorPlugin.CurrentLanguage),
                 20, NeonUiKit.TextColor, TextAnchor.MiddleLeft, _fontBold, true);
