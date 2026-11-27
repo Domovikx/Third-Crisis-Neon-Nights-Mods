@@ -126,9 +126,8 @@ export function writeHtml(): string {
     <p class="sub" id="subtitle"></p>
     <div class="grid" role="radiogroup" aria-labelledby="title" id="grid"></div>
     <div class="footer">
-      <div class="actions">
+      <div class="actions" id="actions">
         <button class="qabtn" id="qa" role="switch" aria-checked="false" title="Пишет qa_log.txt для отчёта об ошибке"></button>
-        <span id="actions"></span>
       </div>
     </div>
     <p class="thanks" id="thanks"></p>
