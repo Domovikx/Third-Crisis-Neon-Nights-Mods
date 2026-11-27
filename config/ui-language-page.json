@@ -1,0 +1,143 @@
+{
+  "reference": {
+    "width": 1920,
+    "height": 1080
+  },
+  "colors": {
+    "backdrop": "rgba(4,5,9,0.86)",
+    "surface": "#0b0e16",
+    "plate": "#ffffff",
+    "plateHover": "#f4f6fb",
+    "plateActive": "#eceef4",
+    "ink": "#0b0e16",
+    "text": "#eaf2ff",
+    "muted": "#8a97ad",
+    "line": "rgba(234,242,255,0.10)",
+    "pink": "#ff2e88",
+    "pinkStrong": "#c71059",
+    "cyan": "#22e1ff",
+    "disabledPlate": "#e9ecf2",
+    "disabledInk": "#8a97ad",
+    "code": "#5b647a"
+  },
+  "sizes": {
+    "sheetWidth": 980,
+    "sheetRadius": 4,
+    "sheetPaddingX": 26,
+    "sheetPaddingTop": 22,
+    "sheetPaddingBottom": 14,
+    "closeSize": 44,
+    "titleSize": 36,
+    "subtitleSize": 15,
+    "tileHeight": 68,
+    "tileGap": 12,
+    "tileRadius": 2,
+    "tilePadX": 16,
+    "tileNameSize": 21,
+    "tileTagSize": 13,
+    "cjkScale": {
+      "zh": 1.08,
+      "ja": 1.07,
+      "ko": 1.04
+    },
+    "selectedBar": 4,
+    "actionHeight": 48,
+    "actionMinWidth": 160,
+    "qaHeight": 36,
+    "qaMinWidth": 56,
+    "columns": 4
+  },
+  "strings": {
+    "ru": {
+      "eyebrow": "Перевод · Domovikx",
+      "title": "Язык интерфейса",
+      "subtitle": "Интерфейс переключится сразу.",
+      "thanks": "Спасибо, что играете с нашим переводом.",
+      "hotkey": "F9 или Esc — закрыть",
+      "done": "Готово",
+      "bug": "Сообщить об ошибке",
+      "support": "Поддержать перевод",
+      "qa": "QA"
+    },
+    "en": {
+      "eyebrow": "Translation · Domovikx",
+      "title": "Interface language",
+      "subtitle": "The interface updates instantly.",
+      "thanks": "Thanks for playing with our translation.",
+      "hotkey": "F9 or Esc to close",
+      "done": "Done",
+      "bug": "Report a bug",
+      "support": "Support the translation",
+      "qa": "QA"
+    }
+  },
+  "actions": [
+    {
+      "id": "bug",
+      "labelKey": "bug",
+      "url": "https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/issues/new?template=bug_report.yml"
+    },
+    {
+      "id": "support",
+      "labelKey": "support",
+      "url": "https://boosty.to/domovikx"
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "tag": "EN"
+    },
+    {
+      "code": "zh",
+      "name": "简体中文",
+      "tag": "ZH"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "tag": "RU"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "tag": "ES"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "tag": "PT"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "tag": "DE"
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "tag": "JA"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "tag": "FR"
+    },
+    {
+      "code": "pl",
+      "name": "Polski",
+      "tag": "PL"
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "tag": "KO"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "tag": "IT"
+    }
+  ]
+}
