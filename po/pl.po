@@ -8,10 +8,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-# Polish translation for NeonTranslator (menu + full-game bulk draft).
-msgid ""
-msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-29 00:00+0000\nLanguage: pl\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
 #. src: bundle
 msgctxt "ui"
 msgid "! Rosie said it's okay"
@@ -12282,6 +12278,11 @@ msgctxt "ui"
 msgid "2 more tentacles dig into Zoeys Ass.;"
 msgstr "2 kolejne macki wbijają się w dupę Zoey;"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2-Large"
+msgstr "2-Wielkie"
+
 #. src: dialog
 msgctxt "ui"
 msgid "200 FB. Yours in cash. What do you think?"
@@ -15342,6 +15343,11 @@ msgctxt "speaker:Zoey"
 msgid "Again... r-right..."
 msgstr "Znowu... t-tak..."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Agf"
+msgstr "Zgódź się"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Agh! Mine too! This thing's taking our clothes!"
@@ -16810,6 +16816,11 @@ msgctxt "speaker:Zoey"
 msgid "An outfit?"
 msgstr "Strój?"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Anal"
+msgstr "Anus"
+
 #. src: us
 msgctxt "ui"
 msgid "Anal Masturbation"
@@ -17156,13 +17167,88 @@ msgstr "Andrew D."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 1 (Arm Back)"
+msgstr "Andro 1 (Ramię w tył)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Arm Front)"
+msgstr "Andro 1 (Przedramię z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Dick)"
+msgstr "Andro 1 (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 1 (Full)"
 msgstr "Andro 1 (Pełna wersja)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 1 (Leg Back)"
+msgstr "Andrzej 1 (Tył nogi)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Leg Front)"
+msgstr "Andro 1 (noga z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Torso)"
+msgstr "Andro 1 (Tułów)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Arm Back)"
+msgstr "Andro 2 (Ramię do tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Arm Front)"
+msgstr "Andro 2 (Przedramię)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Dick)"
+msgstr "Andro 2 (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 2 (Full)"
 msgstr "Andro 2 (Pełna wersja)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Leg Back)"
+msgstr "Andro 2 (Noga z tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Leg Front)"
+msgstr "Andro 2 (noga z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Torso)"
+msgstr "Andro 2 (Tułów)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Arm Back)"
+msgstr "Andro 3 (Ramię do tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Arm Front)"
+msgstr "Andro 3 (Przód ramienia)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Dick)"
+msgstr "Andro 3 (Kutas)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17176,6 +17262,36 @@ msgstr "Andro 3 (Głowa)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 3 (Leg Back)"
+msgstr "Andro 3 (Noga z tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Leg Front)"
+msgstr "Andro 3 (noga z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Torso)"
+msgstr "Andro 3 (Tułów)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Arm Back)"
+msgstr "Andro 4 (Ramię z tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Arm Front)"
+msgstr "Andro 4 (Przedramię)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Dick)"
+msgstr "Andro 4 (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 4 (Full)"
 msgstr "Andro 4 (Pełna wersja)"
 
@@ -17186,8 +17302,63 @@ msgstr "Andro 4 (Głowa)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 4 (Leg Back)"
+msgstr "Andro 4 (Tył nogi)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Leg Front)"
+msgstr "Andro 4 (noga z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Torso)"
+msgstr "Andro 4 (Tułów)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Arm Back)"
+msgstr "Andro 5 (Ramię do tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Arm Front)"
+msgstr "Andro 5 (Przedramię)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Dick)"
+msgstr "Andro 5 (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 5 (Full)"
 msgstr "Andro 5 (Pełna wersja)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Leg Back)"
+msgstr "Andro 5 (Noga z tyłu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Leg Front)"
+msgstr "Andro 5 (noga z przodu)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Torso)"
+msgstr "Andro 5 (Tułów)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro A (Dick)"
+msgstr "Andro A (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro B (Dick)"
+msgstr "Andro B (Kutas)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17196,8 +17367,38 @@ msgstr "Bateria Andro"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro Beep"
+msgstr "Andro Bíp"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro C (Dick)"
+msgstr "Andro C (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro D (Dick)"
+msgstr "Andro D (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro Deploy"
+msgstr "Rozmieszczenie andro"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro Dicks Advertisement"
 msgstr "Reklama Andro Dicks"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro E (Dick)"
+msgstr "Andro E (Kutas)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro F (Dick)"
+msgstr "Andro M (Kutas)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17226,8 +17427,18 @@ msgstr "Części andro"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro Thrust Fast"
+msgstr "Szybki pchnięcie andro"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro Thrust Slow"
 msgstr "Pchnięcie Andro wolne"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro Withdraw Fast"
+msgstr "Szybkie wycofanie Andro"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17311,6 +17522,11 @@ msgctxt "ui"
 msgid "Anim completed"
 msgstr "Animacja zakończona"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Animation"
+msgstr "Animacja"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Animation 2"
@@ -17325,6 +17541,76 @@ msgstr "Animacja zakończona"
 msgctxt "ui"
 msgid "Animation Track"
 msgstr "Ścieżka animacji"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (1)"
+msgstr "Ścieżka animacji (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (10)"
+msgstr "Ścieżka animacji (10)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (11)"
+msgstr "Ścieżka animacji (11)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (12)"
+msgstr "Ścieżka animacji (12)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (13)"
+msgstr "Ścieżka animacji (13)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (2)"
+msgstr "Ścieżka animacji (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (3)"
+msgstr "Ścieżka animacji (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (4)"
+msgstr "Ścieżka animacji (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (5)"
+msgstr "Ścieżka animacji (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (6)"
+msgstr "Ścieżka animacji (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (7)"
+msgstr "Ścieżka animacji (7)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (8)"
+msgstr "Ścieżka animacji (8)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (9)"
+msgstr "Ścieżka animacji (9)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animations"
+msgstr "Animacje"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17390,6 +17676,11 @@ msgstr "Anthony F."
 msgctxt "ui"
 msgid "Anthony G."
 msgstr "Anthony G."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Anton"
+msgstr "Anton"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17574,6 +17865,16 @@ msgstr "Podłoga kuchni apartamentu"
 msgctxt "speaker:Leona"
 msgid "Apartment was a bit too big for myself and Felicia."
 msgstr "Apartament był trochę za duży dla mnie i Felicii."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ApartmentIntro_4_Sarah meet cutsceneTimeline"
+msgstr "ApartmentIntro_4_Sarah spotka się z cutsceneTimeline"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Apex Wet"
+msgstr "Apex Wet"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -18015,6 +18316,11 @@ msgstr "Nie zapominasz o czymś, kochanie?"
 msgctxt "ui"
 msgid "Arf!"
 msgstr "Arf!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Arial"
+msgstr "Arial"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -18657,6 +18963,11 @@ msgstr "Próba wygenerowania pokoju z filteredList o liczbie:"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Attraction"
+msgstr "Pociągnięcie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Aubrey D."
 msgstr "Aubrey D."
 
@@ -18664,6 +18975,11 @@ msgstr "Aubrey D."
 msgctxt "ui"
 msgid "Auctor L."
 msgstr "Autor L."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Audio"
+msgstr "Audio"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -19833,6 +20149,11 @@ msgstr "Najlepszy przyjaciel?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Bgf"
+msgstr "Tło"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Bhair1_base1 highlight"
 msgstr "Podświetlenie podstawowe Bhair1"
 
@@ -20244,6 +20565,11 @@ msgstr "Nagie cycki - Sutek twardnieje"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Bool"
+msgstr "Bool"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Boop detected!"
 msgstr "Wykryto boop!"
 
@@ -20500,6 +20826,11 @@ msgstr "Brązowe spodnie kartelu"
 msgctxt "ui"
 msgid "Brown Cartel Suit"
 msgstr "Brązowy strój kartelu"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Brows"
+msgstr "Przejrzyj"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -21191,6 +21522,11 @@ msgstr "Reklama uwięzionego femboya – Corrupt Technologies"
 
 #. src: bundle
 msgctxt "ui"
+msgid "Cal"
+msgstr "Spokojnie."
+
+#. src: bundle
+msgctxt "ui"
 msgid "Cal Arrived"
 msgstr "Cal przybył"
 
@@ -21266,6 +21602,11 @@ msgstr "Rozmówca"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Calliach"
+msgstr "Calliach"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Calliach Not Available Bark"
 msgstr "Calliach Niedostępny Szczek"
 
@@ -21288,6 +21629,11 @@ msgstr "Oferta Calliach"
 msgctxt "ui"
 msgid "Calliach's card"
 msgstr "Karta Calliach"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Calliach_1_Intro_1_Intro#"
+msgstr "Calliach_1_Intro_1_Intro#"
 
 #. src: dialog
 msgctxt "speaker:Enforcer"
@@ -21960,6 +22306,11 @@ msgctxt "ui"
 msgid "CharController: Removing Input Restraint:"
 msgstr "CharController: Usuwanie blokady wejścia:"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Character"
+msgstr "Postać"
+
 #. src: us
 msgctxt "ui"
 msgid "Character '"
@@ -22292,6 +22643,16 @@ msgstr "Sprawdzanie pokoju do filtrowania:"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Checkpoint"
+msgstr "Punkt kontrolny"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Checkpoints"
+msgstr "Punkty kontrolne"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Cheeky Zoey"
 msgstr "Zuchwała Zoey"
 
@@ -22327,6 +22688,11 @@ msgstr "Cherry Pop dla klienta"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Chest"
+msgstr "Klatka piersiowa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Chiang E."
 msgstr "Chiang E."
 
@@ -22349,6 +22715,11 @@ msgstr "Główny Afro Patrolman"
 msgctxt "ui"
 msgid "Child Count"
 msgstr "Liczba dzieci"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Chips"
+msgstr "Chipy"
 
 #. src: bundle
 msgctxt "ui"
@@ -22497,6 +22868,11 @@ msgstr "Klasa."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Clean"
+msgstr "Wyczyść"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Clean 2"
 msgstr "Wyczyść 2"
 
@@ -22642,6 +23018,11 @@ msgstr "Clifford M."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Clit Bury Loop"
+msgstr "Pętla zakopywania klitoru"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Clit Lick Loop"
 msgstr "Pętla lizania klitorisa"
 
@@ -22649,6 +23030,11 @@ msgstr "Pętla lizania klitorisa"
 msgctxt "ui"
 msgid "Cloak Top"
 msgstr "Góra płaszcza"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Close"
+msgstr "Zamknij"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -22704,6 +23090,11 @@ msgstr "Blisko dojścia="
 msgctxt "speaker:Leona"
 msgid "Close your eyes, darling."
 msgstr "Zamknij oczy, kochanie."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Closed"
+msgstr "Zamknięte"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -22776,6 +23167,11 @@ msgstr "Pasek od płaszcza"
 msgctxt "speaker-name"
 msgid "Cocky"
 msgstr "Zadufany"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Code"
+msgstr "Kod"
 
 #. src: raw:MonoBehaviour
 #. rich_text: Code on <b>receipt</b>.
@@ -23258,6 +23654,11 @@ msgctxt "ui"
 msgid "Considering she's drooling like a faucet, yes."
 msgstr "Biorąc pod uwagę, że ślini się jak kran — tak."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Console"
+msgstr "Konsola"
+
 #. src: us
 msgctxt "ui"
 msgid "Console initialized!"
@@ -23417,6 +23818,11 @@ msgstr "Gotowanie może nie do końca jest w moim stylu, ale przynajmniej da si�
 msgctxt "ui"
 msgid "Cool Subway Thing"
 msgstr "Super sprawa z metrem"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cooldown"
+msgstr "Czas odnowienia"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -23883,6 +24289,11 @@ msgctxt "speaker:Klaudia"
 msgid "Cute. You aren't exactly in a position to make demands. I've got the markers your want in my office. Now tell me."
 msgstr "Urocze. Nie jesteś akurat w pozycji, by stawiać żądania. Mam w gabinecie markery, których chcesz. A teraz powiedz mi."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Cutscene"
+msgstr "Scena przerywnikowa"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Cutscene - Wait for Lio DeliveryTimeline"
@@ -23947,6 +24358,11 @@ msgstr "Inteligentne Technologie Cyber-Life: Wirtualny Zestaw Konserwacyjny! Czy
 msgctxt "ui"
 msgid "Cybertoaster"
 msgstr "Cybergrzejnik"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Cypher"
+msgstr "Cyfer"
 
 #. src: field:ItemName
 msgctxt "ui"
@@ -24057,6 +24473,21 @@ msgstr "Zrywanie Cyphera"
 msgctxt "ui"
 msgid "Cypher, it's probably best if you wait here. You know, with the guards looking for you."
 msgstr "Cypher, chyba najlepiej będzie, jeśli tu poczekasz. Wiesz, z tymi strażnikami, którzy cię szukają."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Cypher2_Condoms"
+msgstr "Cypher2_Kondomy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cypher_2 at FindLio, Cypher with Zoey. The way out runs the cutscene to Lio's, as Cypher's FSM's Turn on next step leaves it."
+msgstr "Cypher_2 w FindLio, Cypher z Zoey. Droga ucieczki kończy scenę przejściową do Lio, gdy następnym krokiem FSM Cyphera jest jego włączenie."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cypher_2 not started yet. Her talk, as the lights FSM's Turn on next step leaves it."
+msgstr "Cypher_2 jeszcze się nie zaczął. Jej rozmowa kończy się, gdy światła w następnym kroku FSM-a się zapalają."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24303,6 +24734,11 @@ msgctxt "ui"
 msgid "Dar4e 1337"
 msgstr "Dar4e 1337"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Dark"
+msgstr "Ciemność"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Dark Beanie"
@@ -24378,6 +24814,11 @@ msgctxt "ui"
 msgid "Darsh"
 msgstr "Darsh"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Data"
+msgstr "Dane"
+
 #. src: dialog
 msgctxt "speaker:Zoey"
 msgid "Data chip? Like for my neck port?"
@@ -24432,6 +24873,11 @@ msgstr "Dawizurd"
 msgctxt "ui"
 msgid "Dawizurd - dawizurd"
 msgstr "Dawizurd - dawizurd"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Day"
+msgstr "Dzień"
 
 #. src: us
 msgctxt "ui"
@@ -24573,6 +25019,11 @@ msgctxt "speaker:Rugnar"
 msgid "Deal wasn't to stop squeezing."
 msgstr "Umowa nie była o tym, żeby przestać ściskać."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Dealer"
+msgstr "Krupier"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Dear god, you're missing out big time, hun. Go say hi to her! She's the goddess behind the bar!"
@@ -24587,6 +25038,11 @@ msgstr "Najdroższa siostro,"
 msgctxt "ui"
 msgid "Deathtronhammer"
 msgstr "Młot Śmierci"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Debug"
+msgstr "Debugowanie"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24668,6 +25124,11 @@ msgctxt "ui"
 msgid "Deep breath in on the ... and out on the 'hah'."
 msgstr "Głęboko wdech na „...”, a wydech na „hah”."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Default"
+msgstr "Domyślne"
+
 #. src: us
 msgctxt "ui"
 msgid "Default ID"
@@ -24677,6 +25138,56 @@ msgstr "Domyślne ID"
 msgctxt "ui"
 msgid "Default Sprite Asset"
 msgstr "Domyślny zasób graficzny"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_1"
+msgstr "Domyślny zasób graficzny_1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_12"
+msgstr "Domyślny zasób grafiki_12"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_13"
+msgstr "Domyślny zasób grafiki_13"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_14"
+msgstr "Domyślny zasób grafiki_14"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_15"
+msgstr "Domyślny zasób grafiki_15"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_3"
+msgstr "Domyślny zasób graficzny_3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_5"
+msgstr "Domyślny zasób grafiki_5"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_6"
+msgstr "Domyślny zasób graficzny_6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_7"
+msgstr "Domyślny zasób graficzny_7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_8"
+msgstr "Domyślny zasób graficzny_8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24707,6 +25218,11 @@ msgstr "Przygnębiony."
 msgctxt "ui"
 msgid "Del - Audio Engineer & Designer"
 msgstr "Del – Inżynier dźwięku i projektant"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Delay"
+msgstr "Odczekaj"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24851,6 +25367,11 @@ msgstr "Zniszcz tablet"
 msgctxt "ui"
 msgid "Destroy items"
 msgstr "Zniszcz przedmioty"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Destroyed"
+msgstr "Zniszczone"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -26181,6 +26702,11 @@ msgstr "Wyłączenie monitu"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Disable Rosie Interaction"
+msgstr "Wyłącz interakcję z Rosie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Disable Rotation"
 msgstr "Wyłączenie obrotu"
 
@@ -26369,10 +26895,20 @@ msgctxt "ui"
 msgid "Disable tunnel guy"
 msgstr "Wyłączenie gościa z tunelu"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Disabled"
+msgstr "Wyłączone"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Disabled, we want to allow this explicitely"
 msgstr "Wyłączone, chcemy to wyraźnie zezwolić."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Disappear"
+msgstr "Zniknij"
 
 #. src: dialog
 msgctxt "ui"
@@ -27784,6 +28320,11 @@ msgctxt "speaker:Klaudia"
 msgid "Drop the fucking act! I know you were involved in that mess in 205!"
 msgstr "Skończ to pierdolone przedstawienie! Wiem, że byłaś zamieszana w ten bajzel w 205!"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "DropCap Numbers"
+msgstr "Numery z wielkiej litery"
+
 #. src: us
 msgctxt "ui"
 msgid "Dropdown List"
@@ -27944,6 +28485,11 @@ msgctxt "ui"
 msgid "Duplicate command: `"
 msgstr "Zduplikowane polecenie: `"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Durability"
+msgstr "Wytrzymałość"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Duration"
@@ -27968,6 +28514,11 @@ msgstr "Zakurzony list"
 msgctxt "ui"
 msgid "Dyed Pubes"
 msgstr "Farbowane krocze"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Dyes"
+msgstr "Barwniki"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -28492,6 +29043,11 @@ msgctxt "ui"
 msgid "Employment Chip"
 msgstr "Chip zatrudnienia"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Empty"
+msgstr "Puste"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Empty hands reach through the cold"
@@ -28942,6 +29498,11 @@ msgctxt "ui"
 msgid "Enforcer Bot"
 msgstr "Robot Egzekutor"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Enforcer Groping Event 2"
+msgstr "Wydarzenie obmacywania przez Egzekutora 2"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Enforcer Mech"
@@ -29221,6 +29782,11 @@ msgstr "Wejście"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Enum"
+msgstr "Wyliczenie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Environment & UI Art"
 msgstr "Środowisko i grafika interfejsu"
 
@@ -29243,6 +29809,11 @@ msgstr "Enzo"
 msgctxt "ui"
 msgid "Epic slow"
 msgstr "Epickie zwolnienie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Equal"
+msgstr "Równe"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -29758,6 +30329,11 @@ msgstr "Wybuchowy ładunek"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Export"
+msgstr "Eksportuj"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Expression"
 msgstr "Wyraz twarzy"
 
@@ -29805,6 +30381,11 @@ msgstr "Ruch oczu"
 msgctxt "ui"
 msgid "Eyebrows"
 msgstr "Brwi"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Eyes"
+msgstr "Oczy"
 
 #. src: settings
 msgctxt "ui"
@@ -30390,6 +30971,11 @@ msgctxt "speaker:Leona"
 msgid "Favorite band? No, sorry."
 msgstr "Ulubiony zespół? Nie, sorry."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fbutt"
+msgstr "Fbutt"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Fear"
@@ -30474,6 +31060,11 @@ msgctxt "ui"
 msgid "Fem Guard begins groping Zoeys ass"
 msgstr "Fem Guard zaczyna obmacywać tyłek Zoey."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Female"
+msgstr "Kobieta"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Female Bunny Ears"
@@ -30498,6 +31089,11 @@ msgstr "Spodnie elektryczki dla kobiet"
 msgctxt "ui"
 msgid "Female Electrician Top"
 msgstr "Kobieca elektryczka na górze"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Female Enforcer"
+msgstr "Egzekutora"
 
 #. src: bundle
 msgctxt "ui"
@@ -30573,6 +31169,16 @@ msgstr "Femboy wstaje"
 msgctxt "speaker:Zoey"
 msgid "Femboy Uwawa"
 msgstr "Femboy uwawa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Femboy17_Talk 1"
+msgstr "„Femboy17_Talk 1”"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Femboy17_Talk 2"
+msgstr "„Femboy17_Talk 2”"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -30735,6 +31341,16 @@ msgstr "Fhaaa...!!"
 msgctxt "ui"
 msgid "Fhahh...! Hurry...! It- she's not- Ghh-... Letting me out of-"
 msgstr "Fhahh...! Pospiesz się...! To- ona nie- Ghh-... Nie wypuszcza mnie z-"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fhair1_short   Variant bang"
+msgstr "Wariant banga Fhair1 krótki"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fhair2_Fbase variant base"
+msgstr "Wariant podstawowy Fhair2_Fbase"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -31589,6 +32205,11 @@ msgctxt "ui"
 msgid "Fold one level"
 msgstr "Zwiń jeden poziom"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Foldout"
+msgstr "Rozkładane menu"
+
 #. src: us
 msgctxt "ui"
 msgid "Foldout all up/down"
@@ -32247,6 +32868,11 @@ msgctxt "ui"
 msgid "Fully Overwhelmed"
 msgstr "Całkowicie przytłoczona"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Functions"
+msgstr "Funkcje"
+
 #. src: dialog
 #. rich_text: <size=27>Funny how you tense up... but don't step away.
 #. rich_translation: <size=27>Zabawne, jak się napinasz... ale nie odsuwasz się.
@@ -32695,6 +33321,11 @@ msgstr "Obiektów na klatkę"
 msgctxt "ui"
 msgid "Gameover"
 msgstr "Koniec gry"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Gamepad"
+msgstr "Gamepad"
 
 #. src: us
 msgctxt "ui"
@@ -33361,6 +33992,11 @@ msgstr "Daj Zoey przedmiot"
 msgctxt "ui"
 msgid "Give cozy clothes"
 msgstr "Daj przytulne ubrania"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Give default Money"
+msgstr "Daj domyślne pieniądze"
 
 #. src: bundle
 msgctxt "ui"
@@ -34372,6 +35008,16 @@ msgctxt "ui"
 msgid "Great. The door locked behind me. Awesome. Looks like I'm gonna have to find a way to get it unlocked again."
 msgstr "Świetnie. Drzwi zatrzasnęły się za mną. Cudownie. Wygląda na to, że będę musiała znaleźć sposób, żeby je znowu otworzyć."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Greater"
+msgstr "Większy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Green"
+msgstr "Zielony"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Green Chipset"
@@ -34541,6 +35187,11 @@ msgstr "Macanie nagle ustało"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Ground"
+msgstr "Ziemia"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Ground Floor"
 msgstr "Ground Floor"
 
@@ -34548,6 +35199,11 @@ msgstr "Ground Floor"
 msgctxt "ui"
 msgid "Ground test"
 msgstr "Test podstawowy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Ground_2 With Outline"
+msgstr "Podstawa_2 Z Obrysem"
 
 #. src: dialog
 msgctxt "ui"
@@ -34571,6 +35227,11 @@ msgstr "Wrr... Zapłaci mi za to."
 msgctxt "ui"
 msgid "Guard Move"
 msgstr "Ruch strażnika"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Guard bark"
+msgstr "Warczenie strażnika"
 
 #. src: bundle
 msgctxt "ui"
@@ -35807,6 +36468,16 @@ msgstr "Głowa - 0%"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Head IK"
+msgstr "Głowa IK"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Head IK Target"
+msgstr "Cel IK głowy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Head Pat"
 msgstr "Pogłaskanie po głowie"
 
@@ -35879,6 +36550,11 @@ msgstr "Niech niebiosa bronią! Ta przeklęta Klaudia zabroniła mi wchodzić do
 msgctxt "speaker:Zoey"
 msgid "Heavy sigh. You're really reluctant to talk."
 msgstr "Ciężkie westchnienie. Naprawdę nie chcesz o tym rozmawiać."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Heels"
+msgstr "Obcasy"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -37593,6 +38269,11 @@ msgctxt "ui"
 msgid "Hide timer"
 msgstr "Ukryj timer"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Hideable"
+msgstr "Ukrywalne"
+
 #. src: settings
 msgctxt "ui"
 msgid "High"
@@ -37683,6 +38364,11 @@ msgctxt "ui"
 msgid "Highlights"
 msgstr "Podświetlenia"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Hint"
+msgstr "Wskazówka"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Hint Text"
@@ -37726,6 +38412,11 @@ msgstr "Jego... kolana...?"
 msgctxt "ui"
 msgid "Hitpoints"
 msgstr "Punkty życia"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Hjy"
+msgstr "Cześć"
 
 #. src: dialog
 msgctxt "ui"
@@ -38215,6 +38906,11 @@ msgstr "Do zobaczenia wkrótce."
 msgctxt "ui"
 msgid "Hopefully the end will come after the Fixing Good finale airs."
 msgstr "Miejmy nadzieję, że koniec nadejdzie po emisji finału „Naprawianie Dobra”."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Horizontal"
+msgstr "Poziomy"
 
 #. src: dialog
 msgctxt "speaker-name"
@@ -41888,10 +42584,20 @@ msgctxt "ui"
 msgid "Immediate Continue"
 msgstr "Natychmiastowa kontynuacja"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Impact 0"
+msgstr "Wpływ 0"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Implying that she has to sit on his lap"
 msgstr "Sugerując, że musi usiąść mu na kolanach"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Import"
+msgstr "Importuj"
 
 #. src: dialog
 msgctxt "ui"
@@ -42086,6 +42792,11 @@ msgctxt "ui"
 msgid "Inject Glow"
 msgstr "Wstrzyknij Światło"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Inject Timeline"
+msgstr "Wstrzyknij oś czasu"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Inject the glow."
@@ -42105,6 +42816,11 @@ msgstr "Wstrzykiwacz"
 msgctxt "ui"
 msgid "Injector Pop Out"
 msgstr "Wysunięcie wstrzykiwacza"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Ink"
+msgstr "Tusz"
 
 #. src: us
 msgctxt "ui"
@@ -42283,6 +42999,16 @@ msgstr "Natychmiast rozpocznij pracę"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Intact"
+msgstr "Nienaruszony"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Interacable"
+msgstr "Możliwe do interakcji"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Interact"
 msgstr "Wejdź w interakcję"
 
@@ -42290,6 +43016,11 @@ msgstr "Wejdź w interakcję"
 msgctxt "ui"
 msgid "Interact with the picture of Zoey and Sarah in Zoey's apartment during Chapter 3."
 msgstr "Oddziałuj z obrazkiem Zoey i Sarah w mieszkaniu Zoey podczas rozdziału 3."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Interactable"
+msgstr "Możliwe do interakcji"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -42340,6 +43071,11 @@ msgstr "Weszłaś w interakcję z Novą"
 msgctxt "ui"
 msgid "Interacted with Rosie"
 msgstr "Interakcja z Rosie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Interaction"
+msgstr "Interakcja"
 
 #. src: dialog
 msgctxt "speaker-name"
@@ -43756,6 +44492,11 @@ msgctxt "ui"
 msgid "Itchy... Dick hard"
 msgstr "Swędzenie... Człon twardy"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Item"
+msgstr "Przedmiot"
+
 #. src: us
 msgctxt "ui"
 msgid "Item Popup"
@@ -43790,6 +44531,11 @@ msgstr "Brakuje komponentu ItemPopupNotification w prefabie."
 msgctxt "ui"
 msgid "ItemPopupNotification prefab could not be found."
 msgstr "Prefab ItemPopupNotification nie został znaleziony."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Items"
+msgstr "Przedmioty"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -44252,6 +44998,11 @@ msgstr "Potrząśnij się!"
 msgctxt "ui"
 msgid "Jim B."
 msgstr "Jim B."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Jmi"
+msgstr "Jmi"
 
 #. src: dialog
 msgctxt "speaker:Zoey"
@@ -45789,6 +46540,16 @@ msgctxt "ui"
 msgid "LOVENSE: Toy Not Found."
 msgstr "LOVENSE: Nie znaleziono zabawki."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "LRLD_0.4 - Andro Pimp 1"
+msgstr "LRLD_0.4 - Andro Pimp 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "LRLD_0.4 - Andro Pimp 2"
+msgstr "LRLD_0.4 - Andro Pimp 2"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Lacey Bra (Black)"
@@ -47204,6 +47965,81 @@ msgctxt "ui"
 msgid "Lio Inspection - Boobwindow - Dialogue"
 msgstr "Inspekcja Lio – Okienko na cycki – Dialog"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Boobwindow - FSM"
+msgstr "Inspekcja Lio - Okienko na piersi - FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Boobwindow - Inspection"
+msgstr "Inspekcja Lio - Okienko na piersi - Inspekcja"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - Dialogue"
+msgstr "Inspekcja Lio - Obroża - Dialog"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - FSM"
+msgstr "Inspekcja Lio - Obroża - FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - Inspection"
+msgstr "Inspekcja Lio - Obroża - Inspekcja"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Dialogue 1"
+msgstr "Inspekcja Lio – Krocze – Dialog 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Dialogue 2"
+msgstr "Inspekcja Lio – Krocze – Dialog 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - FSM"
+msgstr "Inspekcja Lio – Krocze – FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Inspection"
+msgstr "Inspekcja Lio – Krocze – Inspekcja"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - Dialogue"
+msgstr "Inspekcja Lio – Ręka – Dialog"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - FSM"
+msgstr "Inspekcja Lio - Ręka - FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - Inspection"
+msgstr "Inspekcja Lio – Ręka – Inspekcja"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - Dialogue"
+msgstr "Inspekcja Lio – Noga – Dialog"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - FSM"
+msgstr "Inspekcja Lio – Noga – FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - Inspection"
+msgstr "Inspekcja Lio – Noga – Inspekcja"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Lio! Do you have some time?"
@@ -47496,6 +48332,11 @@ msgctxt "ui"
 msgid "Logo"
 msgstr "Logo"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Logs"
+msgstr "Logi"
+
 #. src: us
 msgctxt "ui"
 msgid "Logs Folder"
@@ -47535,6 +48376,31 @@ msgstr "Odwróć wzrok"
 msgctxt "ui"
 msgid "Look Direction Track"
 msgstr "Sprawdź kierunek na ścieżce."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (1)"
+msgstr "Spójrz w kierunku śladu (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (2)"
+msgstr "Sprawdź kierunek na ścieżce (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (3)"
+msgstr "Sprawdź kierunek na ścieżce (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (4)"
+msgstr "Śledź kierunek spojrzenia (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (5)"
+msgstr "Sprawdź kierunek na ścieżce (5)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -48262,6 +49128,21 @@ msgstr "Dolna Dzielnica Czerwonego Światła – Dziewczyny pokazujące się –
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_13-FSM"
+msgstr "Dolny Dzielnica Czerwonego Światła - Dziewczyny pokazujące się - 4 - Porozmawiaj z Klaudią - Skłam - 2_line_13-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_24-FSM"
+msgstr "Dolna Dzielnica Czerwonego Światła – Dziewczyny pokazujące się – 4 – Porozmawiaj z Klaudią – Kłamstwo – 2_line_24-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_9-FSM"
+msgstr "Dolna Dzielnica Czerwonego Światła – Dziewczyny pokazujące się – 4 – Porozmawiaj z Klaudią – Skłam – 2_line_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 3"
 msgstr "Dolne Czerwone Światła – Dziewczyny pokazujące się – 4 – Porozmawiaj z Klaudią – Skłam – 3"
 
@@ -48339,6 +49220,11 @@ msgstr "Księżycowy Korytarz"
 msgctxt "ui"
 msgid "Lunatic Parfait - Losing Hope"
 msgstr "Lunatic Parfait – Losing Hope"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lunatic Parfait - No Path To Find WAV"
+msgstr "Lunatic Parfait – Brak ścieżki do znalezienia WAV"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -51970,6 +52856,11 @@ msgstr "Moja... bio-sygnatura?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Mynx"
+msgstr "Mynx"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Mynx? Ah-.. Right.. He's great, hehe."
 msgstr "Mynx? Ach... No tak... Jest świetny, hehe."
 
@@ -53679,6 +54570,11 @@ msgstr "Nie-niegrzeczna postać siedzi na łóżku, scena filmowa."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "None"
+msgstr "Brak"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Noodle (@BrothBowl)"
 msgstr "Makaron (@MiskaZRosolem)"
 
@@ -54007,6 +54903,11 @@ msgctxt "ui"
 msgid "Notice walk close with Bodywriting Dialogue"
 msgstr "Zauważ, że podchodzisz blisko, używając dialogu z pismem na ciele."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Notification"
+msgstr "Powiadomienie"
+
 #. src: us
 msgctxt "ui"
 msgid "Notification requires an Animator."
@@ -54016,6 +54917,16 @@ msgstr "Powiadomienie wymaga animatora."
 msgctxt "ui"
 msgid "Notification text that spans multiple lines"
 msgstr "Tekst powiadomienia, który zajmuje wiele linii"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Noto Sans SC"
+msgstr "Noto Sans SC"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Noto Serif SC"
+msgstr "Noto Serif SC"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -56382,6 +57293,14 @@ msgctxt "speaker:Zoey"
 msgid "Okay..."
 msgstr "Dobra..."
 
+#. src: bundle
+#. rich_text: O<color=#EB83FF>ka</color>y... Ok<color=#EB83FF>ay... Hhh...</color>
+#. rich_translation: Dobra... Dobra... Hhh...
+#, rt-review
+msgctxt "ui"
+msgid "Okay... Okay... Hhh..."
+msgstr "Dobra... Dobra... Hhh..."
+
 #. src: dialog
 msgctxt "ui"
 msgid "Okay... So you mentioned Felicia used to be an outdoor cat? How long ago was that?"
@@ -57048,6 +57967,11 @@ msgstr "Otwórz ekwipunek, żeby wypić koktajl!"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Opened"
+msgstr "Otworzyło się"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Opi"
 msgstr "Opi"
 
@@ -57143,8 +58067,18 @@ msgstr "Pomarańczowy"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Orbitron"
+msgstr "Orbitron"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Orbitron Superbold Black"
 msgstr "Orbitron Superbold Black"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron Superbold Black 1"
+msgstr "Orbitron Superbold Black 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57155,6 +58089,11 @@ msgstr "Orbitron Superbold Biały"
 msgctxt "ui"
 msgid "Orbitron Superbold Whiter"
 msgstr "Orbitron Superbold Whiter"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron UI Black Outline"
+msgstr "Czarna obwiednia interfejsu Orbitron"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57201,6 +58140,11 @@ msgctxt "ui"
 msgid "Orbitron-Regular SDF Outline"
 msgstr "Orbitron-Regular SDF Outline"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron-SemiBold SDF"
+msgstr "Orbitron-SemiBold SDF"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Order now."
@@ -57240,6 +58184,16 @@ msgstr "Doznałem orgazmu"
 msgctxt "ui"
 msgid "Orgasms Denied"
 msgstr "Odmówione orgazmy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Origin"
+msgstr "Pochodzenie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Oswald"
+msgstr "Oswald"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57342,6 +58296,11 @@ msgstr "Strój – 10%"
 msgctxt "ui"
 msgid "Outfits - 100%"
 msgstr "Strój - 100%"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Outro"
+msgstr "Zakończenie"
 
 #. src: raw:MonoBehaviour
 #. rich_text: <b>Outro Song</b>
@@ -57773,6 +58732,11 @@ msgctxt "ui"
 msgid "Pathfind to Upstairs"
 msgstr "Znajdź drogę na górę"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Pathfinding"
+msgstr "Wyszukiwanie ścieżki"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Pathfinding Finished"
@@ -57949,6 +58913,11 @@ msgstr "Zerknąłem."
 msgctxt "ui"
 msgid "Peeked once check"
 msgstr "Sprawdzenie jednego podglądu"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Peeking"
+msgstr "Podglądam"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58254,6 +59223,11 @@ msgstr "Rozmowa telefoniczna"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Phonecall Animation Timeline"
+msgstr "Animacja rozmowy telefonicznej – oś czasu"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Phonecall Timeline"
 msgstr "Osi czasu rozmów telefonicznych"
 
@@ -58343,6 +59317,11 @@ msgstr "Podnieś strój króliczka"
 msgctxt "ui"
 msgid "Picks up clothes"
 msgstr "Podnosi ubrania"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pickup"
+msgstr "Podnieś"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58453,6 +59432,91 @@ msgstr "Brakuje komponentu PinupUnlockUI na prefabie."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies"
+msgstr "Pinup_0.2_Ad - Zepsute Technologie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 2"
+msgstr "Pinup_0.2_Ad - Zepsute Technologie 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 3"
+msgstr "Pinup_0.2_Ad - Corrupt Technologies 3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 4"
+msgstr "Pinup_0.2_Ad - Zepsute Technologie 4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Femboy Dick Size"
+msgstr "Pinup_0.2_Ad - Rozmiar kutasa femboya"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Furline"
+msgstr "Pinup_0.2_Ad - Futro"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Glowing Hole"
+msgstr "Pinup_0.2_Ad – Świecący otwór"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - ManaFactory"
+msgstr "Pinup_0.2_Ad - ManaFactory"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Neon Doll"
+msgstr "Pinup_0.2_Ad - Lalka Neonowa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - NeurAffinity"
+msgstr "Pinup_0.2_Ad - NeurAffinity"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Shatterline System"
+msgstr "Pinup_0.2_Ad - System Shatterline"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Synforma Corp"
+msgstr "Pinup_0.2_Ad - Synforma Corp"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Bunny Bouncer"
+msgstr "Pinup_0.2_Bunny Bouncer"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Calliachs Card"
+msgstr "Karta Pinup_0.2_Calliachs"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cheeky Zoey"
+msgstr "Pinup_0.2_Zuchwała Zoey"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cypher Boobs Out"
+msgstr "Pinup_0.2_Cypher Pokaż cycki"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cypher Breaking Horn"
+msgstr "Pinup_0.2_Cypher Łamiący Róg"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Pinup_0.2_Enforcer Bot"
 msgstr "Pinup_0.2_Egzekutor Bot"
 
@@ -58550,6 +59614,11 @@ msgstr "Pinup_0.3_Kartel - Złe dobre czasy"
 msgctxt "ui"
 msgid "Pinup_0.3_Cypher&Max - Beach Bums"
 msgstr "Pinup_0.3_Cypher i Max – Plażowi bezdomni"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.3_Enforcers - Civil Compliance"
+msgstr "Pinup_0.3_Egzekutorzy - Zgodność z przepisami cywilnymi"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58688,8 +59757,18 @@ msgstr "PlaidPLAY Mk-5 Top"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Platform"
+msgstr "Platforma"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Platinum Blond"
 msgstr "Platynowa Blondynka"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Play"
+msgstr "Zagraj"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -59888,6 +60967,11 @@ msgstr "Play-Bold SDF"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Play-Regular SDF"
+msgstr "Odtwarzaj zwykły SDF"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Play-Regular SDFBg"
 msgstr "Odtwarzaj — Regularne SDFBg"
 
@@ -60949,6 +62033,11 @@ msgstr "Brzęczenie kółka cipki 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Pussy Wheel Hum 3"
+msgstr "Brzęczenie kółka cipki 3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Pussy Xray to one finger"
 msgstr "Rentgen cipki do jednego palca"
 
@@ -61066,6 +62155,11 @@ msgstr "TYTUŁ ZADANIA ###"
 msgctxt "ui"
 msgid "QUEST TITLE #2"
 msgstr "TYTUŁ ZADANIA #2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Qff"
+msgstr "Qff"
 
 #. src: dialog
 msgctxt "speaker:Klaudia"
@@ -61287,6 +62381,11 @@ msgstr "T-tak...! Tak!"
 msgctxt "ui"
 msgid "RAM: #### MB"
 msgstr "RAM: #### MB"
+
+#. src: bundle
+msgctxt "ui"
+msgid "RBx"
+msgstr "RBx"
 
 #. src: bundle
 #. rich_text: <i>RECEIPT:
@@ -61746,6 +62845,86 @@ msgstr "Otrzymano zadanie Calliach"
 msgctxt "ui"
 msgid "Recorded"
 msgstr "Nagrane"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (1)"
+msgstr "Nagrano (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (10)"
+msgstr "Nagrano (10)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (11)"
+msgstr "Nagrane (11)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (12)"
+msgstr "Nagrano (12)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (13)"
+msgstr "Nagrane (13)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (14)"
+msgstr "Nagrane (14)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (15)"
+msgstr "Nagrane (15)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (16)"
+msgstr "Nagrane (16)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (2)"
+msgstr "Nagrane (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (3)"
+msgstr "Nagrane (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (4)"
+msgstr "Nagrane (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (5)"
+msgstr "Nagrane (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (6)"
+msgstr "Nagrane (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (7)"
+msgstr "Nagrane (7)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (8)"
+msgstr "Nagrane (8)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (9)"
+msgstr "Nagrane (9)"
 
 #. src: bundle
 msgctxt "ui"
@@ -62552,6 +63731,11 @@ msgctxt "ui"
 msgid "Resolution Scaling"
 msgstr "Skalowanie rozdzielczości"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Resources"
+msgstr "Zasoby"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Respond to Jaime"
@@ -62641,6 +63825,11 @@ msgstr "Ogranicz PI i czekaj na zadanie"
 msgctxt "ui"
 msgid "Restrict things"
 msgstr "Ogranicz rzeczy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Result"
+msgstr "Wynik"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -62801,6 +63990,11 @@ msgstr "Jeźdź na tym."
 msgctxt "speaker:Yes"
 msgid "Ride the dildo."
 msgstr "Ujeżdżaj dildo."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Right"
+msgstr "Zgadza się"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63139,6 +64333,11 @@ msgstr "Emisory światła obwodowego"
 msgctxt "ui"
 msgid "RimLightProfile 1"
 msgstr "RimLightProfile 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Ring"
+msgstr "Dzwonek"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63499,6 +64698,11 @@ msgstr "Rosie, piersi, dialog 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Rosie Breasts FSM"
+msgstr "Rosie Piersi FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Rosie Breasts Inspection"
 msgstr "Inspekcja piersi Rosie"
 
@@ -63509,6 +64713,11 @@ msgstr "Dialog z twarzą Rosie"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Rosie Face FSM"
+msgstr "Twarz Rosie FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Rosie Face Inspection"
 msgstr "Inspekcja twarzy Rosie"
 
@@ -63516,6 +64725,11 @@ msgstr "Inspekcja twarzy Rosie"
 msgctxt "ui"
 msgid "Rosie Money Dialogue"
 msgstr "Dialog Rosie Money"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Money FSM"
+msgstr "Rosie Money FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63536,6 +64750,31 @@ msgstr "Pilot Rosie dla klienta"
 msgctxt "ui"
 msgid "Rosie Thighs Dialogue"
 msgstr "Dialog Rosie Thighs"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Thighs FSM"
+msgstr "Uda Rosie FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Thighs Inspection"
+msgstr "Inspekcja ud Rosie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator Dialogue"
+msgstr "Dialog wibratora Rosie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator FSM"
+msgstr "Wibrator Rosie FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator Inspection"
+msgstr "Inspekcja wibratora Rosie"
 
 #. src: bundle
 msgctxt "ui"
@@ -63877,6 +65116,16 @@ msgstr "ZAPISZ GRĘ"
 msgctxt "ui"
 msgid "SAVEFILENAME"
 msgstr "SAVEFILENAME"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SBvfe1_Denim Jacket Short Movement 005"
+msgstr "SBvfe1_Denim Jacket Short Movement 005"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SBvfe1_Heavy Winter Coat Dressing 008"
+msgstr "SBvfe1_Heavy Winter Coat Dressing 008"
 
 #. src: us
 msgctxt "ui"
@@ -64410,6 +65659,11 @@ msgstr "Słuchaj~ Nie szukasz przypadkiem pracy, co? Wyglądasz na typ najemnicz
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Scale"
+msgstr "Skala"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Scalp"
 msgstr "Skóra głowy"
 
@@ -64442,6 +65696,11 @@ msgstr "Straszny krzyk na Zoey, próba jej zastraszenia."
 msgctxt "ui"
 msgid "Scene Mode"
 msgstr "Tryb sceny"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Scenes"
+msgstr "Sceny"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -64562,6 +65821,11 @@ msgstr "Przeszukaj zaplecze"
 msgctxt "ui"
 msgid "Seasonal Events"
 msgstr "Wydarzenia sezonowe"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Seat"
+msgstr "Siedzenie"
 
 #. src: us
 msgctxt "ui"
@@ -64725,6 +65989,11 @@ msgstr "Wybierz obrazek"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Selected"
+msgstr "Zaznaczone"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Selected Waitressing Character"
 msgstr "Wybrana postać kelnerki"
 
@@ -64817,6 +66086,11 @@ msgstr "Typ sentynela - BigNoodleTooOblique SDF"
 msgctxt "ui"
 msgid "Septum"
 msgstr "Przegroda"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Sequences"
+msgstr "Sekwencje"
 
 #. src: us
 msgctxt "ui"
@@ -66390,6 +67664,11 @@ msgctxt "ui"
 msgid "Shoked"
 msgstr "Szok"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Shop"
+msgstr "Sklep"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Short Circuit"
@@ -67203,6 +68482,11 @@ msgctxt "ui"
 msgid "Skank... Skank... Skank..."
 msgstr "Dziwka... Dziwka... Dziwka..."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Skeleton"
+msgstr "Szkielet"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Skin 1"
@@ -67247,6 +68531,11 @@ msgstr "Pędzel skóry"
 msgctxt "ui"
 msgid "Skip"
 msgstr "Pominięto"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Skip Button"
+msgstr "Przycisk pominięcia"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -67492,6 +68781,106 @@ msgstr "Dziwka wygląda, jakby nigdy nie dotykała kutasa, hahaha!"
 msgctxt "ui"
 msgid "SlutService Box"
 msgstr "Pudło SlutService"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite"
+msgstr "SlutService_3_Hideable_1_BoxMoved Przepisz"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1"
+msgstr "Usługa dla Suk: Ukrywalny przedmiot 1 – pudełko przesunięte."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_10-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Przypisz 1_line_10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_12-FSM"
+msgstr "Usługa dla Suk: Ukrywalny przedmiot 3 – pudełko przesunięte, przepisane w linii 12 (FSM)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_13-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Przepisz 1_line_13-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_14-FSM"
+msgstr "Usługa dla Sukub 3: Ukrywalny 1 – pudełko przesunięte, przepisz linijkę 14-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_16-FSM"
+msgstr "Usługa dla Sukub 3: Ukrywalny – pudełko przesunięte. Przypisz ponownie linię 16 w FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_17-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Przypisz 1_line_17-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_19-FSM"
+msgstr "Usługa dla Suk: Ukrywalny przedmiot 3 – pudełko przesunięte. Przypisz ponownie linijkę 19 do FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_2-FSM"
+msgstr "Usługa dla Suk: Ukrywalny przedmiot 3 – pudełko przeniesione, przepisz linię 1 stanu FSM-2."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_21-FSM"
+msgstr "Usługa dla rozpustnic_3_Skrywalna_1_PudełkoPrzesunięte Przypisz 1_linia_21-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_22-FSM"
+msgstr "Usługa dla Sukub 3: Ukrywalne – pudełko przesunięte. Przypisz 1_linię_22-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_24-FSM"
+msgstr "Usługa dla rozpustnic_3_Ukrywalna_1_PudełkoPrzesunięte Przypisz 1_linia_24-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_25-FSM"
+msgstr "Usługa dla rozpustnic_3_Ukrywalny_1_PudełkoPrzesunięte Przypisz 1_linia_25-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_27-FSM"
+msgstr "Usługa dla rozpustnic_3_Schowalny_1_PudełkoPrzesunięte Przypisz 1_linia_27-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_3-FSM"
+msgstr "Usługa dla Sukub 3: Ukrywalne – pudełko przesunięte. Przypisz ponownie linię 3-FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_4-FSM"
+msgstr "Usługa dla Sukub 3: Ukrywalny przedmiot 1 – pudełko przesunięte. Przypisz ponownie linijkę 4 do FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_6-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Przypisz 1_linia_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_9-FSM"
+msgstr "Usługa dla Suk: Ukrywalna 3 – Skrzynka Przesunięta, przepisz linijkę 9 – FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 2"
+msgstr "Usługa dla Sukub 3: Ukrywalny przedmiot 1 – pudełko przesunięte, przepisz 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68384,6 +69773,11 @@ msgctxt "ui"
 msgid "SoundList was empty when trying to play a random sound."
 msgstr "Lista dźwięków była pusta podczas próby odtworzenia losowego dźwięku."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Sounds"
+msgstr "Dźwięki"
+
 #. src: us
 msgctxt "ui"
 msgid "Sounds VA Duck"
@@ -68430,6 +69824,31 @@ msgstr "Wygląda na to, że masz plan."
 msgctxt "speaker:Salesman"
 msgid "Sounds like you want to see a demostration."
 msgstr "Brzmi, jakbyś chciał zobaczyć demonstrację."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Fight-Impact-11"
+msgstr "DźwiękiSkrzyni-Walka-Uderzenie-11"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Shimmer-Hit-1"
+msgstr "Brzęczący dźwięk szklanki uderzanej o siebie."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_1"
+msgstr "SoundsCrate-Parowanie_1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_2"
+msgstr "SoundsCrate-Parujące_2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_3"
+msgstr "Brak tłumaczenia dla kodu dźwięku."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68488,6 +69907,11 @@ msgstr "Błysk"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Sparks 0.15"
+msgstr "Iskry 0,15"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Sparks Under Clothes"
 msgstr "Iskra pod ubraniem"
 
@@ -68526,6 +69950,11 @@ msgctxt "speaker:Enforcer"
 msgid "Speak up. Use your words."
 msgstr "Mów głośno. Używaj słów."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Speaker"
+msgstr "Mówiący"
+
 #. src: dialog
 msgctxt "speaker:Man"
 msgid "Speaking of, how about a deal? I'll give you the battery for our friend if you give me a picture of her tits. I'm in the mood for andro babes."
@@ -68535,6 +69964,11 @@ msgstr "Skoro o tym mowa, może układ? Dam ci baterię dla naszej koleżanki, j
 msgctxt "ui"
 msgid "Speaking of... She still hasn't shown up."
 msgstr "A propos... Wciąż się nie pojawiła."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spec"
+msgstr "Specyfikacja"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68607,6 +70041,41 @@ msgstr "Spędź chwilkę, co nie... *czk*... Coś miłego, póki czekam na 'obs�
 msgctxt "ui"
 msgid "Spine Animation State Track"
 msgstr "Śledzenie stanu animacji kręgosłupa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (1)"
+msgstr "Ścieżka animacji kręgosłupa (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (2)"
+msgstr "Śledzenie stanu animacji kręgosłupa (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (3)"
+msgstr "Ścieżka stanu animacji kręgosłupa (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (4)"
+msgstr "Ścieżka stanu animacji kręgosłupa (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (5)"
+msgstr "Ścieżka stanu animacji kręgosłupa (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (6)"
+msgstr "Ścieżka stanu animacji kręgosłupa (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (7)"
+msgstr "Ścieżka stanu animacji kręgosłupa (7)"
 
 #. src: us
 msgctxt "ui"
@@ -68834,6 +70303,11 @@ msgstr "Gapienie się na cycki Rosie"
 msgctxt "ui"
 msgid "Staring, are we?"
 msgstr "Gapimy się, tak?"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Start"
+msgstr "Zacznij"
 
 #. src: bundle
 msgctxt "ui"
@@ -69295,6 +70769,11 @@ msgctxt "ui"
 msgid "Stat Name"
 msgstr "Nazwa statystyki"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "State"
+msgstr "Stan"
+
 #. src: bundle
 msgctxt "ui"
 msgid "State 1"
@@ -69359,6 +70838,11 @@ msgstr "Konfiguracja stanu"
 msgctxt "ui"
 msgid "Static hums in the back of my mind"
 msgstr "Szum grzęźnie z tyłu mojej głowy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Stats"
+msgstr "Statystyki"
 
 #. src: bundle
 msgctxt "ui"
@@ -69670,6 +71154,11 @@ msgstr "Truskawkowa Śmietanka dla klienta"
 msgctxt "ui"
 msgid "Strawberry Cream...? But this is a cocktail... What's the cream?"
 msgstr "Truskawkowa Śmietanka...? Ale to koktajl... Co to za śmietanka?"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Strength"
+msgstr "Siła"
 
 #. src: us
 msgctxt "ui"
@@ -70070,8 +71559,38 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 10"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_13-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 10_linia_13-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_15-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 10_line_15-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 10_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 10_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_7-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 10_linia_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 11"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 11"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 11_line_10-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 11_linia_10-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70080,8 +71599,23 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 13"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 13_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 13_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 13_line_7-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 13_linia_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 14"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 14"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 14_line_7-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 14_linia_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70090,8 +71624,23 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 15"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 15_line_3-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 15_line_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 16"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 16"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 16_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 16_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 16_line_8-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 16_linia_8-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70100,13 +71649,58 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 17"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_10-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 17_linia_10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_15-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 17_linia_15-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_6-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 17_linia_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_8-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 17_linia_8-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 18"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 18"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 18_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 18_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_6-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 18_linia_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 19"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 19"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 19_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 19_line_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 1_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 1_linia_0-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70120,8 +71714,23 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 20"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 20_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 20_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 21"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 21"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 21_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 21_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 21_line_6-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 21_linia_6-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70130,8 +71739,43 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 22"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_2-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - linia_22_2-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_6-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 22_linia_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_7-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 22_line_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_9-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 22_linia_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 23"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 23"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_2-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 23_linia_2-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_6-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 23_line_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_7-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 23_line_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70140,8 +71784,18 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 24"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 24_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 24_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 25"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 25"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 25_line_9-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 25_linia_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70150,8 +71804,18 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 26"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 26_line_7-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 26_line_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 27"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 27"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 27_line_7-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 27_linia_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70160,8 +71824,48 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 28"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 28_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 28_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 28_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 28_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 29"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 29"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 29_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_11-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 29_linia_11-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 29_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_8-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 29_linia_8-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_9-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 29_linia_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 2_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 2_linia_0-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70175,8 +71879,28 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 30"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 30_line_0-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 30_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 31"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 31"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 31_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 31_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_9-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 31_linia_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70185,13 +71909,43 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 32"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 32_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 32_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 32_line_9-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 32_linia_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 33"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 33"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 33_line_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_10-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 33_linia_10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_9-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 33_linia_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 34"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 34"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 3_line_1-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 3_linia_1-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70210,6 +71964,21 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 40 - Wideo 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_24-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 40 - Film 2_line_24-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_27-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 40 - Film 2_line_27-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_6-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 40 - Film 2_line_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 41"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 41"
 
@@ -70217,6 +71986,11 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 41"
 msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 42"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 42"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 4_line_1-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 4_linia_1-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70230,8 +72004,28 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 6"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 6_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 6_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 7"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_0-FSM"
+msgstr "WalizkaZłeKończenie - UkrycieKartelu - 7_linia_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_11-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 7_linia_11-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_7-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 7_linia_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70240,8 +72034,38 @@ msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_0-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 8_linii_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_4-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 8_linia_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_6-FSM"
+msgstr "SuitcaseBadend - Schronienie kartelu - 8_line_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 9"
 msgstr "Złe zakończenie z walizką - Kryjówka kartelu - 9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_3-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 9_linia_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_7-FSM"
+msgstr "WalizkaZłyKoniec - UkrycieKartelu - 9_linia_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_9-FSM"
+msgstr "SuitcaseBadend - Ukrycie kartelu - 9_line_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70421,6 +72245,11 @@ msgctxt "speaker:Enforcer"
 msgid "Surely, you're not travelling without a ticket, hm?"
 msgstr "Na pewno nie podróżujesz bez biletu, hm?"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Surprised"
+msgstr "Zaskoczony"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Surprised by the squirting between her legs. Losing her cool for a moment, being too loud"
@@ -70553,6 +72382,11 @@ msgstr "Reklama kurtyny Synforma Corp"
 msgctxt "ui"
 msgid "Synforma Corp."
 msgstr "Synforma Corp."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "System"
+msgstr "System"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70957,6 +72791,11 @@ msgctxt "speaker:Zoey"
 msgid "Taking a picture of my like... Chest or rear..."
 msgstr "Zdjęcie mojego jakby... Biustu albo tyłka..."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Talk"
+msgstr "Porozmawiaj"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Talk about his cleaning."
@@ -71124,6 +72963,11 @@ msgctxt "ui"
 msgid "TappingMinigame ERROR: property"
 msgstr "Błąd w minigrze z dotykaniem: właściwość"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Target"
+msgstr "Cel"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Taro Miasaki"
@@ -71180,6 +73024,11 @@ msgstr "TaskProgressor: Nie przypisano zadania docelowego! Wyłączanie."
 msgctxt "ui"
 msgid "TaskProgressor: Task '"
 msgstr "TaskProgressor: Zadanie '"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Tasks"
+msgstr "Zadania"
 
 #. src: dialog
 msgctxt "speaker:Rugnar"
@@ -73398,6 +75247,11 @@ msgctxt "ui"
 msgid "They-... do...?"
 msgstr "One-... robią...?"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Thighgrope"
+msgstr "Dotknięcie uda"
+
 #. src: field:DisplayName
 msgctxt "ui"
 msgid "Thighs"
@@ -73437,6 +75291,11 @@ msgstr "Myślisz, że dasz radę szybko skleić jakiś gadżet, który pomoże n
 msgctxt "ui"
 msgid "Think you could get us in that Slutbox, Z?"
 msgstr "Myślisz, że wkręcisz nas do tej Slutboxy, Z?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Third Crisis Neon Nights (0.5.6-pr) on WindowsEditor"
+msgstr "Trzeci Kryzys: Neonowe Noce (0.5.6-pr) na WindowsEditor"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -74079,6 +75938,11 @@ msgctxt "ui"
 msgid "Timeline Trigger"
 msgstr "Wyzwalacz osi czasu"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Timer"
+msgstr "Czasomierz"
+
 #. src: us
 msgctxt "ui"
 msgid "TintColor: Off"
@@ -74689,6 +76553,11 @@ msgstr "Próba załadowania pustej misji w JobManager.InitEvents.PostGameLoaded"
 msgctxt "ui"
 msgid "Tried to set non-ExistingData Type"
 msgstr "Próbowałem ustawić nieistniejący typ danych"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Trigger"
+msgstr "Wyzwalacz"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -76370,6 +78239,11 @@ msgctxt "ui"
 msgid "Undresses"
 msgstr "Rozbiera się"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Undressing v1"
+msgstr "Rozdzianie ubrań v1"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Uneasy exhale"
@@ -77033,6 +78907,11 @@ msgctxt "ui"
 msgid "Upgrade. Enhance. Dominate."
 msgstr "Ulepsz. Wzmocnij. Zdominuj."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Upgrades"
+msgstr "Ulepszenia"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Upon completion of the program, [PATIENT] will be cured."
@@ -77167,6 +79046,11 @@ msgstr "Użyj wejścia osi joysticka"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Use Lewd Blocker"
+msgstr "Użyj blokera niegrzeczności"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Use PerversionGaugeSpawner instead"
 msgstr "Użyj PerversionGaugeSpawner zamiast tego"
 
@@ -77244,6 +79128,11 @@ msgstr "Kiedyś się chowałam, teraz będę walczyć"
 msgctxt "ui"
 msgid "Used to save so much money dodging guards on the trains all the time, but now they check tickets at the door. Hard to travel now."
 msgstr "Kiedyś oszczędzałam kupę kasy, migając się przed strażnikami w pociągach, ale teraz sprawdzają bilety przy drzwiach. Ciężko teraz podróżować."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "User"
+msgstr "Użytkownik"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -77433,6 +79322,11 @@ msgstr "Wersja 0.5"
 msgctxt "ui"
 msgid "Vertex color unlit"
 msgstr "Kolor wierzchołka bez oświetlenia"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Vertical"
+msgstr "Pionowo"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -82776,6 +84670,11 @@ msgstr "Xhibitionist8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Xqq"
+msgstr "Xqq"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Xyt Quantic"
 msgstr "Xyt Quantic"
 
@@ -86501,6 +88400,16 @@ msgctxt "ui"
 msgid "_StreetLamps"
 msgstr "_Latarnie uliczne"
 
+#. src: bundle
+msgctxt "ui"
+msgid "_Task"
+msgstr "Zadanie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "_ayz"
+msgstr "_ayz"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "aaa"
@@ -86587,6 +88496,26 @@ msgctxt "ui"
 msgid "announceFrom"
 msgstr "announceFrom"
 
+#. src: bundle
+msgctxt "ui"
+msgid "annoyed"
+msgstr "zirytowany"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "array"
+msgstr "tablica"
+
+#. src: bundle
+msgctxt "ui"
+msgid "arrived"
+msgstr "Przybył(a)."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "art"
+msgstr "sztuka"
+
 #. src: dialog
 msgctxt "ui"
 msgid "asmr whispering"
@@ -86597,10 +88526,25 @@ msgctxt "ui"
 msgid "asmr whispering (not a full on whisper, but like a really soft spoken asmr-esque voice. the following lines are the same.)"
 msgstr "Szept ASMR (to nie jest pełny szept, ale raczej bardzo cichy, przypominający ASMR głos. Następne linie są takie same.)"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "audio"
+msgstr "audio"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "avg"
+msgstr "Średnia"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "awd"
 msgstr "awd"
+
+#. src: bundle
+msgctxt "ui"
+msgid "awdawdawd"
+msgstr "awdawdawd"
 
 #. src: dialog
 msgctxt "ui"
@@ -86632,10 +88576,20 @@ msgctxt "ui"
 msgid "beard2"
 msgstr "beard2"
 
+#. src: bundle
+msgctxt "ui"
+msgid "behaviour"
+msgstr "zachowanie"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "ben h."
 msgstr "ben h."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "beunlockedlol"
+msgstr "Odblokowano, lol!"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86664,6 +88618,11 @@ msgstr "bout just"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "box"
+msgstr "pudełko"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "brandon h."
 msgstr "Brandon H."
 
@@ -86674,8 +88633,23 @@ msgstr "Oddech"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "brett"
+msgstr "Brett"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "brian"
+msgstr "Brian"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "bruce v."
 msgstr "Bruce v."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "bum"
+msgstr "Bum."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86714,6 +88688,11 @@ msgstr "Anuluj"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "cdman"
+msgstr "cdman"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "change look direction"
 msgstr "Zmień kierunek spojrzenia"
 
@@ -86744,8 +88723,23 @@ msgstr "Czyste"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "click-bright-SBA-300130174"
+msgstr "kliknij-jasno-SBA-300130174"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "clicked"
 msgstr "Kliknięto"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cloth-movement-SBA-300090853 (1)"
+msgstr "ruch-ubioru-SBA-300090853 (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cloth-movement-fast-SBA-300156827"
+msgstr "ruch-szaty-szybki-SBA-300156827"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86774,6 +88768,11 @@ msgstr "Ukończone."
 
 #. src: bundle
 msgctxt "ui"
+msgid "component"
+msgstr "komponent"
+
+#. src: bundle
+msgctxt "ui"
 msgid "confident"
 msgstr "Pewny siebie"
 
@@ -86784,6 +88783,11 @@ msgstr "Zdezorientowany"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "corrupt"
+msgstr "Zepsuty"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "cory a s."
 msgstr "cory a s."
 
@@ -86791,6 +88795,11 @@ msgstr "cory a s."
 msgctxt "ui"
 msgid "crawling"
 msgstr "pełzanie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cube"
+msgstr "Kostka"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86853,6 +88862,16 @@ msgid "default"
 msgstr "domyślne"
 
 #. src: bundle
+msgctxt "ui"
+msgid "delay"
+msgstr "Opóźnienie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "dgr"
+msgstr "dgr"
+
+#. src: bundle
 msgctxt "speaker:Dick"
 msgid "dick"
 msgstr "Kutas"
@@ -86907,6 +88926,16 @@ msgctxt "ui"
 msgid "done with cutscene"
 msgstr "Scena filmowa zakończona."
 
+#. src: bundle
+msgctxt "ui"
+msgid "dontwatch"
+msgstr "Nie oglądaj się."
+
+#. src: bundle
+msgctxt "ui"
+msgid "doubting"
+msgstr "Wątpienie"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "drag"
@@ -86916,6 +88945,11 @@ msgstr "przeciągnij"
 msgctxt "ui"
 msgid "dressed"
 msgstr "Ubrany/a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "dtg"
+msgstr "dtg"
 
 #. src: dialog
 msgctxt "ui"
@@ -86931,6 +88965,11 @@ msgstr "Dylan L."
 msgctxt "ui"
 msgid "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
 msgstr "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "egv"
+msgstr "egv"
 
 #. src: bundle
 msgctxt "ui"
@@ -86962,6 +89001,11 @@ msgctxt "ui"
 msgid "emphasis on you don't \"haaave\" to. Catching herself, she's not supposed to say that the real way of earning money here is having sex with customers dispite not being allowed to."
 msgstr "z naciskiem na „nie muuusisz”. Łapie się na tym, nie powinna mówić, że prawdziwe zarabianie tu to seks z klientami, choć nie wolno."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "empty"
+msgstr "puste"
+
 #. src: bundle
 msgctxt "ui"
 msgid "enable"
@@ -86971,6 +89015,11 @@ msgstr "Włącz"
 msgctxt "ui"
 msgid "enable next step"
 msgstr "Umożliw następną czynność"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "enabled"
+msgstr "Włączono"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86989,6 +89038,11 @@ msgstr "równe"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "erversion"
+msgstr "Izewrzenie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "ethnocentric rg SDF"
 msgstr "etnocentryczny rg SDF"
 
@@ -86996,6 +89050,11 @@ msgstr "etnocentryczny rg SDF"
 msgctxt "ui"
 msgid "ethnocentric rg SDF - Black Outline"
 msgstr "etnocentryczny rg SDF – Czarny Kontur"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ethnocentric rg SDF - Black Outline CharNotif"
+msgstr "etnocentryczny rg SDF - Czarny Kontur CharNotif"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87011,6 +89070,11 @@ msgstr "etnocentryczny rg SDF - Sprzęt Dewiacja"
 msgctxt "ui"
 msgid "ethnocentric rg it SDF"
 msgstr "Etnocentryczny, rg, to, SDF."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "events"
+msgstr "wydarzenia"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87079,6 +89143,11 @@ msgstr "poczucie beznadziei, tęsknota za lepszymi czasami"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "ffn"
+msgstr "ffn"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "ffz"
 msgstr "ffz"
 
@@ -87124,8 +89193,28 @@ msgstr "pięć"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "fjghdgpifdg"
+msgstr "fjghdgpifdg"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "flashback"
 msgstr "Wspomnienie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "format"
+msgstr "Format"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "fps"
+msgstr "fps"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "freesound"
+msgstr "Dźwięk z biblioteki dźwięków."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87141,6 +89230,11 @@ msgstr "futrzak"
 msgctxt "ui"
 msgid "gasp"
 msgstr "Aż się zdyszam!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "geobro"
+msgstr "geobro"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87167,6 +89261,11 @@ msgctxt "ui"
 msgid "give horny"
 msgstr "Daj mi się napaść."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "gjrods"
+msgstr "głośne odgłosy"
+
 #. src: bundle
 msgctxt "ui"
 msgid "good girl"
@@ -87191,6 +89290,16 @@ msgstr "Zielony"
 msgctxt "ui"
 msgid "grin"
 msgstr "Uśmiecham się szeroko."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "grind"
+msgstr "Zmierz się z tym."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "groping"
+msgstr "badanie"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87269,6 +89378,11 @@ msgstr "nie ma"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "head"
+msgstr "głowa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "headset save key"
 msgstr "Klucz zapisu słuchawki"
 
@@ -87279,6 +89393,11 @@ msgstr "Usłyszałem ich."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "heart"
+msgstr "serce"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "hello gorgeous!"
 msgstr "Witaj, piękna!"
 
@@ -87286,6 +89405,11 @@ msgstr "Witaj, piękna!"
 msgctxt "ui"
 msgid "help a homie out... *hic*?"
 msgstr "pomóż ziomkowi... *czk*?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "hendrik"
+msgstr "Hendrik"
 
 #. src: bundle
 msgctxt "ui"
@@ -87331,6 +89455,36 @@ msgstr "Szczerze."
 msgctxt "ui"
 msgid "hopelessly trying to push yourself forward, feels like the wind is knocked out of you."
 msgstr "bezradnie próbujesz pchać się do przodu, jakby wybiło ci powietrze z płuc."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbar"
+msgstr "poziomy_pasek_przewijania"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarleftbutton"
+msgstr "Przycisk przewijania poziomego w lewo"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarrightbutton"
+msgstr "Przycisk przewijania poziomego w prawo"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarthumb"
+msgstr "[pusty tekst]"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalslider"
+msgstr "[suwak poziomy]"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalsliderthumb"
+msgstr "[suwak poziomy]"
 
 #. src: bundle
 msgctxt "ui"
@@ -87381,6 +89535,16 @@ msgstr "W galerii"
 msgctxt "ui"
 msgid "in progress"
 msgstr "W toku"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "incomplete"
+msgstr "Niekompletne"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "index"
+msgstr "indeks"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87478,6 +89642,31 @@ msgstr "Samo to."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "jaffal"
+msgstr "Jafal!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jffff"
+msgstr "Jffff"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jfffff"
+msgstr "jfffff"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jgrm"
+msgstr "Jgrm"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jim"
+msgstr "Jim"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "jo deady"
 msgstr "Jo jest martwy."
 
@@ -87523,6 +89712,11 @@ msgstr "Kurt"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "kvi"
+msgstr "Kwi"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "kyle"
 msgstr "Kyle"
 
@@ -87530,6 +89724,11 @@ msgstr "Kyle"
 msgctxt "ui"
 msgid "label"
 msgstr "etykieta"
+
+#. src: bundle
+msgctxt "ui"
+msgid "later"
+msgstr "Później"
 
 #. src: bundle
 msgctxt "ui"
@@ -87545,6 +89744,16 @@ msgstr "śmiech z jej głupkowatego żartu."
 msgctxt "ui"
 msgid "laughing with her friend. sarah manages to unlock some levity through Zoey's stress."
 msgstr "Śmieje się ze swoją przyjaciółką. Sarahowi udaje się przełamać napięcie Zoey chwilą lekkości."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "layer"
+msgstr "warstwa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "leaking-air-looping-SBA-300055939"
+msgstr "[dźwięk przeciekającego powietrza w pętli]"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87565,6 +89774,16 @@ msgstr "lewy zamek otwarty zdarzenie"
 msgctxt "ui"
 msgid "left lock open?"
 msgstr "lewy zamek otwarty?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "leftbutton"
+msgstr "Lewy przycisk"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "length"
+msgstr "długość"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87600,6 +89819,11 @@ msgstr "dialog z oblizywaniem nowy"
 msgctxt "ui"
 msgid "licking dialogue new 2"
 msgstr "Lizać dialog nowy 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "lighting-1"
+msgstr "Oświetlenie-1"
 
 #. src: dialog
 msgctxt "ui"
@@ -87693,6 +89917,16 @@ msgstr "Monolog na poziomie 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "lww"
+msgstr "lww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "lxa"
+msgstr "lxa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "m currently keeping an eye on him to ensure he stays in the front area and does not attempt to re-enter the bar. I'll continue to monitor the situation closely and take further action if necessary."
 msgstr "Obecnie pilnuję go, aby upewnić się, że pozostaje w przedniej części lokalu i nie próbuje ponownie wejść do baru. Będę nadal uważnie obserwować sytuację i podjąć dalsze działania, jeśli będzie to konieczne."
 
@@ -87736,15 +89970,40 @@ msgctxt "ui"
 msgid "m.ASS.aGE chair"
 msgstr "Krzesło m.ASS.aGE"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "maatched"
+msgstr "dopasowano"
+
 #. src: dialog
 msgctxt "ui"
 msgid "mad at yourself, struggling to get out the word skank (trauma moment)"
 msgstr "zła na siebie, z trudem wykrztusza słowo „dziwka” (moment traumy)"
 
+#. src: bundle
+msgctxt "ui"
+msgid "matched"
+msgstr "dopasowane"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "material"
+msgstr "materiał"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "matthew d."
 msgstr "Matthew D."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "max"
+msgstr "Maksymum"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mdt"
+msgstr "mdt"
 
 #. src: bundle
 #. rich_text: menu! Select an option...</i>
@@ -87766,6 +90025,11 @@ msgstr "Spotkałem Lio."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "metlio"
+msgstr "spotkać się"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "michael h."
 msgstr "Michael H."
 
@@ -87782,10 +90046,25 @@ msgctxt "ui"
 msgid "milk?)"
 msgstr "Mleko?）"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "min"
+msgstr "Minuta."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "miwag"
+msgstr "miwag"
+
 #. src: dialog
 msgctxt "ui"
 msgid "mm mm as in no."
 msgstr "Mmm, mmm, czyli nie."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "momdadno"
+msgstr "momdadno"
 
 #. src: dialog
 #. rich_text: mon Zoey. You don't need a picture of <color=#EB83FF>that</color>
@@ -87797,8 +90076,23 @@ msgstr "ej Zoey. Nie potrzebujesz tego zdjęcia"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "mondoman"
+msgstr "mondoman"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "money"
 msgstr "Pieniądze"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mono"
+msgstr "Mono"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mortaljes"
+msgstr "Zgódź się"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87819,6 +90113,11 @@ msgstr "Przesunęło się."
 msgctxt "ui"
 msgid "mrUmbra - @UmbraMr"
 msgstr "pan Umbra - @UmbraPan"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mrjetblack"
+msgstr "mrjetblack"
 
 #. src: bundle
 msgctxt "ui"
@@ -87897,6 +90196,11 @@ msgstr "Nie ma mowy."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "noperino"
+msgstr "Nie ma mowy!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "not complete"
 msgstr "Nieukończone"
 
@@ -87947,6 +90251,11 @@ msgstr "Zauważ"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "notif"
+msgstr "powiadomienie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "nova"
 msgstr "nowa"
 
@@ -87975,6 +90284,11 @@ msgctxt "ui"
 msgid "now the rage is simmering down into despair"
 msgstr "teraz wściekłość przygasa w rozpacz"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "nude"
+msgstr "Nagość"
+
 #. src: us
 msgctxt "ui"
 msgid "obstructor System Platformer Instance couldn't be found in the scene"
@@ -87999,6 +90313,11 @@ msgstr "Na Steama"
 msgctxt "ui"
 msgid "on choice selected"
 msgstr "Gdy wybierzesz opcję"
+
+#. src: bundle
+msgctxt "ui"
+msgid "ondialoguestartedevent"
+msgstr "Rozpoczęcie dialogu"
 
 #. src: bundle
 msgctxt "ui"
@@ -88055,10 +90374,35 @@ msgctxt "ui"
 msgid "pants on fire"
 msgstr "Spalam się ze wstydu."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pappydappy"
+msgstr "PappyDappy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parameter"
+msgstr "parametr"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parameters"
+msgstr "Parametry"
+
 #. src: us
 msgctxt "ui"
 msgid "parameters.\nYou specified"
 msgstr "parametrów.\nPodano"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parent"
+msgstr "Rodzic"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "park"
+msgstr "Park"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88077,6 +90421,26 @@ msgstr "perSecond"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "perversion"
+msgstr "Izm"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "peter"
+msgstr "Peter"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "petted"
+msgstr "pogłaskała"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pfffff"
+msgstr "Pfffttt"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "phyr M."
 msgstr "phyr M."
 
@@ -88090,10 +90454,20 @@ msgctxt "ui"
 msgid "picture mode"
 msgstr "tryb zdjęć"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "piper"
+msgstr "Piper"
+
 #. src: bundle
 msgctxt "ui"
 msgid "pissed"
 msgstr "Wkurzony"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pitch"
+msgstr "Ton"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88140,10 +90514,25 @@ msgctxt "ui"
 msgid "playfully joking"
 msgstr "żartobliwie"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pmperfect"
+msgstr "Idealne"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "position"
+msgstr "Pozycja"
+
 #. src: bundle
 msgctxt "ui"
 msgid "positive"
 msgstr "Pozytywne"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "preloaded"
+msgstr "wczytane z góry"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88199,6 +90588,21 @@ msgstr "kutas"
 msgctxt "ui"
 msgid "put away phone"
 msgstr "Odłóż telefon."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pwwwww"
+msgstr "Pwwwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pyd"
+msgstr "pyd"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "qrrbrbirbel"
+msgstr "qrrbrbirbel"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88284,6 +90688,11 @@ msgctxt "ui"
 msgid "really that simple...?)"
 msgstr "naprawdę takie proste...?)"
 
+#. src: bundle
+msgctxt "ui"
+msgid "recursive"
+msgstr "Rekurencyjne"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "red"
@@ -88316,6 +90725,11 @@ msgstr "zarezerwowane"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "result"
+msgstr "wynik"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "right"
 msgstr "Zgadza się."
 
@@ -88336,6 +90750,16 @@ msgstr "prawy zamek otwarty?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "rightbutton"
+msgstr "prawy przycisk"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rin"
+msgstr "Rin"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "rme in mir freizulassen,"
 msgstr "rme uwolnić we mnie,"
 
@@ -88343,6 +90767,11 @@ msgstr "rme uwolnić we mnie,"
 msgctxt "ui"
 msgid "robert e."
 msgstr "Robert E."
+
+#. src: bundle
+msgctxt "ui"
+msgid "rolleyes"
+msgstr "Przewracam oczami."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88353,6 +90782,26 @@ msgstr "pokój 104 podglądanie napalone"
 msgctxt "ui"
 msgid "room 104 peeking voyeur"
 msgstr "pokój 104 podglądanie voyeur"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "root"
+msgstr "korzeń"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rotation"
+msgstr "obrót"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rrf"
+msgstr "rrf"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rwwwww"
+msgstr "rwwwww"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88425,6 +90874,11 @@ msgctxt "ui"
 msgid "s swallowing me."
 msgstr "pochłania mnie."
 
+#. src: bundle
+msgctxt "ui"
+msgid "sad"
+msgstr "Smutny"
+
 #. src: settings
 msgctxt "ui"
 msgid "sav"
@@ -88446,6 +90900,11 @@ msgid "screen fade"
 msgstr "Ekran gasnie."
 
 #. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "scrollview"
+msgstr "przewijanie"
+
+#. src: raw:MonoBehaviour
 #. rich_text: <s>sea I see behind your beautiful eyes</s>
 #. rich_translation: <s>Widzę morze za twoimi pięknymi oczami.</s>
 msgctxt "ui"
@@ -88457,6 +90916,11 @@ msgctxt "ui"
 msgid "second triggered"
 msgstr "Drugi został aktywowany."
 
+#. src: bundle
+msgctxt "ui"
+msgid "seductive"
+msgstr "Uwodzicielski"
+
 #. src: dialog
 msgctxt "ui"
 msgid "self hatred flavoured post nut clarity"
@@ -88466,6 +90930,11 @@ msgstr "nienawiść do siebie o smaku klarowności po spuszczeniu"
 msgctxt "ui"
 msgid "self-hatred just starting to barely bubble over"
 msgstr "nienawiść do siebie ledwo zaczyna bulgotać"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "separator"
+msgstr "separator"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88484,8 +90953,23 @@ msgstr "Ustaw następną sytuację"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "shadowingdeaths"
+msgstr "Cienie śmierci"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "shinji"
 msgstr "Shinji"
+
+#. src: bundle
+msgctxt "ui"
+msgid "shocked"
+msgstr "Zszokowany"
+
+#. src: bundle
+msgctxt "ui"
+msgid "shouting"
+msgstr "Krzyk"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88497,10 +90981,75 @@ msgctxt "ui"
 msgid "shy and polite. catching on to what max is implying now."
 msgstr "nieśmiała i grzeczna. łapie, co Max sugeruje."
 
+#. src: bundle
+msgctxt "ui"
+msgid "sleepy"
+msgstr "senny"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "something."
 msgstr "Coś."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-camera-sounds-various-1"
+msgstr "soundscrate-camera-sounds-various-1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-dropped-glass-1"
+msgstr "dźwięk rozbitego szkła"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-electricity-impact"
+msgstr "dźwiękowy-skrzat-elektryczność-uderzenie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-flying-object-passby-lowpassed"
+msgstr "dźwięk-przedmiotu-latającego-przelatującego-nisko"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-glassbreaking2"
+msgstr "dźwięk: rozbijanie szkła"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-gun-closing-1"
+msgstr "dźwięk_zamykania_skrzynki_strzelby_1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-hiss-2"
+msgstr "syczenie z puszki dźwięków-2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-shoved-glass"
+msgstr "dźwięk-szklanki-wpychanej-do-ściany"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-switch-click-6"
+msgstr "kliknięcie przełącznika skrzynki dźwiękowej-6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-switch-clicks-2"
+msgstr "kliknięcia przełącznika skrzynki dźwiękowej – 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-trailer-hit-dark-drum-2"
+msgstr "dźwiękowy-szkielet-przygwoźdź-ciemny-bęben-2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-vibrating-phone-1"
+msgstr "Dźwięk: wibrujący telefon"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88517,10 +91066,35 @@ msgctxt "ui"
 msgid "speed"
 msgstr "Prędkość"
 
+#. src: bundle
+msgctxt "ui"
+msgid "standin"
+msgstr "Stój."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "start cutscene"
 msgstr "Rozpocznij scenę przerywną."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "state"
+msgstr "stan"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "staylocked"
+msgstr "Zablokowane."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "steven"
+msgstr "Steven"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "stim"
+msgstr "Stymulacja"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88529,8 +91103,33 @@ msgstr "Przestań, przerywaj, gościu."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "strings"
+msgstr "Przetłumacz każdą linię. Odpowiedz dokładnie jedną linijką w formacie „N. tłumaczenie”. Nigdy nie powtarzaj znacznika mówiącego w tłumaczeniach."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "stroke"
+msgstr "Pochodzenie"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "sub-obvious"
+msgstr "Nieoczywiste"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "subtract"
+msgstr "Odejmij"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "success"
 msgstr "sukces"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "sumire"
+msgstr "Sumire"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88682,6 +91281,11 @@ msgctxt "ui"
 msgid "took pic"
 msgstr "Zrobiłam zdjęcie."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "toplay"
+msgstr "odtwarzaj"
+
 #. src: bundle
 msgctxt "ui"
 msgid "touched"
@@ -88691,6 +91295,21 @@ msgstr "dotknęłaś"
 msgctxt "ui"
 msgid "transition"
 msgstr "Przejście"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "trigger"
+msgstr "wyzwalacz"
+
+#. src: bundle
+msgctxt "ui"
+msgid "triggered"
+msgstr "Aktywowano"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "tumfg"
+msgstr "Tumfg"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88769,8 +91388,28 @@ msgstr "dwadzieścia"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "twwwww"
+msgstr "Twwwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "txangel"
+msgstr "Aniołek"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "tykbry"
+msgstr "Ty, kochanie."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "type"
 msgstr "Typ"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ujrl"
+msgstr "ujrl"
 
 #. src: field:m_AudioLanguage
 msgctxt "ui"
@@ -88827,6 +91466,11 @@ msgctxt "ui"
 msgid "until you burn them out."
 msgstr "aż się wypalą."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "untriggered"
+msgstr "Nieaktywowane"
+
 #. src: bundle
 msgctxt "ui"
 msgid "update mission tasks"
@@ -88839,6 +91483,21 @@ msgstr "Aktualizuj zadania"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "ussstalker"
+msgstr "Ussstalker"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "uwwww"
+msgstr "Uuuu..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "uwwwww"
+msgstr "Uuuu..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "valoche"
 msgstr "valoche"
 
@@ -88846,6 +91505,16 @@ msgstr "valoche"
 msgctxt "ui"
 msgid "values"
 msgstr "Wartości"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "variable"
+msgstr "zmienna"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "variables"
+msgstr "Zmienne"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88867,6 +91536,41 @@ msgctxt "ui"
 msgid "ve had an incredible week and raked in some impressive earnings from my clients. I"
 msgstr "Mieliśmy niesamowity tydzień, a ja zgarnęłam imponujące zarobki od moich klientów. Ja..."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vector"
+msgstr "wektor"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbar"
+msgstr "pionowyprzewijacz"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbardownbutton"
+msgstr "Przycisk paska przewijania pionowego"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbarthumb"
+msgstr "thumb pionowego paska przewijania"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbarupbutton"
+msgstr "Przycisk przewijania w górę"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalslider"
+msgstr "suwak pionowy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalsliderthumb"
+msgstr "suwak pionowy (uchwyt)"
+
 #. src: dialog
 msgctxt "ui"
 msgid "vibrator still going)"
@@ -88886,6 +91590,16 @@ msgstr "Widoczny"
 msgctxt "ui"
 msgid "voice-over in development"
 msgstr "głos z offu w trakcie prac rozwojowych"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vwwww"
+msgstr "Vwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vwwwww"
+msgstr "vwwwww"
 
 #. src: bundle
 msgctxt "ui"
@@ -88954,6 +91668,11 @@ msgstr "Czekałem."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "waitedx"
+msgstr "Czekałem."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "walk"
 msgstr "Idź."
 
@@ -88996,6 +91715,11 @@ msgstr "Co?"
 msgctxt "ui"
 msgid "while making out#"
 msgstr "Podczas całowania#"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wibble"
+msgstr "Wobble"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89047,8 +91771,68 @@ msgstr "Z chętnym pracownikiem z wyboru, a resztą zajmie się to samo. To taki
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "wladiboy"
+msgstr "Władiboy"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "www"
+msgstr "www"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wwwww"
+msgstr "Hahahahaha"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wwwwww"
+msgstr "wwwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "xeAh{"
 msgstr "xeAh{"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xkg"
+msgstr "xkg"
+
+#. src: bundle
+msgctxt "ui"
+msgid "xqw"
+msgstr "xqw"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwq"
+msgstr "xwq"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xww"
+msgstr "xww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwwww"
+msgstr "xwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwwwww"
+msgstr "xwwwww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xxl"
+msgstr "xxl"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "yakiq"
+msgstr "Yakiq"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89085,6 +91869,16 @@ msgctxt "ui"
 msgid "you're watching someone die :)"
 msgstr "oglądasz, jak ktoś umiera :)"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "yousef"
+msgstr "ty"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ywwwww"
+msgstr "Ywwwww"
+
 #. src: us
 msgctxt "ui"
 msgid "yyyy-MM-dd HH:mm:ss"
@@ -89099,6 +91893,11 @@ msgstr "zane dragco"
 msgctxt "ui"
 msgid "zoey"
 msgstr "Zoey"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "zwwwww"
+msgstr "Zwwwww"
 
 #. src: us
 msgctxt "ui"

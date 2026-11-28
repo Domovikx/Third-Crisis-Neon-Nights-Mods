@@ -6,6 +6,14 @@ msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:
 msgid ""
 msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# Russian translation for NeonTranslator (migrated from YAML corpus).
+msgid ""
+msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# Russian translation for NeonTranslator (migrated from YAML corpus).
+msgid ""
+msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
 #. src: bundle
 msgctxt "ui"
 msgid "! Rosie said it's okay"
@@ -12254,6 +12262,11 @@ msgctxt "ui"
 msgid "2 more tentacles dig into Zoeys Ass.;"
 msgstr "Ещё 2 щупальца вонзаются в задницу Зои."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2-Large"
+msgstr "2. Большой"
+
 #. src: dialog
 msgctxt "ui"
 msgid "200 FB. Yours in cash. What do you think?"
@@ -15315,6 +15328,11 @@ msgctxt "speaker:Zoey"
 msgid "Again... r-right..."
 msgstr "Снова... д-да..."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Agf"
+msgstr "Агф"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Agh! Mine too! This thing's taking our clothes!"
@@ -16781,6 +16799,11 @@ msgctxt "speaker:Zoey"
 msgid "An outfit?"
 msgstr "Наряд?"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Anal"
+msgstr "Анал"
+
 #. src: us
 msgctxt "ui"
 msgid "Anal Masturbation"
@@ -17127,13 +17150,88 @@ msgstr "Эндрю Д."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 1 (Arm Back)"
+msgstr "Андро 1 (рука назад)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Arm Front)"
+msgstr "Андро 1 (рука спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Dick)"
+msgstr "Андрo 1 (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 1 (Full)"
 msgstr "Андро 1 (Полная версия)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 1 (Leg Back)"
+msgstr "Андро 1 (нога — задняя)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Leg Front)"
+msgstr "Андро 1 (нога спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 1 (Torso)"
+msgstr "Андро 1 (Туловище)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Arm Back)"
+msgstr "Андро 2 (рука назад)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Arm Front)"
+msgstr "Андро 2 (передняя часть руки)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Dick)"
+msgstr "Андро 2 (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 2 (Full)"
 msgstr "Андро 2 (Полная версия)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Leg Back)"
+msgstr "Андро 2 (Нога, задняя часть)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Leg Front)"
+msgstr "Андро 2 (ноги спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 2 (Torso)"
+msgstr "Андро 2 (Туловище)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Arm Back)"
+msgstr "Андро 3 (рука назад)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Arm Front)"
+msgstr "Андро 3 (передняя часть руки)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Dick)"
+msgstr "Андро 3 (Член)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17147,6 +17245,36 @@ msgstr "Андро 3 (Голова)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 3 (Leg Back)"
+msgstr "Андро 3 (Нога, задняя часть)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Leg Front)"
+msgstr "Андро 3 (нога спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 3 (Torso)"
+msgstr "Андро 3 (Туловище)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Arm Back)"
+msgstr "Андро 4 (Рука назад)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Arm Front)"
+msgstr "Андро 4 (передняя часть руки)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Dick)"
+msgstr "Андро 4 (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 4 (Full)"
 msgstr "Андро 4 (Полная версия)"
 
@@ -17157,8 +17285,63 @@ msgstr "Андро 4 (Голова)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro 4 (Leg Back)"
+msgstr "Андро 4 (задняя часть ноги)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Leg Front)"
+msgstr "Андро 4 (ноги спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 4 (Torso)"
+msgstr "Андро 4 (Туловище)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Arm Back)"
+msgstr "Андро 5 (рука назад)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Arm Front)"
+msgstr "Андро 5 (передняя часть руки)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Dick)"
+msgstr "Андро 5 (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro 5 (Full)"
 msgstr "Андро 5 (Полная версия)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Leg Back)"
+msgstr "Андро 5 (нога, задняя часть)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Leg Front)"
+msgstr "Андро 5 (нога спереди)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro 5 (Torso)"
+msgstr "Андро 5 (Туловище)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro A (Dick)"
+msgstr "Андро А (Пенис)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro B (Dick)"
+msgstr "Андро Б (Член)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17167,8 +17350,38 @@ msgstr "Батарея Андро"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro Beep"
+msgstr "Андро-бип"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro C (Dick)"
+msgstr "Андро C (Пенис)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro D (Dick)"
+msgstr "Андро Д (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro Deploy"
+msgstr "Развертывание андроида"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro Dicks Advertisement"
 msgstr "Реклама Андро-членов"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro E (Dick)"
+msgstr "Андро Е (Член)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro F (Dick)"
+msgstr "Андро Ф (Член)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17197,8 +17410,18 @@ msgstr "Андро-части"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Andro Thrust Fast"
+msgstr "Быстрый толчок андроида"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Andro Thrust Slow"
 msgstr "Андро толкается медленно"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Andro Withdraw Fast"
+msgstr "Быстрое извлечение андроида"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17282,6 +17505,11 @@ msgctxt "ui"
 msgid "Anim completed"
 msgstr "Анимация завершена"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Animation"
+msgstr "Анимация"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Animation 2"
@@ -17296,6 +17524,76 @@ msgstr "Анимация завершена"
 msgctxt "ui"
 msgid "Animation Track"
 msgstr "Трек анимации"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (1)"
+msgstr "Трек анимации (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (10)"
+msgstr "Трек анимации (10)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (11)"
+msgstr "Анимационная дорожка (11)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (12)"
+msgstr "Трек анимации (12)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (13)"
+msgstr "Трэк анимации (13)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (2)"
+msgstr "Трек анимации (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (3)"
+msgstr "Трек анимации (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (4)"
+msgstr "Анимационная дорожка (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (5)"
+msgstr "Трек анимации (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (6)"
+msgstr "Трек анимации (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (7)"
+msgstr "Трек анимации (7)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (8)"
+msgstr "Анимационная дорожка (8)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animation Track (9)"
+msgstr "Трек анимации (9)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Animations"
+msgstr "Анимации"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17361,6 +17659,11 @@ msgstr "Энтони Ф."
 msgctxt "ui"
 msgid "Anthony G."
 msgstr "Энтони Г."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Anton"
+msgstr "Антон"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17545,6 +17848,16 @@ msgstr "Пол кухни квартиры"
 msgctxt "speaker:Leona"
 msgid "Apartment was a bit too big for myself and Felicia."
 msgstr "Квартира была слишком большой для меня и Фелиции."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ApartmentIntro_4_Sarah meet cutsceneTimeline"
+msgstr "КвартираВведение_4_Сара встреча сценыTimeline"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Apex Wet"
+msgstr "Apex Wet"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -17986,6 +18299,11 @@ msgstr "Ничего не забыла, милая?"
 msgctxt "ui"
 msgid "Arf!"
 msgstr "А-а!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Arial"
+msgstr "Ариал"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -18628,6 +18946,11 @@ msgstr "Попытка сгенерировать комнату из filteredLi
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Attraction"
+msgstr "Привлечение"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Aubrey D."
 msgstr "Обри Д."
 
@@ -18635,6 +18958,11 @@ msgstr "Обри Д."
 msgctxt "ui"
 msgid "Auctor L."
 msgstr "Автор Л."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Audio"
+msgstr "Аудио"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -19804,6 +20132,11 @@ msgstr "Лучшая подруга?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Bgf"
+msgstr "Бгф"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Bhair1_base1 highlight"
 msgstr "Выделение"
 
@@ -20215,6 +20548,11 @@ msgstr "Грудь обнажённая — соски встают"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Bool"
+msgstr "Бул"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Boop detected!"
 msgstr "Буп обнаружен!"
 
@@ -20471,6 +20809,11 @@ msgstr "Коричневые_Штаны_Картеля"
 msgctxt "ui"
 msgid "Brown Cartel Suit"
 msgstr "Коричневый костюм картеля"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Brows"
+msgstr "Брови"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -21162,6 +21505,11 @@ msgstr "Объявление корпорации \"Коррумпированн
 
 #. src: bundle
 msgctxt "ui"
+msgid "Cal"
+msgstr "Кэл"
+
+#. src: bundle
+msgctxt "ui"
 msgid "Cal Arrived"
 msgstr "Кал прибыл"
 
@@ -21237,6 +21585,11 @@ msgstr "Звонящий"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Calliach"
+msgstr "Каллиак"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Calliach Not Available Bark"
 msgstr "Каллиах Недоступен (Голосовой файл)"
 
@@ -21259,6 +21612,11 @@ msgstr "Предложение Каллиах"
 msgctxt "ui"
 msgid "Calliach's card"
 msgstr "Карты Каллиах"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Calliach_1_Intro_1_Intro#"
+msgstr "Calliach_1_Intro_1_Intro#"
 
 #. src: dialog
 msgctxt "speaker:Enforcer"
@@ -21931,6 +22289,11 @@ msgctxt "ui"
 msgid "CharController: Removing Input Restraint:"
 msgstr "CharController: Удаление ограничения ввода:"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Character"
+msgstr "Персонаж"
+
 #. src: us
 msgctxt "ui"
 msgid "Character '"
@@ -22217,7 +22580,6 @@ msgid "Check savekey"
 msgstr "Проверить сохранённый ключ"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Check task"
 msgstr "Проверить задачу"
@@ -22264,6 +22626,16 @@ msgstr "Проверка комнаты для фильтрации:"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Checkpoint"
+msgstr "Контрольная точка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Checkpoints"
+msgstr "Точки сохранения"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Cheeky Zoey"
 msgstr "Наглая Зои"
 
@@ -22299,6 +22671,11 @@ msgstr "Вишнёвый Поп для клиента"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Chest"
+msgstr "Грудь"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Chiang E."
 msgstr "Чианг Е."
 
@@ -22321,6 +22698,11 @@ msgstr "Начальник афро-патруля"
 msgctxt "ui"
 msgid "Child Count"
 msgstr "Количество детей"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Chips"
+msgstr "Чипсы"
 
 #. src: bundle
 msgctxt "ui"
@@ -22469,6 +22851,11 @@ msgstr "Классно."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Clean"
+msgstr "Очистить"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Clean 2"
 msgstr "Чистка 2"
 
@@ -22614,6 +23001,11 @@ msgstr "Клиффорд М."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Clit Bury Loop"
+msgstr "Цикл погребения клитора"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Clit Lick Loop"
 msgstr "Цикл лизания клитора"
 
@@ -22621,6 +23013,11 @@ msgstr "Цикл лизания клитора"
 msgctxt "ui"
 msgid "Cloak Top"
 msgstr "Верхняя часть плаща"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Close"
+msgstr "Закрыть"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -22676,6 +23073,11 @@ msgstr "Близка к оргазму="
 msgctxt "speaker:Leona"
 msgid "Close your eyes, darling."
 msgstr "Закрой глаза, дорогая."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Closed"
+msgstr "Закрыто"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -22748,6 +23150,11 @@ msgstr "Пальтовая полоска"
 msgctxt "speaker-name"
 msgid "Cocky"
 msgstr "Наглый"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Code"
+msgstr "Код"
 
 #. src: raw:MonoBehaviour
 #. rich_text: Code on <b>receipt</b>.
@@ -23230,6 +23637,11 @@ msgctxt "ui"
 msgid "Considering she's drooling like a faucet, yes."
 msgstr "Учитывая, что у неё слюни текут, как из крана, — да."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Console"
+msgstr "Консоль"
+
 #. src: us
 msgctxt "ui"
 msgid "Console initialized!"
@@ -23389,6 +23801,11 @@ msgstr "Готовка, может, и не мой стиль, но это хо�
 msgctxt "ui"
 msgid "Cool Subway Thing"
 msgstr "Охлаждаемый подземный транспорт"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cooldown"
+msgstr "Перезарядка"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -23854,6 +24271,11 @@ msgctxt "speaker:Klaudia"
 msgid "Cute. You aren't exactly in a position to make demands. I've got the markers your want in my office. Now tell me."
 msgstr "Мило. Ты не в том положении, чтобы выдвигать требования. У меня в кабинете есть маркеры, которые тебе нужны. Ну-ка, говори."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Cutscene"
+msgstr "Кат-сцена"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Cutscene - Wait for Lio DeliveryTimeline"
@@ -23918,6 +24340,11 @@ msgstr "Интеллектуальные технологии Cyber-Life: Наб
 msgctxt "ui"
 msgid "Cybertoaster"
 msgstr "Цибертостер"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Cypher"
+msgstr "Сайфер"
 
 #. src: field:ItemName
 msgctxt "ui"
@@ -24028,6 +24455,21 @@ msgstr "Разрыв Сайфера"
 msgctxt "ui"
 msgid "Cypher, it's probably best if you wait here. You know, with the guards looking for you."
 msgstr "Сайфер, пожалуй, лучше тебе подождать здесь. Знаешь, охранники всё ещё ищут тебя."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Cypher2_Condoms"
+msgstr "Сайфер2_Кондомы"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cypher_2 at FindLio, Cypher with Zoey. The way out runs the cutscene to Lio's, as Cypher's FSM's Turn on next step leaves it."
+msgstr "Сайфер_2 в FindLio, Сайфер с Зои. Путь выхода обходит кат-сцену у Лио, так как следующий шаг FSM Сайфера завершает её."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Cypher_2 not started yet. Her talk, as the lights FSM's Turn on next step leaves it."
+msgstr "Сайфер-2 ещё не начала. Её речь обрывается, как только свет включается на следующем шаге FSM."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24274,6 +24716,11 @@ msgctxt "ui"
 msgid "Dar4e 1337"
 msgstr "Дар4е 1337"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Dark"
+msgstr "Темно"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Dark Beanie"
@@ -24349,6 +24796,11 @@ msgctxt "ui"
 msgid "Darsh"
 msgstr "Дарш"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Data"
+msgstr "Данные"
+
 #. src: dialog
 msgctxt "speaker:Zoey"
 msgid "Data chip? Like for my neck port?"
@@ -24403,6 +24855,11 @@ msgstr "Дауизурд"
 msgctxt "ui"
 msgid "Dawizurd - dawizurd"
 msgstr "Дауизурд - дауизурд"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Day"
+msgstr "День"
 
 #. src: us
 msgctxt "ui"
@@ -24544,6 +25001,11 @@ msgctxt "speaker:Rugnar"
 msgid "Deal wasn't to stop squeezing."
 msgstr "Уговор был не прекращать сжимать."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Dealer"
+msgstr "Дилер"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Dear god, you're missing out big time, hun. Go say hi to her! She's the goddess behind the bar!"
@@ -24558,6 +25020,11 @@ msgstr "Дорогая сестра,"
 msgctxt "ui"
 msgid "Deathtronhammer"
 msgstr "Смертобой-молот"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Debug"
+msgstr "Отладка"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24639,6 +25106,11 @@ msgctxt "ui"
 msgid "Deep breath in on the ... and out on the 'hah'."
 msgstr "Глубоко вдохни на «...» и выдохни на «ха»."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Default"
+msgstr "По умолчанию"
+
 #. src: us
 msgctxt "ui"
 msgid "Default ID"
@@ -24648,6 +25120,56 @@ msgstr "ID по умолчанию"
 msgctxt "ui"
 msgid "Default Sprite Asset"
 msgstr "Значение по умолчанию для спрайта"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_1"
+msgstr "Ассет спрайта по умолчанию_1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_12"
+msgstr "Значение спрайта по умолчанию_12"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_13"
+msgstr "Ассет спрайта по умолчанию_13"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_14"
+msgstr "Значение спрайта по умолчанию_14"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_15"
+msgstr "Ассет спрайта по умолчанию_15"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_3"
+msgstr "Значение спрайта по умолчанию_3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_5"
+msgstr "Значение спрайта по умолчанию_5"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_6"
+msgstr "Значение спрайта по умолчанию_6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_7"
+msgstr "Значение спрайта по умолчанию: 7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Default Sprite Asset_8"
+msgstr "Ассет спрайта по умолчанию_8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24678,6 +25200,11 @@ msgstr "Унылая."
 msgctxt "ui"
 msgid "Del - Audio Engineer & Designer"
 msgstr "Дел — звуковой инженер и дизайнер"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Delay"
+msgstr "Задержка"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -24825,6 +25352,11 @@ msgstr "Уничтожить предметы"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Destroyed"
+msgstr "Уничтожено"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Desva - Developer"
 msgstr "Desva — разработчик"
 
@@ -24874,22 +25406,19 @@ msgid "Dialogue + Choice"
 msgstr "Диалог + Выбор"
 
 #. src: bundle
-#, fuzzy
 msgctxt "ui"
 msgid "Dialogue 1"
-msgstr "ДИАЛОГ"
+msgstr "Диалог 1"
 
 #. src: bundle
-#, fuzzy
 msgctxt "ui"
 msgid "Dialogue 2"
-msgstr "ДИАЛОГ"
+msgstr "Диалог 2"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Dialogue 3"
-msgstr "ДИАЛОГ"
+msgstr "Диалог 3"
 
 #. src: bundle
 msgctxt "ui"
@@ -26013,7 +26542,6 @@ msgid "Difficulty"
 msgstr "Сложность"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Dildo"
 msgstr "Фаллоимитатор"
@@ -26152,6 +26680,11 @@ msgstr "Отключить приёмник изображений"
 msgctxt "ui"
 msgid "Disable Prompt"
 msgstr "Выключить подсказку"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Disable Rosie Interaction"
+msgstr "Отключить взаимодействие с Рози"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -26343,10 +26876,20 @@ msgctxt "ui"
 msgid "Disable tunnel guy"
 msgstr "Отключить парня в туннеле"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Disabled"
+msgstr "Отключено"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Disabled, we want to allow this explicitely"
 msgstr "Отключено, мы хотим разрешить это явно"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Disappear"
+msgstr "Исчезни"
 
 #. src: dialog
 msgctxt "ui"
@@ -27757,6 +28300,11 @@ msgctxt "speaker:Klaudia"
 msgid "Drop the fucking act! I know you were involved in that mess in 205!"
 msgstr "Кончай этот грёбаный спектакль! Я знаю, ты была замешана в той заварушке в 205!"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "DropCap Numbers"
+msgstr "Заглавные цифры"
+
 #. src: us
 msgctxt "ui"
 msgid "Dropdown List"
@@ -27917,6 +28465,11 @@ msgctxt "ui"
 msgid "Duplicate command: `"
 msgstr "Повторяющаяся команда: `"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Durability"
+msgstr "Прочность"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Duration"
@@ -27941,6 +28494,11 @@ msgstr "Запылённое письмо"
 msgctxt "ui"
 msgid "Dyed Pubes"
 msgstr "Покрашенные лобковые волосы"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Dyes"
+msgstr "Красители"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -28465,6 +29023,11 @@ msgctxt "ui"
 msgid "Employment Chip"
 msgstr "Чип трудоустройства"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Empty"
+msgstr "Пусто"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Empty hands reach through the cold"
@@ -28915,6 +29478,11 @@ msgctxt "ui"
 msgid "Enforcer Bot"
 msgstr "Бот-наказатель"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Enforcer Groping Event 2"
+msgstr "Событие похотливых прикосновений исполнителя 2"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Enforcer Mech"
@@ -29194,6 +29762,11 @@ msgstr "Запись"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Enum"
+msgstr "Перечисление"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Environment & UI Art"
 msgstr "Окружение и графика интерфейса"
 
@@ -29216,6 +29789,11 @@ msgstr "Энцо"
 msgctxt "ui"
 msgid "Epic slow"
 msgstr "Эпично медленно"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Equal"
+msgstr "Равно"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -29730,6 +30308,11 @@ msgstr "Взрывчатый заряд"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Export"
+msgstr "Экспорт"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Expression"
 msgstr "Выражение"
 
@@ -29777,6 +30360,11 @@ msgstr "Движение глаз"
 msgctxt "ui"
 msgid "Eyebrows"
 msgstr "Брови"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Eyes"
+msgstr "Глаза"
 
 #. src: settings
 msgctxt "ui"
@@ -30362,6 +30950,11 @@ msgctxt "speaker:Leona"
 msgid "Favorite band? No, sorry."
 msgstr "Любимая группа? Нет, прости."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fbutt"
+msgstr "Фбутт"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Fear"
@@ -30446,6 +31039,11 @@ msgctxt "ui"
 msgid "Fem Guard begins groping Zoeys ass"
 msgstr "Женская стражница начинает ощупывать задницу Зои."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Female"
+msgstr "Женщина"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Female Bunny Ears"
@@ -30470,6 +31068,11 @@ msgstr "Женские брюки электрика"
 msgctxt "ui"
 msgid "Female Electrician Top"
 msgstr "Женщина-электрик — актив"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Female Enforcer"
+msgstr "Женский инструктор"
 
 #. src: bundle
 msgctxt "ui"
@@ -30545,6 +31148,16 @@ msgstr "Фембой встаёт"
 msgctxt "speaker:Zoey"
 msgid "Femboy Uwawa"
 msgstr "Фембой Увава"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Femboy17_Talk 1"
+msgstr "Femboy17: Ах!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Femboy17_Talk 2"
+msgstr "Femboy17_Разговор 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -30708,6 +31321,16 @@ msgstr "Аххаа..!!"
 msgctxt "ui"
 msgid "Fhahh...! Hurry...! It- she's not- Ghh-... Letting me out of-"
 msgstr "Ф-ха-...! Быстрее...! Она- она не- Кх-... Выпускает меня из-"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fhair1_short   Variant bang"
+msgstr "Ах!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Fhair2_Fbase variant base"
+msgstr "Вариант Fhair2_Fbase — основа"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -31298,7 +31921,6 @@ msgid "First Talk"
 msgstr "Первый разговор"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "First talk"
 msgstr "Первый разговор"
@@ -31561,6 +32183,11 @@ msgstr "Помехи от тумана"
 msgctxt "ui"
 msgid "Fold one level"
 msgstr "Свернуть один уровень"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Foldout"
+msgstr "Раскладушка"
 
 #. src: us
 msgctxt "ui"
@@ -32219,6 +32846,11 @@ msgctxt "ui"
 msgid "Fully Overwhelmed"
 msgstr "Полностью ошеломлена"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Functions"
+msgstr "Функции"
+
 #. src: dialog
 #. rich_text: <size=27>Funny how you tense up... but don't step away.
 #. rich_translation: <size=27>Забавно, как ты напрягаешься... но не отходишь.
@@ -32666,6 +33298,11 @@ msgstr "GameObjects за кадр"
 msgctxt "ui"
 msgid "Gameover"
 msgstr "Игра окончена"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Gamepad"
+msgstr "Игровой контроллер"
 
 #. src: us
 msgctxt "ui"
@@ -33329,6 +33966,11 @@ msgstr "Отдать Зои предмет"
 msgctxt "ui"
 msgid "Give cozy clothes"
 msgstr "Дай уютную одежду"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Give default Money"
+msgstr "Выдайте стандартные деньги"
 
 #. src: bundle
 msgctxt "ui"
@@ -34339,6 +34981,16 @@ msgctxt "ui"
 msgid "Great. The door locked behind me. Awesome. Looks like I'm gonna have to find a way to get it unlocked again."
 msgstr "Отлично. Дверь за мной захлопнулась. Замечательно. Похоже, придётся искать способ снова её открыть."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Greater"
+msgstr "Больше"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Green"
+msgstr "Зелёный"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Green Chipset"
@@ -34508,6 +35160,11 @@ msgstr "Лапанье внезапно прекратилось"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Ground"
+msgstr "Земля"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Ground Floor"
 msgstr "Первый этаж"
 
@@ -34515,6 +35172,11 @@ msgstr "Первый этаж"
 msgctxt "ui"
 msgid "Ground test"
 msgstr "Проверка на месте"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Ground_2 With Outline"
+msgstr "Основа_2 С контуром"
 
 #. src: dialog
 msgctxt "ui"
@@ -34537,6 +35199,11 @@ msgstr "Грр... Она за это заплатит."
 msgctxt "ui"
 msgid "Guard Move"
 msgstr "Движение стража"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Guard bark"
+msgstr "Гав"
 
 #. src: bundle
 msgctxt "ui"
@@ -35771,6 +36438,16 @@ msgstr "Голова — 0%"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Head IK"
+msgstr "Голова IK"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Head IK Target"
+msgstr "Цель ИК-головы"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Head Pat"
 msgstr "Поглаживание по голове"
 
@@ -35843,6 +36520,11 @@ msgstr "Боже упаси! Эта проклятая Клавдия не пу�
 msgctxt "speaker:Zoey"
 msgid "Heavy sigh. You're really reluctant to talk."
 msgstr "Тяжёлый вздох. Ты и вправду не хочешь говорить."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Heels"
+msgstr "Каблуки"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -37556,6 +38238,11 @@ msgctxt "ui"
 msgid "Hide timer"
 msgstr "Скрыть таймер"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Hideable"
+msgstr "Скрытый"
+
 #. src: settings
 msgctxt "ui"
 msgid "High"
@@ -37646,6 +38333,11 @@ msgctxt "ui"
 msgid "Highlights"
 msgstr "Выделения"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Hint"
+msgstr "Подсказка"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Hint Text"
@@ -37689,6 +38381,11 @@ msgstr "К нему на колени..?"
 msgctxt "ui"
 msgid "Hitpoints"
 msgstr "Очки здоровья"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Hjy"
+msgstr "Привет"
 
 #. src: dialog
 msgctxt "ui"
@@ -38178,6 +38875,11 @@ msgstr "Надеюсь, скоро увидимся."
 msgctxt "ui"
 msgid "Hopefully the end will come after the Fixing Good finale airs."
 msgstr "Надеюсь, конец наступит после выхода финала «Исправление добра»."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Horizontal"
+msgstr "Горизонтально"
 
 #. src: dialog
 msgctxt "speaker-name"
@@ -41845,10 +42547,20 @@ msgctxt "ui"
 msgid "Immediate Continue"
 msgstr "Немедленно продолжить"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Impact 0"
+msgstr "Влияние: 0"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Implying that she has to sit on his lap"
 msgstr "Намёк, что она должна сесть к нему на колени"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Import"
+msgstr "Импортировать"
 
 #. src: dialog
 msgctxt "ui"
@@ -42043,6 +42755,11 @@ msgctxt "ui"
 msgid "Inject Glow"
 msgstr "Ввести свет"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Inject Timeline"
+msgstr "Ввести временную шкалу"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Inject the glow."
@@ -42062,6 +42779,11 @@ msgstr "Инжектор"
 msgctxt "ui"
 msgid "Injector Pop Out"
 msgstr "Выталкивание инжектора"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Ink"
+msgstr "Чернила"
 
 #. src: us
 msgctxt "ui"
@@ -42240,6 +42962,16 @@ msgstr "Немедленно начать работу"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Intact"
+msgstr "Неповреждённый"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Interacable"
+msgstr "Интерактивный"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Interact"
 msgstr "Взаимодействовать"
 
@@ -42247,6 +42979,11 @@ msgstr "Взаимодействовать"
 msgctxt "ui"
 msgid "Interact with the picture of Zoey and Sarah in Zoey's apartment during Chapter 3."
 msgstr "Взаимодействуйте с изображением Зои и Сары в квартире Зои во время третьей главы."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Interactable"
+msgstr "Взаимодействие"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -42297,6 +43034,11 @@ msgstr "Взаимодействовала с Новой"
 msgctxt "ui"
 msgid "Interacted with Rosie"
 msgstr "Взаимодействие с Рози"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Interaction"
+msgstr "Взаимодействие"
 
 #. src: dialog
 msgctxt "speaker-name"
@@ -43712,6 +44454,11 @@ msgctxt "ui"
 msgid "Itchy... Dick hard"
 msgstr "Чешется... Член твёрдый"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Item"
+msgstr "Предмет"
+
 #. src: us
 msgctxt "ui"
 msgid "Item Popup"
@@ -43746,6 +44493,11 @@ msgstr "В префабе отсутствует компонент ItemPopupNot
 msgctxt "ui"
 msgid "ItemPopupNotification prefab could not be found."
 msgstr "Префаб ItemPopupNotification не найден."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Items"
+msgstr "Предметы"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -44208,6 +44960,11 @@ msgstr "Дрожать"
 msgctxt "ui"
 msgid "Jim B."
 msgstr "Джим Б."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Jmi"
+msgstr "Джейми"
 
 #. src: dialog
 msgctxt "speaker:Zoey"
@@ -45532,7 +46289,6 @@ msgid "Klaudia forced us to pay up 100k to cover up for your fuckup!"
 msgstr "Клавдия заставила нас выложить 100 штук, чтобы прикрыть твой косяк!"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Klaudia gropes Zoey"
 msgstr "Клавдия лапает Зои"
@@ -45744,6 +46500,16 @@ msgstr "LOVENSE: Игрушка не поддерживает эту коман�
 msgctxt "ui"
 msgid "LOVENSE: Toy Not Found."
 msgstr "LOVENSE: Игрушка не найдена."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "LRLD_0.4 - Andro Pimp 1"
+msgstr "LRLD_0.4 — Андро-Пимп 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "LRLD_0.4 - Andro Pimp 2"
+msgstr "LRLD_0.4 — Andro Pimp 2"
 
 #. src: field:ItemName
 msgctxt "ui"
@@ -47160,6 +47926,81 @@ msgctxt "ui"
 msgid "Lio Inspection - Boobwindow - Dialogue"
 msgstr "Осмотр Лио — Окно для груди — Диалог"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Boobwindow - FSM"
+msgstr "Инспекция Лио — Окно на грудь — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Boobwindow - Inspection"
+msgstr "Осмотр Лио — Окно — Осмотр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - Dialogue"
+msgstr "Осмотр Лио — Ошейник — Диалог"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - FSM"
+msgstr "Инспекция Лио — Ошейник — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Collar - Inspection"
+msgstr "Осмотр Лео — Ошейник — Осмотр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Dialogue 1"
+msgstr "Осмотр Лио — Пах — Диалог 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Dialogue 2"
+msgstr "Осмотр Лио — Пах — Диалог 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - FSM"
+msgstr "Инспекция Лио — Пах — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Crotch - Inspection"
+msgstr "Осмотр Лио — Пах — Осмотр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - Dialogue"
+msgstr "Осмотр Лио — Рука — Диалог"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - FSM"
+msgstr "Осмотр Лио — Рука — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Hand - Inspection"
+msgstr "Осмотр Лио — Рука — Осмотр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - Dialogue"
+msgstr "Осмотр Лио — Нога — Диалог"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - FSM"
+msgstr "Осмотр Лио — Нога — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lio Inspection - Leg - Inspection"
+msgstr "Осмотр Лео — Нога — Осмотр"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Lio! Do you have some time?"
@@ -47452,6 +48293,11 @@ msgctxt "ui"
 msgid "Logo"
 msgstr "Логотип"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Logs"
+msgstr "Логи"
+
 #. src: us
 msgctxt "ui"
 msgid "Logs Folder"
@@ -47491,6 +48337,31 @@ msgstr "Отвернуться"
 msgctxt "ui"
 msgid "Look Direction Track"
 msgstr "Направление взгляда: Трек"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (1)"
+msgstr "Следуй за направлением взгляда (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (2)"
+msgstr "Следуй за направлением взгляда (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (3)"
+msgstr "Следуй за направлением взгляда (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (4)"
+msgstr "Следуй за направлением взгляда (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Look Direction Track (5)"
+msgstr "Направление взгляда: Трек (5)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -48217,6 +49088,21 @@ msgstr "Низкий Район красных фонарей — Девушки
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_13-FSM"
+msgstr "Нижний Район красных фонарей — Девушки, показывающие себя — 4 — Поговорить с Клавдией — Ложь — 2_line_13-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_24-FSM"
+msgstr "Нижний Район красных фонарей — Девушки, демонстрирующие себя — 4 — Поговорить с Клавдией — Ложь — 2_line_24-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_9-FSM"
+msgstr "Нижний Район красных фонарей — Девушки показывают себя — 4 — Поговорить с Клавдией — Лгать — 2_line_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 3"
 msgstr "Нижний Район красных фонарей — Девушки обнажаются — 4 — Поговорить с Клавдией — Ложь — 3"
 
@@ -48294,6 +49180,11 @@ msgstr "Лунная улица"
 msgctxt "ui"
 msgid "Lunatic Parfait - Losing Hope"
 msgstr "Lunatic Parfait — Теряя надежду"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Lunatic Parfait - No Path To Find WAV"
+msgstr "Безумный парфе — нет пути к WAV-файлу"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -51925,6 +52816,11 @@ msgstr "Мою... биоподпись?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Mynx"
+msgstr "Минкс"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Mynx? Ah-.. Right.. He's great, hehe."
 msgstr "Минкс? Ах... Точно... Он же отличный, хе-хе."
 
@@ -53634,6 +54530,11 @@ msgstr "Непохотливая сцена: сидят на кровати, в�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "None"
+msgstr "Ничего"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Noodle (@BrothBowl)"
 msgstr "Лапша (@ЧашкаБрода)"
 
@@ -53962,6 +54863,11 @@ msgctxt "ui"
 msgid "Notice walk close with Bodywriting Dialogue"
 msgstr "Заметка: подойди ближе, используя телесную письменность в диалоге."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Notification"
+msgstr "Уведомление"
+
 #. src: us
 msgctxt "ui"
 msgid "Notification requires an Animator."
@@ -53971,6 +54877,16 @@ msgstr "Для уведомления требуется аниматор."
 msgctxt "ui"
 msgid "Notification text that spans multiple lines"
 msgstr "Уведомление, которое занимает несколько строк"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Noto Sans SC"
+msgstr "Ното Санс СК"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Noto Serif SC"
+msgstr "Noto Serif SC"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -56337,6 +57253,14 @@ msgctxt "speaker:Zoey"
 msgid "Okay..."
 msgstr "Ладно..."
 
+#. src: bundle
+#. rich_text: O<color=#EB83FF>ka</color>y... Ok<color=#EB83FF>ay... Hhh...</color>
+#. rich_translation: Ладно... Ладно... Х-х-х...
+#, rt-review
+msgctxt "ui"
+msgid "Okay... Okay... Hhh..."
+msgstr "Ладно... Ладно... Х-х-х..."
+
 #. src: dialog
 msgctxt "ui"
 msgid "Okay... So you mentioned Felicia used to be an outdoor cat? How long ago was that?"
@@ -57003,6 +57927,11 @@ msgstr "Открой инвентарь, чтобы выпить коктейл�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Opened"
+msgstr "Открыто"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Opi"
 msgstr "Опи"
 
@@ -57098,8 +58027,18 @@ msgstr "Оранжевый"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Orbitron"
+msgstr "Орбитрон"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Orbitron Superbold Black"
 msgstr "Орбитрон Суперсильный Чёрный"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron Superbold Black 1"
+msgstr "Orbitron Superbold Black 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57110,6 +58049,11 @@ msgstr "Орбитрон Суперсильный Белый"
 msgctxt "ui"
 msgid "Orbitron Superbold Whiter"
 msgstr "Орбитрон Суперсильный Белее"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron UI Black Outline"
+msgstr "Чёрный контур интерфейса Орбитрон"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57156,6 +58100,11 @@ msgctxt "ui"
 msgid "Orbitron-Regular SDF Outline"
 msgstr "Шрифт Orbitron-Regular с SDF-контурами"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Orbitron-SemiBold SDF"
+msgstr "Orbitron-SemiBold SDF"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Order now."
@@ -57195,6 +58144,16 @@ msgstr "Оргазм"
 msgctxt "ui"
 msgid "Orgasms Denied"
 msgstr "Отказано в оргазме"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Origin"
+msgstr "Происхождение"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Oswald"
+msgstr "Освальд"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57297,6 +58256,11 @@ msgstr "Наряды — 10%"
 msgctxt "ui"
 msgid "Outfits - 100%"
 msgstr "Наряды — 100%"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Outro"
+msgstr "Финал"
 
 #. src: raw:MonoBehaviour
 #. rich_text: <b>Outro Song</b>
@@ -57728,6 +58692,11 @@ msgctxt "ui"
 msgid "Pathfind to Upstairs"
 msgstr "Пройдите на верхний этаж"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Pathfinding"
+msgstr "Поиск пути"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Pathfinding Finished"
@@ -57904,6 +58873,11 @@ msgstr "Заглянула."
 msgctxt "ui"
 msgid "Peeked once check"
 msgstr "Проверка однократного подглядывания"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Peeking"
+msgstr "Заглядываю"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58209,6 +59183,11 @@ msgstr "Телефонный звонок"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Phonecall Animation Timeline"
+msgstr "Хронология анимации телефонного звонка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Phonecall Timeline"
 msgstr "Хронология звонков"
 
@@ -58301,6 +59280,11 @@ msgstr "Подбирает одежду"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Pickup"
+msgstr "Подберу"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Picture"
 msgstr "Картина"
 
@@ -58315,7 +59299,6 @@ msgid "Picture dialogue"
 msgstr "Диалог с фото"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Picture taken"
 msgstr "Фото сделано"
@@ -58406,6 +59389,91 @@ msgstr "Пикап разблокирован!"
 msgctxt "ui"
 msgid "PinupUnlockUI component missing on prefab."
 msgstr "Компонент PinupUnlockUI отсутствует на префабе."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies"
+msgstr "Пин-ап 0.2 Ад — Коррупт Текнолоджис"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 2"
+msgstr "Пин-ап 0.2 Ад — Коррупт Текнолоджис 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 3"
+msgstr "Pinup_0.2_Ad — Corrupt Technologies 3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Corrupt Technologies 4"
+msgstr "Pinup_0.2_Ad — Corrupt Technologies 4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Femboy Dick Size"
+msgstr "Пин-ап 0.2 Ад — Размер члена фембоя"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Furline"
+msgstr "Пин-ап 0.2 Ад — Фурлайн"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Glowing Hole"
+msgstr "Pinup_0.2_Ad — Светящаяся дыра"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - ManaFactory"
+msgstr "Pinup_0.2_Ad - ManaFactory"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Neon Doll"
+msgstr "Pinup_0.2_Ad — Неоновая кукла"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - NeurAffinity"
+msgstr "Пин-ап 0.2 Ад — НейроАффинити"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Shatterline System"
+msgstr "Pinup_0.2_Ad — Система «Разбитая линия»"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Ad - Synforma Corp"
+msgstr "Пин-ап 0.2 Ад — Синформа Корп"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Bunny Bouncer"
+msgstr "Пин-ап 0.2: Кроличий вышибала"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Calliachs Card"
+msgstr "Карточка Pinup_0.2_Calliachs"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cheeky Zoey"
+msgstr "Пин-ап 0.2: Наглая Зои"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cypher Boobs Out"
+msgstr "Пин-ап 0.2 Сайфер: Вперед, грудь наружу!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.2_Cypher Breaking Horn"
+msgstr "Пин-ап 0.2 Сайфер: Ломающий рог"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58506,6 +59574,11 @@ msgstr "Пин-ап 0.3: Картель — Плохое хорошее врем
 msgctxt "ui"
 msgid "Pinup_0.3_Cypher&Max - Beach Bums"
 msgstr "Pinup_0.3_Cypher и Макс — Прибрежные бездельники"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Pinup_0.3_Enforcers - Civil Compliance"
+msgstr "Пин-ап 0.3: Силовики — Гражданское подчинение"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -58644,8 +59717,18 @@ msgstr "Топ PlaidPLAY Mk-5"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Platform"
+msgstr "Платформа"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Platinum Blond"
 msgstr "Платиновая блондинка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Play"
+msgstr "Играть"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -59844,6 +60927,11 @@ msgstr "Играть — смело, SDF"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Play-Regular SDF"
+msgstr "Обычный режим игры SDF"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Play-Regular SDFBg"
 msgstr "Обычный режим игры SDFBg"
 
@@ -60904,6 +61992,11 @@ msgstr "Гудение колеса киски 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Pussy Wheel Hum 3"
+msgstr "Гудение колеса киски 3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Pussy Xray to one finger"
 msgstr "Рентген киски — один палец"
 
@@ -61021,6 +62114,11 @@ msgstr "НАЗВАНИЕ ЗАДАНИЯ ###"
 msgctxt "ui"
 msgid "QUEST TITLE #2"
 msgstr "ЗАДАНИЕ №2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Qff"
+msgstr "Кх-кх..."
 
 #. src: dialog
 msgctxt "speaker:Klaudia"
@@ -61242,6 +62340,11 @@ msgstr "Т-то есть... Да!"
 msgctxt "ui"
 msgid "RAM: #### MB"
 msgstr "Оперативная память: #### МБ"
+
+#. src: bundle
+msgctxt "ui"
+msgid "RBx"
+msgstr "RBx"
 
 #. src: bundle
 #. rich_text: <i>RECEIPT:
@@ -61701,6 +62804,86 @@ msgstr "Получено задание от Каллиак"
 msgctxt "ui"
 msgid "Recorded"
 msgstr "Записано"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (1)"
+msgstr "Записано (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (10)"
+msgstr "Записано (10)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (11)"
+msgstr "Записано (11)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (12)"
+msgstr "Записано (12)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (13)"
+msgstr "Записано (13)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (14)"
+msgstr "Записано (14)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (15)"
+msgstr "Записано (15)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (16)"
+msgstr "Записано (16)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (2)"
+msgstr "Записано (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (3)"
+msgstr "Записано (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (4)"
+msgstr "Записано (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (5)"
+msgstr "Записано (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (6)"
+msgstr "Записано (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (7)"
+msgstr "Записано (7)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (8)"
+msgstr "Записано (8)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Recorded (9)"
+msgstr "Записано (9)"
 
 #. src: bundle
 msgctxt "ui"
@@ -62238,7 +63421,6 @@ msgid "Repay your.. Debt..?"
 msgstr "Вернуть.. Долг..?"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Repeat"
 msgstr "Повторить?"
@@ -62508,6 +63690,11 @@ msgctxt "ui"
 msgid "Resolution Scaling"
 msgstr "Масштабирование разрешения"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Resources"
+msgstr "Ресурсы"
+
 #. src: bundle
 msgctxt "ui"
 msgid "Respond to Jaime"
@@ -62597,6 +63784,11 @@ msgstr "Ограничить PI и ждать задачу"
 msgctxt "ui"
 msgid "Restrict things"
 msgstr "Ограничь тем, что нужно."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Result"
+msgstr "Результат"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -62757,6 +63949,11 @@ msgstr "Оседлай его."
 msgctxt "speaker:Yes"
 msgid "Ride the dildo."
 msgstr "Оседлай дилдо."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Right"
+msgstr "Верно"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63098,6 +64295,11 @@ msgstr "Профиль контурного освещения 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Ring"
+msgstr "Звон"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Risky Eros (@RiskyEros)"
 msgstr "Risky Eros (@RiskyEros)"
 
@@ -63389,10 +64591,9 @@ msgid "Rosie"
 msgstr "Рози"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Rosie - 1"
-msgstr "Рози"
+msgstr "Рози — 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63456,6 +64657,11 @@ msgstr "Грудь Розы — диалог 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Rosie Breasts FSM"
+msgstr "Грудь Розы — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Rosie Breasts Inspection"
 msgstr "Осмотр груди Рози"
 
@@ -63466,6 +64672,11 @@ msgstr "Диалог Розии"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Rosie Face FSM"
+msgstr "Лицо Розы — конечный автомат состояний"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Rosie Face Inspection"
 msgstr "Осмотр лица Розы"
 
@@ -63473,6 +64684,11 @@ msgstr "Осмотр лица Розы"
 msgctxt "ui"
 msgid "Rosie Money Dialogue"
 msgstr "Диалог Рози Мани"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Money FSM"
+msgstr "Рози Мани, FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63493,6 +64709,31 @@ msgstr "Пульт Рози для клиента"
 msgctxt "ui"
 msgid "Rosie Thighs Dialogue"
 msgstr "Диалог Розии Бёдр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Thighs FSM"
+msgstr "Бёдра Розы — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Thighs Inspection"
+msgstr "Осмотр бёдер Розы"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator Dialogue"
+msgstr "Диалог вибратора Рози"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator FSM"
+msgstr "Вибратор Розы: конечный автомат состояний"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Rosie Vibrator Inspection"
+msgstr "Осмотр вибратора Розы"
 
 #. src: bundle
 msgctxt "ui"
@@ -63834,6 +65075,16 @@ msgstr "СОХРАНИТЬ ИГРУ"
 msgctxt "ui"
 msgid "SAVEFILENAME"
 msgstr "ИМЯ_ФАЙЛА_СОХРАНЕНИЯ"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SBvfe1_Denim Jacket Short Movement 005"
+msgstr "Движение в коротких джинсовых шортах 005"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SBvfe1_Heavy Winter Coat Dressing 008"
+msgstr "SBvfe1_Тяжёлое зимнее пальто: одевание 008"
 
 #. src: us
 msgctxt "ui"
@@ -64367,6 +65618,11 @@ msgstr "Скажи-ка~ Ты случайно не ищешь работу? В�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Scale"
+msgstr "Масштаб"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Scalp"
 msgstr "Кожа головы"
 
@@ -64399,6 +65655,11 @@ msgstr "Страшный крик в сторону Зои, пытаясь за�
 msgctxt "ui"
 msgid "Scene Mode"
 msgstr "Режим сцены"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Scenes"
+msgstr "Сцены"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -64520,13 +65781,17 @@ msgctxt "ui"
 msgid "Seasonal Events"
 msgstr "Сезонные события"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Seat"
+msgstr "Сиденье"
+
 #. src: us
 msgctxt "ui"
 msgid "Seat: No animation translator on the seated! No animation played!"
 msgstr "Сиденье: Нет анимации для сидящего! Анимация не воспроизводится!"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Second Dialogue"
 msgstr "Второй диалог"
@@ -64681,6 +65946,11 @@ msgstr "Выберите картинку"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Selected"
+msgstr "Выбрано"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Selected Waitressing Character"
 msgstr "Выбран персонаж официантки"
 
@@ -64773,6 +66043,11 @@ msgstr "Тип сенсора — BigNoodleTooOblique SDF"
 msgctxt "ui"
 msgid "Septum"
 msgstr "Септум"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Sequences"
+msgstr "Последовательности"
 
 #. src: us
 msgctxt "ui"
@@ -64970,7 +66245,6 @@ msgid "Set Save Key opened"
 msgstr "Ключ сохранения открыт"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Set Save key"
 msgstr "Установить ключ сохранения"
@@ -65331,7 +66605,6 @@ msgid "Set mission complete"
 msgstr "Задание выполнено"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Set mission task"
 msgstr "Установить задание миссии"
@@ -66348,6 +67621,11 @@ msgctxt "ui"
 msgid "Shoked"
 msgstr "Шокированный"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Shop"
+msgstr "Магазин"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Short Circuit"
@@ -67160,6 +68438,11 @@ msgctxt "ui"
 msgid "Skank... Skank... Skank..."
 msgstr "Шлюха... Шлюха... Шлюха..."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Skeleton"
+msgstr "Скелет"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Skin 1"
@@ -67203,6 +68486,11 @@ msgstr "Шорох кожи"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Skip"
+msgstr "Пропустить"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Skip Button"
 msgstr "Пропустить"
 
 #. src: raw:MonoBehaviour
@@ -67448,6 +68736,106 @@ msgstr "Шлюха, похоже, никогда члена не трогала,
 msgctxt "ui"
 msgid "SlutService Box"
 msgstr "Ящик секс-услуг"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite"
+msgstr "SlutService_3_Hideable_1_BoxMoved Переписать"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1"
+msgstr "Сервис шлюх 3: Скрытое — ящик перемещён. Переписать 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_10-FSM"
+msgstr "Сервис шлюх_3_Скрытый_1_Ящик перемещён — Переписать строку 1, состояние 10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_12-FSM"
+msgstr "Перепиши строку 1 из сцены 12 в FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_13-FSM"
+msgstr "Перепиши строку 13 — FSM для скрытого ящика SlutService_3."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_14-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Переписать строку 14 — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_16-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Переписать строку 16 — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_17-FSM"
+msgstr "SlutService_3_Hideable_1_BoxMoved Переписать строку 17 — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_19-FSM"
+msgstr "Сервис для шлюх_3_Скрытый_1_Ящик перемещён — Перезапись строки 19 — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_2-FSM"
+msgstr "Перепиши «1_line_2-FSM» для скрытого элемента SlutService_3_Hideable_1_BoxMoved."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_21-FSM"
+msgstr "Сервис для шлюх_3_Скрытый_1_Ящик перемещён — Переписать строку 21-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_22-FSM"
+msgstr "Сервис для шлюх_3_Скрытый_1_Ящик перемещён — Перезапись строки_22-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_24-FSM"
+msgstr "Перепиши строку 24 — FSM для скрытого ящика SlutService_3."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_25-FSM"
+msgstr "Сервис для шлюх_3_Скрытый_1_Ящик перемещён — Переписать строку_1_25-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_27-FSM"
+msgstr "Сервис для шлюх 3: Скрытый объект 1 — коробка перемещена. Перезапись строки 27 — FSM."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_3-FSM"
+msgstr "Перепиши одну строку из FSM-3 для скрытого ящика SlutService."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_4-FSM"
+msgstr "Перепиши строку «1_line_4-FSM» в контексте скрытого элемента SlutService_3."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_6-FSM"
+msgstr "Перепиши строку 1_6-FSM для SlutService_3_Hideable_1_BoxMoved"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 1_line_9-FSM"
+msgstr "Сервис для шлюх_3_Скрытый_1_Ящик перемещён — Переписать строку 9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SlutService_3_Hideable_1_BoxMoved Rewrite 2"
+msgstr "SlutService_3_Hideable_1_BoxMoved Переписать 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68339,6 +69727,11 @@ msgctxt "ui"
 msgid "SoundList was empty when trying to play a random sound."
 msgstr "Звуковой список был пустым при попытке воспроизвести случайный звук."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Sounds"
+msgstr "Звуки"
+
 #. src: us
 msgctxt "ui"
 msgid "Sounds VA Duck"
@@ -68385,6 +69778,31 @@ msgstr "Похоже, у тебя есть план."
 msgctxt "speaker:Salesman"
 msgid "Sounds like you want to see a demostration."
 msgstr "Похоже, ты хочешь увидеть демонстрацию."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Fight-Impact-11"
+msgstr "ЗвукиЯщика-Бой-Удар-11"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Shimmer-Hit-1"
+msgstr "ЗвукиЯщика-Блеск-Удар-1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_1"
+msgstr "ЗвукиЯщика-Парящий_1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_2"
+msgstr "ЗвукиЯщика-Парящий_2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SoundsCrate-Steaming_3"
+msgstr "SoundsCrate-Steaming_3"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68443,6 +69861,11 @@ msgstr "Блёстка"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Sparks 0.15"
+msgstr "Искры 0,15"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Sparks Under Clothes"
 msgstr "Искры под одеждой"
 
@@ -68481,6 +69904,11 @@ msgctxt "speaker:Enforcer"
 msgid "Speak up. Use your words."
 msgstr "Говори. Используй слова."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Speaker"
+msgstr "Говорит"
+
 #. src: dialog
 msgctxt "speaker:Man"
 msgid "Speaking of, how about a deal? I'll give you the battery for our friend if you give me a picture of her tits. I'm in the mood for andro babes."
@@ -68490,6 +69918,11 @@ msgstr "Кстати, как насчёт сделки? Я дам тебе ба�
 msgctxt "ui"
 msgid "Speaking of... She still hasn't shown up."
 msgstr "Кстати... Она всё ещё не появилась."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spec"
+msgstr "Спецификация"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -68562,6 +69995,41 @@ msgstr "Проведи со мной время... *ик*... Чтобы было
 msgctxt "ui"
 msgid "Spine Animation State Track"
 msgstr "Трек анимации позвоночника"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (1)"
+msgstr "Трек анимации позвоночника (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (2)"
+msgstr "Трек состояний анимации позвоночника (2)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (3)"
+msgstr "Трек состояний анимации позвоночника (3)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (4)"
+msgstr "Трек состояний анимации позвоночника (4)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (5)"
+msgstr "Трек состояний анимации позвоночника (5)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (6)"
+msgstr "Трек состояний анимации позвоночника (6)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Spine Animation State Track (7)"
+msgstr "Трек состояний анимации позвоночника (7)"
 
 #. src: us
 msgctxt "ui"
@@ -68789,6 +70257,11 @@ msgstr "Пялился на сиськи Рози"
 msgctxt "ui"
 msgid "Staring, are we?"
 msgstr "Подглядываем?"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Start"
+msgstr "Начать"
 
 #. src: bundle
 msgctxt "ui"
@@ -69106,7 +70579,6 @@ msgid "Start cutscene"
 msgstr "Начало кат-сцены"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Start dialogue"
 msgstr "Начать диалог"
@@ -69127,7 +70599,6 @@ msgid "Start final scene"
 msgstr "Начало финальной сцены"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Start first Dialogue"
 msgstr "Начать первый диалог"
@@ -69252,6 +70723,11 @@ msgctxt "ui"
 msgid "Stat Name"
 msgstr "Имя статистики"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "State"
+msgstr "Состояние"
+
 #. src: bundle
 msgctxt "ui"
 msgid "State 1"
@@ -69316,6 +70792,11 @@ msgstr "Настройка состояний"
 msgctxt "ui"
 msgid "Static hums in the back of my mind"
 msgstr "Статика гудит на задворках моего сознания"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Stats"
+msgstr "Статистика"
 
 #. src: bundle
 msgctxt "ui"
@@ -69628,6 +71109,11 @@ msgctxt "ui"
 msgid "Strawberry Cream...? But this is a cocktail... What's the cream?"
 msgstr "Клубнично-Сливочный...? Но это же коктейль... Что там за сливки?"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Strength"
+msgstr "Сила"
+
 #. src: us
 msgctxt "ui"
 msgid "String closing \" is missing"
@@ -69821,7 +71307,6 @@ msgid "Submissive"
 msgstr "Покорная"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Submit"
 msgstr "Подчиниться"
@@ -70028,8 +71513,38 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_13-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 10_строка_13-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_15-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 10_строка_15-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_3-FSM"
+msgstr "Чемодан — Плохой конец — Скрытое логово картеля — 10-я строка, 3-й FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_4-FSM"
+msgstr "Плохой финал — Укрытие картеля — 10_line_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 10_line_7-FSM"
+msgstr "ЧемоданПлохаяКонецка — СкрытоеМестоКартеля — 10_строка_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 11"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 11"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 11_line_10-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 11_строка_10-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70038,8 +71553,23 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 13_line_3-FSM"
+msgstr "Плохой финал — Укрытие картеля — 13_line_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 13_line_7-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 13_строка_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 14"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 14"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 14_line_7-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартеля — 14-строка_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70048,8 +71578,23 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 15_line_3-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартеля — 15_строка_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 16"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 16"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 16_line_3-FSM"
+msgstr "Плохой финал — Укрытие картеля — 16_line_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 16_line_8-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 16-строка_8-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70058,13 +71603,58 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_10-FSM"
+msgstr "Плохой финал — Укрытие картеля — 17_line_10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_15-FSM"
+msgstr "ЧемоданПлохаяКонцовка - СкрытоеМестоКартеля - 17_строка_15-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_6-FSM"
+msgstr "Плохой финал — Укрытие картеля — 17_line_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 17_line_8-FSM"
+msgstr "ЧемоданПлохаяКонецка — СкрытоеМестоКартеля — 17-строка_8-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 18"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 18"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_3-FSM"
+msgstr "Чемодан — Плохой конец — Скрытое убежище картеля — 18-я строка, 3-й фрагмент — FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_4-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 18-строка_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 18_line_6-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 18-я строка, 6-й FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 19"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 19"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 19_line_3-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 19-строка_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 1_line_0-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартеля — 1_строка_0-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70078,8 +71668,23 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 20_line_3-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 20_строка_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 21"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 21"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 21_line_3-FSM"
+msgstr "Плохой финал — Укрытие картеля — 21_line_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 21_line_6-FSM"
+msgstr "Плохой финал — Укрытие картеля — 21_line_6-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70088,8 +71693,43 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_2-FSM"
+msgstr "Плохой финал — Укрытие картеля — 22_line_2-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_6-FSM"
+msgstr "ЧемоданПлохаяКонец — СкрытоеМестоКартеля — 22_строка_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_7-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 22_строка_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 22_line_9-FSM"
+msgstr "ЧемоданПлохаяКонцовка — УкрытиеКартеля — строка_22_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 23"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 23"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_2-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартеля — 23_строка_2-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_6-FSM"
+msgstr "ЧемоданПлохойКонец - СкрытоеМестоКартеля - 23_строка_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 23_line_7-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 23_строка_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70098,8 +71738,18 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 24_line_4-FSM"
+msgstr "Плохой финал — Укрытие картеля — 24_line_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 25"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 25"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 25_line_9-FSM"
+msgstr "ЧемоданПлохаяКонецка — СкрытоеМестоКартеля — 25-строка_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70108,8 +71758,18 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 26_line_7-FSM"
+msgstr "Плохой финал — Укрытие картеля — 26_line_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 27"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 27"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 27_line_7-FSM"
+msgstr "Плохой финал — Укрытие картеля — 27_line_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70118,8 +71778,48 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 28_line_0-FSM"
+msgstr "ЧемоданПлохаяКонец — СкрытоеМестоКартеля — 28-строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 28_line_4-FSM"
+msgstr "ЧемоданПлохаяКонец — СкрытоеМестоКартеля — 28-я строка 4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 29"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 29"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_0-FSM"
+msgstr "ЧемоданПлохаяКонецка — СкрытоеМестоКартеля — 29_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_11-FSM"
+msgstr "ЧемоданПлохаяКрайность — СкрытоеМестоКартеля — 29_строка_11-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_4-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 29-строка_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_8-FSM"
+msgstr "Плохой финал — Укрытие картеля — 29_line_8-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 29_line_9-FSM"
+msgstr "Плохой финал — Укрытие картеля — 29_line_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 2_line_0-FSM"
+msgstr "ЧемоданПлохойКонец — УкрытиеКартеля — 2_строка_0-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70133,8 +71833,28 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 30_line_0-FSM"
+msgstr "ЧемоданПлохаяКонец — СкрытоеМестоКартеля — 30_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 31"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 31"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_0-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартели — 31_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_4-FSM"
+msgstr "Плохой финал — Укрытие картеля — 31_line_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 31_line_9-FSM"
+msgstr "ЧемоданПлохойКонец - СкрытоеМестоКартеля - 31_строка_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70143,13 +71863,43 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 32_line_0-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 32_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 32_line_9-FSM"
+msgstr "Плохой финал — Укрытие картеля — 32_line_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 33"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 33"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_0-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеМестоКартеля — 33_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_10-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 33_строка_10-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 33_line_9-FSM"
+msgstr "ЧемоданПлохаяКонцовка — СкрытоеУкрытиеКартеля — 33_строка_9-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 34"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 34"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 3_line_1-FSM"
+msgstr "Чемодан — Плохой конец — Скрытое логово картеля — 3 строки 1 — FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70168,6 +71918,21 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_24-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 40 - Видео 2_строка_24-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_27-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 40 - Видео 2_строка_27-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 40 - Video 2_line_6-FSM"
+msgstr "SuitcaseBadend - CartelHideout - 40 - Видео 2_строка_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 41"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 41"
 
@@ -70175,6 +71940,11 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 42"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 42"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 4_line_1-FSM"
+msgstr "Чемодан — Плохой конец — Скрытое убежище картеля — 4-я строка 1 — FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70188,8 +71958,28 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 6_line_0-FSM"
+msgstr "ЧемоданПлохаяКонец — СкрытоеМестоКартеля — 6_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 7"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_0-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 7_строка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_11-FSM"
+msgstr "Чемодан — Плохая концовка — Укрытие картеля — 7-строка_11-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 7_line_7-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 7_строка_7-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70198,8 +71988,38 @@ msgstr "ЧемоданПлохаяКонцовка - УбежищеКартел�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_0-FSM"
+msgstr "Чемодан — Плохой конец — Скрытое убежище картеля — 8-строчка_0-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_4-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 8_строк_4-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 8_line_6-FSM"
+msgstr "ЧемоданПлохойКонец — УкрытиеКартеля — 8_строка_6-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "SuitcaseBadend - CartelHideout - 9"
 msgstr "ЧемоданПлохаяКонцовка - УбежищеКартеля - 9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_3-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 9_строка_3-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_7-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 9_строка_7-FSM"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "SuitcaseBadend - CartelHideout - 9_line_9-FSM"
+msgstr "ЧемоданПлохойКонец — СкрытоеМестоКартеля — 9-строка_9-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70379,6 +72199,11 @@ msgctxt "speaker:Enforcer"
 msgid "Surely, you're not travelling without a ticket, hm?"
 msgstr "Ты ведь не путешествуешь без билета, мм?"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Surprised"
+msgstr "Удивлена"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Surprised by the squirting between her legs. Losing her cool for a moment, being too loud"
@@ -70511,6 +72336,11 @@ msgstr "Реклама занавесок от Synforma Corp"
 msgctxt "ui"
 msgid "Synforma Corp."
 msgstr "Synforma Corp."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "System"
+msgstr "Система"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -70915,6 +72745,11 @@ msgctxt "speaker:Zoey"
 msgid "Taking a picture of my like... Chest or rear..."
 msgstr "Типа фоткают мои... ну... грудь или задницу..."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Talk"
+msgstr "Поговорить"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Talk about his cleaning."
@@ -71082,6 +72917,11 @@ msgctxt "ui"
 msgid "TappingMinigame ERROR: property"
 msgstr "Ошибка мини-игры «Тачки»: свойство"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Target"
+msgstr "Цель"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Taro Miasaki"
@@ -71138,6 +72978,11 @@ msgstr "TaskProgressor: Целевая задача не назначена! О�
 msgctxt "ui"
 msgid "TaskProgressor: Task '"
 msgstr "TaskProgressor: Задача '"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Tasks"
+msgstr "Задания"
 
 #. src: dialog
 msgctxt "speaker:Rugnar"
@@ -73355,6 +75200,11 @@ msgctxt "ui"
 msgid "They-... do...?"
 msgstr "Они-... правда...?"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Thighgrope"
+msgstr "Поглаживание бедра"
+
 #. src: field:DisplayName
 msgctxt "ui"
 msgid "Thighs"
@@ -73394,6 +75244,11 @@ msgstr "Думаешь, сможешь быстро смастерить как�
 msgctxt "ui"
 msgid "Think you could get us in that Slutbox, Z?"
 msgstr "Думаешь, сможешь залезть в тот Slutbox, Зи?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Third Crisis Neon Nights (0.5.6-pr) on WindowsEditor"
+msgstr "Третий кризис: Неоновые ночи (0.5.6-pr) на Windows-редакторе"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -74032,6 +75887,11 @@ msgctxt "ui"
 msgid "Timeline Trigger"
 msgstr "Триггер таймлайна"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Timer"
+msgstr "Таймер"
+
 #. src: us
 msgctxt "ui"
 msgid "TintColor: Off"
@@ -74062,10 +75922,9 @@ msgid "Tips Collected"
 msgstr "Собранные советы"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Tipsy"
-msgstr "(Навеселе..?)"
+msgstr "Навеселе"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -74643,6 +76502,11 @@ msgstr "Попытка загрузить пустую миссию в JobManage
 msgctxt "ui"
 msgid "Tried to set non-ExistingData Type"
 msgstr "Попытка установить несуществующий тип данных"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Trigger"
+msgstr "Триггер"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -76324,6 +78188,11 @@ msgctxt "ui"
 msgid "Undresses"
 msgstr "Раздевается"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Undressing v1"
+msgstr "Снимание одежды, версия 1"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Uneasy exhale"
@@ -76987,6 +78856,11 @@ msgctxt "ui"
 msgid "Upgrade. Enhance. Dominate."
 msgstr "Улучшить. Усилить. Подчинить себе."
 
+#. src: bundle
+msgctxt "ui"
+msgid "Upgrades"
+msgstr "Улучшения"
+
 #. src: dialog
 msgctxt "ui"
 msgid "Upon completion of the program, [PATIENT] will be cured."
@@ -77121,6 +78995,11 @@ msgstr "Ввод с оси джойстика"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Use Lewd Blocker"
+msgstr "Используйте пошлый блокировщик"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Use PerversionGaugeSpawner instead"
 msgstr "Используйте PerversionGaugeSpawner вместо этого"
 
@@ -77198,6 +79077,11 @@ msgstr "Пряталась, теперь буду драться"
 msgctxt "ui"
 msgid "Used to save so much money dodging guards on the trains all the time, but now they check tickets at the door. Hard to travel now."
 msgstr "Раньше столько денег экономила, уворачиваясь от охранников в поездах, но теперь они проверяют билеты прямо у двери. Сейчас путешествовать стало сложно."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "User"
+msgstr "Пользователь"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -77387,6 +79271,11 @@ msgstr "Версия 0.5"
 msgctxt "ui"
 msgid "Vertex color unlit"
 msgstr "Цвет вершины без освещения"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Vertical"
+msgstr "Вертикаль"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -78719,7 +80608,6 @@ msgid "Wait for interactable or horny drop"
 msgstr "Ожидание интерактивного объекта или стимулирующего элемента"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Wait for interaction"
 msgstr "Ждать взаимодействия"
@@ -80204,13 +82092,11 @@ msgid "Welcome to the Afterglow, cutie!~ I'm Rosie!"
 msgstr "Добро пожаловать в Afterglow, милашка!~ Я Рози!"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Welcome to the Glowing Hole"
 msgstr "Добро пожаловать в Сияющую Дыру!"
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "Welcome to the Glowing Hole 2"
 msgstr "Добро пожаловать в Сияющую Дыру!"
@@ -82727,6 +84613,11 @@ msgstr "Экспонатист7"
 msgctxt "ui"
 msgid "Xhibitionist8"
 msgstr "Экспонатист8"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Xqq"
+msgstr "Х-х-х..."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86452,6 +88343,16 @@ msgctxt "ui"
 msgid "_StreetLamps"
 msgstr "Уличные фонари"
 
+#. src: bundle
+msgctxt "ui"
+msgid "_Task"
+msgstr "_Задача"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "_ayz"
+msgstr "_ayz"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "aaa"
@@ -86538,6 +88439,26 @@ msgctxt "ui"
 msgid "announceFrom"
 msgstr "announceFrom"
 
+#. src: bundle
+msgctxt "ui"
+msgid "annoyed"
+msgstr "Раздражённо"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "array"
+msgstr "массив"
+
+#. src: bundle
+msgctxt "ui"
+msgid "arrived"
+msgstr "Прибыл"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "art"
+msgstr "арт"
+
 #. src: dialog
 msgctxt "ui"
 msgid "asmr whispering"
@@ -86548,10 +88469,25 @@ msgctxt "ui"
 msgid "asmr whispering (not a full on whisper, but like a really soft spoken asmr-esque voice. the following lines are the same.)"
 msgstr "АСМР-шепот (не полноценный шёпот, а скорее очень тихий, почти шепотом произнесённый голос в стиле АСМР. Следующие строки будут такими же.)"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "audio"
+msgstr "Аудио"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "avg"
+msgstr "Среднее значение"
+
 #. src: field:ItemName
 msgctxt "ui"
 msgid "awd"
 msgstr "Ах!"
+
+#. src: bundle
+msgctxt "ui"
+msgid "awdawdawd"
+msgstr "А-а-а-а!"
 
 #. src: dialog
 msgctxt "ui"
@@ -86583,10 +88519,20 @@ msgctxt "ui"
 msgid "beard2"
 msgstr "beard2"
 
+#. src: bundle
+msgctxt "ui"
+msgid "behaviour"
+msgstr "Поведение"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "ben h."
 msgstr "Бен, э-э..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "beunlockedlol"
+msgstr "Разблокировано, лол"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86615,6 +88561,11 @@ msgstr "просто"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "box"
+msgstr "коробка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "brandon h."
 msgstr "Брэндон Х."
 
@@ -86625,8 +88576,23 @@ msgstr "Дыхание..."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "brett"
+msgstr "Бретт"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "brian"
+msgstr "Брайан"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "bruce v."
 msgstr "Брус в."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "bum"
+msgstr "Пупок"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86665,6 +88631,11 @@ msgstr "Отмена"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "cdman"
+msgstr "cdman"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "change look direction"
 msgstr "Изменить направление взгляда"
 
@@ -86695,8 +88666,23 @@ msgstr "Очистить"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "click-bright-SBA-300130174"
+msgstr "click-bright-SBA-300130174"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "clicked"
 msgstr "щёлкнул"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cloth-movement-SBA-300090853 (1)"
+msgstr "движение ткани-SBA-300090853 (1)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cloth-movement-fast-SBA-300156827"
+msgstr "быстрое движение ткани SBA-300156827"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86725,6 +88711,11 @@ msgstr "Готово."
 
 #. src: bundle
 msgctxt "ui"
+msgid "component"
+msgstr "компонент"
+
+#. src: bundle
+msgctxt "ui"
 msgid "confident"
 msgstr "Уверенно"
 
@@ -86735,6 +88726,11 @@ msgstr "В замешательстве."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "corrupt"
+msgstr "Испортить"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "cory a s."
 msgstr "Кори, а-а..."
 
@@ -86742,6 +88738,11 @@ msgstr "Кори, а-а..."
 msgctxt "ui"
 msgid "crawling"
 msgstr "Ползание"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cube"
+msgstr "Куб"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86804,6 +88805,16 @@ msgid "default"
 msgstr "По умолчанию"
 
 #. src: bundle
+msgctxt "ui"
+msgid "delay"
+msgstr "Задержка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "dgr"
+msgstr "дгр"
+
+#. src: bundle
 msgctxt "speaker:Dick"
 msgid "dick"
 msgstr "Член (диктор: Дик)"
@@ -86858,6 +88869,16 @@ msgctxt "ui"
 msgid "done with cutscene"
 msgstr "Сцена завершена."
 
+#. src: bundle
+msgctxt "ui"
+msgid "dontwatch"
+msgstr "Не смотри."
+
+#. src: bundle
+msgctxt "ui"
+msgid "doubting"
+msgstr "сомневаясь"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "drag"
@@ -86867,6 +88888,11 @@ msgstr "Тяни"
 msgctxt "ui"
 msgid "dressed"
 msgstr "одета"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "dtg"
+msgstr "dtg"
 
 #. src: dialog
 msgctxt "ui"
@@ -86882,6 +88908,11 @@ msgstr "Дилан Л."
 msgctxt "ui"
 msgid "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
 msgstr "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "egv"
+msgstr "egv"
 
 #. src: bundle
 msgctxt "ui"
@@ -86913,6 +88944,11 @@ msgctxt "ui"
 msgid "emphasis on you don't \"haaave\" to. Catching herself, she's not supposed to say that the real way of earning money here is having sex with customers dispite not being allowed to."
 msgstr "акцент на «не обяязаны». Спохватываясь — ей не положено говорить, что настоящий способ зарабатывать здесь это секс с клиентами, несмотря на запрет."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "empty"
+msgstr "пусто"
+
 #. src: bundle
 msgctxt "ui"
 msgid "enable"
@@ -86922,6 +88958,11 @@ msgstr "Включить"
 msgctxt "ui"
 msgid "enable next step"
 msgstr "Включить следующий шаг"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "enabled"
+msgstr "Включено"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86940,6 +88981,11 @@ msgstr "Равно"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "erversion"
+msgstr "Извращение"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "ethnocentric rg SDF"
 msgstr "этноцентричный rg SDF"
 
@@ -86947,6 +88993,11 @@ msgstr "этноцентричный rg SDF"
 msgctxt "ui"
 msgid "ethnocentric rg SDF - Black Outline"
 msgstr "Этноцентричный rg SDF — чёрный контур"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ethnocentric rg SDF - Black Outline CharNotif"
+msgstr "этноцентричный rg SDF — Чёрный контур символа уведомления"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -86962,6 +89013,11 @@ msgstr "Этноцентризм, рг, SDF — Снаряжение: извра
 msgctxt "ui"
 msgid "ethnocentric rg it SDF"
 msgstr "этноцентричный, а?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "events"
+msgstr "События"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87030,6 +89086,11 @@ msgstr "чувствуя безнадёжность, тоскуя по лучш�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "ffn"
+msgstr "ffn"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "ffz"
 msgstr "ffz"
 
@@ -87075,8 +89136,28 @@ msgstr "Пять"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "fjghdgpifdg"
+msgstr "fjghdgpifdg"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "flashback"
 msgstr "Флешбэк"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "format"
+msgstr "формат"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "fps"
+msgstr "Частота кадров"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "freesound"
+msgstr "freesound"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87092,6 +89173,11 @@ msgstr "Фурри"
 msgctxt "ui"
 msgid "gasp"
 msgstr "Ах!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "geobro"
+msgstr "Геобро"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87118,6 +89204,11 @@ msgctxt "ui"
 msgid "give horny"
 msgstr "Зови меня Зои."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "gjrods"
+msgstr "гьродс"
+
 #. src: bundle
 msgctxt "ui"
 msgid "good girl"
@@ -87142,6 +89233,16 @@ msgstr "зелёный"
 msgctxt "ui"
 msgid "grin"
 msgstr "Ухмыльнуться"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "grind"
+msgstr "Тренируйся"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "groping"
+msgstr "Ощупывание"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87220,6 +89321,11 @@ msgstr "нет"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "head"
+msgstr "Голова"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "headset save key"
 msgstr "Ключ сохранения в гарнитуре"
 
@@ -87230,6 +89336,11 @@ msgstr "услышала их"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "heart"
+msgstr "Сердце"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "hello gorgeous!"
 msgstr "Привет, красавица!"
 
@@ -87237,6 +89348,11 @@ msgstr "Привет, красавица!"
 msgctxt "ui"
 msgid "help a homie out... *hic*?"
 msgstr "выручить кореша... *ик*?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "hendrik"
+msgstr "Хендрик"
 
 #. src: bundle
 msgctxt "ui"
@@ -87282,6 +89398,36 @@ msgstr "Честно."
 msgctxt "ui"
 msgid "hopelessly trying to push yourself forward, feels like the wind is knocked out of you."
 msgstr "Безнадёжно пытаешься двигаться дальше, будто у тебя перехватило дыхание."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbar"
+msgstr "Горизонтальная полоса прокрутки"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarleftbutton"
+msgstr "Кнопка горизонтальной полосы прокрутки влево"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarrightbutton"
+msgstr "Кнопка горизонтальной прокрутки вправо"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalscrollbarthumb"
+msgstr "Горизонтальная полоса прокрутки (ручка)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalslider"
+msgstr "Горизонтальный слайдер"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "horizontalsliderthumb"
+msgstr "Горизонтальный ползунковый бегунок"
 
 #. src: bundle
 msgctxt "ui"
@@ -87332,6 +89478,16 @@ msgstr "В галерее"
 msgctxt "ui"
 msgid "in progress"
 msgstr "В процессе"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "incomplete"
+msgstr "Незавершено"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "index"
+msgstr "индекс"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87429,6 +89585,31 @@ msgstr "Само по себе."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "jaffal"
+msgstr "Яффал"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jffff"
+msgstr "jffff"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jfffff"
+msgstr "jfffff"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jgrm"
+msgstr "jgrm"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "jim"
+msgstr "Джим"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "jo deady"
 msgstr "Джо, дорогая!"
 
@@ -87474,6 +89655,11 @@ msgstr "Курт"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "kvi"
+msgstr "Кви?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "kyle"
 msgstr "Кайл"
 
@@ -87481,6 +89667,11 @@ msgstr "Кайл"
 msgctxt "ui"
 msgid "label"
 msgstr "Метка"
+
+#. src: bundle
+msgctxt "ui"
+msgid "later"
+msgstr "Позже"
 
 #. src: bundle
 msgctxt "ui"
@@ -87496,6 +89687,16 @@ msgstr "Смеётся над своей дурацкой шуткой."
 msgctxt "ui"
 msgid "laughing with her friend. sarah manages to unlock some levity through Zoey's stress."
 msgstr "Смеясь с подругой, Сара умудряется разрядить напряжение Зои."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "layer"
+msgstr "слой"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "leaking-air-looping-SBA-300055939"
+msgstr "Звуковой эффект утечки воздуха, зациклившийся: SBA-300055939"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87516,6 +89717,16 @@ msgstr "Событие открытия левого замка"
 msgctxt "ui"
 msgid "left lock open?"
 msgstr "Левый замок открыт?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "leftbutton"
+msgstr "Левая кнопка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "length"
+msgstr "Длина"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87551,6 +89762,11 @@ msgstr "Лизание диалога новое"
 msgctxt "ui"
 msgid "licking dialogue new 2"
 msgstr "Лизать диалог новый 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "lighting-1"
+msgstr "Освещение-1"
 
 #. src: dialog
 msgctxt "ui"
@@ -87644,6 +89860,16 @@ msgstr "Монолог на втором уровне"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "lww"
+msgstr "Неизвестно."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "lxa"
+msgstr "lxa"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "m currently keeping an eye on him to ensure he stays in the front area and does not attempt to re-enter the bar. I'll continue to monitor the situation closely and take further action if necessary."
 msgstr "Я пока слежу за ним, чтобы он оставался в передней зоне и не пытался снова войти в бар. Буду и дальше внимательно следить за ситуацией и при необходимости предпринять дальнейшие действия."
 
@@ -87687,15 +89913,40 @@ msgctxt "ui"
 msgid "m.ASS.aGE chair"
 msgstr "Кресло m.ASS.aGE"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "maatched"
+msgstr "совпало"
+
 #. src: dialog
 msgctxt "ui"
 msgid "mad at yourself, struggling to get out the word skank (trauma moment)"
 msgstr "злится на себя, с трудом выдавливая слово «шлюха» (травматичный момент)"
 
+#. src: bundle
+msgctxt "ui"
+msgid "matched"
+msgstr "Сопоставлено"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "material"
+msgstr "материал"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "matthew d."
 msgstr "Мэттью Д."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "max"
+msgstr "Макс"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mdt"
+msgstr "mdt"
 
 #. src: bundle
 #. rich_text: menu! Select an option...</i>
@@ -87717,6 +89968,11 @@ msgstr "Привет, любовь моя."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "metlio"
+msgstr "Метлио"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "michael h."
 msgstr "Майкл Х."
 
@@ -87733,10 +89989,25 @@ msgctxt "ui"
 msgid "milk?)"
 msgstr "молоко?）"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "min"
+msgstr "мин"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "miwag"
+msgstr "Миваг"
+
 #. src: dialog
 msgctxt "ui"
 msgid "mm mm as in no."
 msgstr "М-м, то есть нет."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "momdadno"
+msgstr "Мама-папа-нет"
 
 #. src: dialog
 #. rich_text: mon Zoey. You don't need a picture of <color=#EB83FF>that</color>
@@ -87747,8 +90018,23 @@ msgstr "Да ладно, Зои. Тебе не нужна фотография �
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "mondoman"
+msgstr "мондоман"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "money"
 msgstr "деньги"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mono"
+msgstr "моно"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mortaljes"
+msgstr "смертный"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87769,6 +90055,11 @@ msgstr "Двинулась."
 msgctxt "ui"
 msgid "mrUmbra - @UmbraMr"
 msgstr "г-н Умбра — @УмбраГ-н"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "mrjetblack"
+msgstr "mrjetblack"
 
 #. src: bundle
 msgctxt "ui"
@@ -87847,6 +90138,11 @@ msgstr "Не-а."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "noperino"
+msgstr "Невозможно."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "not complete"
 msgstr "Не завершено"
 
@@ -87897,6 +90193,11 @@ msgstr "Замечено"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "notif"
+msgstr "Уведомление"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "nova"
 msgstr "Нова"
 
@@ -87925,6 +90226,11 @@ msgctxt "ui"
 msgid "now the rage is simmering down into despair"
 msgstr "теперь гнев затихает, переходя в отчаяние"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "nude"
+msgstr "обнажённый"
+
 #. src: us
 msgctxt "ui"
 msgid "obstructor System Platformer Instance couldn't be found in the scene"
@@ -87949,6 +90255,11 @@ msgstr "В Steam"
 msgctxt "ui"
 msgid "on choice selected"
 msgstr "Выбран выбор."
+
+#. src: bundle
+msgctxt "ui"
+msgid "ondialoguestartedevent"
+msgstr "Событие начала диалога"
 
 #. src: bundle
 msgctxt "ui"
@@ -88005,10 +90316,35 @@ msgctxt "ui"
 msgid "pants on fire"
 msgstr "У меня штаны в огне!"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pappydappy"
+msgstr "Паппидаппи"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parameter"
+msgstr "Параметр"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parameters"
+msgstr "параметры"
+
 #. src: us
 msgctxt "ui"
 msgid "parameters.\nYou specified"
 msgstr "параметров.\nВы указали"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "parent"
+msgstr "Родитель"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "park"
+msgstr "Парк"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88027,6 +90363,26 @@ msgstr "perSecond"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "perversion"
+msgstr "Извращение"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "peter"
+msgstr "Питер"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "petted"
+msgstr "Н. погладила"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pfffff"
+msgstr "Пффффф"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "phyr M."
 msgstr "Фф."
 
@@ -88040,10 +90396,20 @@ msgctxt "ui"
 msgid "picture mode"
 msgstr "Режим фото"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "piper"
+msgstr "Пайпер"
+
 #. src: bundle
 msgctxt "ui"
 msgid "pissed"
 msgstr "Злюсь."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pitch"
+msgstr "Пич"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88090,10 +90456,25 @@ msgctxt "ui"
 msgid "playfully joking"
 msgstr "игриво шучу"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pmperfect"
+msgstr "идеально"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "position"
+msgstr "Поза"
+
 #. src: bundle
 msgctxt "ui"
 msgid "positive"
 msgstr "Позитивный"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "preloaded"
+msgstr "Предзагружено"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88149,6 +90530,21 @@ msgstr "киска"
 msgctxt "ui"
 msgid "put away phone"
 msgstr "Убери телефон."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pwwwww"
+msgstr "П-п-п-п-п-п..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "pyd"
+msgstr "Понял(а)."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "qrrbrbirbel"
+msgstr "Кр-р-бр-бир-бел..."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88234,6 +90630,11 @@ msgctxt "ui"
 msgid "really that simple...?)"
 msgstr "и правда так просто...?)"
 
+#. src: bundle
+msgctxt "ui"
+msgid "recursive"
+msgstr "Рекурсивно"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "red"
@@ -88266,6 +90667,11 @@ msgstr "зарезервировано"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "result"
+msgstr "результат"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "right"
 msgstr "Верно."
 
@@ -88286,6 +90692,16 @@ msgstr "Правый замок открыт?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "rightbutton"
+msgstr "Правая кнопка"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rin"
+msgstr "Рин"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "rme in mir freizulassen,"
 msgstr "освободить внутри меня,"
 
@@ -88293,6 +90709,11 @@ msgstr "освободить внутри меня,"
 msgctxt "ui"
 msgid "robert e."
 msgstr "Роберт Е."
+
+#. src: bundle
+msgctxt "ui"
+msgid "rolleyes"
+msgstr "*Закатывает глаза*"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88303,6 +90724,26 @@ msgstr "Комната 104: подглядывание (возбуждение)"
 msgctxt "ui"
 msgid "room 104 peeking voyeur"
 msgstr "Комната 104: подглядывание (вуайеризм)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "root"
+msgstr "корень"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rotation"
+msgstr "вращение"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rrf"
+msgstr "rrf"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "rwwwww"
+msgstr "р-р-р-р-р-р..."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88374,6 +90815,11 @@ msgctxt "ui"
 msgid "s swallowing me."
 msgstr "... меня поглощает."
 
+#. src: bundle
+msgctxt "ui"
+msgid "sad"
+msgstr "Печаль..."
+
 #. src: settings
 msgctxt "ui"
 msgid "sav"
@@ -88395,6 +90841,11 @@ msgid "screen fade"
 msgstr "Экран меркнет"
 
 #. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "scrollview"
+msgstr "Прокручиваемое окно"
+
+#. src: raw:MonoBehaviour
 #. rich_text: <s>sea I see behind your beautiful eyes</s>
 #. rich_translation: <s>Я вижу море за твоими прекрасными глазами.</s>
 msgctxt "ui"
@@ -88406,6 +90857,11 @@ msgctxt "ui"
 msgid "second triggered"
 msgstr "сработало"
 
+#. src: bundle
+msgctxt "ui"
+msgid "seductive"
+msgstr "соблазнительный"
+
 #. src: dialog
 msgctxt "ui"
 msgid "self hatred flavoured post nut clarity"
@@ -88415,6 +90871,11 @@ msgstr "посленутная ясность со вкусом ненавист
 msgctxt "ui"
 msgid "self-hatred just starting to barely bubble over"
 msgstr "самоненависть только начинает едва пробиваться"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "separator"
+msgstr "separator"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88433,8 +90894,23 @@ msgstr "Настройка следующего состояния"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "shadowingdeaths"
+msgstr "Тени смертей"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "shinji"
 msgstr "Шиндзи"
+
+#. src: bundle
+msgctxt "ui"
+msgid "shocked"
+msgstr "В шоке!"
+
+#. src: bundle
+msgctxt "ui"
+msgid "shouting"
+msgstr "Крик"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88446,10 +90922,75 @@ msgctxt "ui"
 msgid "shy and polite. catching on to what max is implying now."
 msgstr "стеснительно и вежливо. начинает понимать, что имеет в виду Макс."
 
+#. src: bundle
+msgctxt "ui"
+msgid "sleepy"
+msgstr "Сонно..."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "something."
 msgstr "Что-то."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-camera-sounds-various-1"
+msgstr "Звуки камеры из саундскрэта, различные — 1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-dropped-glass-1"
+msgstr "Хруст разбитого стекла"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-electricity-impact"
+msgstr "Звуковой эффект: удар электричества"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-flying-object-passby-lowpassed"
+msgstr "Звук пролетающего низко объекта"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-glassbreaking2"
+msgstr "Звук разбитого стекла"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-gun-closing-1"
+msgstr "Звук затвора пистолета"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-hiss-2"
+msgstr "Шшш..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-shoved-glass"
+msgstr "звук-шкаф-толкнуто-стекло"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-switch-click-6"
+msgstr "щелчок переключателя звукового скретча"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-switch-clicks-2"
+msgstr "Щелчки переключателя звукового скретча — 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-trailer-hit-dark-drum-2"
+msgstr "Звуковой скрет — трейлер — удар — тёмный барабан — 2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "soundscrate-vibrating-phone-1"
+msgstr "Звук: вибрирующий телефон 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88466,10 +91007,35 @@ msgctxt "ui"
 msgid "speed"
 msgstr "Скорость"
 
+#. src: bundle
+msgctxt "ui"
+msgid "standin"
+msgstr "Стою"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "start cutscene"
 msgstr "Начало кат-сцены"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "state"
+msgstr "Состояние"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "staylocked"
+msgstr "Остаться запертым"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "steven"
+msgstr "Стивен"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "stim"
+msgstr "Стимуляция"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88478,8 +91044,33 @@ msgstr "Остановись, разбей его!"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "strings"
+msgstr "строки"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "stroke"
+msgstr "Поглаживание"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "sub-obvious"
+msgstr "едва заметное"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "subtract"
+msgstr "Вычесть"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "success"
 msgstr "Успех!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "sumire"
+msgstr "Сумирэ"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88631,6 +91222,11 @@ msgctxt "ui"
 msgid "took pic"
 msgstr "Сделал снимок"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "toplay"
+msgstr "Играть"
+
 #. src: bundle
 msgctxt "ui"
 msgid "touched"
@@ -88640,6 +91236,21 @@ msgstr "коснулась"
 msgctxt "ui"
 msgid "transition"
 msgstr "Переход"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "trigger"
+msgstr "триггер"
+
+#. src: bundle
+msgctxt "ui"
+msgid "triggered"
+msgstr "Сработало."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "tumfg"
+msgstr "Тумфг"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88718,8 +91329,28 @@ msgstr "Двадцать"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "twwwww"
+msgstr "т-т-т-т-т-т..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "txangel"
+msgstr "txangel"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "tykbry"
+msgstr "Нравится?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "type"
 msgstr "Тип"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ujrl"
+msgstr "Не думаю."
 
 #. src: field:m_AudioLanguage
 msgctxt "ui"
@@ -88776,6 +91407,11 @@ msgctxt "ui"
 msgid "until you burn them out."
 msgstr "пока не выжжёшь их дотла."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "untriggered"
+msgstr "Неактивировано"
+
 #. src: bundle
 msgctxt "ui"
 msgid "update mission tasks"
@@ -88788,6 +91424,21 @@ msgstr "Обновить задачи"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "ussstalker"
+msgstr "Усссталькер"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "uwwww"
+msgstr "У-у-у..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "uwwwww"
+msgstr "У-у-у..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "valoche"
 msgstr "Валоче"
 
@@ -88795,6 +91446,16 @@ msgstr "Валоче"
 msgctxt "ui"
 msgid "values"
 msgstr "Значения"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "variable"
+msgstr "переменная"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "variables"
+msgstr "Переменные"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88816,6 +91477,41 @@ msgctxt "ui"
 msgid "ve had an incredible week and raked in some impressive earnings from my clients. I"
 msgstr "У нас была невероятная неделя, и я заработала впечатляющую сумму от своих клиентов. Я..."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vector"
+msgstr "Вектор"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbar"
+msgstr "Вертикальная полоса прокрутки"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbardownbutton"
+msgstr "Вертикальная полоса прокрутки с кнопкой внизу"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbarthumb"
+msgstr "Вертикальная полоса прокрутки"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalscrollbarupbutton"
+msgstr "Вертикальная полоса прокрутки: кнопка вверх"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalslider"
+msgstr "Вертикальный ползунок"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "verticalsliderthumb"
+msgstr "Вертикальный ползунковый бегунок"
+
 #. src: dialog
 msgctxt "ui"
 msgid "vibrator still going)"
@@ -88835,6 +91531,16 @@ msgstr "Видимо"
 msgctxt "ui"
 msgid "voice-over in development"
 msgstr "Голос за кадром в разработке"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vwwww"
+msgstr "В-в-в-в-в..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "vwwwww"
+msgstr "У-у-у..."
 
 #. src: bundle
 msgctxt "ui"
@@ -88857,7 +91563,6 @@ msgid "wait before undressing"
 msgstr "Подожди, прежде чем раздеваться."
 
 #. src: raw:MonoBehaviour
-#, fuzzy
 msgctxt "ui"
 msgid "wait for Interaction"
 msgstr "Ждать взаимодействия"
@@ -88904,6 +91609,11 @@ msgstr "ждала"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "waitedx"
+msgstr "Ждала."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "walk"
 msgstr "Иди."
 
@@ -88946,6 +91656,11 @@ msgstr "Что?"
 msgctxt "ui"
 msgid "while making out#"
 msgstr "Во время поцелуя..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wibble"
+msgstr "Виббл"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88997,8 +91712,68 @@ msgstr "Просто выберите желающего сотрудника и
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "wladiboy"
+msgstr "Владабой"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "www"
+msgstr "Ха-ха-ха..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wwwww"
+msgstr "У-у-у..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "wwwwww"
+msgstr "Ааааа!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "xeAh{"
 msgstr "Ах!"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xkg"
+msgstr "xkg"
+
+#. src: bundle
+msgctxt "ui"
+msgid "xqw"
+msgstr "xqw"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwq"
+msgstr "Хм..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xww"
+msgstr "xww"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwwww"
+msgstr "Кх-кх..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xwwwww"
+msgstr "Кх-кх..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "xxl"
+msgstr "xxl"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "yakiq"
+msgstr "Якик"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89035,6 +91810,16 @@ msgctxt "ui"
 msgid "you're watching someone die :)"
 msgstr "ты смотришь, как кто-то умирает :)"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "yousef"
+msgstr "Ты"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ywwwww"
+msgstr "Ааааааа!"
+
 #. src: us
 msgctxt "ui"
 msgid "yyyy-MM-dd HH:mm:ss"
@@ -89049,6 +91834,11 @@ msgstr "Зейн Дракко"
 msgctxt "ui"
 msgid "zoey"
 msgstr "Зои"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "zwwwww"
+msgstr "зwwwww"
 
 #. src: us
 msgctxt "ui"
