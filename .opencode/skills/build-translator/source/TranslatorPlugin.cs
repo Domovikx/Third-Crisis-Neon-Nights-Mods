@@ -198,6 +198,10 @@ namespace NeonTranslatorDX
             // Составная подпись выбора: игра склеивает «[Perversion 0/200] Accept»
             // из условия и текста; целиком такой строки в словаре нет (2026-11-28).
             if (TryCompositeChoice(norm, out value)) return true;
+            // Панель квеста склеивает заголовок и описание в один текст с
+            // переводами строк («From: The Cartel» + описание): целиком такой
+            // строки в словаре нет — переводим построчно (2026-11-28).
+            if (TryCompositeLines(norm, out value)) return true;
             // Строки, которые игра собирает в рантайме из слова + номера/имени:
             // «Autosave-1344…», «Save-1344…», «CH.1», «by RatedEhcs».
             if (TryRuntimeTemplate(norm, out value)) return true;
@@ -838,6 +842,19 @@ namespace NeonTranslatorDX
                 value = headTr + "  " + cap + ": " + key.Substring(capAt + capSep.Length);
                 return true;
             }
+            // «Capacity: 2/50» — счётчик в уведомлении галереи (идёт отдельной
+            // строкой после фразы «Picture Saved to …!»).
+            const string capWord = "Capacity";
+            if (key.StartsWith(capWord + ":", StringComparison.Ordinal))
+            {
+                string capOnly;
+                if (NeonPageData.RuntimeLookup(_currentLang, capWord, out capOnly) && capOnly != capWord)
+                {
+                    value = capOnly + key.Substring(capWord.Length);
+                    return true;
+                }
+                return false;
+            }
             // «by <имя>» — подпись автора в галерее.
             if (key.StartsWith("by ", StringComparison.Ordinal) && key.Length > 3)
             {
@@ -856,6 +873,39 @@ namespace NeonTranslatorDX
             if (string.IsNullOrEmpty(s)) return false;
             for (int i = 0; i < s.Length; i++)
                 if (s[i] < '0' || s[i] > '9') return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Многострочный текст (панель квеста, подсказки): если целиком его в
+        /// словаре нет, переводим КАЖДУЮ строку отдельно и склеиваем обратно.
+        /// Ничего не переводится — возвращаем false, чтобы сработали другие пути.
+        /// </summary>
+        private static bool TryCompositeLines(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || key.IndexOf('\n') < 0) return false;
+            string[] parts = key.Split('\n');
+            if (parts.Length < 2) return false;
+            var sb = new System.Text.StringBuilder();
+            bool changed = false;
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string part = parts[i];
+                if (part.Trim().Length > 0)
+                {
+                    string tr;
+                    if (TryTranslate(part, out tr) && tr != part)
+                    {
+                        part = tr;
+                        changed = true;
+                    }
+                }
+                if (i > 0) sb.Append('\n');
+                sb.Append(part);
+            }
+            if (!changed) return false;
+            value = sb.ToString();
             return true;
         }
 

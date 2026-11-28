@@ -831,26 +831,26 @@ namespace NeonTranslatorDX
         }
 
         /// <summary>
-        /// Читаемость имени: плашка (светлая/цветная) → тёмный текст; имя поверх
-        /// арта → почти белый + тёмная обводка. Без обводки белые буквы на
-        /// пёстром фоне («Клавдия» на плече/фоне) почти не читаются (2026-11-28).
-        /// Материал берём инстансом (`fontMaterial`), иначе обводка утекла бы на
-        /// все тексты с этим шрифтом.
+        /// Читаемость имени. Плашка ЕСТЬ (светлая или цветная) → только цвет:
+        /// светлая плашка — тёмные чернила, цветная/тёмная — белый; синтетическую
+        /// обводку на плашке НЕ ставим (решение владельца). Плашки нет, имя
+        /// поверх арта — белый, и обводка-тень, иначе буквы тонут (2026-11-28).
+        /// Всё в try/catch: `fontMaterial` на некоторых игровых атласах кидает
+        /// «Method has zero rva» и обрывал AssignFace (из-за этого отваливался
+        /// клик по чипу языка — он строится тем же вызовом).
         /// </summary>
         internal static void EnsureReadableName(TMP_Text text)
         {
             if (text == null) return;
-            // Плашка СВЕТЛАЯ → тёмные чернила; тёмная/цветная (синий баннер) →
-            // белый текст с обводкой. Раньше любая плашка считалась светлой.
-            float lum; string who;
-            bool hasPlate = TryFindPlate(text, out lum, out who);
-            bool lightPlate = hasPlate && lum > 0.55f;
-            text.color = lightPlate
-                ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
-                : new Color(0.96f, 0.98f, 1f, 1f);
-            if (lightPlate) return;
             try
             {
+                float lum; string who;
+                bool hasPlate = TryFindPlate(text, out lum, out who);
+                bool lightPlate = hasPlate && lum > 0.55f;
+                text.color = lightPlate
+                    ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
+                    : new Color(0.96f, 0.98f, 1f, 1f);
+                if (hasPlate) return;
                 Material mat = text.fontMaterial;
                 if (mat == null) return;
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
@@ -861,7 +861,7 @@ namespace NeonTranslatorDX
                         mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.12f);
                 }
             }
-            catch (Exception ex) { Log("Fonts: name outline error - " + ex.Message); }
+            catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
         }
 
         private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
