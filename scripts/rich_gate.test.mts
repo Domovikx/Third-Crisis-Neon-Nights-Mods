@@ -235,9 +235,12 @@ test(
 );
 
 test("реальные po/*.po: adjacency по всем языкам — 0 нарушений", () => {
+  // Число rich-записей берём из POT, а не из магической константы: после
+  // перегенерации шаблона она устаревает и гейт падает на ровном месте.
+  const potRich = potRichKeys(readFileSync(join(REPO, "po", "template.pot"), "utf8")).size;
   for (const lang of LANGS) {
     const r = auditPoText(lang, readFileSync(join(REPO, "po", `${lang}.po`), "utf8"));
-    assert.equal(r.rich, 2719, `${lang}: rich-записей`);
+    assert.equal(r.rich, potRich, `${lang}: rich-записей`);
     assert.equal(r.adjacent, r.rich, `${lang}: у каждой rich_text есть соседняя rich_translation`);
     assert.deepEqual(r.notAdjacent, [], `${lang}: пары на месте`);
     assert.deepEqual(r.emptyForTranslated, [], `${lang}: переведённые строки размечены`);
@@ -256,7 +259,11 @@ test("CRLF-фикстура: те же проверки и те же верди�
   const crlf = lf.replace(/\n/g, "\r\n");
   const a = auditPoText("ru", lf);
   const b = auditPoText("ru", crlf);
-  assert.equal(a.rich, 2719, "контроль: LF читается");
+  assert.equal(
+    a.rich,
+    potRichKeys(readFileSync(join(REPO, "po", "template.pot"), "utf8")).size,
+    "контроль: LF читается",
+  );
   assert.equal(b.rich, a.rich, "CRLF не должен уменьшать число проверок");
   assert.equal(b.adjacent, a.adjacent);
   assert.deepEqual(b.notAdjacent, a.notAdjacent);
