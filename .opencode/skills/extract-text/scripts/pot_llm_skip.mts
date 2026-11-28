@@ -107,23 +107,27 @@ export function pickCandidates(
  * Промпт-система. Междометия/стоны — ТЕКСТ (решение владельца 2026-11-28):
  * `Ah` переводится как `Ах`, значит это работа переводчика, а не skip.
  */
-export const SYS = `You classify strings extracted from a Unity game build, one per numbered line.
-Decide whether the string contains words a translator can translate into other
-languages. Reply with exactly one line per input:
-"1. TEXT" or "1. JUNK", "2. TEXT" and so on. Nothing else, no explanations.
+export const SYS = `You decide whether a string from a Unity game build should be translated.
+Reply with exactly one line per input: "1. TEXT" or "1. JUNK". Nothing else.
 
-TEXT = speech or player-facing text: dialogue lines, inner thoughts, UI labels,
-       buttons, item names, credits.
-       Interjections, moans and onomatopoeia ARE speech: Ah, Mmm, Hng, Hah are
-       transcribable into other scripts (Ah -> Ах). Answer TEXT.
-       One word is still TEXT when it is a real word or a readable label:
-       Arm, Log, Chapter, Tools, Clothing, Key Items, Pay Half, Access, Accept,
-       Yes, No, Sorry.
-JUNK = a technical value with NO words to translate: hashes, GUIDs,
-       variable/class/FSM/shader/animator identifiers, code symbols, asset paths
-       and asset names, binary garbage.
-If a string can be read as human speech or a UI label, answer TEXT. When in
-doubt between TEXT and JUNK, answer TEXT.`;
+Ask ONE question: can a person read this string and say it in another language?
+If yes, answer TEXT.
+
+TEXT — dialogue, narration, thoughts in brackets, moans and interjections
+       (Ah -> Ах), UI labels, buttons, tabs, tooltips, item and body-part names.
+       A single ordinary word is TEXT: Heels, Chips, Scenes, Chest, Brows,
+       Attraction, Close, Dealer, Cutscene, Arm, Log, Chapter, Tools, Clothing,
+       Key Items, Pay Half, Access, Accept.
+       A word with a number or a separator is TEXT too: Heels_1, Heels-1,
+       2-Large, Andro 1 (Arm Back) — the readable word inside is translated,
+       the digits and punctuation stay.
+JUNK — only values a person cannot read as language: hashes and GUIDs, binary
+       garbage, asset paths and file names (Assets/..., *.png, *.bundle),
+       dotted namespaces (Asuna.CharManagement.X), CamelCase identifiers
+       (SetAnimatorTrigger), save keys, numbers or versions alone.
+
+Never skip a string only because the same word is also used as an asset name
+elsewhere in the game: translating it is harmless, a missed label is a bug.`;
 
 /** Однострочное представление msgid (в промпте нет реальных переводов строк). */
 function oneLine(s: string): string {
@@ -301,13 +305,54 @@ export function isSentenceLike(msgid: string): boolean {
   return words.filter((w) => /^[a-z][a-z'’-]+$/.test(w)).length >= 2;
 }
 
+const NO_WORD_EXT =
+  /\.(png|jpe?g|bundle|unity|asset|prefab|mat|shader|cs|dll|json|wav|mp3|ogg|ttf|otf|txt)$/i;
+
+/**
+ * Правило владельца (2026-11-28), одной строкой: «могу прочитать и перевести
+ * это на другой язык?» — да, значит переводим.
+ *
+ * Слово ищется и внутри составных подписей: `Heels_1`, `Heels-1`, `2-Large`,
+ * `Andro 1 (Arm Back)` — везде есть читаемое слово, значит это текст.
+ * Не текст: хэши/GUID, пути и имена файлов, точечные пространства имён,
+ * ключи сохранений, CamelCase-идентификаторы и КАПС-аббревиатуры.
+ */
+export function hasTranslatableWord(msgid: string): boolean {
+  const t = pyStrip(msgid);
+  if (!t || !/[A-Za-z]{2,}/.test(t)) return false;
+  if (/^[0-9a-f]{8,}$/i.test(t)) return false;
+  if (t.includes("/") || t.includes("\\")) return false;
+  if (NO_WORD_EXT.test(t)) return false;
+  // `Asuna.CharManagement.X` — dots без пробела = пространство имён.
+  if (!/\s/.test(t) && t.includes(".")) return false;
+  // `134403137483059907_Save` — ключ сохранения.
+  if (/^\d+_/.test(t)) return false;
+  const segs = t
+    .replace(/<[^>]*>/g, " ")
+    .split(/[\s_\-.]+/)
+    .filter(Boolean);
+  return segs.some(
+    (w) =>
+      /^[A-Za-z]{3,}$/.test(w) &&
+      !/^[A-Fa-f]{3,}$/.test(w) && // hex-хвост GUID
+      !/^[A-Z]{3,}$/.test(w) && // аббревиатура
+      !/[a-z][A-Z]/.test(w), // CamelCase-идентификатор
+  );
+}
+
 /**
  * Пост-вердиктный guard: JUNK→TEXT для междометий, мыслей в скобках и фраз.
  * TEXT никогда не трогаем — понизить настоящий текст до скипа нельзя.
  */
 export function normalizeVerdict(msgid: string, verdict: Verdict): Verdict {
   if (verdict !== "JUNK") return verdict;
-  if (isInterjection(msgid) || isParenthesizedSpeech(msgid) || isSentenceLike(msgid)) return "TEXT";
+  if (
+    isInterjection(msgid) ||
+    isParenthesizedSpeech(msgid) ||
+    isSentenceLike(msgid) ||
+    hasTranslatableWord(msgid)
+  )
+    return "TEXT";
   return verdict;
 }
 

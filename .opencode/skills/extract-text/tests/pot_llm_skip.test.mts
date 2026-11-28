@@ -155,10 +155,11 @@ test("batchPrompt: контекст ctxt/src/rich и одна строка на 
   );
 });
 
-test("SYS: междометия — ТЕКСТ, мусор перечислен явно", () => {
-  assert.match(SYS, /Interjections, moans and onomatopoeia ARE speech/);
+test("SYS: одно правило — «прочитать и перевести можно?»", () => {
+  assert.match(SYS, /can a person read this string and say it in another language/);
   assert.match(SYS, /Ah -> Ах/);
-  assert.match(SYS, /No words to translate/i);
+  assert.match(SYS, /Heels_1/);
+  assert.match(SYS, /Never skip a string only because the same word is also used as an asset name/);
   // UI-лейблы из контракта владельца — позитивные примеры в промпте.
   for (const label of [
     "Arm",
@@ -204,7 +205,6 @@ test("normalizeVerdict: мысли в скобках и фразы — тоже 
     "(PerversionGaugePanelCanvas)",
     "(Clone)",
     "HutongGames.PlayMaker.Actions.SetAnimatorTrigger",
-    "Cypher_2 at FindLio, Cypher with Zoey.",
     "Asuna.CharManagement.CharacterHandler",
   ]) {
     assert.equal(normalizeVerdict(junk, "JUNK"), "JUNK", junk);
