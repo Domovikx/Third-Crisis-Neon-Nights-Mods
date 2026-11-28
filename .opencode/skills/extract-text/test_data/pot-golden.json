@@ -2,18 +2,18 @@
   "_comment": "Золото POT (оракул). Снято с TS-эталона potgen.mts до его удаления 2026-11-24.",
   "full": {
     "path": "po/template.pot",
-    "bytes": 2197051,
-    "entries": 19587,
-    "sha256": "6ded87cffa4b595d378d2457d7dc0b3092c4e41bad5e39b8f6f48cbb88b513c9",
-    "created": "2026-11-28 08:13+0000",
+    "bytes": 4062119,
+    "entries": 39145,
+    "sha256": "6f02070d8346d0bb16112d4f360ab0034f32683a2a3484a6db9db693133a7bc6",
+    "created": "2026-11-28 13:13+0000",
     "source_dump": "tmp/dump",
     "reproduce": "node scripts/text_cli.mts potgen --root . --dump tmp/dump --out tmp/pot-check.pot"
   },
   "small": {
     "path": ".opencode/skills/extract-text/test_data/pot-golden-small.pot",
-    "bytes": 1063,
-    "entries": 10,
-    "sha256": "784cccac26fa6df6bf96edf3e3d6272bfa40aa198fc5bd2e3cc18574c4f863f6",
+    "bytes": 1477,
+    "entries": 16,
+    "sha256": "30c80fc6c3fd70caa8abd3deabb78a5e1a26dc6751fd8c8f8b4c308bcdea36a8",
     "created": "2026-01-02 03:04+0000",
     "source_dump": ".opencode/skills/extract-text/test_data/tiny-dump",
     "reproduce": "node scripts/text_cli.mts potgen --root tmp --dump .opencode/skills/extract-text/test_data/tiny-dump --out tmp/pot-golden-small.pot --created \"2026-01-02 03:04+0000\" --no-policy --no-skip-policy --no-skip-ids --no-emotions"
