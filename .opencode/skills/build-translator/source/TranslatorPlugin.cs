@@ -195,6 +195,9 @@ namespace NeonTranslatorDX
             if (_translations != null && _translations.TryGetValue(key, out value)) return true;
             string norm = NormalizeQuotes(key);
             if (norm != key && _translations != null && _translations.TryGetValue(norm, out value)) return true;
+            // Составная подпись выбора: игра склеивает «[Perversion 0/200] Accept»
+            // из условия и текста; целиком такой строки в словаре нет (2026-11-28).
+            if (TryCompositeChoice(norm, out value)) return true;
             return NeonPageData.RuntimeLookup(_currentLang, norm, out value);
         }
 
@@ -753,6 +756,31 @@ namespace NeonTranslatorDX
             for (int i = 0; i < s.Length; i++)
                 if (char.IsLetter(s[i]) && ++letters >= 3) return true;
             return false;
+        }
+
+        /// <summary>
+        /// «[Perversion 0/200] Accept» → локализуем метку в скобках (runtimeStrings)
+        /// и сам текст выбора (словарь); числа/слэш не трогаем.
+        /// </summary>
+        private static bool TryCompositeChoice(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || key[0] != '[') return false;
+            int close = key.IndexOf(']');
+            if (close < 2 || close + 1 >= key.Length) return false;
+            string head = key.Substring(1, close - 1).Trim();
+            string tail = key.Substring(close + 1).Trim();
+            if (head.Length == 0 || tail.Length == 0) return false;
+            string tailTr;
+            if (!TryTranslate(tail, out tailTr) || tailTr == tail) return false;
+            string label = head, rest = "";
+            int sp = head.IndexOf(' ');
+            if (sp > 0) { label = head.Substring(0, sp); rest = head.Substring(sp); }
+            string labelTr;
+            if (!NeonPageData.RuntimeLookup(_currentLang, label, out labelTr) || labelTr == label)
+                labelTr = label;
+            value = "[" + labelTr + rest + "] " + tailTr;
+            return true;
         }
 
         /// <summary>Типографские кавычки → прямые (ключи POT хранят прямые).</summary>

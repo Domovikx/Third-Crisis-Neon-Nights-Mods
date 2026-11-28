@@ -120,7 +120,22 @@ namespace NeonTranslatorDX
                 // Подгонка не только для плашек главного меню: любая ОДНОСТРОЧНАЯ
                 // подпись в фиксированной области (заголовок паузы, таблички,
                 // кнопки) не должна вылезать за rect (2026-11-28).
-                bool fit = allowFit || !text.enableWordWrapping;
+                // Короткие переносимые подписи (уведомления, заголовки) тоже фитим:
+                // иначе перевод длиннее оригинала вылезает за rect (2026-11-28).
+                bool shortLabel = !string.IsNullOrEmpty(text.text) && text.text.Length <= 40;
+                bool fit = allowFit || !text.enableWordWrapping || shortLabel;
+                // Диагностика переполнения (однократно на компонент): видно,
+                // какие строки шире своего rect и как они переносятся.
+                if (OverflowReported.Add(id))
+                {
+                    Vector2 natural = text.GetPreferredValues(text.text, 0f, 0f);
+                    if (natural.x > rt.rect.width + 1f)
+                        TranslatorPlugin.Log("Overflow: '" + Trim(text.text) + "' pref="
+                            + Mathf.RoundToInt(natural.x) + " rect=" + Mathf.RoundToInt(rt.rect.width)
+                            + " wrap=" + text.enableWordWrapping + " overflow=" + text.overflowMode
+                            + " anchors=" + rt.anchorMin + "/" + rt.anchorMax
+                            + " on " + text.name);
+                }
                 if (!fit) return;
                 float available = rt.rect.width;
                 if (available <= 0f) return;
@@ -182,6 +197,8 @@ namespace NeonTranslatorDX
             }
             catch { }
         }
+
+        private static readonly HashSet<int> OverflowReported = new HashSet<int>();
 
         private static string Trim(string s)
         {

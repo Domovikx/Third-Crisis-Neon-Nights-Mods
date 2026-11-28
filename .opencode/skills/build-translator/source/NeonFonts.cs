@@ -774,7 +774,7 @@ namespace NeonTranslatorDX
                     if (!force) return;
                     // Запечённая обводка: ставим явную, заметную (белое на белом
                     // иначе не читается) — усилено 2026-11-28.
-                    width = 0.28f;
+                    width = 0.12f;
                 }
                 Material target = text.fontMaterial;
                 if (target == null) return;
@@ -791,6 +791,27 @@ namespace NeonTranslatorDX
                         + "' hasWidth=" + target.HasProperty("_OutlineWidth") + " on " + text.name);
             }
             catch (Exception ex) { Log("Fonts: outline copy error - " + ex.Message); }
+        }
+
+        /// <summary>Плашка под текстом светлая? Идём вверх по иерархии до Image.</summary>
+        private static bool IsOnLightPlate(TMP_Text text)
+        {
+            try
+            {
+                Transform t = text.transform;
+                int depth = 0;
+                while (t != null && depth < 6)
+                {
+                    var img = t.GetComponent<UnityEngine.UI.Image>();
+                    if (img != null && img.color.a > 0.2f)
+                        return img.color.grayscale > 0.55f;
+                    t = t.parent;
+                    depth++;
+                }
+            }
+            catch { }
+            // Неизвестно — считаем светлой: лучше обводка, чем нечитаемый текст.
+            return true;
         }
 
         private static void RememberOriginalFont(TMP_Text text)
@@ -828,9 +849,16 @@ namespace NeonTranslatorDX
                     // У игровых «Outline»-ассетов обводка ЗАПЕЧЕНА в атласе, а не
                     // в материале: после подмены лица её нет вовсе (белое на
                     // белом). Таким текстам ставим явную чёрную обводку.
+                    // Запечённая обводка теряется при подмене лица. Синтетическую
+                    // ставим ТОЛЬКО на светлой плашке (белое на белом); на цветной
+                    // (имя в диалоге) она только мешает читаемости (2026-11-28).
                     bool bakedOutline = primary != null &&
                         primary.name.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0;
-                    CopyOutline(text, sourceMaterial, bakedOutline);
+                    // Имена в диалоге (NameTag) — без синтетической обводки:
+                    // плашка даёт контраст, обводка только «жирнит» и мешает.
+                    bool nameTag = path != null &&
+                        path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
+                    CopyOutline(text, sourceMaterial, bakedOutline && !nameTag && IsOnLightPlate(text));
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
                             + "' on " + path);
