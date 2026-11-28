@@ -958,7 +958,8 @@ namespace NeonTranslatorDX
                     bool missionTitle = path != null &&
                         path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
                     bool loading = path != null &&
-                        path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0;
+                        (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
+                         || path.IndexOf("ChapterPopup", StringComparison.OrdinalIgnoreCase) >= 0);
                     if (nameTag || missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
                     else if (loading)
