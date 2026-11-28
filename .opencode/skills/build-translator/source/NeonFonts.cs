@@ -858,7 +858,8 @@ namespace NeonTranslatorDX
                     // плашка даёт контраст, обводка только «жирнит» и мешает.
                     bool nameTag = path != null &&
                         path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
-                    CopyOutline(text, sourceMaterial, bakedOutline && !nameTag && IsOnLightPlate(text));
+                    if (!nameTag)
+                        CopyOutline(text, sourceMaterial, bakedOutline && IsOnLightPlate(text));
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
                             + "' on " + path);
