@@ -220,6 +220,14 @@ const INTERJECTIONS = new Set([
   "godh",
   "ghoddhh",
   "mnnhhghh",
+  // Короткие вдохи/выдохи, которые не ловятся «двойной буквой».
+  "hm",
+  "hn",
+  "kh",
+  "mn",
+  "mm",
+  "ahn",
+  "hmph",
 ]);
 
 /**
@@ -228,10 +236,21 @@ const INTERJECTIONS = new Set([
  * попадают: их буквы вне набора.
  */
 function isInterjectionWord(word: string): boolean {
-  const w = word.replace(/[^\p{L}]/gu, "").toLowerCase();
+  // Цифры и внутренние заглавные — признак хэша/идентификатора (`4165f375…`,
+  // `ffNA`), а не моана: у междометий внутри только буквы.
+  if (/[0-9]/.test(word)) return false;
+  if (/[a-z][A-Z]/.test(word)) return false;
+  const w = word.replace(/[^\p{L}]/gu, "");
   if (!w) return false;
-  if (INTERJECTIONS.has(w)) return true;
-  return [...w].length >= 2 && /^[ahmnoufgyehk]+$/u.test(w) && /[ahou]/u.test(w);
+  const lower = w.toLowerCase();
+  if (INTERJECTIONS.has(lower)) return true;
+  if ([...w].length < 2 || [...w].length > 10) return false;
+  // КАПС-аббревиатуры (`NA`, `VDC`) — не моан.
+  if (w === w.toUpperCase() && w.length > 2) return false;
+  // Моан почти всегда тянет букву (`Khh`, `Mmm`); слово без повтора вроде
+  // `Enum`/`Agf` — это идентификатор, а не голос.
+  if (!/(.)\1/u.test(lower)) return false;
+  return /^[ahmnoufgyehk]+$/u.test(lower) && /[ahou]/u.test(lower);
 }
 
 /** Строка — междометие/моан (возможно, из нескольких таких слов). */
@@ -243,10 +262,53 @@ export function isInterjection(msgid: string): boolean {
 }
 
 /**
- * Пост-вердиктный guard: JUNK→TEXT для междометий. TEXT никогда не трогаем.
+ * Реплика в скобках — мысль персонажа. В игре это проговариваемый текст,
+ * поэтому переводится даже одним словом: `(Pay...?)`, `(Resting...?)`.
+ *
+ * Отличается от технического `(PerversionGaugePanelCanvas)` и путей: у мысли
+ * есть пробелы либо обычная пунктуация, а CamelCase-идентификатор без пробелов
+ * и с внутренней заглавной — техно.
+ */
+export function isParenthesizedSpeech(msgid: string): boolean {
+  const t = pyStrip(msgid);
+  if (!(t.startsWith("(") && t.endsWith(")"))) return false;
+  const inner = t.slice(1, -1).trim();
+  if (!/[A-Za-z]{2,}/.test(inner)) return false;
+  // КАПС в скобках — режиссёрская пометка (`(ZOEY SLAPS HIS FACE HARD)`),
+  // она не произносится и не переводится.
+  if (!/[a-z]/.test(inner)) return false;
+  if (/[/\\]/.test(inner)) return false;
+  if (!/\s/.test(inner) && /[a-z][A-Z]/.test(inner)) return false;
+  // Одно слово без пунктуации — служебный суффикс (`(Clone)`), а не мысль.
+  if (!/\s/.test(inner) && !/[.!?,;:-]/.test(inner)) return false;
+  return true;
+}
+
+/**
+ * Фраза, а не идентификатор: ≥4 слов, минимум два обычных строчных слова и ни
+ * одного CamelCase-токена. Так ловятся пропущенные моделью строки новостей и
+ * тикеров (`Distribution of the chemical [REDACTED] has increased by 41%.`),
+ * но не `HutongGames.PlayMaker.Actions.SetAnimatorTrigger`.
+ */
+export function isSentenceLike(msgid: string): boolean {
+  const t = pyStrip(msgid).replace(/<[^>]*>/g, " ");
+  if (/[/\\_=]/.test(t)) return false;
+  // Фраза — это несколько слов: без пробела строку режет только hex/идентификатор.
+  if (!/\s/.test(t)) return false;
+  const words = t.match(/[A-Za-z][A-Za-z'’-]*/g) ?? [];
+  if (words.length < 4) return false;
+  if (words.some((w) => /[a-z][A-Z]/.test(w))) return false;
+  return words.filter((w) => /^[a-z][a-z'’-]+$/.test(w)).length >= 2;
+}
+
+/**
+ * Пост-вердиктный guard: JUNK→TEXT для междометий, мыслей в скобках и фраз.
+ * TEXT никогда не трогаем — понизить настоящий текст до скипа нельзя.
  */
 export function normalizeVerdict(msgid: string, verdict: Verdict): Verdict {
-  return verdict === "JUNK" && isInterjection(msgid) ? "TEXT" : verdict;
+  if (verdict !== "JUNK") return verdict;
+  if (isInterjection(msgid) || isParenthesizedSpeech(msgid) || isSentenceLike(msgid)) return "TEXT";
+  return verdict;
 }
 
 /**

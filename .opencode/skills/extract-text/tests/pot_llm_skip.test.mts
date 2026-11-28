@@ -175,6 +175,42 @@ test("SYS: междометия — ТЕКСТ, мусор перечислен 
   }
 });
 
+test("normalizeVerdict: мысли в скобках и фразы — тоже TEXT", () => {
+  // Реальные строки, которые модель назвала мусором (2026-11-28): по правилу
+  // владельца «если перевести можно — переводим» guard поднимает их до TEXT.
+  const speech = [
+    "(Pay...?)",
+    "(Porn...?)",
+    "(Resting...?)",
+    "(R-right...?)",
+    "(R-right...?!)",
+    "(Ooookaaaayyyy...?)",
+    "(- skank.)",
+    "(Khh-... )",
+    "(Khh-...! He-... )",
+    "(I... Bl- Block... Nghh... Hhh...)",
+    "(No-.. ! It-.. It stopped?-.. But I-.. )",
+    "(No... no, no, no... It's happening again... I ruined everything... She's going to leave... No, no, no. )",
+    "(Oh Jeez- Don't look down, Zoey...)",
+    "Distribution of the chemical [REDACTED] has increased by approximately 41%.",
+    "Distribution of the chemical [REDACTED] is doing only 30% of max capacity.",
+  ];
+  for (const text of speech) {
+    assert.equal(normalizeVerdict(text, "JUNK"), "TEXT", `JUNK→TEXT: ${text}`);
+    assert.equal(normalizeVerdict(text, "TEXT"), "TEXT", `TEXT не трогаем: ${text}`);
+  }
+  // Технические скобки/идентификаторы остаются JUNK.
+  for (const junk of [
+    "(PerversionGaugePanelCanvas)",
+    "(Clone)",
+    "HutongGames.PlayMaker.Actions.SetAnimatorTrigger",
+    "Cypher_2 at FindLio, Cypher with Zoey.",
+    "Asuna.CharManagement.CharacterHandler",
+  ]) {
+    assert.equal(normalizeVerdict(junk, "JUNK"), "JUNK", junk);
+  }
+});
+
 test("normalizeVerdict: междометия JUNK→TEXT, обратного хода нет", () => {
   const interjections = [
     "Ah",
