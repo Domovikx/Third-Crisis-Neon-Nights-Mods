@@ -955,8 +955,11 @@ namespace NeonTranslatorDX
                     //   остальное          → как в игре (меню, диалоги, кнопки).
                     bool nameTag = path != null &&
                         path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
+                    // Только сам ЗАГОЛОВОК контракта (белая плашка), не строки
+                    // целей: они на тёмном фоне и должны остаться светлыми.
                     bool missionTitle = path != null &&
-                        path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
+                        path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                        path.IndexOf("Title", StringComparison.OrdinalIgnoreCase) >= 0;
                     bool loading = path != null &&
                         (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
                          || path.IndexOf("ChapterPopup", StringComparison.OrdinalIgnoreCase) >= 0);
