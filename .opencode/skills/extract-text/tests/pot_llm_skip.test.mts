@@ -1,22 +1,28 @@
 /**
- * pot_llm_skip.test.mts — тесты LLM-классификатора мусора в POT.
+ * pot_llm_skip.test.mts — тесты LLM-классификатора «текст vs мусор» в POT.
  *
- * Два уровня:
- *   1. Юнит: отбор кандидатов и разбор ответа (без сети, детерминированно).
- *   2. E2E: настоящая модель + эталонный набор с человеческой этикеткой
- *      (`scripts/fixtures/llm-skip-golden.json`). Требуем точность ≥90% и
- *      полный формат (ни одного пропуска). Без живого сервера тест
- *      пропускается: `npm run test:e2e:llm` при поднятой модели.
+ * Уровни:
+ *   1. Юнит: отбор кандидатов (untranslated/short), разбор ответа, кэш-resume,
+ *      пост-вердиктный guard для междометий (Ah → TEXT), список «на ревью».
+ *   2. E2E: настоящая модель + эталонный набор (`scripts/fixtures/llm-skip-golden.json`).
+ *      Без живого сервера тест пропускается.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 import {
+  SYS,
   batchPrompt,
+  isInterjection,
+  looksLikeRealWords,
+  normalizeVerdict,
   parseVerdicts,
   pickCandidates,
+  readVerdictCache,
+  translatedKeys,
   type Candidate,
 } from "../scripts/pot_llm_skip.mts";
 
@@ -52,14 +58,70 @@ msgstr ""
 msgctxt "ui"
 msgid "Two words here"
 msgstr ""
+
+#. src: bundle
+#. rich_text: <i>(Ah... )</i>
+msgctxt "ui"
+msgid "(Ah... )"
+msgstr ""
 `;
 
-test("pickCandidates: только короткие raw-токены, без skip и дублей", () => {
-  const got = pickCandidates(POT).map((c) => [c.msgid, c.src]);
+test("pickCandidates --scope short: только короткие raw-токены, без skip и дублей", () => {
+  const got = pickCandidates(POT, { scope: "short" }).map((c) => [c.msgid, c.src]);
   assert.deepEqual(got, [
     ["BUUYC", "raw:MonoBehaviour"],
     ["ACCESS", "raw:MonoBehaviour"],
   ]);
+});
+
+test("pickCandidates --scope untranslated: все записи без перевода, включая bundle и пробелы", () => {
+  // BUUYC переведён в ru в одном ctxt — второй ctxt (speaker:Zoey) всё равно в очереди.
+  const translated = translatedKeys([
+    `msgctxt "ui"
+msgid "BUUYC"
+msgstr "БУУЙЦ"
+
+msgctxt "ui"
+msgid "ACCESS"
+msgstr ""
+`,
+  ]);
+  const got = pickCandidates(POT, { scope: "untranslated", translated }).map((c) => [
+    c.msgid,
+    c.ctxt,
+    c.src,
+    c.richText ?? "",
+  ]);
+  assert.deepEqual(got, [
+    ["ACCESS", "ui", "raw:MonoBehaviour", ""],
+    ["BUUYC", "speaker:Zoey", "dialog", ""],
+    ["Two words here", "ui", "raw:MonoBehaviour", ""],
+    ["(Ah... )", "ui", "bundle", "<i>(Ah... )</i>"],
+  ]);
+  // Настоящий перевод исключает пару (ctxt,msgid) из очереди.
+  assert.equal(
+    got.some(([m, c]) => m === "BUUYC" && c === "ui"),
+    false,
+  );
+  // skip-записи не попадают никогда.
+  assert.equal(
+    got.some(([m]) => m === "BVU"),
+    false,
+  );
+});
+
+test("translatedKeys: перевод только во ВСЕХ языках убирает ключ из очереди", () => {
+  const ru = `msgctxt "ui"
+msgid "Arm"
+msgstr "Рука"
+`;
+  const de = `msgctxt "ui"
+msgid "Arm"
+msgstr ""
+`;
+  assert.equal(translatedKeys([ru, de]).has("ui\u0000Arm"), false, "в de пусто");
+  const de2 = ru.replace("Рука", "Arm");
+  assert.equal(translatedKeys([ru, de2]).has("ui\u0000Arm"), true, "переведено везде");
 });
 
 test("parseVerdicts: числовая нумерация, буквальное «N.» и порядок", () => {
@@ -69,11 +131,170 @@ test("parseVerdicts: числовая нумерация, буквальное �
   assert.equal(parseVerdicts("no idea", 2), null, "мусор вместо формата — ретрай");
 });
 
-test("batchPrompt: номер, строка и провенанс", () => {
-  const items: Candidate[] = [{ msgid: "BUUYC", src: "raw:MonoBehaviour", ctxt: "ui" }];
+test("parseVerdicts: пачка 30 строк разбирается полностью", () => {
+  const answer = Array.from({ length: 30 }, (_, i) => `${i + 1}. ${i % 3 ? "TEXT" : "JUNK"}`).join(
+    "\n",
+  );
+  const got = parseVerdicts(answer, 30);
+  assert.ok(got);
+  assert.equal(got.filter((v) => v === "JUNK").length, 10);
+  assert.equal(got.filter((v) => v === "TEXT").length, 20);
+});
+
+test("batchPrompt: контекст ctxt/src/rich и одна строка на запись", () => {
+  const items: Candidate[] = [
+    { msgid: "BUUYC", src: "raw:MonoBehaviour", ctxt: "ui" },
+    { msgid: "Line\nwith break", src: "bundle", ctxt: "speaker:Zoey", richText: "<i>Line</i>" },
+  ];
   const prompt = batchPrompt(items);
-  assert.match(prompt, /^Classify these 1 strings\./);
-  assert.match(prompt, /1\. BUUYC {4}\[src: raw:MonoBehaviour\]/);
+  assert.match(prompt, /^Classify these 2 strings\./);
+  assert.match(prompt, /1\. \[ctxt: ui\] \[src: raw:MonoBehaviour\] BUUYC/);
+  assert.match(
+    prompt,
+    /2\. \[ctxt: speaker:Zoey\] \[src: bundle\] \[rich: <i>Line<\/i>\] Line\\nwith break/,
+  );
+});
+
+test("SYS: междометия — ТЕКСТ, мусор перечислен явно", () => {
+  assert.match(SYS, /Interjections, moans and onomatopoeia ARE speech/);
+  assert.match(SYS, /Ah -> Ах/);
+  assert.match(SYS, /No words to translate/i);
+  // UI-лейблы из контракта владельца — позитивные примеры в промпте.
+  for (const label of [
+    "Arm",
+    "Log",
+    "Chapter",
+    "Tools",
+    "Clothing",
+    "Key Items",
+    "Pay Half",
+    "Access",
+    "Accept",
+  ]) {
+    assert.ok(SYS.includes(label), `промпт обязан упоминать ${label}`);
+  }
+});
+
+test("normalizeVerdict: междометия JUNK→TEXT, обратного хода нет", () => {
+  const interjections = [
+    "Ah",
+    "Ah...",
+    "Ah!",
+    "Ah...!",
+    "(Ah... )",
+    "Ahh",
+    "Aah",
+    "Oh",
+    "Ohh",
+    "Mmm",
+    "Mmmh",
+    "Hmm",
+    "Hhh",
+    "Ngh",
+    "Mnh",
+    "Fhh",
+    "Ghh",
+    "Hah",
+    "Heh",
+    "Haha",
+    "Eek",
+    "Ugh",
+    "Wah",
+    "Yess",
+    "No",
+    "Nope",
+    "Hey",
+    "Yes!",
+    "No...",
+    "Ah...! Hahh...! Ghoddhh...! Mnnhhghh!",
+    "Nghhh!!",
+    "Fuck!",
+    "Cummm...!",
+  ];
+  for (const text of interjections) {
+    assert.equal(isInterjection(text), true, `междометие: ${text}`);
+    assert.equal(normalizeVerdict(text, "JUNK"), "TEXT", `JUNK→TEXT: ${text}`);
+    assert.equal(normalizeVerdict(text, "TEXT"), "TEXT", `TEXT не трогаем: ${text}`);
+  }
+  // Технические значения остаются JUNK, guard их не поднимает.
+  for (const junk of [
+    "1e49fd0f69c72fe49a4cbaed40ab524b",
+    "$2CUU",
+    "BUUYC",
+    "ClearOnComplete",
+    "ShouldLoop",
+    "AttachedTask",
+    "VDC",
+    "XIB",
+    "Asuna.CharManagement.CharacterHandler",
+    "m_AudioSource",
+    "Assets/Resources/Art/Icon.png",
+    "HDRP/Lit",
+    "Graphy/FPS",
+  ]) {
+    assert.equal(normalizeVerdict(junk, "JUNK"), "JUNK", junk);
+  }
+  for (const label of [
+    "Arm",
+    "Log",
+    "Chapter",
+    "Tools",
+    "Clothing",
+    "Key Items",
+    "Pay Half",
+    "Access",
+    "Accept",
+  ]) {
+    assert.equal(normalizeVerdict(label, "TEXT"), "TEXT", label);
+  }
+});
+
+test("suspect guard: JUNK с настоящими словами попадает в ревью, междометия — нет", () => {
+  assert.equal(looksLikeRealWords("Two words here"), true);
+  assert.equal(looksLikeRealWords("Contains"), true);
+  assert.equal(looksLikeRealWords("1e49fd0f69c72fe49a4cbaed40ab524b"), false);
+  assert.equal(looksLikeRealWords("BUUYC"), false);
+  // После normalizeVerdict междометия уже TEXT и в suspect не попадут.
+  assert.equal(normalizeVerdict("Ah...! Hahh...!", "JUNK"), "TEXT");
+});
+
+test("readVerdictCache: resume по msgid, битые строки пропускаются", () => {
+  const dir = mkdtempSync(join(tmpdir(), "llm-skip-"));
+  try {
+    const fp = join(dir, "cache.jsonl");
+    writeFileSync(
+      fp,
+      [
+        JSON.stringify({ msgid: "BUUYC", verdict: "JUNK" }),
+        "{битая",
+        JSON.stringify({ msgid: "Arm", verdict: "TEXT" }),
+        JSON.stringify({ msgid: "skip-me", verdict: "MAYBE" }),
+      ].join("\n"),
+      "utf8",
+    );
+    const cache = readVerdictCache(fp);
+    assert.deepEqual(
+      [...cache.entries()],
+      [
+        ["BUUYC", "JUNK"],
+        ["Arm", "TEXT"],
+      ],
+    );
+    // Повторный прогон не берёт закэшированные msgid в работу.
+    const pending = pickCandidates(POT, { scope: "untranslated" }).filter(
+      (c) => !cache.has(c.msgid),
+    );
+    assert.equal(
+      pending.some((c) => c.msgid === "BUUYC"),
+      false,
+    );
+    assert.equal(
+      pending.some((c) => c.msgid === "(Ah... )"),
+      true,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 interface Golden {
@@ -110,20 +331,8 @@ test("E2E: классификатор на эталонном наборе (по
     body: JSON.stringify({
       model,
       messages: [
-        {
-          role: "system",
-          content: `You classify short strings from a Unity game build.
-For each numbered input reply with exactly one line, using the item number:
-"1. TEXT" or "1. JUNK". TEXT = a human-readable word or short label a player could see.
-JUNK = random binary artifact, hash, internal identifier, parameter name.
-Reply with exactly as many lines as inputs, nothing else.`,
-        },
-        {
-          role: "user",
-          content: `Classify these ${items.length} strings.\n${items
-            .map((c, i) => `${i + 1}. ${c.msgid}    [src: ${c.src}]`)
-            .join("\n")}`,
-        },
+        { role: "system", content: SYS },
+        { role: "user", content: `/no_think ${batchPrompt(items)}` },
       ],
       temperature: 0,
       max_tokens: 1200,
