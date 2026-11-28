@@ -194,7 +194,14 @@ pub fn build_dat(lang: &str, root: &Path) -> Result<(Vec<DatRow>, DatReport), St
             if filled.is_empty() {
                 continue;
             }
-            let winner = filled[0];
+            // Одинаковый текст в разных контекстах: если у одного варианта
+            // есть rich_translation, он и должен победить — rich_text в .dat
+            // общий на текст, иначе размеченный перевод теряется (2026-11-27).
+            let winner = filled
+                .iter()
+                .copied()
+                .find(|e| !rt_override(Some(*e)).is_empty())
+                .unwrap_or(filled[0]);
             msgstr = winner.msgstr.clone();
         }
 
@@ -203,11 +210,12 @@ pub fn build_dat(lang: &str, root: &Path) -> Result<(Vec<DatRow>, DatReport), St
         }
 
         let rich = rich_map.get(text).cloned().unwrap_or_default();
-        let rich_tr = if filled.is_empty() {
-            String::new()
-        } else {
-            rt_override(filled.first().copied())
-        };
+        let rich_tr = filled
+            .iter()
+            .copied()
+            .find(|e| !rt_override(Some(*e)).is_empty())
+            .map(|e| rt_override(Some(e)))
+            .unwrap_or_default();
         if rich.is_empty() && msgstr.is_empty() {
             continue;
         }

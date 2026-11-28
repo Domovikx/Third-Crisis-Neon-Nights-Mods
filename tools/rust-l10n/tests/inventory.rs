@@ -130,6 +130,55 @@ fn провенанс_различает_settings_us_и_поле_по_type_tree(
 }
 
 #[test]
+fn реплики_разрезанные_по_апострофу_склеиваются() {
+    // BUG-0002 (2026-11-28): игра/дамп режут реплику по апострофу, а POT и
+    // рантайм ищут ПОЛНУЮ фразу. Склеиваем только текст сразу за `line_X`.
+    let dir = std::env::temp_dir().join(format!("rust-l10n-apostrophe-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).expect("каталог");
+    std::fs::write(
+        dir.join("sharedassets3.jsonl"),
+        concat!(
+            r#"{"asset":"sharedassets3","path_id":1631,"type":"MonoBehaviour","#,
+            r#""raw_strings":["Phone","line_1","line_1","#,
+            r#""Aw, did I wake you? Tough. You","re late! Do you have the case I","#,
+            r#""m paying you to grab or not?","Man","line_2","line_2","#,
+            r#""Confident","205, got it. I","ll call you when it","s done.","line_3","#,
+            r#""line_3","The \"Hhh\" is a quick breath to collect herself","#,
+            r#""Relax, this.. Hhh.. this ain","t my first gig. I","#,
+            r#""m just waiting for an opportunity to grab it."]}"#,
+            "\n",
+        ),
+    )
+    .expect("chunk");
+
+    let inventory = scan_dump(&dir).expect("дамп читается");
+    let raw: Vec<&str> = inventory
+        .items
+        .iter()
+        .filter(|i| i.kind == ItemKind::Raw)
+        .map(|i| i.text.as_str())
+        .collect();
+    assert!(
+        raw.contains(&"Aw, did I wake you? Tough. You're late! Do you have the case I'm paying you to grab or not?"),
+        "{raw:?}"
+    );
+    assert!(
+        raw.contains(&"205, got it. I'll call you when it's done."),
+        "{raw:?}"
+    );
+    assert!(
+        raw.contains(&"Relax, this.. Hhh.. this ain't my first gig. I'm just waiting for an opportunity to grab it."),
+        "вторая реплика блока тоже склеена: {raw:?}"
+    );
+    assert!(
+        !raw.contains(&"re late! Do you have the case I"),
+        "хвост не должен остаться отдельной строкой: {raw:?}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn отсутствующий_дамп_даёт_понятную_ошибку() {
     let err = scan_dump(&tiny_dump().join("nope")).expect_err("должна быть ошибка");
     assert!(err.contains("dump not found"), "{err}");

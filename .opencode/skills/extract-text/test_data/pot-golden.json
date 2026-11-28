@@ -2,10 +2,10 @@
   "_comment": "Золото POT (оракул). Снято с TS-эталона potgen.mts до его удаления 2026-11-24.",
   "full": {
     "path": "po/template.pot",
-    "bytes": 2069906,
-    "entries": 18445,
-    "sha256": "108c6acf7ef0b565b2abc3f0887b361a68b05377d926fda40ea93f9745c0e345",
-    "created": "2026-11-26 08:40+0000",
+    "bytes": 2197051,
+    "entries": 19587,
+    "sha256": "6ded87cffa4b595d378d2457d7dc0b3092c4e41bad5e39b8f6f48cbb88b513c9",
+    "created": "2026-11-28 08:13+0000",
     "source_dump": "tmp/dump",
     "reproduce": "node scripts/text_cli.mts potgen --root . --dump tmp/dump --out tmp/pot-check.pot"
   },
@@ -23,5 +23,5 @@
     "expected": "expected/ru.po",
     "reproduce": "node scripts/text_cli.mts po_update ru --po-dir <копия po-update-golden/po>"
   },
-  "captured": "2026-11-26"
+  "captured": "2026-11-28"
 }

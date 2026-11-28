@@ -203,6 +203,7 @@ pub enum SkipCondition {
     SnakeCase,
     FsmLabel,
     StateName,
+    StateLabel,
     CodeRef,
     Fragment,
 }
@@ -222,6 +223,7 @@ impl SkipCondition {
             "snakeCase" => Some(SkipCondition::SnakeCase),
             "fsmLabel" => Some(SkipCondition::FsmLabel),
             "stateName" => Some(SkipCondition::StateName),
+            "stateLabel" => Some(SkipCondition::StateLabel),
             "codeRef" => Some(SkipCondition::CodeRef),
             "fragment" => Some(SkipCondition::Fragment),
             _ => None,
@@ -241,6 +243,7 @@ impl SkipCondition {
             SkipCondition::SnakeCase => "snakeCase",
             SkipCondition::FsmLabel => "fsmLabel",
             SkipCondition::StateName => "stateName",
+            SkipCondition::StateLabel => "stateLabel",
             SkipCondition::CodeRef => "codeRef",
             SkipCondition::Fragment => "fragment",
         }
@@ -359,9 +362,40 @@ pub fn skip_condition_matches(when: SkipCondition, msgid: &str, rich: &str) -> b
         SkipCondition::SnakeCase => is_snake_case(msgid),
         SkipCondition::FsmLabel => is_fsm_label(msgid),
         SkipCondition::StateName => is_state_name(msgid),
+        SkipCondition::StateLabel => is_state_label(msgid),
         SkipCondition::CodeRef => is_code_ref(msgid),
         SkipCondition::Fragment => classify_rich(msgid, rich).relation == RichRelation::Suffix,
     }
+}
+
+/// Метка состояния/события FSM: `0.4 - … - 1 - 1`, `0.5 - Main Story - …`.
+///
+/// После отмены лимитов длины (2026-11-28) такие строки перестали отсекаться
+/// случайно и пошли бы в перевод; это ветки диалогов, а не текст для игрока.
+fn is_state_label(s: &str) -> bool {
+    let t = s.trim();
+    let parts: Vec<&str> = t.split(" - ").collect();
+    if parts.len() < 4 {
+        return false;
+    }
+    let first = parts[0];
+    if first.is_empty() || !first.chars().all(|c| c.is_ascii_digit() || c == '.') {
+        return false;
+    }
+    let rest = &t[first.len()..];
+    if rest.contains('!') || rest.contains('?') || rest.contains('…') {
+        return false;
+    }
+    let bytes = rest.as_bytes();
+    for i in 0..bytes.len() {
+        if bytes[i] == b'.' {
+            match bytes.get(i + 1) {
+                None | Some(b' ') => return false,
+                _ => {}
+            }
+        }
+    }
+    true
 }
 
 /// `#RRGGBB` (3–8 hex-цифр) — константа цвета, а не текст для игрока.

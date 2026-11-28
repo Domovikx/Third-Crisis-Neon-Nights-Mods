@@ -128,7 +128,9 @@ const dumpDir =
   process.env.TCNN_DUMP_DIR ??
   (existsSync(join(REPO, "tmp", "dump-after"))
     ? join(REPO, "tmp", "dump-after")
-    : join(REPO, "tmp", "dump-new"));
+    : existsSync(join(REPO, "tmp", "dump-new"))
+      ? join(REPO, "tmp", "dump-new")
+      : join(REPO, "tmp", "dump"));
 const potPath = join(REPO, "po", "template.pot");
 const realSkip =
   existsSync(dumpDir) && existsSync(potPath)

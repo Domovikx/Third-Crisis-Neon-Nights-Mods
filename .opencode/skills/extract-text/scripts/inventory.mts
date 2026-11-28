@@ -27,7 +27,9 @@ import { createInterface } from "node:readline";
 
 import {
   KNOWN_NON_SPEAKERS,
+  isJsonLike,
   isSkipPrefix,
+  isSpeechWithoutSpace,
   stripRich,
 } from "../../pipeline-common/scripts/text_filters.mts";
 
@@ -155,6 +157,107 @@ function pyIsUpper(s: string): boolean {
   return hasUpper;
 }
 
+/**
+ * 2026-11-28 (BUG-0002): соседний кусок — продолжение реплики, разрезанной
+ * по апострофу.
+ *
+ * Игра хранит `You're late!` как `You` + `re late!`, а рантайм ищет в
+ * переводе ПОЛНУЮ фразу. Кусок — продолжение, если текущий текст не закончен
+ * (`.!?…`) и следующий начинается со строчной ASCII-буквы. Через маркер
+ * `line_`, путь, JSON и слово-спикер не склеиваем: это соседняя запись.
+ */
+/**
+ * Однозначное сокращение после апострофа: `re`, `ll`, `ve`, `s`, `t`, `d`, `m`
+ * и дальше граница слова. Отделяет `You're` от g-dropping (`wonderin' + you`)
+ * и от разреза по пробелу (`skin + until`) — те не склеиваем (2026-11-28).
+ */
+function isContractionTail(next: string): boolean {
+  const startsWord = (rest: string) => !rest || !/^\p{L}/u.test(rest);
+  for (const tail of ["re", "ll", "ve"] as const) {
+    if (next.slice(0, tail.length).toLowerCase() === tail && startsWord(next.slice(tail.length)))
+      return true;
+  }
+  const first = next[0] ?? "";
+  if ("stdm".includes(first)) return startsWord(next.slice(1));
+  return false;
+}
+
+function apostropheJoinAllowed(current: string, nextRaw: string): boolean {
+  const last = [...current].at(-1);
+  if (!last || ".!?…".includes(last)) return false;
+  const next = pyStrip(nextRaw);
+  if (!isContractionTail(next)) return false;
+  if (next.startsWith("line_") || isSkipPrefix(next) || isJsonLike(next)) return false;
+  // Сам текущий текст — не маркер (`line_`), не путь и не Rich-разметка:
+  // такие строки фильтр всё равно выбрасывает, склейка лишь съела бы куски.
+  if (
+    current.startsWith("line_") ||
+    isSkipPrefix(current) ||
+    current.includes("/") ||
+    current.includes("\\") ||
+    current.includes("<") ||
+    current.includes(">") ||
+    current.includes("Dialogue Preset")
+  ) {
+    return false;
+  }
+  // Идентификатор без пробелов (`Asuna.Dialogues.Dialogue`, `ApartmentIntro_…`).
+  if (!current.includes(" ") && (current.includes(".") || current.includes("_"))) return false;
+  if (next.includes("/") || next.includes("\\") || next.includes("<") || next.includes(">")) {
+    return false;
+  }
+  // Одно слово без пробела — спикер или техническая метка, не продолжение.
+  if (!next.includes(" ") && (pyIsAlpha(next) || !isSpeechWithoutSpace(next))) return false;
+  return true;
+}
+
+/**
+ * 2026-11-28 (BUG-0002): с каких строк может начинаться склейка.
+ *
+ * Реплика живёт между маркером `line_X` и спикером: сначала служебное слово
+ * (`Confident`, `InviteCypher`), затем текст (иногда из кусков), затем имя
+ * спикера и метаданные. Помечаем все контент-токены блока, а не только первый,
+ * иначе терялась вторая реплика блока (`The "Hhh" is …` + `Relax, this…`).
+ * Блок заканчивается на пути/JSON/идентификаторе (`Asuna.…`) и на спикере —
+ * одиночном слове с заглавной ПОСЛЕ первого текста. Один проход, без поиска
+ * назад: иначе на больших raw-кучах выходит O(n²).
+ */
+function dialogueJoinPositions(rawAll: unknown[]): boolean[] {
+  const flags = Array.from({ length: rawAll.length }, () => false);
+  let inBlock = false;
+  let seenText = false;
+  for (let i = 0; i < rawAll.length; i += 1) {
+    const s = typeof rawAll[i] === "string" ? pyStrip(rawAll[i] as string) : "";
+    if (s.startsWith("line_")) {
+      inBlock = true;
+      seenText = false;
+      continue;
+    }
+    if (!inBlock || !s) continue;
+    if (
+      isSkipPrefix(s) ||
+      s.includes("/") ||
+      s.includes("\\") ||
+      isJsonLike(s) ||
+      (!s.includes(" ") && (s.includes(".") || s.includes("_")))
+    ) {
+      inBlock = false;
+      continue;
+    }
+    // Спикер — одиночное слово с заглавной после текста; до текста такое
+    // слово — голова фрагмента (`She`, `Don`), её склеиваем.
+    const first = [...s][0];
+    const singleCap = !s.includes(" ") && pyIsAlpha(s) && pyIsUpperChar(first);
+    if (singleCap && seenText) {
+      inBlock = false;
+      continue;
+    }
+    flags[i] = true;
+    if (s.includes(" ") || isSpeechWithoutSpace(s)) seenText = true;
+  }
+  return flags;
+}
+
 /** Сравнение строк по code points (порядок Python `str`, не UTF-16). */
 export function compareCodePoints(a: string, b: string): number {
   const ai = a[Symbol.iterator]();
@@ -210,10 +313,7 @@ export function resolveNamedColors(s: string, colors: ReadonlyMap<string, string
 const CODE_PATTERNS = [
   "must be",
   "is out of",
-  "is not ",
-  "cannot ",
   "doesn't",
-  "don't ",
   "not found",
   "not initialized",
   "not null",
@@ -236,14 +336,121 @@ const CODE_PATTERNS = [
   "error:",
   "warning:",
   "origins",
-  "handles",
   "properties",
   "serializ",
   "deserializ",
   "callback",
   "steam",
-  "unity ",
 ] as const;
+
+/**
+ * Паттерны, которые в обычной речи — норма («Don't get in our way.»,
+ * «This is not what I wanted.»), а в сообщении кода — признак шума. Поэтому
+ * проверяются только у строк без пробелов (2026-11-27).
+ */
+const CODE_PATTERNS_NO_SPACE = ["is not ", "don't ", "cannot ", "handles", "unity"] as const;
+
+/** Расширения файлов/ассетов: длинная строка с таким хвостом — не проза. */
+const ASSET_EXTENSIONS = [
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".tga",
+  ".psd",
+  ".tif",
+  ".asset",
+  ".mat",
+  ".prefab",
+  ".fbx",
+  ".anim",
+  ".controller",
+  ".overridecontroller",
+  ".wav",
+  ".mp3",
+  ".ogg",
+  ".opus",
+  ".bytes",
+  ".txt",
+  ".json",
+  ".xml",
+  ".cs",
+  ".dll",
+  ".shader",
+  ".spriteatlas",
+  ".resS",
+  ".ress",
+  ".shadervariants",
+  ".mixer",
+  ".playable",
+  ".mask",
+  ".physicmaterial",
+  ".fontsettings",
+  ".guiskin",
+] as const;
+
+/** Части моделей, которые в скобках — техника, а не название вещи. */
+const BODY_PART_PARENS = new Set([
+  "torso",
+  "leg back",
+  "leg front",
+  "arm back",
+  "arm front",
+  "dick",
+  "left hand",
+  "right hand",
+  "blarm",
+  "blleg",
+  "buarm",
+  "bugle",
+  "bshoulder",
+  "flarm",
+  "flleg",
+  "fshoulder",
+  "fuarm",
+  "fuleg",
+]);
+
+/**
+ * Длинная строка (свыше 50 code points) — проза, если в ней есть пробелы,
+ * граница предложения (`.!?…` + пробел/конец; точка версии `0.3 - …` сюда НЕ
+ * попадает) и строчные буквы. Имена ассетов/файлов отсекаются отдельно:
+ * расширение, `_`, хвостовой номер копии `(N)`.
+ */
+function isProse(s: string): boolean {
+  if (!s.includes(" ")) return false;
+  if (!/[.!?…](?:\s|$)/.test(s)) return false;
+  return /\p{Lowercase}/u.test(s);
+}
+
+function looksLikeAssetName(s: string): boolean {
+  const lower = s.toLowerCase();
+  if (ASSET_EXTENSIONS.some((ext) => lower.endsWith(ext.toLowerCase()))) return true;
+  if (s.includes("_")) return true;
+  // Хвост `[008490]` — маркер аудио/ассета (AssetRipper/SFX), не текст.
+  if (/\[\d{3,}\]/.test(s)) return true;
+  return /\(\d+\)\s*$/.test(s);
+}
+
+/**
+ * Скобки — техника? Отсекаем только заведомо неречевое содержимое:
+ * `(TMP)`, `(1)`, `(UnityEngine.X)`, `(Torso)`, `(pivot)`, `(world units)`.
+ * Названия вещей (`(Black)`, `(Furry)`, `(Up)`) и обычные уточнения
+ * (`(north lift)`) проходят.
+ */
+function hasTechnicalParens(s: string): boolean {
+  for (const m of s.matchAll(/\(([^()]*)\)/g)) {
+    const inner = m[1].trim();
+    if (!inner) return true;
+    if (/^[0-9\s,.+-]*$/.test(inner)) return true;
+    if (inner.length >= 2 && /^[A-Z0-9_\s]+$/.test(inner)) return true;
+    if (/[._|\\/,;]/.test(inner)) return true;
+    const low = inner.toLowerCase();
+    if (BODY_PART_PARENS.has(low)) return true;
+    if (low === "clone" || low === "instance" || low === "pivot" || low === "px") return true;
+    if (low.startsWith("world units") || low.startsWith("set by")) return true;
+  }
+  return false;
+}
 
 const ASSET_STATES = new Set([
   "Normal",
@@ -278,6 +485,34 @@ const TEXT_FIELDS = new Set([
 ]);
 
 /**
+ * UI-поля `strings.*`, которые читаются НАПРЯМУЮ, без `isUiString`: в них по
+ * определению лежит текст игрока (описания предметов, подсказки галереи,
+ * цели квестов, подписи интерфейса). Фильтр эвристик к ним не применяется —
+ * только отсев служебных значений (`isUiFieldText`).
+ */
+const UI_FIELDS = new Set([
+  "Description",
+  "DefaultDisplayName",
+  "UnlockHint",
+  "DisplayName",
+  "Name",
+  "m_text",
+  "UseText",
+  "TakenFromInventoryText",
+]);
+
+/**
+ * Служебное значение UI-поля: пустое, одиночная буква, чистые цифры/версия
+ * (`0.2`), Lorem ipsum-заглушка. Всё остальное — текст игрока.
+ */
+function isUiFieldText(s: string): boolean {
+  if (cpLen(s) < 2) return false;
+  if (/^[0-9.,%+\-\s]+$/.test(s)) return false;
+  if (/lorem ipsum/i.test(s)) return false;
+  return true;
+}
+
+/**
  * Метка провенанса для названия предмета: в raw-куче игры оно стоит сразу за
  * своим id `Apl_<…>`. Метка синтетическая (не имя поля type tree) — она
  * отличает такие строки от `field:Name`, который политика отбора исключает
@@ -285,14 +520,45 @@ const TEXT_FIELDS = new Set([
  */
 export const ITEM_NAME_SRC = "field:ItemName";
 
+/**
+ * Идентификатор с точками (C#-поле, состояние Animator, ключ конфига), а НЕ
+ * предложение. Сужение 2026-11-27: раньше отклонялась любая строка с точкой,
+ * где в первых 5 code points есть заглавная, — из-за этого терялось ~460
+ * предложений («Look for keys.», «Meet Nova in the bathroom.»).
+ *
+ * Идентификатор — это:
+ * - известный префикс состояния (`Base Layer.`, `Camera.`, `Picture Flash.*`)
+ *   или суффикс `*.New State`;
+ * - строка без пробелов с точкой (`Namespace.Field`, `Song.theme`);
+ * - ключ галереи `Pinup_0.2_…` (имя пинапа, а не подпись);
+ * - отражённое имя сборки (`Asuna.UI.TabMenu, Assembly-CSharp`).
+ *
+ * Общего правила «точка + заглавная» здесь НЕТ намеренно: оно снимает живой
+ * текст со случайным хвостом (`You're disappointed.C`,
+ * `Ooh, they have the newer model m.ASS.aGE chairs here!`) — такие строки уже
+ * стоят в POT и переведены, дифф обязан остаться аддитивным.
+ */
+function isDotIdentifier(s: string): boolean {
+  if (!s.includes(".") || s.startsWith(".")) return false;
+  for (const prefix of ["Base Layer.", "Camera.", "Picture Flash."]) {
+    if (s.startsWith(prefix)) return true;
+  }
+  if (s.endsWith(".New State")) return true;
+  if (s.startsWith("Pinup_")) return true;
+  if (/, (Assembly-CSharp|UnityEngine|UnityEngine\.UI)$/.test(s)) return true;
+  return !s.includes(" ");
+}
+
 export function isUiString(s: string, trusted = false): boolean {
   const len = cpLen(s);
-  // Границы UI-лейбла: 2..50 code points. Верхняя граница — историческая
-  // защита от Steamworks/Unity-шума; цена фиксирована осознанно: описания
-  // предметов и квестов длиннее 50 символов в POT не попадают.
-  // Список пробелов и приёмка — tasks/2026-11-21-pot-coverage-gaps.md.
+  // Нижняя граница — 2 code points. Верхняя: у обычных строк 50 (историческая
+  // защита от Steamworks/Unity-шума), у доверенных полей 500. С 2026-11-27
+  // длиннее 50 пропускается проза (пробелы + .!?… + строчные), а имена
+  // ассетов отсекаются по расширению, `_` и `(N)`.
   if (!s || len < 2) return false;
-  if (len > (trusted ? 500 : 50)) return false;
+  // Верхней границы нет: длины не ограничиваем (2026-11-28, решение владельца).
+  // Ассеты/шум отсекаются качественными признаками ниже.
+  if (!trusted && looksLikeAssetName(s)) return false;
 
   const chars = [...s];
   // Свойства шейдеров/Unity: подчёркивание + заглавная.
@@ -300,22 +566,24 @@ export function isUiString(s: string, trusted = false): boolean {
   // GUID и чистый hex.
   if (/^[0-9a-f]{8}-[0-9a-f]{4}/i.test(s)) return false;
   if (/^[0-9a-fA-F]+$/.test(s) && len > 6) return false;
-  // Отладочные сообщения.
+  // Отладочные сообщения: сильные паттерны — всегда, речевые («don't»,
+  // «is not», «handles», «unity») — только у строк без пробелов.
   const lower = s.toLowerCase();
   for (const pat of CODE_PATTERNS) {
     if (lower.includes(pat)) return false;
   }
-  // C#-имена полей с точками (Namespace.Field, Base Layer.Idle).
-  // ВНИМАНИЕ: эвристика срабатывает на ЛЮБУЮ строку с точкой, где среди
-  // первых 5 code points есть заглавная, — то есть и на обычное предложение
-  // («Yeah. Looks like it.»). Диалоги это не задевает (они приходят из
-  // dialogues/fsm_strings), но raw-строки сцен с точками теряются:
-  // ~459 предложений, tasks/2026-11-21-pot-coverage-gaps.md.
-  if (!trusted && s.includes(".") && [...s.split(".")[0]].slice(0, 5).some(pyIsUpperChar))
-    return false;
+  if (!s.includes(" ")) {
+    for (const pat of CODE_PATTERNS_NO_SPACE) {
+      if (lower.includes(pat)) return false;
+    }
+  }
+  // C#-имена полей с точками (Namespace.Field, Base Layer.Idle) и состояния
+  // Animator/камеры. Сужено 2026-11-27: предложение с точкой («Look for keys.»)
+  // — текст игрока, отклоняется только идентификатор.
+  if (!trusted && isDotIdentifier(s)) return false;
   if (!trusted && (s.includes("<") || s.includes(">"))) return false;
   if (!trusted && (s.includes("{") || s.includes("}"))) return false;
-  if (!trusted && s.includes("(") && s.includes(")")) return false;
+  if (!trusted && hasTechnicalParens(s)) return false;
   // Пути и файлы.
   if (s.startsWith("actions/") || s.startsWith("expressions/") || s.startsWith("Textures/")) {
     return false;
@@ -395,8 +663,8 @@ export class DumpScanner {
   private readonly bundleSeen = new Set<string>();
   private readonly settings = new Map<string, SrcText[]>();
   private readonly chunkUi = new Map<string, SrcText[]>();
-  private readonly uiLocalSeen = new Map<string, Set<string>>();
-  private readonly uiGlobalSeen = new Set<string>();
+  /** Первое (лучшее) вхождение UI-строки: чей ассет, номер элемента, доверен ли. */
+  private readonly uiSeen = new Map<string, { asset: string; index: number; trusted: boolean }>();
   private readonly fsm = new Map<string, string[]>();
   private readonly fsmLocalSeen = new Map<string, Set<string>>();
   private readonly fsmGlobalSeen = new Set<string>();
@@ -628,23 +896,37 @@ export class DumpScanner {
         i += 1;
         continue;
       }
-      if (cpLen(s) <= 3 || !s.includes(" ")) {
+      // «Речь без пробела» проверяем на тексте без TMP-тегов (2026-11-27).
+      const probe = stripRich(s);
+      if (!probe.includes(" ")) {
+        if (!isSpeechWithoutSpace(probe)) {
+          i += 1;
+          continue;
+        }
+      } else if (cpLen(probe) <= 3) {
         i += 1;
         continue;
       }
-      if (s.startsWith("{") || s.startsWith("[")) {
+      if (isJsonLike(s)) {
         i += 1;
         continue;
       }
 
-      const clean = stripRich(s);
-      if (!clean || cpLen(clean) < 4) {
+      // 2026-11-28 (BUG-0002): доклеить куски, разрезанные по апострофу.
+      let text = s;
+      while (i + 1 < rs.length && apostropheJoinAllowed(text, rs[i + 1])) {
+        i += 1;
+        text += `'${pyStrip(rs[i])}`;
+      }
+
+      const clean = stripRich(text);
+      if (!clean || cpLen(clean) < 2) {
         i += 1;
         continue;
       }
 
       // rich_text — исходная строка с тегами (в potgen.py — если s != clean).
-      const richText = s !== clean ? s : "";
+      const richText = text !== clean ? text : "";
 
       let speaker = "";
       if (i + 1 < rs.length) {
@@ -676,11 +958,6 @@ export class DumpScanner {
 
   private collectChunkUi(obj: DumpRow): void {
     const asset = asString(obj.asset) || "unknown";
-    let local = this.uiLocalSeen.get(asset);
-    if (!local) {
-      local = new Set();
-      this.uiLocalSeen.set(asset, local);
-    }
     let entries = this.chunkUi.get(asset);
     if (!entries) {
       entries = [];
@@ -702,15 +979,42 @@ export class DumpScanner {
     // даёт одну запись. Для перевода это верно (текст один), но `source`
     // останется первым ассетом, где строка встретилась.
     const rawAll = asArray(obj.raw_strings);
-    for (let i = 0; i < rawAll.length; i += 1) {
+    const joinPositions = dialogueJoinPositions(rawAll);
+    let i = 0;
+    while (i < rawAll.length) {
       const raw = rawAll[i];
-      if (typeof raw !== "string") continue;
-      const s = pyStrip(raw);
-      if (!s || local.has(s) || this.uiGlobalSeen.has(s) || s.includes("\u0000")) continue;
+      if (typeof raw !== "string") {
+        i += 1;
+        continue;
+      }
+      const first = pyStrip(raw);
+      if (!first || first.includes("\u0000")) {
+        i += 1;
+        continue;
+      }
+      // 2026-11-28 (BUG-0002): доклеить куски, разрезанные по апострофу
+      // («You» + «re late!» → «You're late!»): в POT нужна ПОЛНАЯ фраза,
+      // её ищет рантайм. И только для текста реплики — он стоит за маркером
+      // `line_X` (между ними бывают служебные строки); иначе склеивались бы
+      // соседние поля FSM/ассетов (проверено на дампе: без гейта 29 752
+      // ложные склейки, с ним — единицы).
+      const head = i;
+      const afterLine = joinPositions[i];
+      let joined: string | null = null;
+      while (afterLine && i + 1 < rawAll.length) {
+        const nextRaw = rawAll[i + 1];
+        const next = typeof nextRaw === "string" ? pyStrip(nextRaw) : "";
+        if (!apostropheJoinAllowed(joined ?? first, next)) break;
+        i += 1;
+        joined = `${joined ?? first}'${next}`;
+      }
+      const s = joined ?? first;
       // Название предмета опознаётся СТРУКТУРНО: в базе предметов оно идёт
       // сразу за своим id `Apl_<…>`. Это факт о данных, а не «похоже на имя»,
       // поэтому доверяем и скобкам («Leather Skirt (Black)»), и длине.
-      const rawPrev = i > 0 ? rawAll[i - 1] : "";
+      // Сосед берётся ДО склейки: иначе `Apl_<id>` + название предмета
+      // потеряли бы структурную пару.
+      const rawPrev = head > 0 ? rawAll[head - 1] : "";
       const prev = typeof rawPrev === "string" ? pyStrip(rawPrev) : "";
       // Только MonoBehaviour: у Sprite в кучу попадают соседние, но чужие строки
       // (имя атласа, обрывок) — там пара `Apl_` + строка ничего не значит.
@@ -719,11 +1023,61 @@ export class DumpScanner {
       const label = itemName ? ITEM_NAME_SRC : labelOf(s);
       const trusted =
         itemName || (label.startsWith("field:") && TEXT_FIELDS.has(label.slice("field:".length)));
-      if (!isUiString(s, trusted)) continue;
-      local.add(s);
-      this.uiGlobalSeen.add(s);
-      entries.push({ text: s, src: label });
+      // Дедуп с приоритетом провенанса: обычную строку берём только из первого
+      // вхождения, а доверенное (название предмета, текстовое поле) ПОДНИМАЕТ
+      // метку уже добавленной строки. Иначе строку съедал бы Texture2D/Sprite
+      // (политика такие метки исключает) — и предмет выпадал бы из POT.
+      // Правило не зависит от порядка: доверенная метка побеждает всегда.
+      if (!isUiString(s, trusted)) {
+        i += 1;
+        continue;
+      }
+      this.addUiEntry(asset, entries, s, label, trusted);
+      i += 1;
     }
+
+    // Типизированные UI-поля читаем НАПРЯМУЮ. Значение, которое уже пришло
+    // raw-сканом, повторно не добавляем (addUiEntry поднимет метку, если она
+    // была ассетной); остальное — текст игрока по контракту поля.
+    const strings = asRecord(obj.strings);
+    if (strings) {
+      for (const name of Object.keys(strings).sort(compareCodePoints)) {
+        if (!UI_FIELDS.has(name)) continue;
+        const value = strings[name];
+        if (typeof value !== "string") continue;
+        const text = pyStrip(value);
+        if (!text || text.includes("\u0000") || !isUiFieldText(text)) continue;
+        this.addUiEntry(asset, entries, text, `field:${name}`, true);
+      }
+    }
+  }
+
+  /**
+   * Добавить UI-строку с учётом дедупа и приоритета провенанса.
+   *
+   * Одна и та же строка встречается в разных объектах (Texture2D, Sprite,
+   * MonoBehaviour, PlayMaker). В POT нужна одна запись, но метка должна быть
+   * самой информативной: доверенная (`field:ItemName`, текстовое поле) бьёт
+   * ассетную (`raw:Texture2D`), иначе политика отбора исключит строку вместе
+   * с ассетом. Доверенная метка побеждает независимо от порядка обхода.
+   */
+  private addUiEntry(
+    asset: string,
+    entries: SrcText[],
+    text: string,
+    src: string,
+    trusted: boolean,
+  ): void {
+    const seen = this.uiSeen.get(text);
+    if (seen) {
+      if (!trusted || seen.trusted) return;
+      seen.trusted = true;
+      const stored = this.chunkUi.get(seen.asset)?.[seen.index];
+      if (stored) stored.src = src;
+      return;
+    }
+    this.uiSeen.set(text, { asset, index: entries.length, trusted });
+    entries.push({ text, src });
   }
 
   private collectFsm(obj: DumpRow): void {

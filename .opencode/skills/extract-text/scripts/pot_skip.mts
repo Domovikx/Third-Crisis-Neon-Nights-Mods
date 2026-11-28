@@ -22,7 +22,13 @@
  * строкой здесь (TS) и в `tools/rust-l10n/src/pot_skip.rs` (паритет стережёт
  * `npm run test`).
  */
-import { hasSubstToken } from "../../pipeline-common/scripts/text_filters.mts";
+import {
+  TMP_TAGS,
+  hasSubstToken,
+  stripTmpTags,
+} from "../../pipeline-common/scripts/text_filters.mts";
+
+export { TMP_TAGS, stripTmpTags };
 import { pyStrip } from "./inventory.mts";
 
 /**
@@ -32,53 +38,6 @@ import { pyStrip } from "./inventory.mts";
  * `br`/`page`/`nobr`/`noparse` — без параметра. Порядок не важен: регекс
  * собирается по убыванию длины имени, чтобы `sprite` не распадался на `s`.
  */
-export const TMP_TAGS: readonly string[] = [
-  "i",
-  "b",
-  "u",
-  "s",
-  "size",
-  "color",
-  "alpha",
-  "material",
-  "link",
-  "sprite",
-  "pos",
-  "align",
-  "cspace",
-  "indent",
-  "line-height",
-  "mspace",
-  "space",
-  "voffset",
-  "width",
-  "font",
-  "mark",
-  "nobr",
-  "noparse",
-  "page",
-  "br",
-];
-
-const escapeRx = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/**
- * Регекс одного TMP-тега: `<`, необязательный `/`, имя из списка, граница
- * имени (пробел/`=`/`/`/`>`), затем параметры до `>`. Регистр — как в данных
- * (`<B>` встречается), поэтому `i`.
- */
-const TMP_TAG_RX = new RegExp(
-  `<\\/?(?:${[...TMP_TAGS]
-    .sort((a, b) => b.length - a.length)
-    .map(escapeRx)
-    .join("|")})(?=[\\s=/>])[^<>]*>`,
-  "gi",
-);
-
-/** Убрать ТОЛЬКО известные TMP-теги; прочие `<...>` — авторский текст. */
-export function stripTmpTags(s: string): string {
-  return s ? s.replace(TMP_TAG_RX, "") : s;
-}
 
 /**
  * Порог «осмысленного» обрывка: короче брать нельзя.
@@ -146,6 +105,7 @@ export type SkipCondition =
   | "snakeCase"
   | "fsmLabel"
   | "stateName"
+  | "stateLabel"
   | "codeRef"
   | "fragment";
 
@@ -162,6 +122,7 @@ export const SKIP_CONDITIONS: readonly SkipCondition[] = [
   "snakeCase",
   "fsmLabel",
   "stateName",
+  "stateLabel",
   "codeRef",
   "fragment",
 ];
@@ -231,6 +192,22 @@ export function isSnakeCase(s: string): boolean {
  * get naked`, `Character Keys/Did stare at ...`. Это идентификаторы состояния
  * для сохранений, игрок их не видит. Замер 2026-11-23: 85 живых записей.
  */
+/**
+ * Метка состояния/события FSM: `0.4 - … - 1 - 1`, `0.5 - Main Story - …`.
+ * Ветка диалога, а не текст игрока (2026-11-28, после отмены лимитов длины).
+ */
+export function isStateLabel(s: string): boolean {
+  const t = s.trim();
+  const parts = t.split(" - ");
+  if (parts.length < 4) return false;
+  const first = parts[0];
+  if (!first || !/^[\d.]+$/.test(first)) return false;
+  const rest = t.slice(first.length);
+  if (/[!?…]/.test(rest)) return false;
+  if (/\.(\s|$)/.test(rest)) return false;
+  return true;
+}
+
 export function isSaveKey(s: string): boolean {
   const text = pyStrip(s);
   const slash = text.indexOf("/");
@@ -363,6 +340,9 @@ export function skipConditionMatches(when: SkipCondition, ctx: SkipContext): boo
       return isFsmLabel(ctx.msgid);
     case "stateName":
       return isStateName(ctx.msgid);
+    case "stateLabel":
+      // Метка FSM-события (`0.4 - … - 1 - 1`): ветка диалога, не текст игрока.
+      return isStateLabel(ctx.msgid);
     case "codeRef":
       return isCodeRef(ctx.msgid);
     case "saveKey":

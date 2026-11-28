@@ -176,6 +176,59 @@ test("DumpScanner: бандл PlayMaker — line_X, спикер и глобал
   );
 });
 
+test("DumpScanner: фрагменты реплики, разрезанной по апострофу, склеиваются (BUG-0002)", () => {
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "bundle_phone_assets_all_abc",
+    strings: { m_Name: "Phone" },
+    raw_strings: [
+      "line_0",
+      "Aw, did I wake you? Tough. You",
+      "re late! Do you have the case I",
+      "m paying you to grab or not?",
+      "Man",
+      // Между маркером и текстом стоит пресет эмоции — как в дампе.
+      "line_1",
+      "Confident",
+      "205, got it. I",
+      "ll call you when it",
+      "s done.",
+      // Первый текст блока — ремарка, вторая строка — сама реплика.
+      "line_2",
+      'The "Hhh" is a quick breath to collect herself',
+      "Relax, this.. Hhh.. this ain",
+      "t my first gig. I",
+      "m just waiting for an opportunity to grab it.",
+      // Путь начинается со строчной — но это не продолжение реплики.
+      "line_3",
+      "Look here, friend, the list",
+      "expressions/seductive",
+    ],
+  });
+  const inv = scanner.finish();
+  const full =
+    "Aw, did I wake you? Tough. You're late! Do you have the case I'm paying you to grab or not?";
+  const relaxed =
+    "Relax, this.. Hhh.. this ain't my first gig. I'm just waiting for an opportunity to grab it.";
+  assert.deepEqual(
+    only(inv.items, "bundle").map((i) => [i.text, i.speaker]),
+    [
+      [full, "Man"],
+      ["205, got it. I'll call you when it's done.", ""],
+      ['The "Hhh" is a quick breath to collect herself', ""],
+      [relaxed, ""],
+      ["Look here, friend, the list", ""],
+    ],
+  );
+  // Raw-скан (провенанс raw:MonoBehaviour) тоже видит полные фразы, а не хвосты.
+  assert.deepEqual(
+    only(inv.items, "raw")
+      .map((i) => i.text)
+      .filter((t) => t.startsWith("Aw, ") || t.startsWith("Relax, ")),
+    [full, relaxed],
+  );
+});
+
 test("DumpScanner: UI-строки raw_strings — фильтр, дедуп, unknown-ассет", () => {
   const scanner = new DumpScanner();
   addRow(scanner, {
@@ -434,23 +487,173 @@ test("scanDump: пустой каталог — пустой инвентарь,
   assert.deepEqual(inv.stats, { chunkFiles: 1, summaryFiles: 0 });
 });
 
-test("isUiString: границы длины 2..50 code points", () => {
-  const s50 = `${"a".repeat(25)} ${"b".repeat(24)}`;
+test("isUiString: нижняя граница 2, верхней нет", () => {
   const s51 = `${"a".repeat(25)} ${"b".repeat(25)}`;
-  assert.equal(s50.length, 50);
+  const long = "word ".repeat(400).trim() + ".";
   assert.equal(s51.length, 51);
-  assert.equal(isUiString(s50), true);
-  assert.equal(isUiString(s51), false, "длиннее 50 — уже не UI-лейбл (см. coverage-gaps)");
+  assert.equal(isUiString(s51), true, "длина не критерий: 51 символ — текст");
+  assert.equal(isUiString(long), true, "и 2000 символов — текст");
   assert.equal(isUiString("a"), false);
   assert.equal(isUiString("Back"), true);
 });
 
-test("isUiString: предложение с точкой отбрасывается (эвристика C#-полей)", () => {
-  // Характеризация: фильтр видит в «Yeah. Looks…» C#-поле Namespace.Field.
-  // Диалоги приходят другими путями, но raw-строки сцен с точками теряются.
-  assert.equal(isUiString("Yeah. Looks like it."), false);
+test("isUiString: предложение с точкой пропускается, идентификатор — нет", () => {
+  // dot+upper сужен до настоящих идентификаторов (2026-11-27):
+  // проза с точкой и пробелом после неё — текст игрока, а не C#-поле.
+  assert.equal(isUiString("Look for keys."), true);
+  assert.equal(isUiString("Yeah. Looks like it."), true);
+  assert.equal(isUiString("Just-... finish this..."), true, "многоточие — не идентификатор");
   assert.equal(isUiString("Text (TMP)"), false, "скобки = не лейбл");
   assert.equal(isUiString("value must be set"), false, "отладочный текст");
+});
+
+test("isUiString: состояния Animator/камеры с точкой отсекаются", () => {
+  assert.equal(isUiString("Camera.Camera Move to Pussy"), false);
+  assert.equal(isUiString("Base Layer.Start Walk Down"), false);
+  assert.equal(isUiString("Base Layer.New State"), false);
+  assert.equal(isUiString("Idle.New State"), false, "суффикс *.New State");
+  assert.equal(isUiString("Namespace.Field"), false, "идентификатор без пробелов");
+  assert.equal(isUiString("Song.theme"), false, "точка без пробела и без пробелов в строке");
+  // Дифф аддитивный: FSM-метки, уже стоящие в POT, не выпадают.
+  assert.equal(isUiString("0.5 - Main Story - Buy Parts from Nova.MeetNova"), true);
+  assert.equal(isUiString(".APG"), true, "фрагмент с ведущей точкой остаётся в POT");
+  // Живой текст со случайным хвостом и брендом — не идентификатор.
+  assert.equal(isUiString("You're disappointed.C"), true);
+  assert.equal(isUiString("Ooh, m.ASS.aGE chairs!"), true);
+  // Ключ галереи и отражённое имя сборки — идентификаторы.
+  assert.equal(isUiString("Pinup_0.2_Ad - Furline"), false);
+  assert.equal(isUiString("Asuna.UI.TabMenu, Assembly-CSharp"), false);
+  assert.equal(isUiString("AdPopupsMinigame, Assembly-CSharp"), true, "без точки — остаётся");
+});
+
+test("isUiString: длинная проза проходит, имена ассетов — нет", () => {
+  const desc = "Just an old pair of shorts to wear around my apartment.";
+  assert.equal(desc.length > 50, true);
+  assert.equal(isUiString(desc), true, "предложение >50 — текст, а не имя ассета");
+  assert.equal(isUiString("Take a picture of the advertisement for NeurAffinity (upper)."), true);
+  // Без терминальной пунктуации это не проза: имена SFX/ассетов с пробелами.
+  assert.equal(
+    isUiString("Sucking Noise - Very Wet Oral Vaginal Source Recording - 78 [008490]"),
+    false,
+  );
+  // Имена файлов и ассетов отсекаются по расширению, `_` и `(N)`.
+  assert.equal(isUiString("Assets/AssetPacks/NeonNights/Art/Pinups/Ad - Furline - 1.png"), false);
+  assert.equal(isUiString("Zoey_grabby_hands_1"), false);
+  assert.equal(isUiString("base_12 (3)"), false);
+  // Сценарий FSM `0.3 - … - 1 - 1`: длина больше не фильтр (2026-11-28),
+  // такие метки отсекает skip-политика (`state-label`), а не isUiString.
+  assert.equal(isUiString("0.4 - GlowingHoleBartending - Generic - AssTouch - 1 - 1"), true);
+  // А это — проза: конец предложения есть, даже с хвостом в скобках.
+  assert.equal(
+    isUiString(
+      "Installing an extra battery into Exxy's drone allows her to record your Xhibition Runs for longer. (+60 seconds)",
+    ),
+    true,
+  );
+});
+
+test("isUiString: скобки — техно-метки отсекаются, названия вещей проходят", () => {
+  assert.equal(isUiString("Sporty Bra (Black)"), true, "название одежды");
+  assert.equal(isUiString("Dark Beanie (Furry)"), true);
+  assert.equal(isUiString("Zipper Hoodie (Up)"), true);
+  assert.equal(isUiString("Text (TMP)"), false, "техно-суффикс");
+  assert.equal(isUiString("Boots (1)"), false, "хвостовой номер копии");
+  assert.equal(isUiString("Andro 5 (Torso)"), false, "часть модели");
+  assert.equal(isUiString("Left Leg (pivot)"), false);
+  assert.equal(isUiString("Rim Width (world units)"), false);
+});
+
+test("isUiString: отладочные подстроки — только для строк без пробелов", () => {
+  assert.equal(isUiString("Don't get in our way."), true, "реплика с don't");
+  assert.equal(isUiString("This is not what I wanted."), true, "реплика с is not");
+  assert.equal(isUiString("The UI handles it."), true, "проза с handles");
+  assert.equal(isUiString("FileHandles"), false, "сообщение кода без пробелов");
+  assert.equal(isUiString("value must be set"), false, "сильные отладочные паттерны остаются");
+});
+
+test("DumpScanner: доверенное вхождение поднимает метку, а не теряется", () => {
+  // Регрессия 2026-11-27: `Lacey Panties (Black)` первым встречает Texture2D
+  // (метка исключена политикой), и глобальный дедуп съедал второе вхождение —
+  // название предмета выпадало из POT. Теперь метка поднимается до доверенной.
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "resources",
+    type: "Texture2D",
+    raw_strings: ["Lacey Panties (Black)", "resources.assets.resS"],
+  });
+  addRow(scanner, {
+    asset: "resources",
+    type: "MonoBehaviour",
+    raw_strings: ["Apl_Zoey_Underwear_Lacey_Black_Bottom", "Lacey Panties (Black)", "Remove"],
+  });
+  const items = only(scanner.finish().items, "raw").filter(
+    (i) => i.text === "Lacey Panties (Black)",
+  );
+  assert.deepEqual(
+    items.map((i) => i.src),
+    ["field:ItemName"],
+  );
+  // Обратный порядок даёт тот же результат — метка не зависит от обхода.
+  const reverse = new DumpScanner();
+  addRow(reverse, {
+    asset: "resources",
+    type: "MonoBehaviour",
+    raw_strings: ["Apl_Zoey_Underwear_Lacey_Black_Bottom", "Lacey Panties (Black)", "Remove"],
+  });
+  addRow(reverse, {
+    asset: "resources",
+    type: "Texture2D",
+    raw_strings: ["Lacey Panties (Black)", "resources.assets.resS"],
+  });
+  const reverseItems = only(reverse.finish().items, "raw").filter(
+    (i) => i.text === "Lacey Panties (Black)",
+  );
+  assert.deepEqual(
+    reverseItems.map((i) => i.src),
+    ["field:ItemName"],
+  );
+});
+
+test("DumpScanner: UI-поля strings.* читаются напрямую, без фильтра isUiString", () => {
+  // Текст в типизированном поле — по определению текст игрока: фильтровать его
+  // эвристиками нельзя (терялись описания/подсказки). Служебное отсеиваем.
+  const desc = "Lio's stuck in some sort of sex machine. I've gotta get him out of there!";
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "bundle_lio_assets_all_x",
+    type: "MonoBehaviour",
+    strings: {
+      Description: desc,
+      DisplayName: "Tube",
+      Name: "i",
+      m_text: "0.2",
+      UnlockHint: "Lorem ipsum dolor sit amet, consecterur adipiscing elit",
+    },
+  });
+  const items = only(scanner.finish().items, "raw");
+  assert.deepEqual(
+    items.map((i) => [i.text, i.src]),
+    [
+      [desc, "field:Description"],
+      ["Tube", "field:DisplayName"],
+    ],
+  );
+});
+
+test("DumpScanner: UI-поле не дублируется, если строка уже пришла raw-сканом", () => {
+  const desc = "Just an old pair of shorts to wear around my apartment.";
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "bundle_shorts_assets_all_x",
+    type: "MonoBehaviour",
+    strings: { Description: desc },
+    raw_strings: [desc],
+  });
+  const items = only(scanner.finish().items, "raw").filter((i) => i.text === desc);
+  assert.deepEqual(
+    items.map((i) => i.src),
+    ["field:Description"],
+  );
 });
 
 test("DumpScanner: бандл — objName, line_ и {json} не становятся репликами", () => {
@@ -496,8 +699,8 @@ test("DumpScanner: доверенные текстовые поля не реж�
     strings: { Description: desc },
     raw_strings: [desc],
   });
-  // Длинная строка НЕ из доверенного поля по-прежнему отсекается.
-  const noise = "This line is long enough to be rejected by the fifty character rule.";
+  // Длинное имя ассета/аудио (не проза) по-прежнему отсекается.
+  const noise = "Sucking Noise - Very Wet Oral Vaginal Source Recording - 78 [008490]";
   addRow(scanner, { asset: "level1", type: "TextAsset", raw_strings: [noise] });
 
   const items = only(scanner.finish().items, "raw");
@@ -507,9 +710,9 @@ test("DumpScanner: доверенные текстовые поля не реж�
   );
 });
 
-test("isUiString: trusted-флаг снимает эвристики длины, точки, скобок и тегов", () => {
+test("isUiString: trusted-флаг снимает эвристики длины, скобок и тегов", () => {
   const desc = "Business up top, party down below. Part of the Hi-Thread casual set.";
-  assert.equal(isUiString(desc), false, "обычная эвристика: >50 символов и точка");
+  assert.equal(isUiString(desc), true, "после сужения 2026-11-27 проза >50 проходит и так");
   assert.equal(isUiString(desc, true), true);
   assert.equal(isUiString("Have a close look at Rosies breasts.", true), true);
   // Скобки/угловые скобки в описании — обычная пунктуация, не разметка.
@@ -529,11 +732,11 @@ test("DumpScanner: название предмета после `Apl_<id>` не 
   const name = items.find((i) => i.text === "Sporty Bra (Black)");
   assert.ok(name, "название предмета обязано попасть в инвентарь");
   assert.equal(name.src, "field:ItemName");
-  // Обычная строка с теми же скобками, но без id-пары, по-прежнему отсекается.
+  // Технический суффикс без id-пары по-прежнему отсекается.
   scanner.addChunkRow(
-    { asset: "level1", type: "TextAsset", raw_strings: ["Some label (odd)"] },
+    { asset: "level1", type: "TextAsset", raw_strings: ["Some label (TMP)"] },
     "{}",
   );
-  const after = only(scanner.finish().items, "raw").filter((i) => i.text === "Some label (odd)");
+  const after = only(scanner.finish().items, "raw").filter((i) => i.text === "Some label (TMP)");
   assert.equal(after.length, 0);
 });

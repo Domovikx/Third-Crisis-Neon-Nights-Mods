@@ -14,14 +14,14 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 
 use crate::dumpjson::{render, J};
-use crate::inventory::py_strip;
+use crate::inventory::{is_apostrophe_continuation, py_strip};
 use crate::rd1read::{parse_line, ObjRecord, Record};
-use crate::text_filters::{is_known_non_speaker, is_skip_prefix, strip_rich};
+use crate::text_filters::{
+    is_json_like, is_known_non_speaker, is_skip_prefix, is_speech_without_space, strip_rich,
+};
 use crate::typetree::{parse_type_tree, read_object, Endian, TypeTreeNode};
 use crate::value::Val;
 
-/// Лимит длины одного значения в `strings` (code points).
-const MAX_STRING_LEN: usize = 500;
 /// Лимит `global_strings` на ассет по умолчанию (как `GLOBAL_STRING_LIMIT`).
 pub const GLOBAL_STRING_LIMIT: usize = 500;
 
@@ -338,10 +338,8 @@ pub fn collect_typed_fields(
                 if text.is_empty() {
                     continue;
                 }
-                if cp_len(text) > MAX_STRING_LEN {
-                    cut_values += 1;
-                }
-                strings.push((key.clone(), J::s(py_slice(text, MAX_STRING_LEN))));
+                // Без обрезки: длина не критерий (2026-11-28).
+                strings.push((key.clone(), J::s(text.clone())));
             }
             Val::Obj(_) if pptr_parts(value).is_some() => {
                 fields.push((key.clone(), pptr_to_json(value)));
@@ -452,32 +450,52 @@ pub fn parse_playmaker_dialogues(raw_strings: &[String]) -> Vec<J> {
             i += 1;
         }
 
-        let mut text = "";
+        let mut text = String::new();
         while i < raw_strings.len() {
             let ns = py_strip(&raw_strings[i]);
             if is_skip_prefix(ns) || ns.is_empty() {
                 i += 1;
                 continue;
             }
-            if cp_len(ns) <= 3 || !ns.contains(' ') {
+            // Не уезжать в следующую реплику: иначе после выброшенной строки
+            // текст заимствуется у соседней записи (класс SHIFT).
+            if ns.starts_with("line_") {
+                break;
+            }
+            // «Речь без пробела» проверяем на тексте без TMP-тегов.
+            let probe = strip_rich(ns);
+            if !probe.contains(' ') {
+                if !is_speech_without_space(&probe) {
+                    i += 1;
+                    continue;
+                }
+            } else if cp_len(&probe) <= 3 {
                 i += 1;
                 continue;
             }
-            if ns.starts_with('{') || ns.starts_with('[') {
+            if is_json_like(ns) {
                 i += 1;
                 continue;
             }
-            text = ns;
+            text = ns.to_string();
             i += 1;
+            // 2026-11-28 (BUG-0002): доклеить куски, разрезанные по апострофу
+            // («You» + «re late!» → «You're late!»): в дампе/переводе нужна
+            // ПОЛНАЯ фраза, её ищет рантайм.
+            while i < raw_strings.len() && is_apostrophe_continuation(&text, &raw_strings[i]) {
+                text.push('\'');
+                text.push_str(py_strip(&raw_strings[i]));
+                i += 1;
+            }
             break;
         }
         if text.is_empty() {
             continue;
         }
 
-        let clean = strip_rich(text);
+        let clean = strip_rich(&text);
         let rich_text = if text != clean {
-            text.to_string()
+            text.clone()
         } else {
             String::new()
         };
@@ -1100,13 +1118,12 @@ mod tests {
     }
 
     #[test]
-    fn strings_value_truncated_to_500_code_points() {
+    fn strings_value_is_kept_whole() {
         let long = "я".repeat(600);
         let typed = vec![("Note".to_string(), Val::Str(long))];
-        let (strings, _, _, cut) = collect_typed_fields(&typed);
-        assert_eq!(cut, 1);
+        let (strings, _, _, _) = collect_typed_fields(&typed);
         match &strings[0].1 {
-            J::S(text) => assert_eq!(text.chars().count(), 500),
+            J::S(text) => assert_eq!(text.chars().count(), 600, "без обрезки по длине"),
             other => panic!("не строка: {other:?}"),
         }
     }
@@ -1119,9 +1136,39 @@ mod tests {
             "Guard".into(),
             "line_1".into(),
             "Move along.".into(),
+            "line_2".into(),
+            "Yeah!".into(),
+            "Zoey".into(),
+            "line_3".into(),
+            "[PATIENT] will undergo tests.".into(),
+            "Narrator".into(),
+            "line_4".into(),
+            "SxH".into(),
+            "line_5".into(),
+            "Yesss...!~".into(),
+            // BUG-0002 (2026-11-28): реплики, разрезанные по апострофу.
+            "line_6".into(),
+            "Aw, did I wake you? Tough. You".into(),
+            "re late! Do you have the case I".into(),
+            "m paying you to grab or not?".into(),
+            "Man".into(),
+            "line_7".into(),
+            // Между маркером и текстом стоит пресет эмоции — как в дампе.
+            "Confident".into(),
+            "205, got it. I".into(),
+            "ll call you when it".into(),
+            "s done.".into(),
+            "line_8".into(),
+            "Relax, this.. Hhh.. this ain".into(),
+            "t my first gig. I".into(),
+            "m just waiting for an opportunity to grab it.".into(),
+            // Путь начинается со строчной — но это не продолжение реплики.
+            "line_9".into(),
+            "Look here, friend, the list".into(),
+            "expressions/seductive".into(),
         ];
         let out = parse_playmaker_dialogues(&raw);
-        assert_eq!(out.len(), 2);
+        assert_eq!(out.len(), 9);
         assert_eq!(
             render(&out[0]),
             r#"{"speaker": "Guard", "text": "You there!", "rich_text": ""}"#
@@ -1129,6 +1176,36 @@ mod tests {
         assert_eq!(
             render(&out[1]),
             r#"{"speaker": "", "text": "Move along.", "rich_text": ""}"#
+        );
+        assert_eq!(
+            render(&out[2]),
+            r#"{"speaker": "Zoey", "text": "Yeah!", "rich_text": ""}"#
+        );
+        assert_eq!(
+            render(&out[3]),
+            r#"{"speaker": "", "text": "[PATIENT] will undergo tests.", "rich_text": ""}"#
+        );
+        assert_eq!(
+            render(&out[4]),
+            r#"{"speaker": "", "text": "Yesss...!~", "rich_text": ""}"#
+        );
+        // Апостроф разрезал реплику: в дампе должна быть ПОЛНАЯ фраза.
+        assert_eq!(
+            render(&out[5]),
+            r#"{"speaker": "Man", "text": "Aw, did I wake you? Tough. You're late! Do you have the case I'm paying you to grab or not?", "rich_text": ""}"#
+        );
+        assert_eq!(
+            render(&out[6]),
+            r#"{"speaker": "", "text": "205, got it. I'll call you when it's done.", "rich_text": ""}"#
+        );
+        assert_eq!(
+            render(&out[7]),
+            r#"{"speaker": "", "text": "Relax, this.. Hhh.. this ain't my first gig. I'm just waiting for an opportunity to grab it.", "rich_text": ""}"#
+        );
+        // Провенанс-путь не склеен: «expressions/…» — соседняя метка.
+        assert_eq!(
+            render(&out[8]),
+            r#"{"speaker": "", "text": "Look here, friend, the list", "rich_text": ""}"#
         );
     }
 

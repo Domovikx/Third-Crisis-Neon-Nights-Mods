@@ -56,6 +56,8 @@ export const POT_SKIP_POLICY = {
       "snake_case-токен внутри ключа (CC_Option_Outfit_*, Apl_Female_*, PMA_IsNude): имя ассета/состояния/отладочное сообщение Unity, а не текст для игрока. 2026-11-23: 415 живых записей, в диалогах — одна (путь к ассету).",
     "fsm-label":
       "метка FSM (ключ начинается со слова FSM: `FSM Lio Printer`, `FSM Nova Moving In`): имя машины состояний Unity, игрок его не видит. 2026-11-23: 12 живых записей.",
+    "state-label":
+      "метка FSM-события (`0.4 - … - 1 - 1`): ветка диалога, а не текст для игрока. 2026-11-28: ~196 живых записей.",
     "state-name":
       "метка состояния/действия (`Bark 12`, `Choice1`, `Agree2`, `Disable2`): ветка диалога, а не текст для игрока. 2026-11-23: 130 живых записей — крупнейший остаток «перевод = оригинал».",
     "code-ref":
@@ -107,6 +109,11 @@ export const POT_SKIP_POLICY = {
       id: "fsm-label",
       src: "*",
       when: "fsmLabel",
+    },
+    {
+      id: "state-label",
+      src: "*",
+      when: "stateLabel",
     },
     {
       id: "state-name",

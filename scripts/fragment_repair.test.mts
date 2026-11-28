@@ -34,7 +34,18 @@ test("реальный POT: обрывки починены полной фра�
   const repaired = entries.filter((e) => commentOf(e, "repaired: "));
 
   t.diagnostic(`починенных записей: ${repaired.length}`);
-  assert.ok(repaired.length >= 2, "оба известных обрывка должны быть починены");
+  // После фикса экстрактора (2026-11-27) обрывков нет: авторские кавычки
+  // << … >> больше не режутся. Проверяем, что полные фразы остались в POT.
+  const knownFull = [
+    "< It's all about your comfort, hon. I'll be anything you want me to be. >",
+    "< Like this, hmmm...? I love these nice big tits. Especially when adorable customers like you request them. >",
+  ];
+  for (const key of knownFull) {
+    assert.ok(
+      entries.some((e) => e.msgid === key),
+      `полная фраза должна быть в POT: ${key}`,
+    );
+  }
 
   for (const e of repaired) {
     const original = commentOf(e, "repaired: ");

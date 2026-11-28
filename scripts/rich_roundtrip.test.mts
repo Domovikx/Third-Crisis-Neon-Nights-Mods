@@ -52,7 +52,7 @@ test("реальная строка с вложенными кавычками �
 });
 
 test("теги ВНУТРИ текста: сборка возвращает null — рантайм откатится на plain", () => {
-  // Это и есть известное ограничение (385 строк): текст переведётся, разметка нет.
+  // Это и есть известное ограничение (388 строк): текст переведётся, разметка нет.
   const rich = "<i>(All part of ... <color=#EB83FF>a detour</color>... )</i>";
   assert.equal(richTranslation(rich, "(Всё часть миссии... это крюк... )"), null);
 });
@@ -64,7 +64,7 @@ test("авторские кавычки < … > ломают наивную чи
   assert.equal(richTranslation(rich, "хвост"), null);
 });
 
-test("реальный POT: у 1 989 строк разметка собирается, у 385 — нет (потолок)", (t) => {
+test("реальный POT: у 2 025 строк разметка собирается, у 388 — нет, 8 — только кавычки", (t) => {
   if (!existsSync(POT)) {
     t.skip("нет po/template.pot");
     return;
@@ -73,12 +73,19 @@ test("реальный POT: у 1 989 строк разметка собирае�
   let withRich = 0;
   let contiguous = 0;
   let inline = 0;
+  let quoteOnly = 0;
   let broken = 0;
   for (const e of entries) {
     const rich = richOf(e);
     if (!rich) continue;
     withRich += 1;
     const plain = rich.replace(NAIVE_TAG_RX, "");
+    // Строка целиком в авторских кавычках (< Ah-... >): наивная чистка даёт
+    // пустую строку, сборка невозможна — известный класс, не дефект данных.
+    if (!plain) {
+      quoteOnly += 1;
+      continue;
+    }
     if (rich.includes(plain)) {
       contiguous += 1;
       // Инвариант: для непрерывной разметки игра обязана собрать строку.
@@ -87,8 +94,11 @@ test("реальный POT: у 1 989 строк разметка собирае�
       inline += 1;
     }
   }
-  t.diagnostic(`с rich: ${withRich}, собирается: ${contiguous}, inline (без разметки): ${inline}`);
+  t.diagnostic(
+    `с rich: ${withRich}, собирается: ${contiguous}, inline (без разметки): ${inline}, только кавычки: ${quoteOnly}`,
+  );
   assert.equal(broken, 0, "непрерывная разметка всегда должна собираться");
+  assert.equal(quoteOnly, 8, "класс «только авторские кавычки» зафиксирован");
   assert.ok(withRich > 2000, "разметка в POT есть");
   assert.ok(
     inline <= 400,

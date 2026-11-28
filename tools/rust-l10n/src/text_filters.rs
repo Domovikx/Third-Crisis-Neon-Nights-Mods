@@ -125,35 +125,66 @@ pub fn is_skip_prefix(s: &str) -> bool {
     SKIP_RAW_PREFIXES.iter().any(|p| s.starts_with(p))
 }
 
-/// Убрать rich-теги (`/<[^>]+>/g`) и обрезать пробелы по краям (JS trim).
+/// Убрать ТОЛЬКО известные TMP-теги и обрезать пробелы по краям (JS trim).
+///
+/// Раньше здесь стоял регекс `/<[^>]+>/g`, и он съедал авторские кавычки:
+/// `<< Selection confirmed. >>` превращалось в `>` и терялось (проверено
+/// 2026-11-27). Список тегов — `pot_skip::strip_tmp_tags` (единый владелец).
 pub fn strip_rich(s: &str) -> String {
-    js_trim(&strip_tags(s)).to_string()
+    js_trim(&crate::pot_skip::strip_tmp_tags(s)).to_string()
 }
 
-/// Замена `/<[^>]+>/g` на пусто: `<` до ближайшего `>`, минимум один символ.
-fn strip_tags(s: &str) -> String {
-    if !s.contains('<') {
-        return s.to_string();
+/// Реплика БЕЗ пробела, которая всё равно речь: `Yeah!`, `Cute.`, `W-What?`,
+/// `Yesss...!~`. Буквы + речевая пунктуация, есть гласная и строчная; цифры,
+/// пути, `_`, `<>{}`, dotted-CamelCase отсекаются.
+pub fn is_speech_without_space(s: &str) -> bool {
+    let len = s.chars().count();
+    if !(3..=60).contains(&len) {
+        return false;
     }
-    let mut out = String::with_capacity(s.len());
-    let bytes = s.as_bytes();
-    let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i] == b'<' {
-            match bytes[i + 1..].iter().position(|&b| b == b'>') {
-                Some(offset) if offset > 0 => {
-                    i += 1 + offset + 1;
-                    continue;
-                }
-                _ => {}
+    let mut letters = 0usize;
+    let mut has_vowel = false;
+    let mut has_lower = false;
+    let mut has_reaction = false;
+    let mut prev = '\0';
+    let mut dot_upper = false;
+    for c in s.chars() {
+        if c.is_alphabetic() {
+            letters += 1;
+            if "aeiouyAEIOUYаеёиоуыэюяАЕЁИОУЫЭЮЯ".contains(c) {
+                has_vowel = true;
             }
+            if c.is_lowercase() {
+                has_lower = true;
+            }
+            if prev == '.' && c.is_uppercase() {
+                dot_upper = true;
+            }
+        } else if ".,!?~'-‑\u{2019}\u{2014}\u{2026}\"".contains(c) {
+            if "!?~\u{2026}".contains(c) {
+                has_reaction = true;
+            }
+        } else {
+            return false;
         }
-        // Копируем один UTF-8 символ целиком.
-        let ch = s[i..].chars().next().expect("граница символа");
-        out.push(ch);
-        i += ch.len_utf8();
+        prev = c;
     }
-    out
+    if letters < 2 || !has_vowel || !has_lower || dot_upper {
+        return false;
+    }
+    has_reaction || (s.ends_with('.') && letters >= 4)
+}
+
+/// JSON-объект/массив в raw-строках (`{"..":..}`, `[".."]`, `[]`).
+/// ВАЖНО: `[PATIENT] will undergo ...` — это текст, а не JSON.
+pub fn is_json_like(s: &str) -> bool {
+    let t = s.trim_start();
+    let bytes = t.as_bytes();
+    match bytes.first() {
+        Some(b'{') => true,
+        Some(b'[') => matches!(bytes.get(1), Some(b'{') | Some(b'"') | Some(b']')),
+        _ => false,
+    }
 }
 
 /// Токен подстановки в тексте игры: `#Имя#`, `{Имя}`, `%s`, `%1$d`.
@@ -193,4 +224,40 @@ pub fn has_subst_token(s: &str) -> bool {
         i += 1;
     }
     false
+}
+
+#[cfg(test)]
+mod speech_tests {
+    use super::{is_json_like, is_speech_without_space};
+
+    #[test]
+    fn односложные_реплики_не_теряются() {
+        for s in ["Yeah!", "Cute.", "W-What?", "Yesss...!~", "Fhaaa..!!", "Thanks.", "Ow?"] {
+            assert!(is_speech_without_space(s), "реплика потеряна: {s}");
+        }
+    }
+
+    #[test]
+    fn мусор_не_проходит() {
+        for s in [
+            "Zoey",
+            "SxH",
+            "D6C+",
+            "U*z",
+            "w`a",
+            "expressions/angry",
+            "Asuna.Dialogues.Dialogue",
+            "line_1",
+        ] {
+            assert!(!is_speech_without_space(s), "мусор прошёл: {s}");
+        }
+    }
+
+    #[test]
+    fn json_отличается_от_плейсхолдеров() {
+        assert!(is_json_like(r#"{"Open":true}"#));
+        assert!(is_json_like(r#"["a","b"]"#));
+        assert!(!is_json_like("[PATIENT] will undergo tests."));
+        assert!(!is_json_like("<< Selection confirmed. >>"));
+    }
 }

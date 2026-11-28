@@ -122,9 +122,94 @@ export function isSkipPrefix(s: string): boolean {
   return SKIP_RAW_PREFIXES.some((p) => s.startsWith(p));
 }
 
-/** Убрать rich-теги и обрезать пробелы по краям. */
+export const TMP_TAGS: readonly string[] = [
+  "i",
+  "b",
+  "u",
+  "s",
+  "size",
+  "color",
+  "alpha",
+  "material",
+  "link",
+  "sprite",
+  "pos",
+  "align",
+  "cspace",
+  "indent",
+  "line-height",
+  "mspace",
+  "space",
+  "voffset",
+  "width",
+  "font",
+  "mark",
+  "nobr",
+  "noparse",
+  "page",
+  "br",
+];
+
+const escapeRx = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Регекс одного TMP-тега: `<`, необязательный `/`, имя из списка, граница
+ * имени (пробел/`=`/`/`/`>`), затем параметры до `>`. Регистр — как в данных
+ * (`<B>` встречается), поэтому `i`.
+ */
+const TMP_TAG_RX = new RegExp(
+  `<\\/?(?:${[...TMP_TAGS]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRx)
+    .join("|")})(?=[\\s=/>])[^<>]*>`,
+  "gi",
+);
+
+/** Убрать ТОЛЬКО известные TMP-теги; прочие `<...>` — авторский текст. */
+export function stripTmpTags(s: string): string {
+  return s ? s.replace(TMP_TAG_RX, "") : s;
+}
+
+/** Убрать ТОЛЬКО известные TMP-теги и обрезать пробелы по краям. */
 export function stripRich(s: string): string {
-  return s.replace(RICH_TAG_RX, "").trim();
+  return stripTmpTags(s).trim();
+}
+
+/**
+ * Реплика БЕЗ пробела, которая всё равно речь: `Yeah!`, `Cute.`, `W-What?`.
+ * Зеркало Rust `is_speech_without_space` (дамп/парсер PlayMaker, 2026-11-27).
+ */
+export function isSpeechWithoutSpace(s: string): boolean {
+  if (s.length < 3 || s.length > 60) return false;
+  let letters = 0;
+  let hasVowel = false;
+  let hasLower = false;
+  let hasReaction = false;
+  let prev = "";
+  for (const ch of s) {
+    if (/\p{L}/u.test(ch)) {
+      letters += 1;
+      if ("aeiouyAEIOUYаеёиоуыэюяАЕЁИОУЫЭЮЯ".includes(ch)) hasVowel = true;
+      if (ch === ch.toLowerCase() && ch !== ch.toUpperCase()) hasLower = true;
+      if (prev === "." && ch === ch.toUpperCase() && ch !== ch.toLowerCase()) return false;
+    } else if (".,!?~'-‑’—“…\"".includes(ch)) {
+      if ("!?~…".includes(ch)) hasReaction = true;
+    } else {
+      return false;
+    }
+    prev = ch;
+  }
+  if (letters < 2 || !hasVowel || !hasLower) return false;
+  return hasReaction || (s.endsWith(".") && letters >= 4);
+}
+
+/** JSON-объект/массив в raw-строках; `[PATIENT] …` — это текст. */
+export function isJsonLike(s: string): boolean {
+  const t = s.trimStart();
+  if (t.startsWith("{")) return true;
+  if (!t.startsWith("[")) return false;
+  const next = t[1] ?? "";
+  return next === "{" || next === '"' || next === "]";
 }
 
 /**

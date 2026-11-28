@@ -368,10 +368,7 @@ export const SPEAKER_TO_CHARACTER = {
   "Cartel Guy": "Cartel Guy",
 
   // Служебные спикеры ассетов/UI (не реплики персонажей).
-  AboultCauldron: null,
   Anne: null,
-  Ashley: null,
-  AskAboutThem: null,
   Athletic: null,
   Dialogue: null,
   Guy: null,
@@ -387,11 +384,8 @@ export const SPEAKER_TO_CHARACTER = {
   Confused: null,
   Decline: null,
   FINISHED: null,
-  Grin: null,
   Horny: null,
   Idle: null,
-  Laugh: null,
-  Laughing: null,
   Leave: null,
   Lewd: null,
   Look: null,
@@ -400,7 +394,6 @@ export const SPEAKER_TO_CHARACTER = {
   Remove: null,
   Sad: null,
   Scheming: null,
-  Surprised: null,
   Yes: null,
 
   // Устройства и второстепенные роли вне текущей карты каста.

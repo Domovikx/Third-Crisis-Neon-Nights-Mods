@@ -120,6 +120,12 @@ export function auditPoText(lang: string, raw: string): PoGate {
       out.untagged.push(rich.slice(0, 80));
       continue;
     }
+    // Число в авторских кавычках (`<7192>`): наивная чистка съедает его как
+    // тег, и сравнение разметки не определено — отдаём человеку, не красим.
+    if (/<\d+>/.test(key)) {
+      out.review.push(key.slice(0, 80));
+      continue;
+    }
     if (denseText(rt) !== denseText(msgstr)) {
       out.textMismatch.push({
         key: key.slice(0, 80),

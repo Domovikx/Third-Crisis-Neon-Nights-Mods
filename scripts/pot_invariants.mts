@@ -1110,8 +1110,16 @@ function checkAgainstDump(
   }
 
   // 2. Идемпотентность: файл = перегенерация из этого дампа (кроме даты).
-  const fileNorm = dateNormalize(parsed.text);
-  const genNorm = dateNormalize(forward);
+  // Оверлей тона (`#. emotion:`) — отдельный слой: его ставит potgen и проверяет
+  // инвариант 16. Здесь сравниваем КАТАЛОГ, поэтому строки тона снимаются с
+  // обеих сторон (иначе любой POT с озвучкой вечно «stale», 2026-11-27).
+  const withoutEmotion = (t: string) =>
+    t
+      .split(String.fromCharCode(10))
+      .filter((line) => !line.startsWith("#. emotion: "))
+      .join(String.fromCharCode(10));
+  const fileNorm = dateNormalize(withoutEmotion(parsed.text));
+  const genNorm = dateNormalize(withoutEmotion(forward));
   if (fileNorm !== genNorm) {
     const fileKeys = keySet(parsed.text);
     const genKeys = keySet(forward);
