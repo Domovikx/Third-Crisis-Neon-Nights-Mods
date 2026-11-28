@@ -824,6 +824,20 @@ namespace NeonTranslatorDX
                 }
                 return false;
             }
+            // «Picture Saved to …!  Capacity: 2/50» — уведомление галереи:
+            // игра склеивает фразу и счётчик в одну строку, в дампе её нет.
+            const string capSep = "  Capacity: ";
+            int capAt = key.IndexOf(capSep, StringComparison.Ordinal);
+            if (capAt > 0 && key.StartsWith("Picture Saved to ", StringComparison.Ordinal))
+            {
+                string head = key.Substring(0, capAt);
+                string headTr;
+                if (!TryTranslate(head, out headTr)) headTr = head;
+                string cap;
+                if (!NeonPageData.RuntimeLookup(_currentLang, "Capacity", out cap)) cap = "Capacity";
+                value = headTr + "  " + cap + ": " + key.Substring(capAt + capSep.Length);
+                return true;
+            }
             // «by <имя>» — подпись автора в галерее.
             if (key.StartsWith("by ", StringComparison.Ordinal) && key.Length > 3)
             {
@@ -978,6 +992,17 @@ namespace NeonTranslatorDX
                     {
                         QaLog("MISS-ANY", popPath, lookup);
                     }
+                    // Имя спикера без перевода — отдельный след: нужен сырой
+                    // текст с кодами (невидимые символы ломают поиск в словаре).
+                    if (!alreadyTranslated && !found
+                        && (popPath.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
+                            || popPath.IndexOf("/Speaker", StringComparison.OrdinalIgnoreCase) >= 0)
+                        && lookup.Length <= 24 && NameMissReported.Add(lookup))
+                    {
+                        var sb = new System.Text.StringBuilder();
+                        for (int i = 0; i < lookup.Length; i++) sb.Append("U+").Append(((int)lookup[i]).ToString("X4")).Append(' ');
+                        Log("NameMiss: [" + lookup + "] codes=" + sb + " on " + popPath);
+                    }
                 }
             }
             if (replaced > 0)
@@ -1016,6 +1041,7 @@ namespace NeonTranslatorDX
         }
 
         private static readonly HashSet<int> JournalDumped = new HashSet<int>();
+        private static readonly HashSet<string> NameMissReported = new HashSet<string>();
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
         private static int _journalPhase;
@@ -1186,10 +1212,10 @@ namespace NeonTranslatorDX
                 // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
                 // теряется на фоне (2026-11-28).
                 if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
-                    && !NeonFonts.HasPlate(tmp))
+                    && !NeonFonts.IsLightPlate(tmp))
                 {
                     tmp.fontStyle = FontStyles.Bold;
-                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize) + 2;
+                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize) + 3;
                 }
                 NeonFit.StretchCategory(tmp, path);
                 ProveRender(tmp, path, tmp.text);

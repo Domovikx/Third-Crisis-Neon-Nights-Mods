@@ -823,6 +823,47 @@ namespace NeonTranslatorDX
             return TryFindPlate(text, out lum, out who);
         }
 
+        /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
+        internal static bool IsLightPlate(TMP_Text text)
+        {
+            float lum; string who;
+            return TryFindPlate(text, out lum, out who) && lum > 0.55f;
+        }
+
+        /// <summary>
+        /// Читаемость имени: плашка (светлая/цветная) → тёмный текст; имя поверх
+        /// арта → почти белый + тёмная обводка. Без обводки белые буквы на
+        /// пёстром фоне («Клавдия» на плече/фоне) почти не читаются (2026-11-28).
+        /// Материал берём инстансом (`fontMaterial`), иначе обводка утекла бы на
+        /// все тексты с этим шрифтом.
+        /// </summary>
+        internal static void EnsureReadableName(TMP_Text text)
+        {
+            if (text == null) return;
+            // Плашка СВЕТЛАЯ → тёмные чернила; тёмная/цветная (синий баннер) →
+            // белый текст с обводкой. Раньше любая плашка считалась светлой.
+            float lum; string who;
+            bool hasPlate = TryFindPlate(text, out lum, out who);
+            bool lightPlate = hasPlate && lum > 0.55f;
+            text.color = lightPlate
+                ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
+                : new Color(0.96f, 0.98f, 1f, 1f);
+            if (lightPlate) return;
+            try
+            {
+                Material mat = text.fontMaterial;
+                if (mat == null) return;
+                if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
+                {
+                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.22f);
+                    mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0.02f, 0.02f, 0.04f, 0.9f));
+                    if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
+                        mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.12f);
+                }
+            }
+            catch (Exception ex) { Log("Fonts: name outline error - " + ex.Message); }
+        }
+
         private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
         {
             lum = 0f; who = null;
@@ -929,13 +970,7 @@ namespace NeonTranslatorDX
                 // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
                 // лицо может совпасть с исходным, и цвет иначе не ставился.
                 if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    // Плашка под именем есть → тёмный текст на светлом/цветном.
-                    // Нет (имя поверх арта) → светлый, иначе тёмное на тёмном.
-                    text.color = HasPlate(text)
-                        ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
-                        : new Color(0.95f, 0.97f, 1f, 1f);
-                }
+                    EnsureReadableName(text);
                 // Материал игры до подмены: в нём живёт обводка (белый текст на
                 // белой плашке читается только благодаря ей) — 2026-11-28.
                 Material sourceMaterial = text.fontSharedMaterial;
@@ -975,7 +1010,13 @@ namespace NeonTranslatorDX
                     bool loading = path != null &&
                         (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
                          || path.IndexOf("ChapterPopup", StringComparison.OrdinalIgnoreCase) >= 0);
-                    if (nameTag || missionTitle)
+                    if (nameTag)
+                    {
+                        // Имя: с плашкой — тёмный текст, поверх арта — светлый с
+                        // тёмной обводкой (иначе буквы тонут в фоне).
+                        EnsureReadableName(text);
+                    }
+                    else if (missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
                     else if (loading)
                         CopyOutline(text, sourceMaterial, true);
