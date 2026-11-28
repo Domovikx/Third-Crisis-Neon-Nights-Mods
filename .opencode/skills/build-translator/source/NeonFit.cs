@@ -199,6 +199,27 @@ namespace NeonTranslatorDX
         }
 
         private static readonly HashSet<int> OverflowReported = new HashSet<int>();
+        private static readonly HashSet<int> JournalDumped = new HashSet<int>();
+
+        private static RectTransform FindViewport(Transform t)
+        {
+            Transform cur = t;
+            while (cur != null)
+            {
+                if (cur.name.IndexOf("Viewport", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return cur as RectTransform;
+                cur = cur.parent;
+            }
+            return null;
+        }
+
+        private static string RectOf(RectTransform rt)
+        {
+            if (rt == null) return "-";
+            return "(" + Mathf.RoundToInt(rt.rect.x) + "," + Mathf.RoundToInt(rt.rect.y)
+                + " " + Mathf.RoundToInt(rt.rect.width) + "x" + Mathf.RoundToInt(rt.rect.height)
+                + " pos=" + Mathf.RoundToInt(rt.anchoredPosition.x) + "," + Mathf.RoundToInt(rt.anchoredPosition.y) + ")";
+        }
 
         private static string Trim(string s)
         {

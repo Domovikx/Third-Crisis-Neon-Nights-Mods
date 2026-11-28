@@ -948,6 +948,28 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("RenderProof: error - " + ex.Message); }
         }
 
+        private static readonly HashSet<int> JournalDumped = new HashSet<int>();
+
+        private static RectTransform FindViewport(Transform t)
+        {
+            Transform cur = t;
+            while (cur != null)
+            {
+                if (cur.name.IndexOf("Viewport", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return cur as RectTransform;
+                cur = cur.parent;
+            }
+            return null;
+        }
+
+        private static string RectOf(RectTransform rt)
+        {
+            if (rt == null) return "-";
+            return "(" + Mathf.RoundToInt(rt.rect.x) + "," + Mathf.RoundToInt(rt.rect.y)
+                + " " + Mathf.RoundToInt(rt.rect.width) + "x" + Mathf.RoundToInt(rt.rect.height)
+                + " pos=" + Mathf.RoundToInt(rt.anchoredPosition.x) + "," + Mathf.RoundToInt(rt.anchoredPosition.y) + ")";
+        }
+
         private static void ApplyTypography(Component c, string path, string englishOriginal)
         {
             // Every replaced UI string goes through the typography policy (CJK
@@ -958,6 +980,20 @@ namespace NeonTranslatorDX
             var tmp = c as TMP_Text;
             if (tmp != null)
             {
+                // BUG-0001: разовый дамп геометрии строки журнала — без цифр
+                // правка раскладки превращается в угадайку.
+                if (path != null && path.IndexOf("DialogueHistoryLine", StringComparison.OrdinalIgnoreCase) >= 0
+                    && JournalDumped.Add(c.GetInstanceID()))
+                {
+                    var trt = tmp.rectTransform;
+                    var line = tmp.transform.parent as RectTransform;
+                    var viewport = FindViewport(tmp.transform);
+                    Log("Journal: text=" + RectOf(trt) + " anchors=" + trt.anchorMin + "/" + trt.anchorMax
+                        + " align=" + tmp.alignment + " wrap=" + tmp.enableWordWrapping
+                        + " overflow=" + tmp.overflowMode + " line=" + RectOf(line)
+                        + " viewport=" + RectOf(viewport)
+                        + " parent=" + (tmp.transform.parent != null ? tmp.transform.parent.name : "-"));
+                }
                 // Fixed-width plates are the main-menu buttons; everything else
                 // gets the CJK size/line bonus but keeps its authored size.
                 bool plate = path != null && path.IndexOf("Main Menu") >= 0;
