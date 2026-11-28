@@ -214,11 +214,14 @@ export function planDeploy(
     kind: "copy",
     optional: true,
   });
-  if (!native) {
+  // Кладём СЛОВАРИ ВСЕХ ЯЗЫКОВ: игра переключает язык в рантайме, и старый
+  // patch_<lang>.dat в установке давал «нет перевода» (2026-11-28).
+  for (const code of allLangs()) {
+    if (code === SOURCE_LANG) continue;
     add({
-      what: `словарь patch_${lang}.dat`,
-      from: join(repoRoot, "po", `${lang}.po`),
-      to: join(target, `patch_${lang}.dat`),
+      what: `словарь patch_${code}.dat`,
+      from: join(repoRoot, "po", `${code}.po`),
+      to: join(target, `patch_${code}.dat`),
       kind: "build-dat",
       optional: false,
     });

@@ -920,6 +920,10 @@ namespace NeonTranslatorDX
                 // Сначала вернуть родной шрифт: иначе после смены языка на
                 // латиницу остаётся клон с чужим атласом (битые глифы).
                 RestoreFont(text);
+                // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
+                // лицо может совпасть с исходным, и цвет иначе не ставился.
+                if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0)
+                    text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
                 // Материал игры до подмены: в нём живёт обводка (белый текст на
                 // белой плашке читается только благодаря ей) — 2026-11-28.
                 Material sourceMaterial = text.fontSharedMaterial;
@@ -951,12 +955,13 @@ namespace NeonTranslatorDX
                     //   остальное          → как в игре (меню, диалоги, кнопки).
                     bool nameTag = path != null &&
                         path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
-                    bool needsOutline = path != null &&
-                        (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
-                         || path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0);
-                    if (nameTag)
+                    bool missionTitle = path != null &&
+                        path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool loading = path != null &&
+                        path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0;
+                    if (nameTag || missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
-                    else if (needsOutline)
+                    else if (loading)
                         CopyOutline(text, sourceMaterial, true);
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
