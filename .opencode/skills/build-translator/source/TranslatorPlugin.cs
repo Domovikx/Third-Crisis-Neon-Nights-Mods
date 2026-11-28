@@ -198,6 +198,9 @@ namespace NeonTranslatorDX
             // Составная подпись выбора: игра склеивает «[Perversion 0/200] Accept»
             // из условия и текста; целиком такой строки в словаре нет (2026-11-28).
             if (TryCompositeChoice(norm, out value)) return true;
+            // Строки, которые игра собирает в рантайме из слова + номера/имени:
+            // «Autosave-1344…», «Save-1344…», «CH.1», «by RatedEhcs».
+            if (TryRuntimeTemplate(norm, out value)) return true;
             return NeonPageData.RuntimeLookup(_currentLang, norm, out value);
         }
 
@@ -780,6 +783,65 @@ namespace NeonTranslatorDX
             if (!NeonPageData.RuntimeLookup(_currentLang, label, out labelTr) || labelTr == label)
                 labelTr = label;
             value = "[" + labelTr + rest + "] " + tailTr;
+            return true;
+        }
+
+        /// <summary>
+        /// Рантайм-шаблоны, которых нет в дампе как цельная строка:
+        /// `Autosave-134403137483059907`, `Save-…`, `CH.1` (номер главы в слоте
+        /// сохранения) и `by &lt;автор&gt;` в галерее. Слово переводим из
+        /// runtimeStrings, номер/имя оставляем как есть (2026-11-28).
+        /// </summary>
+        private static bool TryRuntimeTemplate(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key)) return false;
+            // «CH.1» — номер главы: префикс с точкой + цифры.
+            if (key.StartsWith("CH.", StringComparison.Ordinal) && key.Length > 3
+                && IsDigits(key.Substring(3)))
+            {
+                string ch;
+                if (NeonPageData.RuntimeLookup(_currentLang, "CH.", out ch) && ch != "CH.")
+                {
+                    value = ch + key.Substring(3);
+                    return true;
+                }
+                return false;
+            }
+            // «<Слово>-<цифры>»: Autosave / Save с таймстампом.
+            int dash = key.IndexOf('-');
+            if (dash > 0 && key.Length > dash + 1 && IsDigits(key.Substring(dash + 1)))
+            {
+                string word = key.Substring(0, dash);
+                if (word == "Autosave" || word == "Save")
+                {
+                    string wordTr;
+                    if (NeonPageData.RuntimeLookup(_currentLang, word, out wordTr) && wordTr != word)
+                    {
+                        value = wordTr + key.Substring(dash);
+                        return true;
+                    }
+                }
+                return false;
+            }
+            // «by <имя>» — подпись автора в галерее.
+            if (key.StartsWith("by ", StringComparison.Ordinal) && key.Length > 3)
+            {
+                string by;
+                if (NeonPageData.RuntimeLookup(_currentLang, "by", out by) && by != "by")
+                {
+                    value = by + key.Substring(2);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsDigits(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            for (int i = 0; i < s.Length; i++)
+                if (s[i] < '0' || s[i] > '9') return false;
             return true;
         }
 
