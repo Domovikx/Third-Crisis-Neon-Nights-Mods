@@ -375,6 +375,13 @@ export const SPEAKER_TO_CHARACTER = {
   MusicToPlay: null,
   OnChoiceSelected: null,
   SaveKey: null,
+  // Пары PlayMaker, где «репликой» оказался путь/метка, а спикером — соседний
+  // токен (2026-11-28; такие строки помечает триаж, профиль персонажа не нужен).
+  Dick: null,
+  Neither: null,
+  Pussy: null,
+  Seductive: null,
+  XPVGO: null,
 
   // Выборы/реакции интерфейса и эмоции-спикеры.
   Agree: null,

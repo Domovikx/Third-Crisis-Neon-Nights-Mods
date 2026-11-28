@@ -14,7 +14,7 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 
 use crate::dumpjson::{render, J};
-use crate::inventory::{is_apostrophe_continuation, py_strip};
+use crate::inventory::{is_apostrophe_continuation, is_hash_like, is_stage_direction, py_strip};
 use crate::rd1read::{parse_line, ObjRecord, Record};
 use crate::text_filters::{
     is_json_like, is_known_non_speaker, is_skip_prefix, is_speech_without_space, strip_rich,
@@ -461,6 +461,15 @@ pub fn parse_playmaker_dialogues(raw_strings: &[String]) -> Vec<J> {
             // текст заимствуется у соседней записи (класс SHIFT).
             if ns.starts_with("line_") {
                 break;
+            }
+            // Ремарка автора (`as in …`, `note:`…) или хэш/GUID вместо текста:
+            // не занимают место реплики, ищем дальше В ТОМ ЖЕ `line_N`.
+            // В группе бывает два элемента: сначала комментарий, потом строка
+            // (BUG-0014: `as in acknowleging…` съедал `<i>(Ah... )</i>`), либо
+            // хэш ассета вместо реплики.
+            if is_stage_direction(ns) || is_hash_like(ns) {
+                i += 1;
+                continue;
             }
             // «Речь без пробела» проверяем на тексте без TMP-тегов.
             let probe = strip_rich(ns);
@@ -1207,6 +1216,47 @@ mod tests {
             render(&out[8]),
             r#"{"speaker": "", "text": "Look here, friend, the list", "rich_text": ""}"#
         );
+    }
+
+    #[test]
+    fn playmaker_stage_direction_does_not_take_the_line() {
+        // BUG-0014: в `line_3` два элемента — ремарка автора и настоящая
+        // реплика. Ремарка не занимает место реплики (сборка берёт следующую).
+        let raw: Vec<String> = vec![
+            "line_3".into(),
+            "line_3".into(),
+            "as in acknowleging its about sex. Like \"right...\"".into(),
+            "<i>(Ah... )</i>".into(),
+            "expressions/embarrassed".into(),
+            // Ремарка без реплики: группа не даёт диалога вовсе.
+            "line_4".into(),
+            "note: cut the reaction, it reads long".into(),
+            "line_5".into(),
+            "<i>(cut)</i>".into(),
+            // Хэш/GUID вместо реплики: пропускаем и берём следующую строку.
+            "line_6".into(),
+            "1e49fd0f69c72fe49a4cbaed40ab524b".into(),
+            "line_7".into(),
+            "8531f31ad86b06744a49808e15616483S".into(),
+            "Real line after hash.".into(),
+        ];
+        let out = parse_playmaker_dialogues(&raw);
+        assert_eq!(out.len(), 2, "реплика + строка после хэша: {out:?}");
+        assert_eq!(
+            render(&out[0]),
+            r#"{"speaker": "", "text": "(Ah... )", "rich_text": "<i>(Ah... )</i>"}"#
+        );
+        assert_eq!(
+            render(&out[1]),
+            r#"{"speaker": "", "text": "Real line after hash.", "rich_text": ""}"#
+        );
+        // Ремарка помечается skip-политикой (а не переводится).
+        assert!(crate::inventory::is_stage_direction(
+            "as in acknowleging its about sex. Like \"right...\""
+        ));
+        assert!(crate::inventory::is_stage_direction(
+            "note: cut the reaction, it reads long"
+        ));
     }
 
     #[test]

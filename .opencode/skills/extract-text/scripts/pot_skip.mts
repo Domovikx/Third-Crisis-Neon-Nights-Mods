@@ -29,7 +29,7 @@ import {
 } from "../../pipeline-common/scripts/text_filters.mts";
 
 export { TMP_TAGS, stripTmpTags };
-import { pyStrip } from "./inventory.mts";
+import { isStageDirection, pyStrip } from "./inventory.mts";
 
 /**
  * Известные TMP-теги (Rich Text Mesh Pro): имя, закрывающий вариант — `</имя>`.
@@ -107,7 +107,8 @@ export type SkipCondition =
   | "stateName"
   | "stateLabel"
   | "codeRef"
-  | "fragment";
+  | "fragment"
+  | "stageDirection";
 
 /** Все допустимые условия; неизвестное — ошибка политики, не тихий игнор. */
 export const SKIP_CONDITIONS: readonly SkipCondition[] = [
@@ -125,6 +126,7 @@ export const SKIP_CONDITIONS: readonly SkipCondition[] = [
   "stateLabel",
   "codeRef",
   "fragment",
+  "stageDirection",
 ];
 
 /** Есть ли в строке хоть одна буква (`\p{L}`). */
@@ -351,6 +353,9 @@ export function skipConditionMatches(when: SkipCondition, ctx: SkipContext): boo
       return isSaveKey(ctx.msgid);
     case "fragment":
       return classifyRich(ctx.msgid, ctx.rich).relation === "suffix";
+    case "stageDirection":
+      // Ремарка автора к реплике (`as in …`, `e.g.`, `note:`, `(cut)`).
+      return isStageDirection(ctx.msgid);
     default:
       // Тип не даёт сюда попасть; runtime-страховка для данных из JSON.
       throw new Error(`неизвестное условие skip: ${String(when)}`);

@@ -43,7 +43,7 @@ fn мини_дамп_совпадает_с_ts_эталоном_побайтов�
     options.emotions = PolicySource::Disabled;
 
     let res = run(&options).expect("potgen прошёл");
-    assert_eq!(res.entries, 10);
+    assert_eq!(res.entries, 16);
     assert_eq!(
         res.stats.merged_twins, 2,
         "ui-двойники бандл-строки и спикера удалены"
@@ -204,7 +204,7 @@ fn политика_пустая_или_невалидная_ошибки_пон
 #[test]
 fn применение_политики_уносит_записи_в_журнал() {
     let catalog = tiny_catalog();
-    assert_eq!(rust_l10n::potgen::catalog_size(&catalog), 10);
+    assert_eq!(rust_l10n::potgen::catalog_size(&catalog), 16);
     let policy = SrcPolicy {
         path: "p".to_string(),
         exclude: vec!["raw:MonoBehaviour".to_string()],
@@ -212,18 +212,18 @@ fn применение_политики_уносит_записи_в_журна
     };
     let (kept, excluded, by_src) = apply_src_policy(catalog, &policy);
 
-    assert_eq!(rust_l10n::potgen::catalog_size(&kept), 7);
-    assert_eq!(excluded.len(), 3);
+    assert_eq!(rust_l10n::potgen::catalog_size(&kept), 8);
+    assert_eq!(excluded.len(), 8);
     assert!(excluded.iter().all(|e| e.src == "raw:MonoBehaviour"));
     assert!(excluded
         .iter()
         .all(|e| e.reason == "exclude:raw:MonoBehaviour"));
     assert!(excluded.iter().any(|e| e.msgid == "BACK"));
-    assert_eq!(by_src, vec![("raw:MonoBehaviour".to_string(), 3)]);
+    assert_eq!(by_src, vec![("raw:MonoBehaviour".to_string(), 8)]);
 
     let jsonl = render_excluded_jsonl(&excluded).expect("журнал");
     let lines: Vec<&str> = jsonl.lines().collect();
-    assert_eq!(lines.len(), 3);
+    assert_eq!(lines.len(), 8);
     assert!(
         lines[0].starts_with("{\"src\":\"raw:MonoBehaviour\",\"msgid\":"),
         "{}",
@@ -248,17 +248,17 @@ fn прогон_с_политикой_пишет_журнал_и_не_пишет
     options.excluded_path = Some(excluded_path.clone());
 
     let res = run(&options).expect("potgen с политикой");
-    assert_eq!(res.entries, 7);
-    assert_eq!(res.policy.as_ref().map(|p| p.excluded), Some(3));
+    assert_eq!(res.entries, 8);
+    assert_eq!(res.policy.as_ref().map(|p| p.excluded), Some(8));
     assert_eq!(
         res.policy.as_ref().map(|p| p.by_src.clone()),
-        Some(vec![("raw:MonoBehaviour".to_string(), 3)])
+        Some(vec![("raw:MonoBehaviour".to_string(), 8)])
     );
     let pot = std::fs::read_to_string(&out).expect("POT");
     assert!(!pot.contains("msgid \"BACK\""), "исключённой записи нет");
     assert!(pot.contains("msgid \"New Game\""), "остальные на месте");
     let log = std::fs::read_to_string(&excluded_path).expect("журнал");
-    assert_eq!(log.lines().count(), 3);
+    assert_eq!(log.lines().count(), 8);
     assert!(log.lines().all(|l| l.contains("exclude:raw:MonoBehaviour")));
     assert!(!Path::new(&format!("{}.part", excluded_path.display())).exists());
 
@@ -270,7 +270,7 @@ fn прогон_с_политикой_пишет_журнал_и_не_пишет
     off.created = Some("2026-01-02 03:04+0000".to_string());
     off.policy = PolicySource::Disabled;
     let off_res = run(&off).expect("potgen без политики");
-    assert_eq!(off_res.entries, 10);
+    assert_eq!(off_res.entries, 16);
     assert!(off_res.policy.is_none());
     assert!(off_res.excluded_path.is_none());
     assert_eq!(
@@ -489,7 +489,7 @@ fn skip_политика_помечает_записи_и_пишет_журна�
     let policy =
         tiny_skip_policy(r#"{"rules":[{"id":"short-token","src":"raw:*","when":"shortToken"}]}"#);
     let (marked, journal, by_rule) = apply_skip_policy(&mut catalog, &policy);
-    assert_eq!(catalog_size(&catalog), 10, "записи не удаляются");
+    assert_eq!(catalog_size(&catalog), 16, "записи не удаляются");
     assert!(marked > 0, "мини-дамп содержит короткие raw-токены");
     assert_eq!(by_rule, vec![("short-token".to_string(), marked)]);
     assert_eq!(journal.len(), marked);

@@ -22,17 +22,26 @@ fn мини_дамп_порядок_виды_и_цвета() {
         vec![
             ("Welcome back, Sarah.", ItemKind::Dlg),
             ("Where are you going now, my dear friend?", ItemKind::Bundle),
+            // С 2026-11-28 сбор структурный: служебные строки клипа тоже в POT,
+            // их помечает skip-политика (BUG-0014).
+            ("expressions/seductive", ItemKind::Bundle),
             ("Zoey", ItemKind::Spk),
             ("New Game", ItemKind::Set),
             ("Options", ItemKind::Set),
             // Строка бандла тоже чанк: её raw_strings идут в UI-инвентарь
             // (потом ui-двойники удалит каталог POT).
             ("Tiny", ItemKind::Raw),
+            ("line_0", ItemKind::Raw),
             ("Where are you going now, my dear friend?", ItemKind::Raw),
             ("Zoey", ItemKind::Raw),
+            ("expressions/seductive", ItemKind::Raw),
             ("Dialogue Log", ItemKind::Raw),
             ("BACK", ItemKind::Raw),
+            ("actions/open", ItemKind::Raw),
+            ("value must be set", ItemKind::Raw),
             ("ColorParserList", ItemKind::Raw),
+            ("money", ItemKind::Raw),
+            ("perversion", ItemKind::Raw),
             ("Ask about her Arm", ItemKind::Fsm),
         ],
         "порядок finish(): dlg → bundle → spk → set → raw → fsm"
@@ -58,19 +67,26 @@ fn провенанс_мини_дампа_по_источникам() {
         vec![
             ("Welcome back, Sarah.", "dialog"),
             ("Where are you going now, my dear friend?", "bundle"),
+            ("expressions/seductive", "bundle"),
             ("Zoey", "dialog"),
             ("New Game", "settings"),
             ("Options", "settings"),
             // Типизированное поле бандла точнее raw-скана.
             ("Tiny", "field:m_Name"),
+            ("line_0", "raw:MonoBehaviour"),
             (
                 "Where are you going now, my dear friend?",
                 "raw:MonoBehaviour"
             ),
             ("Zoey", "raw:MonoBehaviour"),
+            ("expressions/seductive", "raw:MonoBehaviour"),
             ("Dialogue Log", "raw:MonoBehaviour"),
             ("BACK", "raw:MonoBehaviour"),
+            ("actions/open", "raw:MonoBehaviour"),
+            ("value must be set", "raw:MonoBehaviour"),
             ("ColorParserList", "raw:MonoBehaviour"),
+            ("money", "raw:MonoBehaviour"),
+            ("perversion", "raw:MonoBehaviour"),
             ("Ask about her Arm", "field:fsm"),
         ]
     );
@@ -190,5 +206,117 @@ fn пустой_каталог_дампа_даёт_пустой_инвентар
     std::fs::create_dir_all(&dir).expect("каталог");
     let inventory = scan_dump(&dir).expect("пустой дамп читается");
     assert!(inventory.items.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn bug_0014_однословные_лейблы_и_не_бандловые_клипы() {
+    // Реальные примеры BUG-0014:
+    // - `Arm`/`Chapter` первыми попадают в ассетные типы (метки исключены
+    //   политикой отбора), а настоящий MonoBehaviour идёт позже;
+    // - rich-реплика `(Ah... )` лежит в клипе не-бандлового `sharedassets3`,
+    //   где raw-скан режет её по `<`/`>`;
+    // - перед репликой стоит ремарка `as in …`, а до `line_` — заголовок клипа.
+    let dir = std::env::temp_dir().join(format!("rust-l10n-bug0014-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).expect("каталог");
+    std::fs::write(
+        dir.join("globalgamemanagers.jsonl"),
+        concat!(
+            r#"{"asset":"globalgamemanagers","type":"MonoScript","#,
+            r#""raw_strings":["Arm"]}"#,
+            "\n",
+        ),
+    )
+    .expect("globalgamemanagers");
+    std::fs::write(
+        dir.join("resources.jsonl"),
+        concat!(
+            r#"{"asset":"resources","type":"GameObject","raw_strings":["Chapter"]}"#,
+            "\n",
+            r#"{"asset":"resources","type":"MonoBehaviour","error":"read_failed","#,
+            r#""raw_strings":["Jaime Arm Inspection","Arm","^gG@"]}"#,
+            "\n",
+            r#"{"asset":"resources","type":"MonoBehaviour","raw_strings":["Chapter"]}"#,
+            "\n",
+            r#"{"asset":"resources","type":"MonoBehaviour","error":"read_failed","#,
+            r#""raw_strings":["<b>Outro Song</b>"]}"#,
+            "\n",
+        ),
+    )
+    .expect("resources");
+    std::fs::write(
+        dir.join("sharedassets3.jsonl"),
+        concat!(
+            r#"{"asset":"sharedassets3","type":"MonoBehaviour","error":"read_failed","#,
+            r#""raw_strings":["Femboy17_Talk 1","line_0","No.. No... Hmm... No...","#,
+            r#""Bunnyboy","line_1","line_1","#,
+            r#""<i>(I wonder what he's reading on his phone.. )</i>","#,
+            r#""line_3","line_3","as in acknowleging its about sex. Like \"right...\"","#,
+            r#""<i>(Ah... )</i>","expressions/embarrassed","line_4","Log"]}"#,
+            "\n",
+        ),
+    )
+    .expect("sharedassets3");
+
+    let inventory = scan_dump(&dir).expect("дамп читается");
+    let find = |text: &str, kind: ItemKind| {
+        inventory
+            .items
+            .iter()
+            .find(|i| i.text == text && i.kind == kind)
+    };
+
+    let arm = find("Arm", ItemKind::Raw).expect("Arm обязан попасть в инвентарь");
+    assert_eq!(arm.src, "raw:MonoBehaviour", "метка поднята до живого источника");
+    let chapter = find("Chapter", ItemKind::Raw).expect("Chapter обязан попасть в инвентарь");
+    assert_eq!(chapter.src, "raw:MonoBehaviour");
+
+    let ah = find("(Ah... )", ItemKind::Bundle).expect("реплика из не-бандлового клипа");
+    assert_eq!(ah.rich_text, "<i>(Ah... )</i>");
+    assert_eq!(ah.source, "sharedassets3");
+    // В сценовом ассете `line_X` — переменные PlayMaker: соседняя строка это
+    // имя переменной/пресета, а не спикер. Текст собираем, персонажа не врём.
+    assert_eq!(ah.speaker, "", "спикер в не-бандловом клипе не придумывается");
+    assert!(
+        !inventory
+            .items
+            .iter()
+            .any(|i| i.kind == ItemKind::Bundle && i.speaker == "Bunnyboy"),
+        "Bunnyboy из не-бандлового клипа не должен стать спикером"
+    );
+    // Ремарка остаётся в инвентаре, но политика её помечает (не перевод).
+    let note = inventory
+        .items
+        .iter()
+        .find(|i| i.text.starts_with("as in "))
+        .expect("ремарка остаётся в инвентаре");
+    assert!(rust_l10n::pot_skip::skip_condition_matches(
+        rust_l10n::pot_skip::SkipCondition::StageDirection,
+        &note.text,
+        "",
+    ));
+    assert!(
+        !inventory
+            .items
+            .iter()
+            .any(|i| i.text == "Femboy17_Talk 1" && i.kind == ItemKind::Bundle),
+        "заголовок клипа до `line_` — не реплика (в raw он остаётся как метка)"
+    );
+    // Однословные подписи собираются обоими путями (BUG-0014).
+    assert!(find("Log", ItemKind::Raw).is_some());
+    assert!(find("Log", ItemKind::Bundle).is_some());
+
+    let outro = find("Outro Song", ItemKind::Raw).expect("rich UI-лейбл обязан попасть");
+    assert_eq!(outro.rich_text, "<b>Outro Song</b>");
+
+    // Сбор структурный: в инвентарь идут и счётчик комнаты, и `(v1.2)`
+    // (идентификатор пометит политика `dotIdentifier`).
+    assert!(rust_l10n::inventory::is_ui_string_field(
+        "Empty room - (0 / Room 202)",
+        false
+    ));
+    assert!(rust_l10n::inventory::is_ui_string_field("Camera (v1.2)", false));
+
     let _ = std::fs::remove_dir_all(&dir);
 }

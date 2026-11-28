@@ -206,6 +206,7 @@ pub enum SkipCondition {
     StateLabel,
     CodeRef,
     Fragment,
+    StageDirection,
 }
 
 impl SkipCondition {
@@ -226,6 +227,7 @@ impl SkipCondition {
             "stateLabel" => Some(SkipCondition::StateLabel),
             "codeRef" => Some(SkipCondition::CodeRef),
             "fragment" => Some(SkipCondition::Fragment),
+            "stageDirection" => Some(SkipCondition::StageDirection),
             _ => None,
         }
     }
@@ -246,6 +248,7 @@ impl SkipCondition {
             SkipCondition::StateLabel => "stateLabel",
             SkipCondition::CodeRef => "codeRef",
             SkipCondition::Fragment => "fragment",
+            SkipCondition::StageDirection => "stageDirection",
         }
     }
 }
@@ -365,6 +368,7 @@ pub fn skip_condition_matches(when: SkipCondition, msgid: &str, rich: &str) -> b
         SkipCondition::StateLabel => is_state_label(msgid),
         SkipCondition::CodeRef => is_code_ref(msgid),
         SkipCondition::Fragment => classify_rich(msgid, rich).relation == RichRelation::Suffix,
+        SkipCondition::StageDirection => crate::inventory::is_stage_direction(msgid),
     }
 }
 

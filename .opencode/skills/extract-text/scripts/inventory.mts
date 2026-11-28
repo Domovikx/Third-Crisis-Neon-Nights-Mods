@@ -101,10 +101,12 @@ interface PidGroup {
   entries: DialogueEntry[];
 }
 
-/** Текст инвентаря вместе с провенансом (settings/raw-коллекции). */
+/** Внутренняя UI-строка raw-скана: текст, провенанс и исходная TMP-разметка. */
 interface SrcText {
   text: string;
   src: string;
+  /** Исходная строка с TMP-тегами (в ключ POT идёт текст без тегов). */
+  richText?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -140,21 +142,6 @@ function pyIsAlpha(s: string): boolean {
 /** Python `str.isupper()` для одного символа. */
 function pyIsUpperChar(ch: string): boolean {
   return /\p{Uppercase}/u.test(ch);
-}
-
-/** Python `str.islower()` для одного символа. */
-function pyIsLowerChar(ch: string): boolean {
-  return /\p{Lowercase}/u.test(ch);
-}
-
-/** Python `str.isupper()` для строки: есть заглавные, строчных нет. */
-function pyIsUpper(s: string): boolean {
-  let hasUpper = false;
-  for (const ch of s) {
-    if (pyIsLowerChar(ch)) return false;
-    if (pyIsUpperChar(ch)) hasUpper = true;
-  }
-  return hasUpper;
 }
 
 /**
@@ -309,158 +296,45 @@ export function resolveNamedColors(s: string, colors: ReadonlyMap<string, string
   });
 }
 
-/** Паттерны отладочного/технического текста из `_is_ui_string`. */
-const CODE_PATTERNS = [
-  "must be",
-  "is out of",
-  "doesn't",
-  "not found",
-  "not initialized",
-  "not null",
-  "is null",
-  "is empty",
-  "must not",
-  "is bigger",
-  "is smaller",
-  "is invalid",
-  "is unknown",
-  "size of",
-  "count is",
-  "range of",
-  "index ",
-  "array",
-  "function ",
-  "parameter",
-  "argument",
-  "exception",
-  "error:",
-  "warning:",
-  "origins",
-  "properties",
-  "serializ",
-  "deserializ",
-  "callback",
-  "steam",
+/**
+ * Ремарка/пояснение автора, а НЕ реплика: `as in …`, `e.g. …`, `note: …`,
+ * `n.b.`, `todo`, `fixme`, `(cut)`, `(optional)`.
+ *
+ * В PlayMaker-клипе такая строка стоит ПЕРЕД настоящей репликой и описывает,
+ * как её играть (BUG-0014: `as in acknowleging its about sex…` съедала место
+ * реплики `<i>(Ah... )</i>`). Из сбора не выкидывается — skip-политика
+ * помечает её правилом `stageDirection`.
+ */
+const STAGE_DIRECTION_PREFIXES = [
+  "as in ",
+  "e.g.",
+  "eg.",
+  "note:",
+  "n.b.",
+  "todo",
+  "fixme",
+  "(cut)",
+  "(optional)",
 ] as const;
 
-/**
- * Паттерны, которые в обычной речи — норма («Don't get in our way.»,
- * «This is not what I wanted.»), а в сообщении кода — признак шума. Поэтому
- * проверяются только у строк без пробелов (2026-11-27).
- */
-const CODE_PATTERNS_NO_SPACE = ["is not ", "don't ", "cannot ", "handles", "unity"] as const;
-
-/** Расширения файлов/ассетов: длинная строка с таким хвостом — не проза. */
-const ASSET_EXTENSIONS = [
-  ".png",
-  ".jpg",
-  ".jpeg",
-  ".tga",
-  ".psd",
-  ".tif",
-  ".asset",
-  ".mat",
-  ".prefab",
-  ".fbx",
-  ".anim",
-  ".controller",
-  ".overridecontroller",
-  ".wav",
-  ".mp3",
-  ".ogg",
-  ".opus",
-  ".bytes",
-  ".txt",
-  ".json",
-  ".xml",
-  ".cs",
-  ".dll",
-  ".shader",
-  ".spriteatlas",
-  ".resS",
-  ".ress",
-  ".shadervariants",
-  ".mixer",
-  ".playable",
-  ".mask",
-  ".physicmaterial",
-  ".fontsettings",
-  ".guiskin",
-] as const;
-
-/** Части моделей, которые в скобках — техника, а не название вещи. */
-const BODY_PART_PARENS = new Set([
-  "torso",
-  "leg back",
-  "leg front",
-  "arm back",
-  "arm front",
-  "dick",
-  "left hand",
-  "right hand",
-  "blarm",
-  "blleg",
-  "buarm",
-  "bugle",
-  "bshoulder",
-  "flarm",
-  "flleg",
-  "fshoulder",
-  "fuarm",
-  "fuleg",
-]);
-
-/**
- * Длинная строка (свыше 50 code points) — проза, если в ней есть пробелы,
- * граница предложения (`.!?…` + пробел/конец; точка версии `0.3 - …` сюда НЕ
- * попадает) и строчные буквы. Имена ассетов/файлов отсекаются отдельно:
- * расширение, `_`, хвостовой номер копии `(N)`.
- */
-function isProse(s: string): boolean {
-  if (!s.includes(" ")) return false;
-  if (!/[.!?…](?:\s|$)/.test(s)) return false;
-  return /\p{Lowercase}/u.test(s);
+export function isStageDirection(s: string): boolean {
+  // TMP-теги снимаем до проверки: `<i>(cut)</i>` — тоже ремарка.
+  const t = stripRich(s).trim().toLowerCase();
+  return STAGE_DIRECTION_PREFIXES.some((p) => t.startsWith(p));
 }
 
-function looksLikeAssetName(s: string): boolean {
-  const lower = s.toLowerCase();
-  if (ASSET_EXTENSIONS.some((ext) => lower.endsWith(ext.toLowerCase()))) return true;
-  if (s.includes("_")) return true;
-  // Хвост `[008490]` — маркер аудио/ассета (AssetRipper/SFX), не текст.
-  if (/\[\d{3,}\]/.test(s)) return true;
-  return /\(\d+\)\s*$/.test(s);
+/** UUID/GUID и голый хэш — идентификатор, а не текст для игрока. */
+export function isHashLike(s: string): boolean {
+  const t = s.trim();
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu.test(t)) return true;
+  // Голый hex ≥16 символов + до 3 любых не-hex в конце (`…483S`): Unity-хэш,
+  // имя бандла/ассета. Реальное слово из 16+ символов одними `a-f` невозможно.
+  let i = 0;
+  while (i < t.length && /[0-9a-f]/iu.test(t[i])) i += 1;
+  if (i < 16) return false;
+  const tail = Array.from(t.slice(i));
+  return tail.length <= 3 && tail.every((c) => !/[0-9a-f]/iu.test(c));
 }
-
-/**
- * Скобки — техника? Отсекаем только заведомо неречевое содержимое:
- * `(TMP)`, `(1)`, `(UnityEngine.X)`, `(Torso)`, `(pivot)`, `(world units)`.
- * Названия вещей (`(Black)`, `(Furry)`, `(Up)`) и обычные уточнения
- * (`(north lift)`) проходят.
- */
-function hasTechnicalParens(s: string): boolean {
-  for (const m of s.matchAll(/\(([^()]*)\)/g)) {
-    const inner = m[1].trim();
-    if (!inner) return true;
-    if (/^[0-9\s,.+-]*$/.test(inner)) return true;
-    if (inner.length >= 2 && /^[A-Z0-9_\s]+$/.test(inner)) return true;
-    if (/[._|\\/,;]/.test(inner)) return true;
-    const low = inner.toLowerCase();
-    if (BODY_PART_PARENS.has(low)) return true;
-    if (low === "clone" || low === "instance" || low === "pivot" || low === "px") return true;
-    if (low.startsWith("world units") || low.startsWith("set by")) return true;
-  }
-  return false;
-}
-
-const ASSET_STATES = new Set([
-  "Normal",
-  "Highlighted",
-  "Pressed",
-  "Selected",
-  "Disabled",
-  "Active",
-]);
-const UI_REJECT_NAMES = new Set(["FSM", "FSMs", "GUID", "Data"]);
 
 /**
  * Похоже ли `raw_string` на UI-лейбл (`_is_ui_string`, 1:1).
@@ -502,14 +376,12 @@ const UI_FIELDS = new Set([
 ]);
 
 /**
- * Служебное значение UI-поля: пустое, одиночная буква, чистые цифры/версия
- * (`0.2`), Lorem ipsum-заглушка. Всё остальное — текст игрока.
+ * Служебное значение UI-поля: пустое или без букв (чистые цифры/версия `0.2`).
+ * Остальное — текст игрока по контракту поля; сомнительное помечает политика.
  */
 function isUiFieldText(s: string): boolean {
   if (cpLen(s) < 2) return false;
-  if (/^[0-9.,%+\-\s]+$/.test(s)) return false;
-  if (/lorem ipsum/i.test(s)) return false;
-  return true;
+  return /\p{L}/u.test(s);
 }
 
 /**
@@ -521,87 +393,24 @@ function isUiFieldText(s: string): boolean {
 export const ITEM_NAME_SRC = "field:ItemName";
 
 /**
- * Идентификатор с точками (C#-поле, состояние Animator, ключ конфига), а НЕ
- * предложение. Сужение 2026-11-27: раньше отклонялась любая строка с точкой,
- * где в первых 5 code points есть заглавная, — из-за этого терялось ~460
- * предложений («Look for keys.», «Meet Nova in the bathroom.»).
+ * Структурный фильтр сбора (BUG-0014, решение владельца 2026-11-28):
+ * в POT идёт ВСЁ, что может быть текстом игрока, а «мусор» помечает
+ * skip-политика (`#, skip`) — она ничего не удаляет.
  *
- * Идентификатор — это:
- * - известный префикс состояния (`Base Layer.`, `Camera.`, `Picture Flash.*`)
- *   или суффикс `*.New State`;
- * - строка без пробелов с точкой (`Namespace.Field`, `Song.theme`);
- * - ключ галереи `Pinup_0.2_…` (имя пинапа, а не подпись);
- * - отражённое имя сборки (`Asuna.UI.TabMenu, Assembly-CSharp`).
+ * Отбрасываются только структурные не-тексты:
+ * - короче 2 code points (одна буква ничего не значит);
+ * - без единой буквы (цифры/пунктуация/символы);
+ * - JSON-объект/массив/блоб.
  *
- * Общего правила «точка + заглавная» здесь НЕТ намеренно: оно снимает живой
- * текст со случайным хвостом (`You're disappointed.C`,
- * `Ooh, they have the newer model m.ASS.aGE chairs here!`) — такие строки уже
- * стоят в POT и переведены, дифф обязан остаться аддитивным.
+ * Речевые/ассетные/идентификаторные эвристики (`speechWithoutSpace`, длина,
+ * `_`, `[NNN]`, точки, скобки, отладочные паттерны) здесь НЕ применяются:
+ * они стали условиями skip-политики (`assetName`, `dotIdentifier`,
+ * `codePattern`, `skipPrefix`).
  */
-function isDotIdentifier(s: string): boolean {
-  if (!s.includes(".") || s.startsWith(".")) return false;
-  for (const prefix of ["Base Layer.", "Camera.", "Picture Flash."]) {
-    if (s.startsWith(prefix)) return true;
-  }
-  if (s.endsWith(".New State")) return true;
-  if (s.startsWith("Pinup_")) return true;
-  if (/, (Assembly-CSharp|UnityEngine|UnityEngine\.UI)$/.test(s)) return true;
-  return !s.includes(" ");
-}
-
-export function isUiString(s: string, trusted = false): boolean {
-  const len = cpLen(s);
-  // Нижняя граница — 2 code points. Верхняя: у обычных строк 50 (историческая
-  // защита от Steamworks/Unity-шума), у доверенных полей 500. С 2026-11-27
-  // длиннее 50 пропускается проза (пробелы + .!?… + строчные), а имена
-  // ассетов отсекаются по расширению, `_` и `(N)`.
-  if (!s || len < 2) return false;
-  // Верхней границы нет: длины не ограничиваем (2026-11-28, решение владельца).
-  // Ассеты/шум отсекаются качественными признаками ниже.
-  if (!trusted && looksLikeAssetName(s)) return false;
-
-  const chars = [...s];
-  // Свойства шейдеров/Unity: подчёркивание + заглавная.
-  if (s.startsWith("_") && len > 2 && pyIsUpperChar(chars[1])) return false;
-  // GUID и чистый hex.
-  if (/^[0-9a-f]{8}-[0-9a-f]{4}/i.test(s)) return false;
-  if (/^[0-9a-fA-F]+$/.test(s) && len > 6) return false;
-  // Отладочные сообщения: сильные паттерны — всегда, речевые («don't»,
-  // «is not», «handles», «unity») — только у строк без пробелов.
-  const lower = s.toLowerCase();
-  for (const pat of CODE_PATTERNS) {
-    if (lower.includes(pat)) return false;
-  }
-  if (!s.includes(" ")) {
-    for (const pat of CODE_PATTERNS_NO_SPACE) {
-      if (lower.includes(pat)) return false;
-    }
-  }
-  // C#-имена полей с точками (Namespace.Field, Base Layer.Idle) и состояния
-  // Animator/камеры. Сужено 2026-11-27: предложение с точкой («Look for keys.»)
-  // — текст игрока, отклоняется только идентификатор.
-  if (!trusted && isDotIdentifier(s)) return false;
-  if (!trusted && (s.includes("<") || s.includes(">"))) return false;
-  if (!trusted && (s.includes("{") || s.includes("}"))) return false;
-  if (!trusted && hasTechnicalParens(s)) return false;
-  // Пути и файлы.
-  if (s.startsWith("actions/") || s.startsWith("expressions/") || s.startsWith("Textures/")) {
-    return false;
-  }
-  if (s.includes("/") && s.includes("\\")) return false;
-  if (s.endsWith(".cs") || s.endsWith(".dll") || s.endsWith(".json")) return false;
-  // Имена состояний анимаций/ассетов.
-  if (ASSET_STATES.has(s)) return false;
-
-  // ALL CAPS с гласными = кнопка (BACK, HIDE, SKIP, LOG, OPTIONS).
-  if (pyIsUpper(s) && len >= 2 && len <= 25) return [..."AEIOU"].some((v) => s.includes(v));
-  // Многословный лейбл (New Game, Dialogue Log, LOAD GAME).
-  if (s.includes(" ")) return true;
-  // Короткий PascalCase без пробела (Back, Continue, Skip, Resume).
-  if (pyIsUpperChar(chars[0]) && chars.slice(1).some(pyIsLowerChar) && len >= 2 && len <= 15) {
-    return !UI_REJECT_NAMES.has(s);
-  }
-  return false;
+export function isUiString(s: string, _trusted = false): boolean {
+  if (!s || cpLen(s) < 2) return false;
+  if (!/\p{L}/u.test(s)) return false;
+  return !isJsonLike(s);
 }
 
 // ---------------------------------------------------------------------------
@@ -656,6 +465,21 @@ function typedFieldIndex(obj: DumpRow): Map<string, string> {
   return index;
 }
 
+/** Ранг «живости» провенанса для дедупа UI-строк.
+ *
+ * Одна и та же строка встречается в разных объектах. В POT нужна одна запись,
+ * но метка должна быть самой информативной: доверенная (`field:ItemName`,
+ * текстовое поле) бьёт `raw:MonoBehaviour`, а тот бьёт ассетные типы
+ * (`raw:MonoScript`, `raw:Mesh`, `raw:GameObject`, …), которые политика
+ * отбора исключает. Без этого `Arm` из осмотра тела выпадал: первым его
+ * находил `MonoScript` (исключён), а настоящий `MonoBehaviour` уже не мог
+ * поднять метку (BUG-0014).
+ */
+function uiSrcRank(src: string, trusted: boolean): number {
+  if (trusted) return 2;
+  return src === "raw:MonoBehaviour" ? 1 : 0;
+}
+
 /** Накопитель строк дампа. Тесты кормят его объектами напрямую. */
 export class DumpScanner {
   private readonly dialogues = new Map<string, PidGroup>();
@@ -663,8 +487,8 @@ export class DumpScanner {
   private readonly bundleSeen = new Set<string>();
   private readonly settings = new Map<string, SrcText[]>();
   private readonly chunkUi = new Map<string, SrcText[]>();
-  /** Первое (лучшее) вхождение UI-строки: чей ассет, номер элемента, доверен ли. */
-  private readonly uiSeen = new Map<string, { asset: string; index: number; trusted: boolean }>();
+  /** Первое (лучшее) вхождение UI-строки: чей ассет, номер элемента, ранг. */
+  private readonly uiSeen = new Map<string, { asset: string; index: number; rank: number }>();
   private readonly fsm = new Map<string, string[]>();
   private readonly fsmLocalSeen = new Map<string, Set<string>>();
   private readonly fsmGlobalSeen = new Set<string>();
@@ -794,7 +618,7 @@ export class DumpScanner {
         items.push({
           text: entry.text,
           speaker: "",
-          richText: "",
+          richText: entry.richText ?? "",
           kind: "raw",
           source: asset,
           idx,
@@ -871,47 +695,43 @@ export class DumpScanner {
 
   private collectBundle(obj: DumpRow): void {
     const asset = asString(obj.asset);
-    if (!asset.startsWith("bundle_")) return;
+    // PlayMaker-клип лежит не только в `bundle_*`: сценовые ассеты
+    // (`level*`, `sharedassets*`, `resources`) несут те же raw-строки с
+    // маркерами `line_X` (BUG-0014: в `sharedassets3` потерялась rich-реплика
+    // `(Ah... )`, а raw-скан её режет по `<`/`>`).
+    const all = asArray(obj.raw_strings);
+    if (!all.length) return;
+    const rs = all.filter((s): s is string => typeof s === "string");
+    // Признак PlayMaker-клипа: в raw есть ключи line_X. Арт/аудио-объекты
+    // отсекаются здесь, иначе их имена попали бы в POT как диалоги. Всё ДО
+    // первого `line_` — имя объекта/метаданные: у `read_failed`-рядов нет
+    // `strings.m_Name`, и заголовок клипа попадал в POT репликой (BUG-0014).
+    const firstLine = rs.findIndex((s) => s.startsWith("line_"));
+    if (firstLine < 0) return;
+
     let entries = this.bundles.get(asset);
     if (!entries) {
       entries = [];
       this.bundles.set(asset, entries);
     }
 
-    const all = asArray(obj.raw_strings);
-    if (!all.length) return;
-    const rs = all.filter((s): s is string => typeof s === "string");
-    // Признак PlayMaker-бандла: в raw есть ключи line_X. Арт/аудио-бандлы
-    // отсекаются здесь, иначе их имена попали бы в POT как диалоги.
-    if (!rs.some((s) => s.startsWith("line_"))) return;
-
     const strings = asRecord(obj.strings);
     const objName = strings ? asString(strings.m_Name) : "";
 
-    let i = 0;
+    let i = firstLine;
     while (i < rs.length) {
       const s = pyStrip(rs[i]);
 
-      if (isSkipPrefix(s) || s === objName) {
+      // BUG-0014 (решение владельца): из сбора не выбрасываем НИЧЕГО, кроме
+      // структурных не-текстов. Служебные префиксы (`expressions/`, `Apl_`,
+      // имена пресетов), ремарки (`as in …`) и однословные метки остаются —
+      // их помечает skip-политика (`#, skip`).
+      // Исключение — маркер `line_X` (граница реплики, а не её текст) и имя
+      // самого объекта (m_Name клипа).
+      if (s.startsWith("line_") || s === objName) {
         i += 1;
         continue;
       }
-      // «Речь без пробела» проверяем на тексте без TMP-тегов (2026-11-27).
-      const probe = stripRich(s);
-      if (!probe.includes(" ")) {
-        if (!isSpeechWithoutSpace(probe)) {
-          i += 1;
-          continue;
-        }
-      } else if (cpLen(probe) <= 3) {
-        i += 1;
-        continue;
-      }
-      if (isJsonLike(s)) {
-        i += 1;
-        continue;
-      }
-
       // 2026-11-28 (BUG-0002): доклеить куски, разрезанные по апострофу.
       let text = s;
       while (i + 1 < rs.length && apostropheJoinAllowed(text, rs[i + 1])) {
@@ -920,7 +740,7 @@ export class DumpScanner {
       }
 
       const clean = stripRich(text);
-      if (!clean || cpLen(clean) < 2) {
+      if (!isUiString(clean)) {
         i += 1;
         continue;
       }
@@ -928,8 +748,13 @@ export class DumpScanner {
       // rich_text — исходная строка с тегами (в potgen.py — если s != clean).
       const richText = text !== clean ? text : "";
 
+      // Спикера берём ТОЛЬКО из бандла диалогов: в сценовых ассетах `line_X`
+      // — переменные PlayMaker, и соседняя строка оказывается именем
+      // переменной/FSM (`RestraintID`, `CutsceneToPlay`) или названием пресета.
+      // Текст при этом остаётся в POT, но без придуманного персонажа (BUG-0014).
+      const isBundle = asset.startsWith("bundle_");
       let speaker = "";
-      if (i + 1 < rs.length) {
+      if (isBundle && i + 1 < rs.length) {
         const ns = pyStrip(rs[i + 1]);
         const first = [...ns][0] ?? "";
         if (
@@ -1009,6 +834,11 @@ export class DumpScanner {
         joined = `${joined ?? first}'${next}`;
       }
       const s = joined ?? first;
+      // TMP-разметка: в ключ POT идёт ТЕКСТ без тегов, а исходная строка — в
+      // rich_text. Раньше raw-скан отбрасывал любую строку с `<`/`>`, из-за
+      // чего терялись UI-лейблы вроде `<b>Outro Song</b>` (BUG-0014).
+      const clean = stripRich(s);
+      const rich = clean !== s ? s : "";
       // Название предмета опознаётся СТРУКТУРНО: в базе предметов оно идёт
       // сразу за своим id `Apl_<…>`. Это факт о данных, а не «похоже на имя»,
       // поэтому доверяем и скобкам («Leather Skirt (Black)»), и длине.
@@ -1027,12 +857,12 @@ export class DumpScanner {
       // вхождения, а доверенное (название предмета, текстовое поле) ПОДНИМАЕТ
       // метку уже добавленной строки. Иначе строку съедал бы Texture2D/Sprite
       // (политика такие метки исключает) — и предмет выпадал бы из POT.
-      // Правило не зависит от порядка: доверенная метка побеждает всегда.
-      if (!isUiString(s, trusted)) {
+      // Правило не зависит от порядка: ранг побеждает всегда (см. `uiSrcRank`).
+      if (!isUiString(clean, trusted)) {
         i += 1;
         continue;
       }
-      this.addUiEntry(asset, entries, s, label, trusted);
+      this.addUiEntry(asset, entries, clean, label, trusted, rich);
       i += 1;
     }
 
@@ -1058,8 +888,9 @@ export class DumpScanner {
    * Одна и та же строка встречается в разных объектах (Texture2D, Sprite,
    * MonoBehaviour, PlayMaker). В POT нужна одна запись, но метка должна быть
    * самой информативной: доверенная (`field:ItemName`, текстовое поле) бьёт
-   * ассетную (`raw:Texture2D`), иначе политика отбора исключит строку вместе
-   * с ассетом. Доверенная метка побеждает независимо от порядка обхода.
+   * `raw:MonoBehaviour`, а тот — ассетную (`raw:MonoScript`, `raw:Texture2D`,
+   * `raw:Mesh`), иначе политика отбора исключит строку вместе с ассетом.
+   * Ранг побеждает независимо от порядка обхода (см. `uiSrcRank`).
    */
   private addUiEntry(
     asset: string,
@@ -1067,17 +898,23 @@ export class DumpScanner {
     text: string,
     src: string,
     trusted: boolean,
+    richText = "",
   ): void {
+    const rank = uiSrcRank(src, trusted);
     const seen = this.uiSeen.get(text);
     if (seen) {
-      if (!trusted || seen.trusted) return;
-      seen.trusted = true;
+      const better = rank > seen.rank;
+      if (better) seen.rank = rank;
       const stored = this.chunkUi.get(seen.asset)?.[seen.index];
-      if (stored) stored.src = src;
+      if (stored) {
+        if (better) stored.src = src;
+        // Разметку не теряем: plain-вхождение могло прийти раньше богатого.
+        if (!stored.richText && richText) stored.richText = richText;
+      }
       return;
     }
-    this.uiSeen.set(text, { asset, index: entries.length, trusted });
-    entries.push({ text, src });
+    this.uiSeen.set(text, { asset, index: entries.length, rank });
+    entries.push(richText ? { text, src, richText } : { text, src });
   }
 
   private collectFsm(obj: DumpRow): void {

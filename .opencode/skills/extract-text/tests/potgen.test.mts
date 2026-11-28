@@ -126,7 +126,7 @@ test(
     assert.ok(text.endsWith("\n") && !text.endsWith("\n\n"));
 
     const entries = parsePo(text).filter((e) => e.msgid);
-    assert.equal(entries.length, 10, "записей столько же, сколько ключей в фикстуре");
+    assert.equal(entries.length, 16, "записей столько же, сколько ключей в фикстуре");
     assert.ok(
       entries.every((e) => e.msgstr === ""),
       "POT всегда с пустым msgstr",
@@ -859,7 +859,7 @@ test("parseSkipPolicy: валидная политика и понятные о�
 
   assert.throws(
     () => parseSkipPolicy('{"rules":[{"id":"x","src":"raw:*","when":"nope"}]}', "p.json"),
-    /неизвестное условие "nope".*noLetters, shortToken, noWord, identifier, tokens, hexColor, assetPath, saveKey, snakeCase, fsmLabel, stateName, stateLabel, codeRef, fragment/,
+    /неизвестное условие "nope".*noLetters, shortToken, noWord, identifier, tokens, hexColor, assetPath, saveKey, snakeCase, fsmLabel, stateName, stateLabel, codeRef, fragment, stageDirection/,
   );
   assert.throws(
     () => parseSkipPolicy('{"rules":[{"id":"x","src":"raw:Fontt","when":"noLetters"}]}', "p.json"),

@@ -164,24 +164,6 @@ fn py_is_upper_char(c: char) -> bool {
     c.is_uppercase()
 }
 
-fn py_is_lower_char(c: char) -> bool {
-    c.is_lowercase()
-}
-
-/// Python `str.isupper()` для строки: есть заглавные, строчных нет.
-fn py_is_upper(s: &str) -> bool {
-    let mut has_upper = false;
-    for c in s.chars() {
-        if py_is_lower_char(c) {
-            return false;
-        }
-        if py_is_upper_char(c) {
-            has_upper = true;
-        }
-    }
-    has_upper
-}
-
 /// 2026-11-28 (BUG-0002): склейка реплики, разрезанной по апострофу.
 ///
 /// Игра хранит `You're late!` как `You` + `re late!`, а рантайм ищет в
@@ -422,57 +404,10 @@ const UI_FIELDS: [&str; 8] = [
     "TakenFromInventoryText",
 ];
 
-/// Служебное значение UI-поля: пустое, одиночная буква, чистые цифры/версия
-/// (`0.2`), Lorem ipsum-заглушка. Всё остальное — текст игрока.
+/// Служебное значение UI-поля: пустое или без букв (чистые цифры/версия `0.2`).
+/// Остальное — текст игрока по контракту поля; сомнительное решает LLM-триаж.
 fn is_ui_field_text(s: &str) -> bool {
-    if cp_len(s) < 2 {
-        return false;
-    }
-    if s.chars()
-        .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '%' | '+' | '-') || py_ws(c))
-    {
-        return false;
-    }
-    !s.to_lowercase().contains("lorem ipsum")
-}
-
-/// Идентификатор с точками (C#-поле, состояние Animator, ключ конфига), а НЕ
-/// предложение. Сужение 2026-11-27: раньше отклонялась любая строка с точкой,
-/// где в первых 5 code points есть заглавная, — из-за этого терялись
-/// предложения («Look for keys.», «Meet Nova in the bathroom.»).
-///
-/// Идентификатор — это:
-/// - известный префикс состояния (`Base Layer.`, `Camera.`, `Picture Flash.*`)
-///   или суффикс `*.New State`;
-/// - строка без пробелов с точкой (`Namespace.Field`, `Song.theme`);
-/// - ключ галереи `Pinup_0.2_…` (имя пинапа, а не подпись);
-/// - отражённое имя сборки (`Asuna.UI.TabMenu, Assembly-CSharp`).
-///
-/// Общего правила «точка + заглавная» здесь НЕТ намеренно: оно снимает живой
-/// текст со случайным хвостом (`You're disappointed.C`,
-/// `Ooh, they have the newer model m.ASS.aGE chairs here!`) — такие строки уже
-/// стоят в POT и переведены, дифф обязан остаться аддитивным.
-fn is_dot_identifier(s: &str) -> bool {
-    if !s.contains('.') || s.starts_with('.') {
-        return false;
-    }
-    if ["Base Layer.", "Camera.", "Picture Flash."]
-        .iter()
-        .any(|p| s.starts_with(p))
-        || s.ends_with(".New State")
-    {
-        return true;
-    }
-    if s.starts_with("Pinup_") {
-        return true;
-    }
-    if [", Assembly-CSharp", ", UnityEngine", ", UnityEngine.UI"]
-        .iter()
-        .any(|suffix| s.ends_with(suffix))
-    {
-        return true;
-    }
-    !s.contains(' ')
+    cp_len(s) >= 2 && crate::pot_skip::has_letters(s)
 }
 
 /// Мягкая эвристика (см. `is_ui_string_field`).
@@ -480,315 +415,91 @@ pub fn is_ui_string(s: &str) -> bool {
     is_ui_string_field(s, false)
 }
 
-/// Расширения файлов/ассетов: длинная строка с таким хвостом — не проза.
-const ASSET_EXTENSIONS: [&str; 34] = [
-    ".png",
-    ".jpg",
-    ".jpeg",
-    ".tga",
-    ".psd",
-    ".tif",
-    ".asset",
-    ".mat",
-    ".prefab",
-    ".fbx",
-    ".anim",
-    ".controller",
-    ".overridecontroller",
-    ".wav",
-    ".mp3",
-    ".ogg",
-    ".opus",
-    ".bytes",
-    ".txt",
-    ".json",
-    ".xml",
-    ".cs",
-    ".dll",
-    ".shader",
-    ".spriteatlas",
-    ".resS",
-    ".ress",
-    ".shadervariants",
-    ".mixer",
-    ".playable",
-    ".mask",
-    ".physicmaterial",
-    ".fontsettings",
-    ".guiskin",
-];
-
-/// Части моделей, которые в скобках — техника, а не название вещи.
-const BODY_PART_PARENS: [&str; 18] = [
-    "torso",
-    "leg back",
-    "leg front",
-    "arm back",
-    "arm front",
-    "dick",
-    "left hand",
-    "right hand",
-    "blarm",
-    "blleg",
-    "buarm",
-    "bugle",
-    "bshoulder",
-    "flarm",
-    "flleg",
-    "fshoulder",
-    "fuarm",
-    "fuleg",
-];
-
-/// Длинная строка (свыше 50 code points) — проза, если в ней есть пробелы,
-/// граница предложения (`.!?…` + пробел/конец; точка версии `0.3 - …` сюда НЕ
-/// попадает) и строчные буквы. Имена ассетов/файлов отсекаются отдельно:
-/// расширение, `_`, хвостовой номер копии `(N)`.
-fn is_prose(s: &str) -> bool {
-    if !s.contains(' ') {
-        return false;
-    }
-    let chars: Vec<char> = s.chars().collect();
-    let sentence_break = chars.iter().enumerate().any(|(i, c)| {
-        matches!(c, '.' | '!' | '?' | '…') && (i + 1 == chars.len() || chars[i + 1].is_whitespace())
-    });
-    if !sentence_break {
-        return false;
-    }
-    chars.iter().any(|c| py_is_lower_char(*c))
+/// Ремарка/пояснение автора, а НЕ реплика: `as in …`, `e.g. …`, `note: …`,
+/// `n.b.`, `todo`, `fixme`, `(cut)`, `(optional)`.
+///
+/// В PlayMaker-клипе такая строка стоит ПЕРЕД настоящей репликой и описывает,
+/// как её играть (BUG-0014: `as in acknowleging its about sex…` съедала место
+/// реплики `<i>(Ah... )</i>`). В сборке диалогов ремарка не занимает место
+/// реплики, а в инвентаре остаётся — её помечает skip-политика.
+pub fn is_stage_direction(s: &str) -> bool {
+    const PREFIXES: [&str; 9] = [
+        "as in ",
+        "e.g.",
+        "eg.",
+        "note:",
+        "n.b.",
+        "todo",
+        "fixme",
+        "(cut)",
+        "(optional)",
+    ];
+    // TMP-теги снимаем до проверки: `<i>(cut)</i>` — тоже ремарка.
+    let cleaned = strip_rich(s);
+    let t = cleaned.trim().to_lowercase();
+    PREFIXES.iter().any(|p| t.starts_with(p))
 }
 
-fn looks_like_asset_name(s: &str) -> bool {
-    let lower = s.to_lowercase();
-    if ASSET_EXTENSIONS.iter().any(|ext| lower.ends_with(ext)) {
+/// UUID/GUID и голый хэш — идентификатор, а не текст для игрока.
+pub fn is_hash_like(s: &str) -> bool {
+    let t = s.trim();
+    if is_guid(t) {
         return true;
     }
-    if s.contains('_') {
-        return true;
-    }
-    // Хвост `[008490]` — маркер аудио/ассета (AssetRipper/SFX), не текст.
-    // Паритет с TS `looksLikeAssetName` (2026-11-28).
-    if has_bracket_marker(s) {
-        return true;
-    }
-    has_trailing_index(s)
-}
-
-/// Маркер ассета `[008490]` (не меньше 3 цифр) в любом месте строки.
-fn has_bracket_marker(s: &str) -> bool {
-    let bytes = s.as_bytes();
+    // Голый hex ≥16 символов + до 3 любых не-hex в конце (`…483S`): Unity-хэш,
+    // имя бандла/ассета. Реальное слово из 16+ символов одними `a-f` невозможно.
+    let bytes = t.as_bytes();
     let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i] == b'[' {
-            let mut j = i + 1;
-            let start = j;
-            while j < bytes.len() && bytes[j].is_ascii_digit() {
-                j += 1;
-            }
-            if j - start >= 3 && j < bytes.len() && bytes[j] == b']' {
-                return true;
-            }
-        }
+    while i < bytes.len() && bytes[i].is_ascii_hexdigit() {
         i += 1;
     }
-    false
-}
-
-/// Хвостовой номер копии: `base_12 (3)` → `(3)` в конце строки.
-fn has_trailing_index(s: &str) -> bool {
-    let Some(open) = s.rfind('(') else {
-        return false;
-    };
-    let tail = py_strip(&s[open..]);
-    if !tail.starts_with('(') || !tail.ends_with(')') {
+    if i < 16 {
         return false;
     }
-    let inner = &tail[1..tail.len() - 1];
-    !inner.is_empty() && inner.chars().all(|c| c.is_ascii_digit())
+    let tail = &t[i..];
+    tail.chars().count() <= 3 && tail.chars().all(|c| !c.is_ascii_hexdigit())
 }
 
-/// Скобки — техника? Отсекаем только заведомо неречевое содержимое:
-/// `(TMP)`, `(1)`, `(UnityEngine.X)`, `(Torso)`, `(pivot)`, `(world units)`.
-/// Названия вещей (`(Black)`, `(Furry)`, `(Up)`) и обычные уточнения
-/// (`(north lift)`) проходят.
-fn has_technical_parens(s: &str) -> bool {
-    let mut rest = s;
-    while let Some(open) = rest.find('(') {
-        let Some(close_rel) = rest[open + 1..].find(')') else {
-            break;
-        };
-        let inner_raw = &rest[open + 1..open + 1 + close_rel];
-        let inner = py_strip(inner_raw);
-        rest = &rest[open + 1 + close_rel + 1..];
-        if inner.is_empty() {
-            return true;
-        }
-        if inner
-            .chars()
-            .all(|c| c.is_ascii_digit() || c.is_whitespace() || matches!(c, ',' | '.' | '+' | '-'))
-        {
-            return true;
-        }
-        if cp_len(inner) >= 2
-            && inner.chars().all(|c| {
-                c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_' || c.is_whitespace()
-            })
-        {
-            return true;
-        }
-        if inner
-            .chars()
-            .any(|c| matches!(c, '.' | '_' | '|' | '\\' | '/' | ',' | ';'))
-        {
-            return true;
-        }
-        let low = inner.to_lowercase();
-        if BODY_PART_PARENS.contains(&low.as_str())
-            || matches!(low.as_str(), "clone" | "instance" | "pivot" | "px")
-            || low.starts_with("world units")
-            || low.starts_with("set by")
-        {
-            return true;
+/// UUID/GUID (`00399fcb-a287-4f83-9f00-5d2bf99223d4`) — идентификатор, не текст.
+pub fn is_guid(s: &str) -> bool {
+    let bytes = s.trim().as_bytes();
+    // 8-4-4-4-12 hex + 4 дефиса = 36 символов.
+    if bytes.len() != 36 {
+        return false;
+    }
+    for (i, b) in bytes.iter().enumerate() {
+        match i {
+            8 | 13 | 18 | 23 => {
+                if *b != b'-' {
+                    return false;
+                }
+            }
+            _ => {
+                if !b.is_ascii_hexdigit() {
+                    return false;
+                }
+            }
         }
     }
-    false
+    true
 }
 
-/// `_is_ui_string`: похоже ли `raw_string` на UI-лейбл (1:1).
+/// Структурный фильтр сбора (BUG-0014, решение владельца 2026-11-28):
+/// в POT идёт ВСЁ, что может быть текстом игрока, а «мусор» помечает
+/// skip-политика (`#, skip`) — она ничего не удаляет.
 ///
-/// Границы 2..50 code points — историческая защита от Steamworks/Unity-шума.
-/// С 2026-11-27 длиннее 50 пропускается проза (пробелы + `.!?…` + строчные),
-/// а имена ассетов отсекаются по расширению, `_` и `(N)`. Для доверенных
-/// текстовых полей (`TEXT_FIELDS`) потолок 500 и остальные эвристики не
-/// применяются (см. `tasks/2026-11-21-pot-coverage-gaps.md`).
-pub fn is_ui_string_field(s: &str, trusted: bool) -> bool {
-    let len = cp_len(s);
-    if s.is_empty() || len < 2 {
+/// Отбрасываются только структурные не-тексты: короче 2 code points, без
+/// единой буквы (цифры/пунктуация/символы), JSON-объект/массив/блоб.
+/// Речевые/ассетные/идентификаторные эвристики стали условиями политики
+/// (`assetName`, `dotIdentifier`, `codePattern`, `skipPrefix`).
+pub fn is_ui_string_field(s: &str, _trusted: bool) -> bool {
+    if s.is_empty() || cp_len(s) < 2 {
         return false;
     }
-    // Длины не ограничиваем: любой потолок (5/50/500/5000) режет настоящий
-    // текст — именно так терялся текст согласия (2026-11-28, решение владельца).
-    // Ассеты/шум отсекаются качественными признаками ниже.
-    if !trusted && looks_like_asset_name(s) {
+    if !crate::pot_skip::has_letters(s) {
         return false;
     }
-    let chars: Vec<char> = s.chars().collect();
-    // Свойства шейдеров/Unity: подчёркивание + заглавная.
-    if s.starts_with('_') && len > 2 && py_is_upper_char(chars[1]) {
-        return false;
-    }
-    // GUID и чистый hex.
-    if is_guid_prefix(s) {
-        return false;
-    }
-    if len > 6 && s.chars().all(|c| c.is_ascii_hexdigit()) {
-        return false;
-    }
-    // Отладочные сообщения: сильные паттерны — всегда, речевые («don't»,
-    // «is not», «handles», «unity») — только у строк без пробелов (2026-11-27).
-    let lower = s.to_lowercase();
-    const CODE_PATTERNS: [&str; 30] = [
-        "must be",
-        "is out of",
-        "doesn't",
-        "not found",
-        "not initialized",
-        "not null",
-        "is null",
-        "is empty",
-        "must not",
-        "is bigger",
-        "is smaller",
-        "is invalid",
-        "is unknown",
-        "size of",
-        "count is",
-        "range of",
-        "index ",
-        "array",
-        "function ",
-        "parameter",
-        "argument",
-        "exception",
-        "error:",
-        "warning:",
-        "origins",
-        "properties",
-        "serializ",
-        "deserializ",
-        "callback",
-        "steam",
-    ];
-    const CODE_PATTERNS_NO_SPACE: [&str; 5] = ["is not ", "don't ", "cannot ", "handles", "unity"];
-    if CODE_PATTERNS.iter().any(|p| lower.contains(p)) {
-        return false;
-    }
-    if !s.contains(' ') && CODE_PATTERNS_NO_SPACE.iter().any(|p| lower.contains(p)) {
-        return false;
-    }
-    // C#-имена полей с точками (Namespace.Field, Base Layer.Idle) и состояния
-    // Animator/камеры. Сужено 2026-11-27: предложение с точкой — текст игрока,
-    // отклоняется только идентификатор.
-    if !trusted && is_dot_identifier(s) {
-        return false;
-    }
-    if !trusted && (s.contains('<') || s.contains('>') || s.contains('{') || s.contains('}')) {
-        return false;
-    }
-    if !trusted && has_technical_parens(s) {
-        return false;
-    }
-    // Пути и файлы.
-    if s.starts_with("actions/") || s.starts_with("expressions/") || s.starts_with("Textures/") {
-        return false;
-    }
-    if s.contains('/') && s.contains('\\') {
-        return false;
-    }
-    if s.ends_with(".cs") || s.ends_with(".dll") || s.ends_with(".json") {
-        return false;
-    }
-    // Имена состояний анимаций/ассетов.
-    if [
-        "Normal",
-        "Highlighted",
-        "Pressed",
-        "Selected",
-        "Disabled",
-        "Active",
-    ]
-    .contains(&s)
-    {
-        return false;
-    }
-    // ALL CAPS с гласными = кнопка (BACK, HIDE, SKIP, LOG, OPTIONS).
-    if py_is_upper(s) && (2..=25).contains(&len) {
-        return "AEIOU".chars().any(|v| s.contains(v));
-    }
-    // Многословный лейбл (New Game, Dialogue Log, LOAD GAME).
-    if s.contains(' ') {
-        return true;
-    }
-    // Короткий PascalCase без пробела (Back, Continue, Skip, Resume).
-    if py_is_upper_char(chars[0])
-        && chars[1..].iter().any(|c| py_is_lower_char(*c))
-        && (2..=15).contains(&len)
-    {
-        return !["FSM", "FSMs", "GUID", "Data"].contains(&s);
-    }
-    false
-}
-
-/// `^[0-9a-f]{8}-[0-9a-f]{4}` без учёта регистра.
-fn is_guid_prefix(s: &str) -> bool {
-    let bytes = s.as_bytes();
-    if bytes.len() < 13 {
-        return false;
-    }
-    if !bytes[..8].iter().all(u8::is_ascii_hexdigit) || bytes[8] != b'-' {
-        return false;
-    }
-    bytes[9..13].iter().all(u8::is_ascii_hexdigit)
+    !crate::text_filters::is_json_like(s)
 }
 
 // ---------------------------------------------------------------------------
@@ -980,7 +691,35 @@ fn typed_field_index(row: &DumpRow) -> HashMap<String, String> {
 struct UiSeen {
     asset: String,
     index: usize,
-    trusted: bool,
+    rank: u8,
+}
+
+/// Ранг «живости» провенанса для дедупа UI-строк.
+///
+/// Одна и та же строка встречается в разных объектах. В POT нужна одна запись,
+/// но метка должна быть самой информативной: доверенная (`field:ItemName`,
+/// текстовое поле) бьёт `raw:MonoBehaviour`, а тот бьёт ассетные типы
+/// (`raw:MonoScript`, `raw:Mesh`, `raw:GameObject`, …), которые политика
+/// отбора исключает. Без этого `Arm` из осмотра тела выпадал: первым его
+/// находил `MonoScript` (исключён), а настоящий `MonoBehaviour` уже не мог
+/// поднять метку (BUG-0014).
+fn ui_src_rank(src: &str, trusted: bool) -> u8 {
+    if trusted {
+        return 2;
+    }
+    if src == "raw:MonoBehaviour" {
+        1
+    } else {
+        0
+    }
+}
+
+/// UI-строка raw-скана: текст без TMP-тегов, провенанс и исходная разметка.
+struct UiText {
+    text: String,
+    src: String,
+    /// Исходная строка с TMP-тегами (в ключ POT идёт текст без тегов).
+    rich: String,
 }
 
 /// Накопитель строк дампа (порт `DumpScanner`).
@@ -990,7 +729,7 @@ pub struct DumpScanner {
     bundles: OrderedMap<Vec<DialogueEntry>>,
     bundle_seen: HashSet<(String, String)>,
     settings: OrderedMap<Vec<(String, String)>>,
-    chunk_ui: OrderedMap<Vec<(String, String)>>,
+    chunk_ui: OrderedMap<Vec<UiText>>,
     /// Первое (лучшее) вхождение UI-строки: чей ассет, номер элемента, доверен ли.
     ui_seen: HashMap<String, UiSeen>,
     fsm: OrderedMap<Vec<String>>,
@@ -1133,15 +872,15 @@ impl DumpScanner {
         }
 
         for (source, entries) in self.chunk_ui.into_sorted_by_key(compare_code_points) {
-            for (idx, (text, src)) in entries.into_iter().enumerate() {
+            for (idx, e) in entries.into_iter().enumerate() {
                 items.push(InventoryItem {
-                    text,
+                    text: e.text,
                     speaker: String::new(),
-                    rich_text: String::new(),
+                    rich_text: resolve_named_colors(&e.rich, &self.colors),
                     kind: ItemKind::Raw,
                     source: source.clone(),
                     idx: Some(idx),
-                    src,
+                    src: e.src,
                 });
             }
         }
@@ -1215,13 +954,10 @@ impl DumpScanner {
 
     fn collect_bundle(&mut self, row: &DumpRow) {
         let asset = as_string(row.asset.as_ref());
-        if !asset.starts_with("bundle_") {
-            return;
-        }
-        let entries = self
-            .bundles
-            .get_or_insert_with(asset, Vec::<DialogueEntry>::new);
-
+        // PlayMaker-клип лежит не только в `bundle_*`: сценовые ассеты
+        // (`level*`, `sharedassets*`, `resources`) несут те же raw-строки с
+        // маркерами `line_X` (BUG-0014: в `sharedassets3` потерялась rich-реплика
+        // `(Ah... )`, а raw-скан её режет по `<`/`>`).
         let all = as_array(row.raw_strings.as_ref());
         if all.is_empty() {
             return;
@@ -1233,36 +969,29 @@ impl DumpScanner {
                 _ => None,
             })
             .collect();
-        // Признак PlayMaker-бандла: в raw есть ключи line_X. Арт/аудио-бандлы
-        // отсекаются здесь, иначе их имена попали бы в POT как диалоги.
-        if !rs.iter().any(|s| s.starts_with("line_")) {
+        // Признак PlayMaker-клипа: в raw есть ключи line_X. Арт/аудио-объекты
+        // отсекаются здесь, иначе их имена попали бы в POT как диалоги. Всё ДО
+        // первого `line_` — имя объекта/метаданные: у `read_failed`-рядов нет
+        // `strings.m_Name`, и заголовок клипа попадал в POT репликой (BUG-0014).
+        let Some(first_line) = rs.iter().position(|s| s.starts_with("line_")) else {
             return;
-        }
+        };
+        let entries = self
+            .bundles
+            .get_or_insert_with(asset, Vec::<DialogueEntry>::new);
         let obj_name = as_object(row.strings.as_ref())
             .map(|s| as_string(s.get("m_Name")))
             .unwrap_or("");
 
-        let mut i = 0usize;
+        let mut i = first_line;
         while i < rs.len() {
             let s = py_strip(rs[i]);
-            if is_skip_prefix(s) || s == obj_name {
-                i += 1;
-                continue;
-            }
-            // Проверять «речь без пробела» надо на тексте БЕЗ тегов:
-            // `<color=perversion>Yesss...!~</color>` пробелов не содержит,
-            // а теги — не речь (2026-11-27).
-            let probe = strip_rich(s);
-            if !probe.contains(' ') {
-                if !is_speech_without_space(&probe) {
-                    i += 1;
-                    continue;
-                }
-            } else if cp_len(&probe) <= 3 {
-                i += 1;
-                continue;
-            }
-            if is_json_like(s) {
+            // BUG-0014 (решение владельца): из сбора не выбрасываем НИЧЕГО, кроме
+            // структурных не-текстов. Служебные префиксы (`expressions/`, `Apl_`,
+            // имена пресетов), ремарки (`as in …`) и однословные метки остаются
+            // в инвентаре — их помечает skip-политика (`#, skip`).
+            // Исключение — маркер `line_X` (граница реплики) и имя объекта.
+            if s.starts_with("line_") || s == obj_name {
                 i += 1;
                 continue;
             }
@@ -1274,15 +1003,21 @@ impl DumpScanner {
                 joined.push_str(py_strip(rs[i]));
             }
             let clean = strip_rich(&joined);
-            if clean.is_empty() || cp_len(&clean) < 2 {
+            if !is_ui_string_field(&clean, false) {
                 i += 1;
                 continue;
             }
             // rich_text — исходная строка с тегами (если отличается от clean).
             let rich_text = if joined != clean { joined.as_str() } else { "" };
 
+            // Спикера берём ТОЛЬКО из бандла диалогов: в сценовых ассетах
+            // `line_X` — переменные PlayMaker, и соседняя строка оказывается
+            // именем переменной/FSM (`RestraintID`, `CutsceneToPlay`) или
+            // названием пресета. Текст при этом остаётся в POT, но без
+            // придуманного персонажа (2026-11-28, BUG-0014).
+            let is_bundle = asset.starts_with("bundle_");
             let mut speaker = "";
-            if i + 1 < rs.len() {
+            if is_bundle && i + 1 < rs.len() {
                 let ns = py_strip(rs[i + 1]);
                 let first = ns.chars().next().unwrap_or('\0');
                 if !ns.is_empty()
@@ -1373,6 +1108,11 @@ impl DumpScanner {
                 acc.push_str(py_strip(next_raw));
             }
             let s = joined.as_deref().unwrap_or(first);
+            // TMP-разметка: в ключ POT идёт ТЕКСТ без тегов, а исходная строка —
+            // в rich_text. Раньше raw-скан отбрасывал любую строку с `<`/`>`,
+            // из-за чего терялись UI-лейблы вроде `<b>Outro Song</b>` (BUG-0014).
+            let clean = strip_rich(s);
+            let rich = if clean != s { s } else { "" };
             // Название предмета опознаётся СТРУКТУРНО: в базе предметов оно идёт
             // сразу за своим id `Apl_<…>` (не «похоже на имя», а факт о данных),
             // поэтому доверяем и скобкам («Leather Skirt (Black)»), и длине.
@@ -1396,7 +1136,8 @@ impl DumpScanner {
             } else {
                 let index = typed.get_or_insert_with(|| typed_field_index(row));
                 index
-                    .get(s)
+                    .get(clean.as_str())
+                    .or_else(|| index.get(s))
                     .cloned()
                     .unwrap_or_else(|| format!("raw:{type_name}"))
             };
@@ -1408,12 +1149,12 @@ impl DumpScanner {
             // первого вхождения, а доверенное (название предмета, текстовое
             // поле) ПОДНИМАЕТ метку уже добавленной строки. Иначе строку съел бы
             // Texture2D/Sprite (политика такие метки исключает) — и предмет
-            // выпал бы из POT. Правило не зависит от порядка обхода.
-            if !is_ui_string_field(s, trusted) {
+            // выпал бы из POT. Ранг побеждает независимо от порядка (см. `ui_src_rank`).
+            if !is_ui_string_field(&clean, trusted) {
                 i += 1;
                 continue;
             }
-            self.push_ui(asset, s, src, trusted);
+            self.push_ui(asset, &clean, src, trusted, rich);
             i += 1;
         }
 
@@ -1432,7 +1173,7 @@ impl DumpScanner {
                 if text.is_empty() || text.contains('\u{0}') || !is_ui_field_text(text) {
                     continue;
                 }
-                self.push_ui(asset, text, format!("field:{name}"), true);
+                self.push_ui(asset, text, format!("field:{name}"), true, "");
             }
         }
     }
@@ -1442,34 +1183,46 @@ impl DumpScanner {
     /// Одна и та же строка встречается в разных объектах (Texture2D, Sprite,
     /// MonoBehaviour, PlayMaker). В POT нужна одна запись, но метка должна быть
     /// самой информативной: доверенная (`field:ItemName`, текстовое поле) бьёт
-    /// ассетную (`raw:Texture2D`), иначе политика отбора исключит строку вместе
-    /// с ассетом. Доверенная метка побеждает независимо от порядка обхода.
-    fn push_ui(&mut self, asset: &str, text: &str, src: String, trusted: bool) {
+    /// `raw:MonoBehaviour`, а тот — ассетную (`raw:MonoScript`, `raw:Texture2D`,
+    /// `raw:Mesh`), иначе политика отбора исключит строку вместе с ассетом.
+    /// Ранг побеждает независимо от порядка обхода (см. `ui_src_rank`).
+    fn push_ui(&mut self, asset: &str, text: &str, src: String, trusted: bool, rich: &str) {
+        let rank = ui_src_rank(&src, trusted);
         if let Some(seen) = self.ui_seen.get_mut(text) {
-            if !trusted || seen.trusted {
-                return;
+            let better = rank > seen.rank;
+            if better {
+                seen.rank = rank;
             }
-            seen.trusted = true;
             let owner = seen.asset.clone();
             let index = seen.index;
             if let Some(list) = self.chunk_ui.get_mut(&owner) {
                 if let Some(entry) = list.get_mut(index) {
-                    entry.1 = src;
+                    if better {
+                        entry.src = src;
+                    }
+                    // Разметку не теряем: plain-вхождение могло прийти раньше.
+                    if entry.rich.is_empty() && !rich.is_empty() {
+                        entry.rich = rich.to_string();
+                    }
                 }
             }
             return;
         }
         let list = self
             .chunk_ui
-            .get_or_insert_with(asset, Vec::<(String, String)>::new);
+            .get_or_insert_with(asset, Vec::<UiText>::new);
         let index = list.len();
-        list.push((text.to_string(), src));
+        list.push(UiText {
+            text: text.to_string(),
+            src,
+            rich: rich.to_string(),
+        });
         self.ui_seen.insert(
             text.to_string(),
             UiSeen {
                 asset: asset.to_string(),
                 index,
-                trusted,
+                rank,
             },
         );
     }

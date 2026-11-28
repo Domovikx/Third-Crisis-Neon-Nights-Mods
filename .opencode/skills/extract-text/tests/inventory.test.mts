@@ -18,6 +18,7 @@ import {
   scanDump,
   type InventoryItem,
 } from "../scripts/inventory.mts";
+import { skipConditionMatches } from "../scripts/pot_skip.mts";
 
 const REPO = resolve(import.meta.dirname, "../../../..");
 const FIXTURE = join(import.meta.dirname, "..", "test_data", "tiny-dump");
@@ -45,15 +46,33 @@ test("pyStrip: пробелы Python (NEL, \\x1c), BOM не трогает", () 
   assert.equal(pyStrip("\uFEFFhi"), "\uFEFFhi");
 });
 
-test("isUiString: лейблы проходят, шум отсекается", () => {
-  assert.equal(isUiString("Dialogue Log"), true);
-  assert.equal(isUiString("BACK"), true);
-  assert.equal(isUiString("Continue"), true);
-  assert.equal(isUiString("a"), false);
-  assert.equal(isUiString("actions/open"), false);
-  assert.equal(isUiString("value must be set"), false);
-  assert.equal(isUiString("Normal"), false);
-  assert.equal(isUiString("12345678-1234"), false);
+test("isUiString: структурный фильтр сбора (эвристики — в skip-политике)", () => {
+  // BUG-0014 (решение владельца): в POT идёт ВСЁ, что может быть текстом
+  // игрока. Ассетные/идентификаторные/речевые эвристики больше НЕ режут сбор —
+  // их помечает skip-политика (`#, skip`).
+  for (const text of [
+    "Dialogue Log",
+    "BACK",
+    "Continue",
+    "Arm",
+    "Chapter",
+    "Log",
+    "actions/open",
+    "value must be set",
+    "Normal",
+    "Sucking Noise - Very Wet Oral Vaginal Recording - 78 [008490]",
+    "Assets/AssetPacks/Neon-Nights/Art/Pinups/Ad.png",
+    "Asuna.Items.CameraViewfinder, Assembly-CSharp",
+    "Text (TMP)",
+  ]) {
+    assert.equal(isUiString(text), true, `должно попасть в сбор: ${text}`);
+  }
+  // Отбрасываются только структурные не-тексты.
+  assert.equal(isUiString("a"), false, "одна буква");
+  assert.equal(isUiString("12345"), false, "нет букв");
+  assert.equal(isUiString("---"), false, "нет букв");
+  assert.equal(isUiString('{"open": true}'), false, "JSON-блоб");
+  assert.equal(isUiString("   "), false);
 });
 
 test("resolveNamedColors: имя из color_parser_list → hex", () => {
@@ -166,12 +185,15 @@ test("DumpScanner: бандл PlayMaker — line_X, спикер и глобал
   // Без line_ — записей нет.
   addRow(scanner, { asset: "bundle_empty_assets_all_x", raw_strings: ["Just a label"] });
 
+  // Маркеры `line_X` и пути тоже в инвентаре: их помечает skip-политика
+  // (`skip-prefix`), а не выбрасывает сбор (BUG-0014).
   const items = only(scanner.finish().items, "bundle");
   assert.deepEqual(
     items.map((i) => [i.source, i.idx, i.text, i.speaker]),
     [
       ["bundle_tiny", 0, "Where are you going now, my dear friend?", "Zoey"],
-      ["bundle_tiny", 1, "No, wait, that is a very long line indeed.", ""],
+      ["bundle_tiny", 1, "expressions/seductive", ""],
+      ["bundle_tiny", 2, "No, wait, that is a very long line indeed.", ""],
     ],
   );
 });
@@ -210,26 +232,23 @@ test("DumpScanner: фрагменты реплики, разрезанной п�
     "Aw, did I wake you? Tough. You're late! Do you have the case I'm paying you to grab or not?";
   const relaxed =
     "Relax, this.. Hhh.. this ain't my first gig. I'm just waiting for an opportunity to grab it.";
-  assert.deepEqual(
-    only(inv.items, "bundle").map((i) => [i.text, i.speaker]),
-    [
-      [full, "Man"],
-      ["205, got it. I'll call you when it's done.", ""],
-      ['The "Hhh" is a quick breath to collect herself', ""],
-      [relaxed, ""],
-      ["Look here, friend, the list", ""],
-    ],
+  const bundle = only(inv.items, "bundle").map((i) => [i.text, i.speaker]);
+  // Полные фразы склеены; служебные строки (`line_`, `expressions/`,
+  // `Confident`) остаются в инвентаре — их помечает skip-политика.
+  assert.ok(
+    bundle.some(([t, sp]) => t === full && sp === "Man"),
+    `${JSON.stringify(bundle)}`,
   );
-  // Raw-скан (провенанс raw:MonoBehaviour) тоже видит полные фразы, а не хвосты.
-  assert.deepEqual(
-    only(inv.items, "raw")
-      .map((i) => i.text)
-      .filter((t) => t.startsWith("Aw, ") || t.startsWith("Relax, ")),
-    [full, relaxed],
+  assert.ok(
+    bundle.some(([t]) => t === relaxed),
+    `${JSON.stringify(bundle)}`,
   );
+  assert.ok(bundle.some(([t]) => t === "205, got it. I'll call you when it's done."));
+  assert.ok(bundle.some(([t]) => t === 'The "Hhh" is a quick breath to collect herself'));
+  assert.ok(bundle.some(([t]) => t === "Look here, friend, the list"));
 });
 
-test("DumpScanner: UI-строки raw_strings — фильтр, дедуп, unknown-ассет", () => {
+test("DumpScanner: UI-строки raw_strings — сбор, дедуп, unknown-ассет", () => {
   const scanner = new DumpScanner();
   addRow(scanner, {
     asset: "level0",
@@ -244,6 +263,9 @@ test("DumpScanner: UI-строки raw_strings — фильтр, дедуп, unk
     [
       ["level0", "Dialogue Log"],
       ["level0", "BACK"],
+      ["level0", "actions/open"],
+      ["level0", "value must be set"],
+      ["level0", "Normal"],
       ["unknown", "Resume"],
     ],
   );
@@ -330,7 +352,7 @@ test("scanDump: реальный мини-фикстур-дамп собирае
   assert.equal(dlg[0].richText, "<color=#EB83FF>Welcome back, Sarah.</color>");
   assert.deepEqual(
     only(inv.items, "bundle").map((i) => i.text),
-    ["Where are you going now, my dear friend?"],
+    ["Where are you going now, my dear friend?", "expressions/seductive"],
   );
   assert.deepEqual(
     only(inv.items, "set").map((i) => i.text),
@@ -497,78 +519,78 @@ test("isUiString: нижняя граница 2, верхней нет", () => {
   assert.equal(isUiString("Back"), true);
 });
 
-test("isUiString: предложение с точкой пропускается, идентификатор — нет", () => {
-  // dot+upper сужен до настоящих идентификаторов (2026-11-27):
-  // проза с точкой и пробелом после неё — текст игрока, а не C#-поле.
-  assert.equal(isUiString("Look for keys."), true);
-  assert.equal(isUiString("Yeah. Looks like it."), true);
-  assert.equal(isUiString("Just-... finish this..."), true, "многоточие — не идентификатор");
-  assert.equal(isUiString("Text (TMP)"), false, "скобки = не лейбл");
-  assert.equal(isUiString("value must be set"), false, "отладочный текст");
+test("сбор: точки и идентификаторы не режут (LLM-триаж решит)", () => {
+  // Сбор структурный: всё с буквами идёт в POT; что переводимо — решает
+  // переводчик/LLM-триаж, а не регулярка.
+  for (const text of [
+    "Look for keys.",
+    "Camera.Camera Move to Pussy",
+    "Base Layer.New State",
+    "Namespace.Field",
+    "Song.theme",
+    "Pinup_0.2_Ad - Furline",
+    "Asuna.UI.TabMenu, Assembly-CSharp",
+    "0.5 - Main Story - Buy Parts from Nova.MeetNova",
+    ".APG",
+    "You're disappointed.C",
+    "Ooh, m.ASS.aGE chairs!",
+  ]) {
+    assert.equal(isUiString(text), true, text);
+  }
 });
 
-test("isUiString: состояния Animator/камеры с точкой отсекаются", () => {
-  assert.equal(isUiString("Camera.Camera Move to Pussy"), false);
-  assert.equal(isUiString("Base Layer.Start Walk Down"), false);
-  assert.equal(isUiString("Base Layer.New State"), false);
-  assert.equal(isUiString("Idle.New State"), false, "суффикс *.New State");
-  assert.equal(isUiString("Namespace.Field"), false, "идентификатор без пробелов");
-  assert.equal(isUiString("Song.theme"), false, "точка без пробела и без пробелов в строке");
-  // Дифф аддитивный: FSM-метки, уже стоящие в POT, не выпадают.
-  assert.equal(isUiString("0.5 - Main Story - Buy Parts from Nova.MeetNova"), true);
-  assert.equal(isUiString(".APG"), true, "фрагмент с ведущей точкой остаётся в POT");
-  // Живой текст со случайным хвостом и брендом — не идентификатор.
-  assert.equal(isUiString("You're disappointed.C"), true);
-  assert.equal(isUiString("Ooh, m.ASS.aGE chairs!"), true);
-  // Ключ галереи и отражённое имя сборки — идентификаторы.
-  assert.equal(isUiString("Pinup_0.2_Ad - Furline"), false);
-  assert.equal(isUiString("Asuna.UI.TabMenu, Assembly-CSharp"), false);
-  assert.equal(isUiString("AdPopupsMinigame, Assembly-CSharp"), true, "без точки — остаётся");
+test("сбор: состояния Animator/камеры идут в POT", () => {
+  for (const text of [
+    "Camera.Camera Move to Pussy",
+    "Base Layer.Start Walk Down",
+    "Idle.New State",
+  ]) {
+    assert.equal(isUiString(text), true, text);
+  }
 });
 
-test("isUiString: длинная проза проходит, имена ассетов — нет", () => {
+test("сбор: имена ассетов и файлов не режутся", () => {
   const desc = "Just an old pair of shorts to wear around my apartment.";
-  assert.equal(desc.length > 50, true);
-  assert.equal(isUiString(desc), true, "предложение >50 — текст, а не имя ассета");
-  assert.equal(isUiString("Take a picture of the advertisement for NeurAffinity (upper)."), true);
-  // Без терминальной пунктуации это не проза: имена SFX/ассетов с пробелами.
-  assert.equal(
-    isUiString("Sucking Noise - Very Wet Oral Vaginal Source Recording - 78 [008490]"),
-    false,
-  );
-  // Имена файлов и ассетов отсекаются по расширению, `_` и `(N)`.
-  assert.equal(isUiString("Assets/AssetPacks/NeonNights/Art/Pinups/Ad - Furline - 1.png"), false);
-  assert.equal(isUiString("Zoey_grabby_hands_1"), false);
-  assert.equal(isUiString("base_12 (3)"), false);
-  // Сценарий FSM `0.3 - … - 1 - 1`: длина больше не фильтр (2026-11-28),
-  // такие метки отсекает skip-политика (`state-label`), а не isUiString.
-  assert.equal(isUiString("0.4 - GlowingHoleBartending - Generic - AssTouch - 1 - 1"), true);
-  // А это — проза: конец предложения есть, даже с хвостом в скобках.
-  assert.equal(
-    isUiString(
-      "Installing an extra battery into Exxy's drone allows her to record your Xhibition Runs for longer. (+60 seconds)",
-    ),
-    true,
-  );
+  assert.equal(isUiString(desc), true);
+  for (const name of [
+    "Sucking Noise - Very Wet Oral Vaginal Source Recording - 78 [008490]",
+    "Assets/AssetPacks/NeonNights/Art/Pinups/Ad - Furline - 1.png",
+    "Zoey_grabby_hands_1",
+    "base_12 (3)",
+  ]) {
+    assert.equal(isUiString(name), true, name);
+  }
+  assert.equal(isUiString("Arm"), true);
+  assert.equal(isUiString("Chapter"), true);
 });
 
-test("isUiString: скобки — техно-метки отсекаются, названия вещей проходят", () => {
-  assert.equal(isUiString("Sporty Bra (Black)"), true, "название одежды");
-  assert.equal(isUiString("Dark Beanie (Furry)"), true);
-  assert.equal(isUiString("Zipper Hoodie (Up)"), true);
-  assert.equal(isUiString("Text (TMP)"), false, "техно-суффикс");
-  assert.equal(isUiString("Boots (1)"), false, "хвостовой номер копии");
-  assert.equal(isUiString("Andro 5 (Torso)"), false, "часть модели");
-  assert.equal(isUiString("Left Leg (pivot)"), false);
-  assert.equal(isUiString("Rim Width (world units)"), false);
+test("сбор: скобки не режут (эвристика technicalParens удалена)", () => {
+  for (const text of [
+    "Sporty Bra (Black)",
+    "Dark Beanie (Furry)",
+    "Zipper Hoodie (Up)",
+    "Text (TMP)",
+    "Boots (1)",
+    "Andro 5 (Torso)",
+    "Left Leg (pivot)",
+    "Rim Width (world units)",
+    "(Ah... )",
+    "(Oh Jeez- Don't look down, Zoey...)",
+    "Empty room - (0 / Room 202)",
+  ]) {
+    assert.equal(isUiString(text), true, text);
+  }
 });
 
-test("isUiString: отладочные подстроки — только для строк без пробелов", () => {
-  assert.equal(isUiString("Don't get in our way."), true, "реплика с don't");
-  assert.equal(isUiString("This is not what I wanted."), true, "реплика с is not");
-  assert.equal(isUiString("The UI handles it."), true, "проза с handles");
-  assert.equal(isUiString("FileHandles"), false, "сообщение кода без пробелов");
-  assert.equal(isUiString("value must be set"), false, "сильные отладочные паттерны остаются");
+test("сбор: отладочные сообщения не режутся", () => {
+  for (const text of [
+    "value must be set",
+    "Don't get in our way.",
+    "This is not what I wanted.",
+    "The UI handles it.",
+  ]) {
+    assert.equal(isUiString(text), true, text);
+  }
 });
 
 test("DumpScanner: доверенное вхождение поднимает метку, а не теряется", () => {
@@ -614,10 +636,11 @@ test("DumpScanner: доверенное вхождение поднимает м
   );
 });
 
-test("DumpScanner: UI-поля strings.* читаются напрямую, без фильтра isUiString", () => {
-  // Текст в типизированном поле — по определению текст игрока: фильтровать его
-  // эвристиками нельзя (терялись описания/подсказки). Служебное отсеиваем.
+test("DumpScanner: UI-поля strings.* читаются напрямую, без эвристик", () => {
+  // Текст в типизированном поле — по определению текст игрока. Служебное
+  // (одна буква, цифры) отсеиваем, Lorem ipsum больше не режем: PAX/QA решит.
   const desc = "Lio's stuck in some sort of sex machine. I've gotta get him out of there!";
+  const lorem = "Lorem ipsum dolor sit amet, consecterur adipiscing elit";
   const scanner = new DumpScanner();
   addRow(scanner, {
     asset: "bundle_lio_assets_all_x",
@@ -627,7 +650,7 @@ test("DumpScanner: UI-поля strings.* читаются напрямую, бе
       DisplayName: "Tube",
       Name: "i",
       m_text: "0.2",
-      UnlockHint: "Lorem ipsum dolor sit amet, consecterur adipiscing elit",
+      UnlockHint: lorem,
     },
   });
   const items = only(scanner.finish().items, "raw");
@@ -636,6 +659,7 @@ test("DumpScanner: UI-поля strings.* читаются напрямую, бе
     [
       [desc, "field:Description"],
       ["Tube", "field:DisplayName"],
+      [lorem, "field:UnlockHint"],
     ],
   );
 });
@@ -656,7 +680,7 @@ test("DumpScanner: UI-поле не дублируется, если строк�
   );
 });
 
-test("DumpScanner: бандл — objName, line_ и {json} не становятся репликами", () => {
+test("DumpScanner: бандл — objName и {json} не реплики, маркеры остаются", () => {
   const scanner = new DumpScanner();
   addRow(scanner, {
     asset: "bundle_y_assets_all_abc",
@@ -674,6 +698,8 @@ test("DumpScanner: бандл — objName, line_ и {json} не становят
   });
 
   const items = only(scanner.finish().items, "bundle");
+  // m_Name (`Tiny`) и JSON не становятся репликами; маркеры `line_X` идут
+  // в POT и помечаются `skip-prefix` (BUG-0014: сбор ничего не выбрасывает).
   assert.deepEqual(
     items.map((i) => [i.text, i.speaker, i.richText]),
     [
@@ -685,12 +711,15 @@ test("DumpScanner: бандл — objName, line_ и {json} не становят
       ],
     ],
   );
+  assert.equal(
+    items.some((i) => i.text === "Tiny" || i.text.includes('"speaker"')),
+    false,
+  );
 });
 
-test("DumpScanner: доверенные текстовые поля не режутся правилом 50 символов", () => {
-  // Реальный промах POT (2026-11-24): описания одежды и подсказки галереи —
-  // предложения >50 символов, их отбрасывал `isUiString`. Проверено на дампе:
-  // 11 `Description` + 5 `UnlockHint` не попадали в шаблон.
+test("DumpScanner: доверенные поля и имена ассетов идут в POT", () => {
+  // Описания одежды/подсказки галереи — предложения; имена ассетов больше не
+  // режет сбор: их помечает политика (`assetName`).
   const desc = "Just an old pair of shorts to wear around my apartment.";
   const scanner = new DumpScanner();
   addRow(scanner, {
@@ -699,14 +728,16 @@ test("DumpScanner: доверенные текстовые поля не реж�
     strings: { Description: desc },
     raw_strings: [desc],
   });
-  // Длинное имя ассета/аудио (не проза) по-прежнему отсекается.
   const noise = "Sucking Noise - Very Wet Oral Vaginal Source Recording - 78 [008490]";
   addRow(scanner, { asset: "level1", type: "TextAsset", raw_strings: [noise] });
 
   const items = only(scanner.finish().items, "raw");
   assert.deepEqual(
     items.map((i) => [i.text, i.src]),
-    [[desc, "field:Description"]],
+    [
+      [desc, "field:Description"],
+      [noise, "raw:TextAsset"],
+    ],
   );
 });
 
@@ -732,11 +763,164 @@ test("DumpScanner: название предмета после `Apl_<id>` не 
   const name = items.find((i) => i.text === "Sporty Bra (Black)");
   assert.ok(name, "название предмета обязано попасть в инвентарь");
   assert.equal(name.src, "field:ItemName");
-  // Технический суффикс без id-пары по-прежнему отсекается.
+  // Технический суффикс теперь тоже в инвентаре (пометка `assetName`).
   scanner.addChunkRow(
     { asset: "level1", type: "TextAsset", raw_strings: ["Some label (TMP)"] },
     "{}",
   );
   const after = only(scanner.finish().items, "raw").filter((i) => i.text === "Some label (TMP)");
-  assert.equal(after.length, 0);
+  assert.equal(after.length, 1);
+});
+
+test("BUG-0014: однословные UI-лейблы Arm/Chapter не теряются (ранг провенанса)", () => {
+  // Реальный дамп: `Arm` и `Chapter` первыми попадают в GameObject/MonoScript
+  // (метки исключены политикой), а настоящий `MonoBehaviour` идёт позже.
+  // Глобальный дедуп оставлял ассетную метку — строка выпадала из POT.
+  const scanner = new DumpScanner();
+  addRow(scanner, { asset: "globalgamemanagers", type: "MonoScript", raw_strings: ["Arm"] });
+  addRow(scanner, { asset: "resources", type: "GameObject", raw_strings: ["Chapter"] });
+  addRow(scanner, {
+    asset: "resources",
+    type: "MonoBehaviour",
+    error: "read_failed",
+    raw_strings: ["Jaime Arm Inspection", "Arm", "^gG@"],
+  });
+  addRow(scanner, { asset: "resources", type: "MonoBehaviour", raw_strings: ["Chapter"] });
+
+  const raw = only(scanner.finish().items, "raw");
+  assert.deepEqual(
+    raw.filter((i) => i.text === "Arm").map((i) => [i.text, i.src]),
+    [["Arm", "raw:MonoBehaviour"]],
+  );
+  assert.deepEqual(
+    raw.filter((i) => i.text === "Chapter").map((i) => [i.text, i.src]),
+    [["Chapter", "raw:MonoBehaviour"]],
+  );
+  // Обратный порядок даёт тот же результат: ранг побеждает независимо от обхода.
+  const reverse = new DumpScanner();
+  addRow(reverse, {
+    asset: "resources",
+    type: "MonoBehaviour",
+    raw_strings: ["Chapter", "Arm"],
+  });
+  addRow(reverse, { asset: "resources", type: "GameObject", raw_strings: ["Arm", "Chapter"] });
+  assert.deepEqual(
+    only(reverse.finish().items, "raw").map((i) => [i.text, i.src]),
+    [
+      ["Chapter", "raw:MonoBehaviour"],
+      ["Arm", "raw:MonoBehaviour"],
+    ],
+  );
+});
+
+test("BUG-0014: однословные лейблы Arm/Chapter/Log собираются", () => {
+  // Решение владельца 2026-11-28: сбор берёт любую строку с буквой, включая
+  // однословные подписи (`Arm`, `Chapter`, `Log`). «Мусор» помечает политика.
+  for (const text of ["Chapter", "Arm", "Skip", "Log"]) {
+    assert.equal(isUiString(text), true, text);
+  }
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "level0",
+    type: "MonoBehaviour",
+    raw_strings: ["line_0", "Log", "line_1", "Chapter"],
+  });
+  const inv = scanner.finish();
+  assert.ok(only(inv.items, "bundle").some((i) => i.text === "Log"));
+  assert.ok(only(inv.items, "bundle").some((i) => i.text === "Chapter"));
+  assert.ok(only(inv.items, "raw").some((i) => i.text === "Chapter"));
+});
+
+test("BUG-0014: не-бандловый PlayMaker-клип и ремарка `as in`", () => {
+  // sharedassets3: rich-реплика в клипе не-бандлового ассета. raw-скан режет
+  // её по `<`/`>`, поэтому клип обязан читать любой ассет с `line_`.
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "sharedassets3",
+    type: "MonoBehaviour",
+    error: "read_failed",
+    raw_strings: [
+      "Femboy17_Talk 1",
+      "line_0",
+      "No.. No... Hmm... No...",
+      "Bunnyboy",
+      "line_1",
+      "line_1",
+      "<i>(I wonder what he's reading on his phone.. )</i>",
+      "line_3",
+      "line_3",
+      'as in acknowleging its about sex. Like "right..."',
+      "<i>(Ah... )</i>",
+      "expressions/embarrassed",
+    ],
+  });
+  const inv = scanner.finish();
+  const bundle = only(inv.items, "bundle");
+  const ah = bundle.find((i) => i.text === "(Ah... )");
+  assert.ok(ah, `реплика обязана попасть в инвентарь: ${JSON.stringify(bundle)}`);
+  assert.equal(ah.richText, "<i>(Ah... )</i>");
+  assert.equal(ah.source, "sharedassets3");
+  // В сценовом ассете `line_X` — переменные PlayMaker: соседняя строка это
+  // имя переменной/пресета, а не спикер. Текст собираем, персонажа не врём.
+  assert.equal(ah.speaker, "", "спикер в не-бандловом клипе не придумывается");
+  assert.equal(
+    bundle.some((i) => i.speaker === "Bunnyboy"),
+    false,
+    "Bunnyboy из не-бандлового клипа не должен стать спикером",
+  );
+  // Ремарка тоже в инвентаре (сбор ничего не выбрасывает), но политика её
+  // помечает — перевод на неё не тратится.
+  const note = bundle.find((i) => i.text.startsWith("as in "));
+  assert.ok(note, "ремарка остаётся в инвентаре");
+  assert.equal(
+    skipConditionMatches("stageDirection", { msgid: note.text, rich: "" }),
+    true,
+    "политика обязана пометить ремарку",
+  );
+  // Заголовок клипа до первого `line_` — не реплика (у read_failed нет m_Name).
+  assert.equal(
+    bundle.some((i) => i.text === "Femboy17_Talk 1"),
+    false,
+  );
+});
+
+test("BUG-0014: rich UI-лейбл из raw_strings идёт в POT без тегов", () => {
+  const scanner = new DumpScanner();
+  addRow(scanner, {
+    asset: "level17",
+    type: "MonoBehaviour",
+    error: "read_failed",
+    raw_strings: ["<b>Outro Song</b>", "<b>Supporting Artists</b>"],
+  });
+  const raw = only(scanner.finish().items, "raw");
+  assert.deepEqual(
+    raw.map((i) => [i.text, i.richText]),
+    [
+      ["Outro Song", "<b>Outro Song</b>"],
+      ["Supporting Artists", "<b>Supporting Artists</b>"],
+    ],
+  );
+  // Авторские кавычки — не TMP-теги: ключ остаётся как есть (и тоже в POT).
+  addRow(scanner, {
+    asset: "level18",
+    type: "MonoBehaviour",
+    raw_strings: ["<< Selection confirmed. >>"],
+  });
+  assert.equal(
+    only(scanner.finish().items, "raw").some((i) => i.text === "<< Selection confirmed. >>"),
+    true,
+  );
+});
+
+test("BUG-0014: скобки не режут сбор (мысли и техника — в POT)", () => {
+  for (const text of [
+    "(Oh Jeez- Don't look down, Zoey...)",
+    "(Ah... )",
+    "Empty room - (0 / Room 202)",
+    "Text (TMP)",
+    "Camera (v1.2)",
+    "Path (Assets/art.png)",
+  ]) {
+    assert.equal(isUiString(text), true, text);
+  }
 });

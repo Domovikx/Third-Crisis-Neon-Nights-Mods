@@ -5,6 +5,24 @@
 
 ## Готчи
 
+- ⚠️ **Сбор POT структурный — не возвращать эвристики в `inventory`** →
+  2026-11-28 (BUG-0014, решение владельца «сначала собрать всё, переводчик
+  решит»): `is_ui_string_field` режет ТОЛЬКО пустое/короче 2/без букв/JSON.
+  Никаких shape-правил skip (hex/camel/dotted/asset-name/…) НЕТ — это прямое
+  решение владельца 2026-11-28: мусор определяет LLM-триаж
+  (`.opencode/skills/extract-text/scripts/pot_llm_skip.mts`, `--scope
+untranslated`), а не регулярки. В skip-политике остались только структурные
+  правила и одно конкретное `stage-direction`. Междометия/стоны (`Ah`, `Mmm`,
+  `Hng`) — ТЕКСТ (`Ah` → `Ах`), guard `normalizeVerdict` не даёт пометить их
+  JUNK. Возврат фильтров в сбор = снова теряются `Arm`, `Chapter`, `Log`,
+  `(Ah... )`; проверка — `bugs/BUG-0014-translation-gaps-systemic.md`.
+- ⚠️ **PlayMaker `line_N` бывает массивом из ремарки и реплики** →
+  `as in acknowleging…` + `<i>(Ah... )</i>` в одном `line_3`; старый
+  `parse_playmaker_dialogues` брал ПЕРВЫЙ кандидат и `break`, из-за чего ремарка
+  съедала реплику. Ремарку (`as in `/`e.g.`/`note:`/`n.b.`/`todo`/`fixme`/
+  `(cut)`/`(optional)`) пропускаем и ищем дальше в ТОМ ЖЕ `line_N`; в POT она
+  остаётся отдельной записью с `#, skip: stage-direction` (2026-11-28).
+
 - ⚠️ **`rich_translation` живёт в PO только как `#.`-комментарий за `rich_text`** →
   до 2026-11-24 поле писалось переводческим `# rich_translation:` (в `ru` было
   479 строк) и читалось только из `entry.translator`; `#.`-форма не

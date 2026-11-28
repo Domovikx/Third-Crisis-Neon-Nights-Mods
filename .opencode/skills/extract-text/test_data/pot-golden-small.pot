@@ -57,3 +57,33 @@ msgstr ""
 msgctxt "speaker-name"
 msgid "Zoey"
 msgstr ""
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "actions/open"
+msgstr ""
+
+#. src: bundle
+msgctxt "ui"
+msgid "expressions/seductive"
+msgstr ""
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "line_0"
+msgstr ""
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "money"
+msgstr ""
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "perversion"
+msgstr ""
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "value must be set"
+msgstr ""
