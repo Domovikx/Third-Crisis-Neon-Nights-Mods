@@ -774,12 +774,14 @@ namespace NeonTranslatorDX
                     if (!force) return;
                     // Запечённая обводка: ставим явную, заметную (белое на белом
                     // иначе не читается) — усилено 2026-11-28.
-                    width = 0.45f;
+                    width = 0.28f;
                 }
                 Material target = text.fontMaterial;
                 if (target == null) return;
                 target.EnableKeyword("OUTLINE_ON");
-                target.SetFloat("_OutlineWidth", Mathf.Max(width, 0.4f));
+                // Ширину источника не задираем: тонкая нативная обводка должна
+                // остаться тонкой (2026-11-28, «Мужчина» стал хуже читаться).
+                target.SetFloat("_OutlineWidth", width);
                 target.SetColor("_OutlineColor", color);
                 target.SetFloat("_OutlineSoftness", softness);
                 text.fontMaterial = target;

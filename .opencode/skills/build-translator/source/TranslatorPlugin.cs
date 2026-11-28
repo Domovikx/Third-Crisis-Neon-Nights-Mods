@@ -180,13 +180,22 @@ namespace NeonTranslatorDX
 
         public static string Translate(string original)
         {
-            if (_translations != null && original != null)
-            {
-                string translated;
-                if (_translations.TryGetValue(original, out translated))
-                    return translated;
-            }
-            return null;
+            string translated;
+            return TryTranslate(original, out translated) ? translated : null;
+        }
+
+        /// <summary>
+        /// Словарь → нормализованные кавычки → рантайм-строки (Manual/Log и пр.,
+        /// которых нет в дампе). Единственная точка поиска перевода.
+        /// </summary>
+        internal static bool TryTranslate(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key)) return false;
+            if (_translations != null && _translations.TryGetValue(key, out value)) return true;
+            string norm = NormalizeQuotes(key);
+            if (norm != key && _translations != null && _translations.TryGetValue(norm, out value)) return true;
+            return NeonPageData.RuntimeLookup(_currentLang, norm, out value);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -746,6 +755,20 @@ namespace NeonTranslatorDX
             return false;
         }
 
+        /// <summary>Типографские кавычки → прямые (ключи POT хранят прямые).</summary>
+        internal static string NormalizeQuotes(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            return s
+                .Replace('\u2018', '\'')
+                .Replace('\u2019', '\'')
+                .Replace('\u201A', '\'')
+                .Replace('\u201B', '\'')
+                .Replace('\u201C', '"')
+                .Replace('\u201D', '"')
+                .Replace('\u00A0', ' ');
+        }
+
         private static bool LooksHuman(string s)
         {
             if (string.IsNullOrEmpty(s) || s.Length < 4) return false;
@@ -808,7 +831,11 @@ namespace NeonTranslatorDX
                 string popPath = GetTransformPath(c.transform);
                 if (!_originalTexts.ContainsKey(c))
                     _originalTexts[c] = current;
-                if (_translations.TryGetValue(lookup, out translated) && translated != lookup)
+                // Рантайм использует типографские кавычки (`You’re`), а ключи в
+                // дампе — прямые (`You're`): без нормализации реплика не находится
+                // (2026-11-28, BUG-0002).
+                bool found = TryTranslate(lookup, out translated);
+                if (found && translated != lookup)
                 {
                     QaLog("REPLACED", popPath, lookup + " => " + translated);
                     if (_logDetailCount < 200)

@@ -208,6 +208,34 @@
       "qaOn": "Disattiva registro"
     }
   },
+  "runtimeStrings": [
+    {
+      "en": "Manual",
+      "zh": "手动",
+      "ru": "Вручную",
+      "es": "Manual",
+      "pt": "Manual",
+      "de": "Manuell",
+      "ja": "手動",
+      "fr": "Manuel",
+      "pl": "Ręcznie",
+      "ko": "수동",
+      "it": "Manuale"
+    },
+    {
+      "en": "Log",
+      "zh": "记录",
+      "ru": "Журнал",
+      "es": "Registro",
+      "pt": "Registro",
+      "de": "Protokoll",
+      "ja": "ログ",
+      "fr": "Journal",
+      "pl": "Dziennik",
+      "ko": "로그",
+      "it": "Registro"
+    }
+  ],
   "actions": [
     {
       "id": "bug",

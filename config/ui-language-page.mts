@@ -250,6 +250,40 @@ export const UI_LANGUAGE_PAGE = {
     },
   } satisfies Record<string, UiStrings>,
 
+  /**
+   * Строки, которые игра ставит в рантайме и которых нет ни в дампе, ни в POT
+   * (`Manual`, `Log` на панели диалога). Рантайм ищет их как fallback после
+   * словаря — иначе кнопки остаются английскими (2026-11-28).
+   */
+  runtimeStrings: [
+    {
+      en: "Manual",
+      zh: "手动",
+      ru: "Вручную",
+      es: "Manual",
+      pt: "Manual",
+      de: "Manuell",
+      ja: "手動",
+      fr: "Manuel",
+      pl: "Ręcznie",
+      ko: "수동",
+      it: "Manuale",
+    },
+    {
+      en: "Log",
+      zh: "记录",
+      ru: "Журнал",
+      es: "Registro",
+      pt: "Registro",
+      de: "Protokoll",
+      ja: "ログ",
+      fr: "Journal",
+      pl: "Dziennik",
+      ko: "로그",
+      it: "Registro",
+    },
+  ] satisfies Record<string, string>[],
+
   /** Внешние действия; ссылки только на то, что реально существует. */
   actions: [
     {

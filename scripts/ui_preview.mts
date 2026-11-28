@@ -181,6 +181,34 @@ export function writeCs(): string {
   L.push("            return code != null && ByLang.TryGetValue(code, out value) ? value : En;");
   L.push("        }");
   L.push("");
+  L.push("        internal static readonly string[] RuntimeCodes = new[]");
+  L.push("        {");
+  L.push("            " + P.languages.map((l) => csStr(l.code)).join(", ") + ",");
+  L.push("        };");
+  L.push("");
+  L.push("        internal static readonly string[][] RuntimeRows = new[]");
+  L.push("        {");
+  const runtime = (P as { runtimeStrings?: Record<string, string>[] }).runtimeStrings ?? [];
+  for (const row of runtime) {
+    const vals = P.languages.map((l) => row[l.code] ?? row.en ?? "");
+    L.push(`            new[] { ${vals.map(csStr).join(", ")} },`);
+  }
+  L.push("        };");
+  L.push("");
+  L.push("        /// <summary>Строки, которых нет в дампе (ставит игра в рантайме).</summary>");
+  L.push("        internal static bool RuntimeLookup(string code, string key, out string value)");
+  L.push("        {");
+  L.push("            value = null;");
+  L.push("            if (key == null) return false;");
+  L.push("            int col = Array.IndexOf(RuntimeCodes, code);");
+  L.push("            if (col < 0) col = 0;");
+  L.push("            for (int i = 0; i < RuntimeRows.Length; i++)");
+  L.push(
+    "                if (RuntimeRows[i][0] == key) { value = RuntimeRows[i][col]; return true; }",
+  );
+  L.push("            return false;");
+  L.push("        }");
+  L.push("");
   L.push("        internal sealed class Act");
   L.push("        {");
   L.push("            internal readonly string Id, LabelKey, Url;");
