@@ -43,6 +43,8 @@ export const SOURCE_FILES = [
   "NeonFit.cs",
   "NeonUiKit.cs",
   "NeonHover.cs",
+  "NeonPointerClick.cs",
+  "NeonShear.cs",
   "NeonUiStrings.cs",
   "NeonFontDebug.cs",
   "NeonUiProbe.cs",

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>RU-чип в стиле соцкнопок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:
+      radial-gradient(900px 600px at 20% 10%, #3a1b4a 0%, transparent 60%),
+      linear-gradient(160deg,#140b1c,#090a10);
+    font-family:Rubik,system-ui,sans-serif; color:#eaf2ff; padding:26px 34px; }
+  h1 { font-size:16px; font-weight:600; color:#8a97ad; margin:0 0 16px; }
+
+  /* Геометрия соцкнопок: белая плитка, чёрная рамка, жёсткая чёрная тень. */
+  .tile { width:42px; height:42px; background:#fff; border:2px solid #111;
+    box-shadow:4px 4px 0 #111; display:flex; align-items:center; justify-content:center;
+    color:#111; font-size:22px; }
+  .icons { display:flex; gap:14px; margin-bottom:26px; }
+
+  .stage { position:relative; width:720px; height:360px; background:rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.08); padding:22px; }
+  .menu { display:flex; flex-direction:column; gap:9px; width:300px; }
+  .plate { height:52px; background:#fff; color:#111; display:flex; align-items:center;
+    justify-content:center; font-size:26px; font-weight:700; }
+  .corner { position:absolute; right:20px; bottom:20px; }
+
+  /* Варианты чипа: та же геометрия, что у соцкнопок. */
+  .ru { display:inline-flex; align-items:center; justify-content:center; background:#fff;
+    color:#111; border:2px solid #111; box-shadow:4px 4px 0 #111; font-weight:800;
+    letter-spacing:.06em; }
+  .g1 { width:58px; height:34px; font-size:16px; }
+  .g2 { width:64px; height:36px; font-size:17px; }
+  .g3 { width:54px; height:32px; font-size:15px; box-shadow:3px 3px 0 #111; border-width:2px; }
+  .g4 { width:64px; height:36px; font-size:17px; border-width:2px; box-shadow:4px 4px 0 #111;
+    transform:skewX(-4deg); }
+  .g4 > span { display:inline-block; transform:skewX(4deg); }
+
+  .row { display:flex; gap:16px; align-items:center; margin:8px 0; }
+  .cap { font-size:12px; color:#8a97ad; width:150px; text-align:right; }
+</style>
+</head>
+<body>
+<h1>RU-чип по геометрии соцкнопок (белая плитка, чёрная рамка, тень 4 px)</h1>
+<div class="icons">
+  <div class="tile">♪</div><div class="tile">♟</div><div class="tile">☻</div><div class="tile">◎</div>
+</div>
+
+<div class="stage">
+  <div class="menu">
+    <div class="plate">Продолжить</div>
+    <div class="plate">Новая игра</div>
+    <div class="plate">Загрузить</div>
+    <div class="plate">НАСТРОЙКИ</div>
+    <div class="plate">Выход</div>
+  </div>
+  <div class="corner"><span class="ru g2"><span>RU</span></span></div>
+</div>
+
+<div class="row"><span class="cap">G1 58×34 · 16px</span><span class="ru g1"><span>RU</span></span></div>
+<div class="row"><span class="cap">G2 64×36 · 17px</span><span class="ru g2"><span>RU</span></span></div>
+<div class="row"><span class="cap">G3 54×32 · 15px</span><span class="ru g3"><span>RU</span></span></div>
+<div class="row"><span class="cap">G4 64×36 · скос −4°</span><span class="ru g4"><span>RU</span></span></div>
+</body>
+</html>

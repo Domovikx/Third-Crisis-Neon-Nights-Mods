@@ -215,6 +215,7 @@ export function writeHtml(): string {
     --pink:${P.colors.pink}; --pink-strong:${P.colors.pinkStrong}; --cyan:${P.colors.cyan};
     --disabled:${P.colors.disabledPlate}; --disabled-ink:${P.colors.disabledInk}; --code:${P.colors.code};
     --glow-pink:${P.colors.glowPink}; --glow-cyan:${P.colors.glowCyan};
+    --chip-bg:${P.colors.chipBg}; --chip-border:${P.colors.chipBorder}; --chip-text:${P.colors.chipText};
     --content:${P.sizes.sheetWidth}px; --pad-x:${P.sizes.sheetPaddingX}px;
     --tile-h:clamp(${Math.round(P.sizes.tileHeight * 0.86)}px, 8.2vh, ${P.sizes.tileHeight}px);
     --tile-gap:${P.sizes.tileGap}px; --tile-r:${P.sizes.tileRadius}px; --tile-pad:${P.sizes.tilePadX}px;
@@ -280,6 +281,14 @@ export function writeHtml(): string {
   .hint { color:var(--muted); font-size:${P.sizes.hintSize}px; }
   .thanks { color:var(--muted); font-size:var(--thanks-size); margin:14px 0 0; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  /* Чип языка: стиль игровых чёрных плиток (белая рамка + жёсткая тень). */
+  .chip { position:static;
+    height:${P.sizes.chipHeight}px; min-width:${P.sizes.chipMinWidth}px; display:flex; align-items:center;
+    gap:8px; padding:0 12px; background:var(--chip-bg); border:${P.sizes.chipBorderWidth}px solid var(--chip-border);
+    box-shadow:${P.colors.chipShadow}; color:var(--chip-text); font-size:14px; font-weight:600;
+    letter-spacing:.06em; }
+  .chip .dot { width:6px; height:6px; background:var(--pink); flex:0 0 6px; }
+  .chip-specimen { margin-top:14px; display:flex; align-items:center; gap:14px; color:var(--muted); font-size:13px; }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
   @media (max-width: 1000px) {
     .tile, .fill { width:calc((100% - ${(3 - 1) * P.sizes.tileGap}px)/3); }
@@ -319,6 +328,9 @@ export function writeHtml(): string {
     <p class="thanks" id="thanks"></p>
     <div class="sr" aria-live="polite" id="live"></div>
   </main>
+  <div class="footer">
+    <span class="chip-specimen"><span>Чип языка в игре:</span><span class="chip" aria-hidden="true"><span class="dot"></span><span>RU</span></span></span>
+  </div>
 </div>
 <script>
 const SPEC = ${spec};

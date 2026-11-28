@@ -70,6 +70,17 @@ namespace NeonTranslatorDX
                 if (le == null) le = parent.gameObject.AddComponent<LayoutElement>();
                 le.preferredWidth = w;
                 le.minWidth = w;
+                le.flexibleWidth = 0f;
+                // Панель вкладок часто растягивает детей поровну (childForceExpandWidth):
+                // тогда preferredWidth игнорируется и «Управление»/«Игрушки» висят
+                // широченными — выключаем равномерное растяжение (2026-11-28).
+                var group = parent.parent != null
+                    ? parent.parent.GetComponent<HorizontalOrVerticalLayoutGroup>() : null;
+                if (group != null)
+                {
+                    group.childControlWidth = true;
+                    group.childForceExpandWidth = false;
+                }
                 var rt = parent.GetComponent<RectTransform>();
                 if (rt != null) rt.sizeDelta = new Vector2(w, rt.sizeDelta.y);
                 if (parent.parent != null)
@@ -106,7 +117,11 @@ namespace NeonTranslatorDX
                 text.characterSpacing = allowFit ? NeonFontCore.MenuCharacterSpacing : o.CharacterSpacing;
                 if (baseSize != o.Size) NeonTypography.LogSize(lang, o.Size, baseSize);
 
-                if (!allowFit) return;
+                // Подгонка не только для плашек главного меню: любая ОДНОСТРОЧНАЯ
+                // подпись в фиксированной области (заголовок паузы, таблички,
+                // кнопки) не должна вылезать за rect (2026-11-28).
+                bool fit = allowFit || !text.enableWordWrapping;
+                if (!fit) return;
                 float available = rt.rect.width;
                 if (available <= 0f) return;
                 Vector2 preferred = text.GetPreferredValues(text.text, 0f, 0f);

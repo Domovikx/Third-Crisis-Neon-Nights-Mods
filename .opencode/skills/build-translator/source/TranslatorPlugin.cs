@@ -736,6 +736,16 @@ namespace NeonTranslatorDX
             }
         }
 
+        /// <summary>Строка содержит ≥3 букв (для диагностики MISS-ANY).</summary>
+        private static bool QaAlphabetic(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            int letters = 0;
+            for (int i = 0; i < s.Length; i++)
+                if (char.IsLetter(s[i]) && ++letters >= 3) return true;
+            return false;
+        }
+
         private static bool LooksHuman(string s)
         {
             if (string.IsNullOrEmpty(s) || s.Length < 4) return false;
@@ -825,14 +835,26 @@ namespace NeonTranslatorDX
                     var nativeText = c as TMP_Text;
                     if (nativeText != null && !string.IsNullOrEmpty(current))
                         NeonFonts.AssignFace(nativeText, _currentLang, current, popPath);
-                    if (LooksHuman(lookup) && popPath.IndexOf("NeonTranslator", StringComparison.Ordinal) < 0)
-                {
                     // Не считаем промахом уже подставленный перевод (иначе на
                     // каждом кадре русский текст попадал бы в MISS).
                     string original;
                     bool alreadyTranslated = _originalTexts.TryGetValue(c, out original)
                         && original != current;
-                    if (!alreadyTranslated) QaLog("MISS", popPath, lookup);
+                    bool ownUi = popPath.IndexOf("NeonTranslator", StringComparison.Ordinal) >= 0;
+                    if (LooksHuman(lookup) && !ownUi)
+                    {
+                        if (!alreadyTranslated) QaLog("MISS", popPath, lookup);
+                    }
+                    else if (!alreadyTranslated && !ownUi && QaAlphabetic(lookup))
+                    {
+                        QaLog("MISS-ANY", popPath, lookup);
+                    }
+                    // Диагностика непереведённого: пишем и «нечеловеческие»
+                    // по эвристике строки (короткие подписи, имена, ключи),
+                    // иначе они не видны в qa_log. Только при включённом логе.
+                    else if (!alreadyTranslated && QaAlphabetic(lookup))
+                    {
+                        QaLog("MISS-ANY", popPath, lookup);
                     }
                 }
             }

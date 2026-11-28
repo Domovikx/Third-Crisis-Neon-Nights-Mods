@@ -750,6 +750,47 @@ namespace NeonTranslatorDX
             if (text != null) RestoreFont(text);
         }
 
+        /// <summary>
+        /// Перенести обводку из материала игры на наше лицо. Без этого белые
+        /// подписи на белых плашках становились «белым на белом» (2026-11-28):
+        /// подмена fontSharedMaterial теряла OUTLINE_ON/_OutlineWidth/_OutlineColor.
+        /// </summary>
+        private static void CopyOutline(TMP_Text text, Material source, bool force)
+        {
+            if (text == null) return;
+            try
+            {
+                float width = 0f;
+                Color color = Color.black;
+                float softness = 0f;
+                if (source != null && source.HasProperty("_OutlineWidth"))
+                {
+                    width = source.GetFloat("_OutlineWidth");
+                    if (source.HasProperty("_OutlineColor")) color = source.GetColor("_OutlineColor");
+                    if (source.HasProperty("_OutlineSoftness")) softness = source.GetFloat("_OutlineSoftness");
+                }
+                if (width <= 0.0001f)
+                {
+                    if (!force) return;
+                    // Запечённая обводка: ставим явную, заметную (белое на белом
+                    // иначе не читается) — усилено 2026-11-28.
+                    width = 0.45f;
+                }
+                Material target = text.fontMaterial;
+                if (target == null) return;
+                target.EnableKeyword("OUTLINE_ON");
+                target.SetFloat("_OutlineWidth", Mathf.Max(width, 0.4f));
+                target.SetColor("_OutlineColor", color);
+                target.SetFloat("_OutlineSoftness", softness);
+                text.fontMaterial = target;
+                if (AssignedReported.Add(text.GetInstanceID() * 31))
+                    Log("Fonts: outline " + (force ? "forced" : "copied") + " (" + width.ToString("0.###")
+                        + ") shader='" + (target.shader != null ? target.shader.name : "?")
+                        + "' hasWidth=" + target.HasProperty("_OutlineWidth") + " on " + text.name);
+            }
+            catch (Exception ex) { Log("Fonts: outline copy error - " + ex.Message); }
+        }
+
         private static void RememberOriginalFont(TMP_Text text)
         {
             if (text == null) return;
@@ -767,6 +808,9 @@ namespace NeonTranslatorDX
                 // Сначала вернуть родной шрифт: иначе после смены языка на
                 // латиницу остаётся клон с чужим атласом (битые глифы).
                 RestoreFont(text);
+                // Материал игры до подмены: в нём живёт обводка (белый текст на
+                // белой плашке читается только благодаря ей) — 2026-11-28.
+                Material sourceMaterial = text.fontSharedMaterial;
                 TMP_FontAsset primary = text.font;
                 // Readability first: every label uses our per-language face
                 // (Rubik for Latin/Cyrillic, Noto for CJK), never the game's
@@ -779,6 +823,12 @@ namespace NeonTranslatorDX
                     text.font = readable;
                     text.fontStyle = FontStyles.Normal;
                     if (readable.material != null) text.fontSharedMaterial = readable.material;
+                    // У игровых «Outline»-ассетов обводка ЗАПЕЧЕНА в атласе, а не
+                    // в материале: после подмены лица её нет вовсе (белое на
+                    // белом). Таким текстам ставим явную чёрную обводку.
+                    bool bakedOutline = primary != null &&
+                        primary.name.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0;
+                    CopyOutline(text, sourceMaterial, bakedOutline);
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
                             + "' on " + path);
