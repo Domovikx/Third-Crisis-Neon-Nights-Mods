@@ -259,10 +259,6 @@ namespace NeonTranslatorDX
             if (string.IsNullOrEmpty(text))
                 return;
 
-            // Skip if already processed (defense-in-depth against duplicate keys)
-            if (_allKeys.Contains(text))
-                return;
-
             string translation = GetField(fields, "translation");
             string richText = GetField(fields, "rich_text");
             string richTranslation = GetField(fields, "rich_translation");
@@ -282,10 +278,18 @@ namespace NeonTranslatorDX
             string best = Coalesce(richTranslation, translation, richText, text);
 
             _allKeys.Add(text);
-            if (!string.IsNullOrEmpty(best) && best != text)
-            {
+            // Дубли в словаре различаются регистром («ZOEY» → «ZOEY»,
+            // «Zoey» → «Зои», «zoey» → «Зои»), а словарь регистронезависим.
+            // Раньше ПЕРВЫЙ дубль занимал ключ навсегда — если он был
+            // непереведённой копией, настоящий перевод уже не подхватывался,
+            // и имя висело английским (BUG-0016). Копия ключ не занимает, а
+            // реальный перевод поднимает уже занятую копией запись.
+            bool isCopy = string.IsNullOrEmpty(best) || best == text;
+            if (isCopy)
+                return;
+            string existing;
+            if (!_translations.TryGetValue(text, out existing) || existing == text)
                 _translations[text] = best;
-            }
         }
 
         private static string GetField(Dictionary<string, string> fields, string key)
