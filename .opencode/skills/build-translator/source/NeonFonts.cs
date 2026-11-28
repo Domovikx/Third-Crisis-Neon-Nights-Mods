@@ -769,18 +769,11 @@ namespace NeonTranslatorDX
                     if (source.HasProperty("_OutlineColor")) color = source.GetColor("_OutlineColor");
                     if (source.HasProperty("_OutlineSoftness")) softness = source.GetFloat("_OutlineSoftness");
                 }
-                if (width <= 0.0001f)
-                {
-                    if (!force) return;
-                    // Запечённая обводка: ставим явную, заметную (белое на белом
-                    // иначе не читается) — усилено 2026-11-28.
-                    width = 0.12f;
-                }
+                if (force) width = Mathf.Max(width, 0.3f);
+                if (width <= 0.0001f) return;
                 Material target = text.fontMaterial;
                 if (target == null) return;
                 target.EnableKeyword("OUTLINE_ON");
-                // Ширину источника не задираем: тонкая нативная обводка должна
-                // остаться тонкой (2026-11-28, «Мужчина» стал хуже читаться).
                 target.SetFloat("_OutlineWidth", width);
                 target.SetColor("_OutlineColor", color);
                 target.SetFloat("_OutlineSoftness", softness);
@@ -801,33 +794,92 @@ namespace NeonTranslatorDX
         {
             try
             {
-                Transform t = text.transform;
-                int depth = 0;
-                while (t != null && depth < 8)
-                {
-                    var img = t.GetComponent<UnityEngine.UI.Image>();
-                    if (img != null && img.color.a > 0.2f)
-                    {
-                        float plateLum = img.color.grayscale;
-                        float textLum = text.color.grayscale;
-                        if (Mathf.Abs(plateLum - textLum) < 0.35f)
-                        {
-                            Color ink = plateLum > 0.55f
-                                ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
-                                : new Color(0.95f, 0.97f, 1f, text.color.a);
-                            if (AssignedReported.Add(text.GetInstanceID() * 17))
-                                Log("Readability: '" + text.text + "' plate=" + plateLum.ToString("0.00")
-                                    + " text=" + textLum.ToString("0.00") + " -> " + (plateLum > 0.55f ? "ink" : "white")
-                                    + " on " + path);
-                            text.color = ink;
-                        }
-                        return;
-                    }
-                    t = t.parent;
-                    depth++;
-                }
+                float plateLum;
+                string plateName;
+                if (!TryFindPlate(text, out plateLum, out plateName)) return;
+                float textLum = text.color.grayscale;
+                if (Mathf.Abs(plateLum - textLum) >= 0.35f) return;
+                bool light = plateLum > 0.55f;
+                Color ink = light
+                    ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
+                    : new Color(0.95f, 0.97f, 1f, text.color.a);
+                if (AssignedReported.Add(text.GetInstanceID() * 17))
+                    Log("Readability: '" + text.text + "' plate=" + plateLum.ToString("0.00")
+                        + " (" + plateName + ") text=" + textLum.ToString("0.00")
+                        + " -> " + (light ? "ink" : "white") + " on " + path);
+                text.color = ink;
             }
             catch (Exception ex) { Log("Readability error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Яркость плашки под текстом. Сначала родители (Image). Если их нет —
+        /// только СОСЕДИ позади текста, которые пересекаются с ним и не являются
+        /// большим фоном (vignette/highlight): берём самую тесную.
+        /// </summary>
+        private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
+        {
+            lum = 0f; who = null;
+            Rect textRect = WorldRect(text.rectTransform);
+
+            // 1) родители: ближайший Image с непрозрачностью.
+            Transform t = text.transform.parent;
+            while (t != null)
+            {
+                var img = t.GetComponent<UnityEngine.UI.Image>();
+                if (img != null && img.color.a > 0.2f)
+                {
+                    lum = img.color.grayscale; who = t.name; return true;
+                }
+                t = t.parent;
+            }
+
+            // 2) соседи позади (плашка часто отдельный объект под текстом).
+            float textArea = Mathf.Max(1f, textRect.width * textRect.height);
+            Transform cur = text.transform;
+            for (int depth = 0; cur != null && depth < 4; depth++, cur = cur.parent)
+            {
+                Transform parent = cur.parent;
+                if (parent == null) break;
+                int curIndex = cur.GetSiblingIndex();
+                float bestArea = float.MaxValue;
+                float bestLum = 0f;
+                string bestName = null;
+                for (int i = 0; i < parent.childCount; i++)
+                {
+                    Transform ch = parent.GetChild(i);
+                    if (ch == cur) continue;
+                    if (ch.GetSiblingIndex() >= curIndex) continue; // только позади
+                    var img = ch.GetComponent<UnityEngine.UI.Image>();
+                    if (img == null || img.color.a <= 0.2f) continue;
+                    var rt = ch as RectTransform;
+                    if (rt == null) continue;
+                    Rect r = WorldRect(rt);
+                    float area = Mathf.Max(1f, r.width * r.height);
+                    if (area > textArea * 8f) continue; // фон, а не плашка
+                    if (OverlapArea(textRect, r) < textArea * 0.6f) continue;
+                    if (area < bestArea) { bestArea = area; bestLum = img.color.grayscale; bestName = ch.name; }
+                }
+                if (bestName != null) { lum = bestLum; who = bestName; return true; }
+            }
+            return false;
+        }
+
+        private static Rect WorldRect(RectTransform rt)
+        {
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            return new Rect(c[0].x, c[0].y, c[2].x - c[0].x, c[2].y - c[0].y);
+        }
+
+        private static float OverlapArea(Rect a, Rect b)
+        {
+            float x = Mathf.Max(a.xMin, b.xMin);
+            float y = Mathf.Max(a.yMin, b.yMin);
+            float x2 = Mathf.Min(a.xMax, b.xMax);
+            float y2 = Mathf.Min(a.yMax, b.yMax);
+            if (x2 <= x || y2 <= y) return 0f;
+            return (x2 - x) * (y2 - y);
         }
 
         /// <summary>Плашка под текстом светлая? Идём вверх по иерархии до Image.</summary>
@@ -891,9 +943,21 @@ namespace NeonTranslatorDX
                     // (имя в диалоге) она только мешает читаемости (2026-11-28).
                     bool bakedOutline = primary != null &&
                         primary.name.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0;
-                    // Читаемость решаем цветом, а не обводкой: если текст плохо
-                    // контрастирует с плашкой — тёмный на светлом, светлый на тёмном.
-                    AdaptTextColor(text, path);
+                    // ПОЛИТИКА ЧИТАЕМОСТИ ПО КЛАССАМ (2026-11-28): глобальных
+                    // правил нет — у игры разные стили в разных местах.
+                    //   NameTag            → тёмный текст (плашки светлые/цветные);
+                    //   LoadingScreen      → обводка (белый текст на светлой плашке);
+                    //   MissionWidgetCanvas→ обводка (заголовок контракта);
+                    //   остальное          → как в игре (меню, диалоги, кнопки).
+                    bool nameTag = path != null &&
+                        path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool needsOutline = path != null &&
+                        (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
+                         || path.IndexOf("MissionWidgetCanvas", StringComparison.OrdinalIgnoreCase) >= 0);
+                    if (nameTag)
+                        text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
+                    else if (needsOutline)
+                        CopyOutline(text, sourceMaterial, true);
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
                             + "' on " + path);
