@@ -370,14 +370,17 @@ export function executeDeploy(plan: DeployPlan, repoRoot: string = REPO_ROOT): D
       files.push(manifestEntry(plan.game, op.to));
       console.log(`  + ${op.what} -> ${op.to}`);
     } else if (op.kind === "build-dat") {
-      const staged = join(repoRoot, "runtime", `patch_${plan.lang}.dat`);
-      buildDatRust(plan.lang, repoRoot, staged);
+      // Язык берём из ИМЕНИ цели: patch_<lang>.dat, иначе все словари
+      // собирались бы активным языком (2026-11-28).
+      const code = /patch_([a-z]{2})\.dat$/.exec(op.to)?.[1] ?? plan.lang;
+      const staged = join(repoRoot, "runtime", `patch_${code}.dat`);
+      buildDatRust(code, repoRoot, staged);
       copyAtomic(staged, op.to);
       copied.push(op.to);
       files.push(manifestEntry(plan.game, op.to));
       const rows = readFileSync(staged, "utf8").split(/\r?\n/).filter(Boolean).length;
       dat = { staged, installed: op.to, rows };
-      console.log(`  + patch_${plan.lang}.dat: ${rows} строк (rust-l10n po2dat)`);
+      console.log(`  + patch_${code}.dat: ${rows} строк (rust-l10n po2dat)`);
       console.log(`    ${staged} -> ${op.to}`);
     } else if (op.kind === "write-active-lang") {
       writeAtomic(op.to, plan.lang);
