@@ -93,7 +93,7 @@ namespace NeonTranslatorDX
             catch (Exception ex) { TranslatorPlugin.Log("Tabs: error - " + ex.Message); }
         }
 
-        internal static void ApplyTmp(TMP_Text text, string lang, bool allowFit, string englishOriginal)
+        internal static void ApplyTmp(TMP_Text text, string lang, bool allowFit, string englishOriginal, bool freeWrap)
         {
             if (text == null) return;
             try
@@ -122,8 +122,12 @@ namespace NeonTranslatorDX
                 // кнопки) не должна вылезать за rect (2026-11-28).
                 // Короткие переносимые подписи (уведомления, заголовки) тоже фитим:
                 // иначе перевод длиннее оригинала вылезает за rect (2026-11-28).
-                bool shortLabel = !string.IsNullOrEmpty(text.text) && text.text.Length <= 40;
-                bool fit = allowFit || !text.enableWordWrapping || shortLabel;
+                // Строки журнала диалогов — СВОБОДНЫЙ переносимый текст, а не
+                // плашка: кегль у всех записей один (иначе короткая фраза
+                // сжимается, а длинная нет и список выглядит рваным), ширину
+                // им задаёт кламп строки под вьюпорт (BUG-0001).
+                bool shortLabel = !freeWrap && !string.IsNullOrEmpty(text.text) && text.text.Length <= 40;
+                bool fit = !freeWrap && (allowFit || !text.enableWordWrapping || shortLabel);
                 // Диагностика переполнения (однократно на компонент): видно,
                 // какие строки шире своего rect и как они переносятся.
                 if (OverflowReported.Add(id))

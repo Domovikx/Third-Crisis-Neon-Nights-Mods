@@ -890,6 +890,11 @@ namespace NeonTranslatorDX
                     var nativeText = c as TMP_Text;
                     if (nativeText != null && !string.IsNullOrEmpty(current))
                         NeonFonts.AssignFace(nativeText, _currentLang, current, popPath);
+                    // Журнал игра может наполнить УЖЕ переведённым текстом
+                    // (после смены языка LM отдаёт строки сам): кламп ширины
+                    // нужен в любой ветке, иначе de/длинные языки снова
+                    // вылезают за вьюпорт (BUG-0001).
+                    if (IsJournalPath(popPath)) ApplyJournalLine(nativeText, current);
                     // Не считаем промахом уже подставленный перевод (иначе на
                     // каждом кадре русский текст попадал бы в MISS).
                     string original;
@@ -949,6 +954,11 @@ namespace NeonTranslatorDX
         }
 
         private static readonly HashSet<int> JournalDumped = new HashSet<int>();
+        private static readonly List<Component> JournalPending = new List<Component>();
+        private static int JournalDelay = -1;
+        private static int _journalPhase;
+        private static bool _journalChainDumped;
+        private static bool _journalSeen;
 
         private static RectTransform FindViewport(Transform t)
         {
@@ -970,6 +980,126 @@ namespace NeonTranslatorDX
                 + " pos=" + Mathf.RoundToInt(rt.anchoredPosition.x) + "," + Mathf.RoundToInt(rt.anchoredPosition.y) + ")";
         }
 
+        // --- BUG-0001: геометрия журнала ------------------------------------
+        // Одна строка «ЖУРНАЛА ДИАЛОГОВ» шире своего скролл-вьюпорта (950
+        // локальных единиц против 704) и центрируется по нему, поэтому хвосты
+        // уходят за маску. Чтобы понять, ОТКУДА берётся ширина, снимаем всю
+        // цепочку предков с якорями/пивотами/раскладкой (один раз) и короткую
+        // сводку по каждой строке (до и после правки).
+        private static string Num(float v) { return v.ToString("0.##", CultureInfo.InvariantCulture); }
+        private static string V2(Vector2 v) { return Num(v.x) + "," + Num(v.y); }
+        private static string V3(Vector3 v) { return Num(v.x) + "," + Num(v.y) + "," + Num(v.z); }
+
+        private static string DescribeNode(Transform t)
+        {
+            if (t == null) return "null";
+            var sb = new System.Text.StringBuilder();
+            var rt = t as RectTransform;
+            sb.Append(t.name).Append(": rect=").Append(RectOf(rt));
+            if (rt != null)
+            {
+                sb.Append(" anchors=").Append(V2(rt.anchorMin)).Append("/").Append(V2(rt.anchorMax));
+                sb.Append(" pivot=").Append(V2(rt.pivot));
+                sb.Append(" sizeDelta=").Append(V2(rt.sizeDelta));
+                sb.Append(" scale=").Append(V3(rt.localScale)).Append(" lossy=").Append(V3(rt.lossyScale));
+            }
+            var g = t.GetComponent<HorizontalOrVerticalLayoutGroup>();
+            if (g != null)
+            {
+                sb.Append(" | ").Append(g.GetType().Name)
+                  .Append(" controlW=").Append(g.childControlWidth)
+                  .Append(" controlH=").Append(g.childControlHeight)
+                  .Append(" expandW=").Append(g.childForceExpandWidth)
+                  .Append(" expandH=").Append(g.childForceExpandHeight)
+                  .Append(" spacing=").Append(Num(g.spacing))
+                  .Append(" padding=").Append(g.padding.left).Append("/").Append(g.padding.right)
+                  .Append("/").Append(g.padding.top).Append("/").Append(g.padding.bottom)
+                  .Append(" align=").Append(g.childAlignment);
+            }
+            var fitter = t.GetComponent<ContentSizeFitter>();
+            if (fitter != null)
+                sb.Append(" | ContentSizeFitter h=").Append(fitter.horizontalFit).Append(" v=").Append(fitter.verticalFit);
+            var le = t.GetComponent<LayoutElement>();
+            if (le != null)
+                sb.Append(" | LayoutElement min=").Append(Num(le.minWidth)).Append("x").Append(Num(le.minHeight))
+                  .Append(" pref=").Append(Num(le.preferredWidth)).Append("x").Append(Num(le.preferredHeight))
+                  .Append(" flex=").Append(Num(le.flexibleWidth)).Append("x").Append(Num(le.flexibleHeight));
+            var sr = t.GetComponent<ScrollRect>();
+            if (sr != null)
+                sb.Append(" | ScrollRect viewport=").Append(sr.viewport != null ? sr.viewport.name : "-")
+                  .Append(" content=").Append(sr.content != null ? sr.content.name : "-")
+                  .Append(" h=").Append(sr.horizontal).Append(" v=").Append(sr.vertical);
+            var scaler = t.GetComponent<CanvasScaler>();
+            if (scaler != null)
+                sb.Append(" | CanvasScaler mode=").Append(scaler.uiScaleMode)
+                  .Append(" ref=").Append(V2(scaler.referenceResolution))
+                  .Append(" match=").Append(Num(scaler.matchWidthOrHeight))
+                  .Append(" scaleFactor=").Append(Num(scaler.scaleFactor));
+            var canvas = t.GetComponent<Canvas>();
+            if (canvas != null)
+                sb.Append(" | Canvas scaleFactor=").Append(Num(canvas.scaleFactor))
+                  .Append(" pixelPerfect=").Append(canvas.pixelPerfect)
+                  .Append(" renderMode=").Append(canvas.renderMode);
+            var tmp = t.GetComponent<TMP_Text>();
+            if (tmp != null)
+            {
+                float wrapW = rt != null ? rt.rect.width : 0f;
+                sb.Append(" | TMP size=").Append(Num(tmp.fontSize))
+                  .Append(" lineSpacing=").Append(Num(tmp.lineSpacing))
+                  .Append(" charSpacing=").Append(Num(tmp.characterSpacing))
+                  .Append(" wrap=").Append(tmp.enableWordWrapping)
+                  .Append(" overflow=").Append(tmp.overflowMode)
+                  .Append(" align=").Append(tmp.alignment)
+                  .Append(" pref=").Append(V2(tmp.GetPreferredValues(tmp.text, wrapW, 0f)))
+                  .Append(" prefUnwrapped=").Append(V2(tmp.GetPreferredValues(tmp.text, 0f, 0f)))
+                  .Append(" ILayout pref=").Append(Num(tmp.preferredWidth)).Append("x").Append(Num(tmp.preferredHeight))
+                  .Append(" min=").Append(Num(tmp.minWidth)).Append("x").Append(Num(tmp.minHeight));
+            }
+            return sb.ToString();
+        }
+
+        private static void DumpJournalChain(Transform start)
+        {
+            if (_journalChainDumped || start == null) return;
+            _journalChainDumped = true;
+            Log("JournalChain: --- от строки до Canvas ---");
+            Transform cur = start;
+            int depth = 0;
+            while (cur != null && depth < 10)
+            {
+                Log("JournalChain[" + depth + "]: " + DescribeNode(cur));
+                cur = cur.parent;
+                depth++;
+            }
+        }
+
+        private static bool IsJournalPath(string path)
+        {
+            return path != null
+                && path.IndexOf("DialogueHistoryLine", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>
+        /// Одна запись журнала: свободный перенос (кегль как у всех записей,
+        /// без подгонки), ширина под колонку вьюпорта и отложенный снимок
+        /// геометрии для проверки.
+        /// </summary>
+        private static void ApplyJournalLine(TMP_Text tmp, string englishOriginal)
+        {
+            if (tmp == null) return;
+            _journalSeen = true;
+            // Типографика/снимок — один раз на ОТКРЫТИЕ журнала (набор
+            // сбрасывается, когда строк журнала в кадре нет): иначе каждый
+            // кадр трогаем mesh и льём одинаковые строки в лог.
+            if (JournalDumped.Add(tmp.GetInstanceID()))
+            {
+                NeonFit.ApplyTmp(tmp, _currentLang, false, englishOriginal, true);
+                JournalPending.Add(tmp);
+                if (JournalDelay < 0) { JournalDelay = 2; _journalPhase = 1; }
+            }
+            ClampJournalLine(tmp);
+        }
+
         private static void ApplyTypography(Component c, string path, string englishOriginal)
         {
             // Every replaced UI string goes through the typography policy (CJK
@@ -980,24 +1110,25 @@ namespace NeonTranslatorDX
             var tmp = c as TMP_Text;
             if (tmp != null)
             {
-                // BUG-0001: разовый дамп геометрии строки журнала — без цифр
-                // правка раскладки превращается в угадайку.
-                if (path != null && path.IndexOf("DialogueHistoryLine", StringComparison.OrdinalIgnoreCase) >= 0
-                    && JournalDumped.Add(c.GetInstanceID()))
+                // Строки журнала — отдельный случай: свободный перенос,
+                // одинаковый кегль у всех записей и ширина под вьюпорт.
+                if (IsJournalPath(path))
                 {
-                    var trt = tmp.rectTransform;
-                    var line = tmp.transform.parent as RectTransform;
-                    var viewport = FindViewport(tmp.transform);
-                    Log("Journal: text=" + RectOf(trt) + " anchors=" + trt.anchorMin + "/" + trt.anchorMax
-                        + " align=" + tmp.alignment + " wrap=" + tmp.enableWordWrapping
-                        + " overflow=" + tmp.overflowMode + " line=" + RectOf(line)
-                        + " viewport=" + RectOf(viewport)
-                        + " parent=" + (tmp.transform.parent != null ? tmp.transform.parent.name : "-"));
+                    ApplyJournalLine(tmp, englishOriginal);
+                    return;
                 }
                 // Fixed-width plates are the main-menu buttons; everything else
                 // gets the CJK size/line bonus but keeps its authored size.
                 bool plate = path != null && path.IndexOf("Main Menu") >= 0;
-                NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal);
+                NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, false);
+                // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
+                // теряется на фоне (2026-11-28).
+                if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
+                    && !NeonFonts.HasPlate(tmp))
+                {
+                    tmp.fontStyle = FontStyles.Bold;
+                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize) + 2;
+                }
                 NeonFit.StretchCategory(tmp, path);
                 ProveRender(tmp, path, tmp.text);
                 return;
@@ -1055,6 +1186,10 @@ namespace NeonTranslatorDX
 
                 _currentLang = lang;
                 _logDetailCount = 0;
+                // Смена языка: строки журнала нужно переоформить заново
+                // (CJK-кегль и снимок), даже если игра переиспользует те же
+                // компоненты клонов (BUG-0001).
+                JournalDumped.Clear();
                 _translations = TranslationLoader.Reload(lang);
                 ForceGameLanguageEnglish();
                 NeonFonts.ResetEnsured();
@@ -1163,7 +1298,154 @@ namespace NeonTranslatorDX
             }
             InvalidateCache();
             ScanAllUiLocs();
+            _journalSeen = false;
             PopulateAllText();
+            if (JournalDelay > 0)
+            {
+                JournalDelay--;
+                if (JournalDelay == 0)
+                {
+                    var batch = new List<Component>(JournalPending);
+                    JournalPending.Clear();
+                    if (_journalPhase == 1)
+                    {
+                        // Снимок ДО правки: видно, откуда берётся ширина строки.
+                        foreach (var c in batch) DumpJournalGeometry(c, "before");
+                        // Правка + второй проход после пересчёта layout.
+                        foreach (var c in batch) FixJournalGeometry(c);
+                        JournalPending.AddRange(batch);
+                        _journalPhase = 2;
+                        JournalDelay = 2;
+                    }
+                    else
+                    {
+                        foreach (var c in batch)
+                        {
+                            FixJournalGeometry(c);
+                            DumpJournalGeometry(c, "after");
+                        }
+                        _journalPhase = 0;
+                    }
+                }
+            }
+            // Журнал закрыт — следующий открытый набор строк считается новым:
+            // снимаем геометрию и применяем типографику заново (id переживают
+            // пересоздание клонов, иначе снимок терялся бы на втором открытии).
+            if (!_journalSeen && JournalDelay < 0 && JournalDumped.Count > 0)
+                JournalDumped.Clear();
+        }
+
+        private static void DumpJournalGeometry(Component c, string tag)
+        {
+            try
+            {
+                var tmp = c as TMP_Text;
+                if (tmp == null) return;
+                var trt = tmp.rectTransform;
+                var line = tmp.transform.parent as RectTransform;
+                var content = line != null ? line.parent as RectTransform : null;
+                var viewport = FindViewport(tmp.transform);
+                var scroll = viewport != null ? viewport.GetComponentInParent<ScrollRect>() : null;
+                DumpJournalChain(tmp.transform);
+                float wrapW = trt.rect.width;
+                Vector2 pref = tmp.GetPreferredValues(tmp.text, wrapW, 0f);
+                var lineLe = line != null ? line.GetComponent<LayoutElement>() : null;
+                Log("Journal2[" + tag + "]: text=" + RectOf(trt) + " world=" + WorldOf(trt)
+                    + " anchors=" + V2(trt.anchorMin) + "/" + V2(trt.anchorMax)
+                    + " pivot=" + V2(trt.pivot) + " sizeDelta=" + V2(trt.sizeDelta)
+                    + " scale=" + V3(trt.localScale) + " lossy=" + V3(trt.lossyScale)
+                    + " align=" + tmp.alignment + " size=" + Num(tmp.fontSize)
+                    + " pref=" + V2(pref)
+                    + " line=" + RectOf(line) + " world=" + WorldOf(line)
+                    + " lineAnchors=" + (line != null ? V2(line.anchorMin) + "/" + V2(line.anchorMax) : "-")
+                    + " linePivot=" + (line != null ? V2(line.pivot) : "-")
+                    + " lineSD=" + (line != null ? V2(line.sizeDelta) : "-")
+                    + " lineLE=" + (lineLe != null ? Num(lineLe.preferredWidth) + "x" + Num(lineLe.preferredHeight) : "-")
+                    + " content=" + RectOf(content) + " world=" + WorldOf(content)
+                    + " contentSD=" + (content != null ? V2(content.sizeDelta) : "-")
+                    + " viewport=" + RectOf(viewport) + " world=" + WorldOf(viewport)
+                    + " scroll=" + (scroll != null ? "yes" : "no"));
+            }
+            catch (Exception ex) { Log("Journal dump error: " + ex.Message); }
+        }
+
+        /// <summary>Ширина колонки журнала: content минус его padding по бокам.</summary>
+        private static float JournalTargetWidth(RectTransform line, out RectTransform content)
+        {
+            content = null;
+            if (line == null) return 0f;
+            content = line.parent as RectTransform;
+            if (content == null) return 0f;
+            float width = content.rect.width;
+            var group = content.GetComponent<HorizontalOrVerticalLayoutGroup>();
+            if (group != null) width -= group.padding.horizontal;
+            return width;
+        }
+
+        /// <summary>
+        /// Строка журнала — фиксированной ширины из префаба (950), а Content
+        /// не управляет шириной детей (childControlWidth=false), поэтому на
+        /// 4:3-окне строка шире вьюпорта (704) и центрируется по нему: край
+        /// уходит за маску с ОБЕИХ сторон. Подрезаем строку под колонку —
+        /// текст и спикер получают ту же ширину и переносятся внутри неё.
+        /// </summary>
+        private static bool ClampJournalLine(TMP_Text tmp)
+        {
+            var line = tmp != null ? tmp.rectTransform.parent as RectTransform : null;
+            RectTransform content;
+            float width = JournalTargetWidth(line, out content);
+            if (line == null || content == null || width <= 0f) return false;
+            if (Mathf.Abs(line.sizeDelta.x - width) <= 0.5f) return false;
+            float before = line.sizeDelta.x;
+            line.sizeDelta = new Vector2(width, line.sizeDelta.y);
+            LayoutRebuilder.MarkLayoutForRebuild(line);
+            LayoutRebuilder.MarkLayoutForRebuild(content);
+            Log("JournalFix: line " + Num(before) + " -> " + Num(width)
+                + " (content " + Num(content.rect.width) + "), '" + Truncate(tmp.text, 40) + "'");
+            return true;
+        }
+
+        /// <summary>
+        /// Пересчёт после клампа: ширина детей → ForceMeshUpdate (иначе TMP
+        /// отдаёт preferredHeight по СТАРОЙ ширине) → layout строки → layout
+        /// Content (высота строки и позиции). Высота записи = preferredHeight
+        /// TMP, поэтому одна строка компактна, а перенос вытягивает запись.
+        /// </summary>
+        private static void FixJournalGeometry(Component c)
+        {
+            try
+            {
+                var tmp = c as TMP_Text;
+                if (tmp == null) return;
+                var line = tmp.rectTransform.parent as RectTransform;
+                RectTransform content;
+                float width = JournalTargetWidth(line, out content);
+                if (line == null || content == null || width <= 0f) return;
+                ClampJournalLine(tmp);
+                var group = line.GetComponent<HorizontalOrVerticalLayoutGroup>();
+                float inner = width - (group != null ? group.padding.horizontal : 0f);
+                foreach (RectTransform child in line)
+                {
+                    if (child == line) continue;
+                    var childText = child.GetComponent<TMP_Text>();
+                    if (childText == null) continue;
+                    if (Mathf.Approximately(child.anchorMin.x, child.anchorMax.x))
+                        child.sizeDelta = new Vector2(inner, child.sizeDelta.y);
+                    childText.ForceMeshUpdate();
+                }
+                LayoutRebuilder.ForceRebuildLayoutImmediate(line);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            }
+            catch (Exception ex) { Log("Journal fix error: " + ex.Message); }
+        }
+
+        private static string WorldOf(RectTransform rt)
+        {
+            if (rt == null) return "-";
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            return "[" + Mathf.RoundToInt(c[0].x) + "," + Mathf.RoundToInt(c[0].y)
+                + " .. " + Mathf.RoundToInt(c[2].x) + "," + Mathf.RoundToInt(c[2].y) + "]";
         }
 
         private static void DumpAllTextComponents()

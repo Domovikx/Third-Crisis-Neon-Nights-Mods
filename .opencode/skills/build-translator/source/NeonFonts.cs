@@ -817,6 +817,12 @@ namespace NeonTranslatorDX
         /// только СОСЕДИ позади текста, которые пересекаются с ним и не являются
         /// большим фоном (vignette/highlight): берём самую тесную.
         /// </summary>
+        internal static bool HasPlate(TMP_Text text)
+        {
+            float lum; string who;
+            return TryFindPlate(text, out lum, out who);
+        }
+
         private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
         {
             lum = 0f; who = null;
@@ -923,7 +929,13 @@ namespace NeonTranslatorDX
                 // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
                 // лицо может совпасть с исходным, и цвет иначе не ставился.
                 if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0)
-                    text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
+                {
+                    // Плашка под именем есть → тёмный текст на светлом/цветном.
+                    // Нет (имя поверх арта) → светлый, иначе тёмное на тёмном.
+                    text.color = HasPlate(text)
+                        ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
+                        : new Color(0.95f, 0.97f, 1f, 1f);
+                }
                 // Материал игры до подмены: в нём живёт обводка (белый текст на
                 // белой плашке читается только благодаря ей) — 2026-11-28.
                 Material sourceMaterial = text.fontSharedMaterial;
