@@ -793,6 +793,43 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("Fonts: outline copy error - " + ex.Message); }
         }
 
+        /// <summary>
+        /// Адаптивный цвет: яркость ближайшей плашки (Image) под текстом; при
+        /// слабом контрасте ставим тёмный/светлый вариант (2026-11-28).
+        /// </summary>
+        private static void AdaptTextColor(TMP_Text text, string path)
+        {
+            try
+            {
+                Transform t = text.transform;
+                int depth = 0;
+                while (t != null && depth < 8)
+                {
+                    var img = t.GetComponent<UnityEngine.UI.Image>();
+                    if (img != null && img.color.a > 0.2f)
+                    {
+                        float plateLum = img.color.grayscale;
+                        float textLum = text.color.grayscale;
+                        if (Mathf.Abs(plateLum - textLum) < 0.35f)
+                        {
+                            Color ink = plateLum > 0.55f
+                                ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
+                                : new Color(0.95f, 0.97f, 1f, text.color.a);
+                            if (AssignedReported.Add(text.GetInstanceID() * 17))
+                                Log("Readability: '" + text.text + "' plate=" + plateLum.ToString("0.00")
+                                    + " text=" + textLum.ToString("0.00") + " -> " + (plateLum > 0.55f ? "ink" : "white")
+                                    + " on " + path);
+                            text.color = ink;
+                        }
+                        return;
+                    }
+                    t = t.parent;
+                    depth++;
+                }
+            }
+            catch (Exception ex) { Log("Readability error: " + ex.Message); }
+        }
+
         /// <summary>Плашка под текстом светлая? Идём вверх по иерархии до Image.</summary>
         private static bool IsOnLightPlate(TMP_Text text)
         {
@@ -854,12 +891,9 @@ namespace NeonTranslatorDX
                     // (имя в диалоге) она только мешает читаемости (2026-11-28).
                     bool bakedOutline = primary != null &&
                         primary.name.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0;
-                    // Имена в диалоге (NameTag) — без синтетической обводки:
-                    // плашка даёт контраст, обводка только «жирнит» и мешает.
-                    bool nameTag = path != null &&
-                        path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
-                    if (!nameTag)
-                        CopyOutline(text, sourceMaterial, bakedOutline && IsOnLightPlate(text));
+                    // Читаемость решаем цветом, а не обводкой: если текст плохо
+                    // контрастирует с плашкой — тёмный на светлом, светлый на тёмном.
+                    AdaptTextColor(text, path);
                     if (AssignedReported.Add(text.GetInstanceID()))
                         Log("Fonts: readable face='" + readable.name + "' source='" + primary.name
                             + "' on " + path);
