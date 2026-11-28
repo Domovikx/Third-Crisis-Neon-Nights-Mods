@@ -215,7 +215,9 @@ export function planDeploy(
     optional: true,
   });
   // Кладём СЛОВАРИ ВСЕХ ЯЗЫКОВ: игра переключает язык в рантайме, и старый
-  // patch_<lang>.dat в установке давал «нет перевода» (2026-11-28).
+  // patch_<lang>.dat в установке давал «нет перевода» (2026-11-28). Язык без
+  // po — предупреждение, а не отказ: непереведённый язык не должен ломать
+  // установку остальных.
   for (const code of allLangs()) {
     if (code === SOURCE_LANG) continue;
     add({
@@ -223,7 +225,7 @@ export function planDeploy(
       from: join(repoRoot, "po", `${code}.po`),
       to: join(target, `patch_${code}.dat`),
       kind: "build-dat",
-      optional: false,
+      optional: true,
     });
   }
   add({
@@ -379,7 +381,8 @@ export function executeDeploy(plan: DeployPlan, repoRoot: string = REPO_ROOT): D
       copied.push(op.to);
       files.push(manifestEntry(plan.game, op.to));
       const rows = readFileSync(staged, "utf8").split(/\r?\n/).filter(Boolean).length;
-      dat = { staged, installed: op.to, rows };
+      // Сводка деплоя говорит про АКТИВНЫЙ язык, хотя кладутся все словари.
+      if (code === plan.lang) dat = { staged, installed: op.to, rows };
       console.log(`  + patch_${code}.dat: ${rows} строк (rust-l10n po2dat)`);
       console.log(`    ${staged} -> ${op.to}`);
     } else if (op.kind === "write-active-lang") {

@@ -148,9 +148,15 @@ test("planDeploy(ru): всё в NeonTranslatorDX, прокси — в корен
   const runtime = plan.ops.find((o) => o.what.includes("рантайм"));
   assert.equal(runtime?.to, join(game, MODS_FOLDER, MOD_FOLDER, RUNTIME_DLL));
 
-  const dat = plan.ops.find((o) => o.kind === "build-dat");
+  // Словари кладутся для ВСЕХ языков (игра переключает язык в рантайме),
+  // поэтому берём именно русский, а не первый в плане (2026-11-28).
+  const dat = plan.ops.find((o) => o.to.endsWith("patch_ru.dat"));
   assert.equal(dat?.from, join(repo, "po", "ru.po"));
   assert.equal(dat?.to, join(game, MODS_FOLDER, MOD_FOLDER, "patch_ru.dat"));
+  assert.ok(
+    plan.ops.filter((o) => o.kind === "build-dat").length > 1,
+    "кроме активного языка в план попадают остальные",
+  );
 
   const font = plan.ops.find((o) => o.what.includes(MAIN_FONT));
   assert.equal(font?.to, join(game, MODS_FOLDER, MOD_FOLDER, "fonts", MAIN_FONT));
@@ -169,7 +175,14 @@ test("planDeploy(en): native-режим без словаря", () => {
 
   assert.equal(plan.native, true);
   assert.deepEqual(plan.missing, []);
-  assert.equal(plan.ops.filter((o) => o.kind === "build-dat").length, 0, "словарь не собирается");
+  // en — исходный язык: своего словаря нет, но ОСТАЛЬНЫЕ языки ставятся
+  // всегда, иначе переключение языка в игре показывало бы пустоту.
+  assert.equal(
+    plan.ops.some((o) => o.to.endsWith("patch_en.dat")),
+    false,
+    "словарь исходного языка не собирается",
+  );
+  assert.ok(plan.ops.some((o) => o.to.endsWith("patch_ru.dat")));
   assert.ok(plan.ops.some((o) => o.kind === "write-active-lang"));
 });
 
@@ -191,8 +204,13 @@ test("planDeploy: нет po/<lang>.po — подсказка, что язык н
   const repo = fakeRepo("nopo-repo");
   const plan = planDeploy(game, "de", repo);
 
-  assert.equal(plan.missing.length, 1);
-  assert.match(plan.missing[0], /po[\\/]de\.po/);
+  // Непереведённый язык — предупреждение, а не отказ: остальные словари
+  // всё равно ставятся (иначе один пустой po блокировал бы установку).
+  assert.deepEqual(plan.missing, []);
+  assert.ok(
+    plan.warnings.some((w) => /po[\\/]de\.po/.test(w)),
+    plan.warnings.join(" | "),
+  );
 });
 
 test("planDeploy: прокси нет в репо, но есть в игре — не missing, а предупреждение", () => {
@@ -335,8 +353,9 @@ test("executeDeploy(en): словарь не кладётся", () => {
 
   const result = executeDeploy(plan, repo);
   assert.equal(readFileSync(join(mod, "active_lang.txt"), "utf8"), "en");
-  assert.equal(existsSync(join(mod, "patch_ru.dat")), false);
-  assert.equal(result.dat, null);
+  assert.equal(existsSync(join(mod, "patch_en.dat")), false);
+  assert.equal(existsSync(join(mod, "patch_ru.dat")), true, "остальные языки ставятся");
+  assert.equal(result.dat, null, "сводка — про активный язык, словаря у него нет");
 });
 
 test("executeDeploy: неполный план — отказ до первой записи", () => {
