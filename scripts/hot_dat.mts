@@ -1,11 +1,12 @@
 /**
  * hot_dat.mts — собрать словарь языка ПРЯМО в установку, не трогая DLL.
  *
- * Зачем: игру с IL2CPP нельзя перезагрузить «на горячую» (managed-сборку не
- * выгрузить), но СЛОВАРЬ — это данные: плагин читает `patch_<lang>.dat` при
- * старте и по клавише **F8** перечитывает его в рантайме. Значит цикл правки
- * перевода такой: поправил po → `npm run hot ru` → в игре F8 → строки
- * обновились без перезапуска.
+ * Это инструмент РАЗРАБОТЧИКА: собрать `patch_<lang>.dat` в папку мода, чтобы
+ * не гонять полный `deploy` (он копирует DLL и шрифты). Игра читает словарь
+ * при старте, поэтому изменения видны после перезапуска — фонового опроса
+ * файлов и хоткеев нет намеренно (решение владельца 2026-11-29: паразитарная
+ * нагрузка без пользы для игрока). Когда появится секция настроек, применение
+ * будет по явной кнопке «Применить».
  *
  *   npm run hot            # ru (по умолчанию)
  *   npm run hot -- de      # другой язык
@@ -16,8 +17,8 @@ import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { findGameDir } from "./game_dir.mts";
-import { l10nBinary } from "./text_cli.mts";
 import { allLangs, SOURCE_LANG } from "./languages.mts";
+import { l10nBinary } from "./text_cli.mts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const bin = l10nBinary(ROOT);
@@ -54,4 +55,4 @@ for (const lang of langs) {
   copyFileSync(staged, out);
   console.log(`+ ${lang}: ${out}`);
 }
-console.log("готово — в игре нажмите F8, словарь перечитается без перезапуска");
+console.log("готово — словарь применится при следующем запуске игры");
