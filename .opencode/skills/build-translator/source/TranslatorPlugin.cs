@@ -221,6 +221,7 @@ namespace NeonTranslatorDX
                     string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
                     _dllDir = dllDir;
                     NeonUiConfig.Load(Path.Combine(dllDir, "user-config.json"));
+                    TryStamp(Path.Combine(dllDir, "user-config.json"), ref _cfgStamp);
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -239,6 +240,7 @@ namespace NeonTranslatorDX
                     if (manifestMessage != null) Log(manifestMessage);
                     _translations = TranslationLoader.Load(dllDir, gameDir, lang);
                     _currentLang = lang;
+                    TryStamp(Path.Combine(dllDir, "patch_" + lang + ".dat"), ref _datStamp);
                     Log("Lang: " + lang + ", source: " + TranslationLoader.LoadedSource);
                     Log("Translations: " + (_translations != null ? _translations.Count.ToString() : "null"));
                     RegisterShippedFonts(dllDir);
@@ -917,21 +919,51 @@ namespace NeonTranslatorDX
         /// заново, а покадровый Populate подхватит новые строки без перезапуска
         /// (2026-11-29). Собирать словарь: `npm run hot [lang]`.
         /// </summary>
-        internal static void HotReload()
+        private static DateTime _datStamp = DateTime.MinValue;
+        private static DateTime _cfgStamp = DateTime.MinValue;
+
+        /// <summary>
+        /// Тихая перезагрузка данных: словарь и `user-config.json` перечитываются
+        /// автоматически, когда файл на диске изменился. Никаких хоткеев —
+        /// настройки и переводы должны применяться сами (владелец, 2026-11-29;
+        /// хоткей F8 как механизм отключён). Проверка mtime — раз в ~2 секунды,
+        /// стоит дешевле одного кадра UI.
+        /// </summary>
+        internal static void PollForChanges()
         {
             try
             {
-                if (_currentLang == "en")
+                if (string.IsNullOrEmpty(_dllDir)) return;
+                string cfg = Path.Combine(_dllDir, "user-config.json");
+                if (TryStamp(cfg, ref _cfgStamp))
                 {
-                    Log("HotReload: язык en — словаря нет");
-                    return;
+                    NeonUiConfig.Load(cfg);
+                    Log("AutoReload: user-config.json");
                 }
-                _translations = TranslationLoader.Reload(_currentLang);
-                NeonUiConfig.Load(Path.Combine(_dllDir, "user-config.json"));
-                Log("HotReload: словарь " + _currentLang + " перечитан, строк "
-                    + (_translations != null ? _translations.Count : 0));
+                if (_currentLang == "en") return;
+                string dat = Path.Combine(_dllDir, "patch_" + _currentLang + ".dat");
+                if (TryStamp(dat, ref _datStamp))
+                {
+                    _translations = TranslationLoader.Reload(_currentLang);
+                    Log("AutoReload: словарь " + _currentLang + " перечитан, строк "
+                        + (_translations != null ? _translations.Count : 0));
+                }
             }
-            catch (Exception ex) { Log("HotReload error: " + ex.Message); }
+            catch (Exception ex) { Log("AutoReload error: " + ex.Message); }
+        }
+
+        /// <summary>true, если файл изменился с прошлой проверки (mtime).</summary>
+        private static bool TryStamp(string path, ref DateTime stamp)
+        {
+            try
+            {
+                if (!File.Exists(path)) return false;
+                DateTime mtime = File.GetLastWriteTimeUtc(path);
+                if (mtime <= stamp) return false;
+                stamp = mtime;
+                return true;
+            }
+            catch { return false; }
         }
 
         /// <summary>Типографские кавычки → прямые (ключи POT хранят прямые).</summary>
