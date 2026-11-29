@@ -257,6 +257,32 @@ export const UI_LANGUAGE_PAGE = {
    */
   runtimeStrings: [
     {
+      en: "WIshlist",
+      zh: "加入愿望单",
+      ru: "В список желаемого",
+      es: "Lista de deseos",
+      pt: "Lista de desejos",
+      de: "Wunschliste",
+      ja: "ウィッシュリストに追加",
+      fr: "Liste de souhaits",
+      pl: "Lista życzeń",
+      ko: "위시리스트에 추가",
+      it: "Lista dei desideri",
+    },
+    {
+      en: "Release Notes",
+      zh: "更新说明",
+      ru: "Заметки о выпуске",
+      es: "Notas de la versión",
+      pt: "Notas da versão",
+      de: "Versionshinweise",
+      ja: "リリースノート",
+      fr: "Notes de version",
+      pl: "Informacje o wersji",
+      ko: "릴리스 노트",
+      it: "Note di rilascio",
+    },
+    {
       en: "(Available in future release)",
       zh: "（将在未来版本中推出）",
       ru: "(Доступно в будущем обновлении)",
