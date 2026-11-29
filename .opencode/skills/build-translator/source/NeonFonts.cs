@@ -863,6 +863,34 @@ namespace NeonTranslatorDX
 
         private static readonly Dictionary<int, int> NameBaseSize = new Dictionary<int, int>();
         private static readonly Dictionary<int, int> NameAuthored = new Dictionary<int, int>();
+        private static readonly Dictionary<int, string> NameTraceLast = new Dictionary<int, string>();
+        private static int _nameTraceLines;
+
+        /// <summary>
+        /// Трасса состояний имени: пишем строку ТОЛЬКО когда связка
+        /// (шрифт/кегль/материал/цвет) изменилась. Так видно, какие два
+        /// состояния мигают и кто кого перебивает (2026-11-29).
+        /// </summary>
+        internal static void TraceName(TMP_Text text, string path)
+        {
+            if (text == null || _nameTraceLines > 300) return;
+            try
+            {
+                int id = text.GetInstanceID();
+                string mat = text.fontSharedMaterial != null ? text.fontSharedMaterial.name : "-";
+                string state = (text.font != null ? text.font.name : "-") + "|"
+                    + Mathf.RoundToInt(text.fontSize) + "|" + mat + "|"
+                    + text.fontStyle + "|" + text.color;
+                string prev;
+                if (NameTraceLast.TryGetValue(id, out prev) && prev == state) return;
+                NameTraceLast[id] = state;
+                _nameTraceLines++;
+                Log("NameTrace: '" + text.text + "' " + state
+                    + (prev != null ? "  (было " + prev + ")" : "")
+                    + " on " + path);
+            }
+            catch { }
+        }
         private static readonly HashSet<int> NameFitReported = new HashSet<int>();
 
         private static Transform FindChildNamed(Transform root, string name, int depth)

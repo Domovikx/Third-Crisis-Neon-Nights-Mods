@@ -253,7 +253,15 @@ namespace NeonTranslatorDX
                 string lookup = StripRichTags(value).Trim();
                 if (lookup.Length == 0) return;
                 string translated;
-                if (!TryTranslate(lookup, out translated) || translated == lookup) return;
+                if (!TryTranslate(lookup, out translated) || translated == lookup)
+                {
+                    // Текст уже переведён (например, локализацией игры), но
+                    // оформление всё равно нужно СРАЗУ: иначе кадр виден в
+                    // игровом стиле («апперкейс и кривые стили»), а через кадр
+                    // мы его перекрашиваем (2026-11-29).
+                    StyleNow(c, lookup);
+                    return;
+                }
                 _inTextSet = true;
                 try { value = translated; }
                 finally { _inTextSet = false; }
@@ -341,6 +349,7 @@ namespace NeonTranslatorDX
             PurgeDeadOriginals();
             InvalidateCache();
             _nextScanAt = 0; // новая сцена — пересканировать сразу
+            _styleBurstUntil = Time.frameCount + 60;
             ScanAllUiLocs();
             PopulateAllText();
             DumpTranslationsToFile();
@@ -710,6 +719,10 @@ namespace NeonTranslatorDX
             try
             {
                 if (_cachedComponents == null) return;
+                // Лицо правим только «вспышкой» после смены языка/сцены: в
+                // установившемся режиме подмена лица каждый кадр дралась с игрой
+                // и шрифт мигал.
+                bool burst = Time.frameCount < _styleBurstUntil;
                 foreach (var c in _cachedComponents)
                 {
                     var t = c as TMP_Text;
@@ -722,17 +735,20 @@ namespace NeonTranslatorDX
                     }
                     if (NeonFonts.IsSpeakerNamePath(path))
                     {
+                        NeonFonts.TraceName(t, path);
                         // Имя: кегль/подгонка могли посчитаться до того, как
                         // игра выставила шрифт и размеры (баг «то вылезает, то
                         // нет»), поэтому держим их этим же проходом (2026-11-29).
-                        // Сначала вернуть языковое лицо (иначе метрики для
-                        // фита — от чужого шрифта), потом кегль и подгонку.
-                        NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                        // Лицо НЕ трогаем (его ставит AssignFace при переводе) —
+                        // только кегль/подгонка/цвет/материал. Иначе каждый кадр
+                        // RestoreFont+swap и шрифт мигает.
+                        if (burst) NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
                         NeonFonts.EnsureReadableName(t, path);
                         continue;
                     }
                     if (!NeonFonts.IsMenuTitlePath(path)) continue;
-                    NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                    if (burst) NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                    else NeonFonts.EnsureTitleStyle(t);
                 }
             }
             catch (Exception ex) { Log("TitleStyle error: " + ex.Message); }
@@ -1112,6 +1128,27 @@ namespace NeonTranslatorDX
         }
 
         /// <summary>
+        /// Оформить имя/заголовок в момент присвоения текста (без перевода).
+        /// </summary>
+        private static void StyleNow(Component c, string text)
+        {
+            try
+            {
+                var t = c as TMP_Text;
+                if (t == null) return;
+                string path = GetTransformPath(c.transform);
+                if (NeonFonts.IsSpeakerNamePath(path))
+                {
+                    NeonFonts.EnsureReadableName(t, path);
+                    return;
+                }
+                if (NeonFonts.IsMenuTitlePath(path))
+                    NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+            }
+            catch (Exception ex) { Log("StyleNow error: " + ex.Message); }
+        }
+
+        /// <summary>
         /// Перечитать словарь на горячую (F8). Managed-сборку в IL2CPP не
         /// выгрузить, но переводы — это данные: `patch_<lang>.dat` читается
         /// заново, а покадровый Populate подхватит новые строки без перезапуска
@@ -1345,6 +1382,7 @@ namespace NeonTranslatorDX
         private static double _perfMs;
         private static double _perfMaxMs;
         private static float _scanInterval = 1f;
+        private static int _styleBurstUntil;
         private static double _nextScanAt;
         private static double _findMs;
         private static double _findMaxMs;
@@ -1660,6 +1698,7 @@ namespace NeonTranslatorDX
                 if (_lastSeen != null) _lastSeen.Clear();
                 if (_paths != null) _paths.Clear();
                 _nextScanAt = 0;
+                _styleBurstUntil = Time.frameCount + 90; // ~1.5 с после переключения
                 ForceGameLanguageEnglish();
                 NeonFonts.ResetEnsured();
                 Log("Lang switched: " + lang + ", source: " + TranslationLoader.LoadedSource);
@@ -1790,9 +1829,8 @@ namespace NeonTranslatorDX
             // перерисовке/смене языка, а скип неизменённых текстов не даёт
             // нам это заметить. Держим вид отдельным дешёвым проходом
             // (2026-11-29).
-            // Владелец: держать каждый кадр — проход дешёвый (строка пути +
-            // сравнение материала у пары имён/заголовков), зато выравнивание
-            // приходит в том же кадре, что и текст.
+            // Держим ТОЛЬКО цвет/материал/кегль (без подмены лица): подмена
+            // лица каждый кадр дралась с игрой и давала мигание шрифтов.
             EnforceTitleStyles();
             double popEnd = Time.realtimeSinceStartupAsDouble;
             if (refresh)
