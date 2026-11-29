@@ -257,7 +257,20 @@ export const UI_LANGUAGE_PAGE = {
    */
   runtimeStrings: [
     {
-      en: "Picture Saved to Basic Memory Card!",
+      en: "(Available in future release)",
+      zh: "（将在未来版本中推出）",
+      ru: "(Доступно в будущем обновлении)",
+      es: "(Disponible en una futura versión)",
+      pt: "(Disponível em uma versão futura)",
+      de: "(In einem zukünftigen Update verfügbar)",
+      ja: "（今後のアップデートで利用可能）",
+      fr: "(Disponible dans une future version)",
+      pl: "(Dostępne w przyszłej wersji)",
+      ko: "(향후 업데이트에서 이용 가능)",
+      it: "(Disponibile in una versione futura)",
+    },
+    {
+      en: "Picture Saved to Memory Card!",
       zh: "照片已保存至基础存储卡！",
       ru: "Снимок сохранён на базовую карту памяти!",
       es: "¡Imagen guardada en la tarjeta de memoria básica!",
