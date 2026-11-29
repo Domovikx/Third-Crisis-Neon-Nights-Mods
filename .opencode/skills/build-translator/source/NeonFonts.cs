@@ -734,7 +734,9 @@ namespace NeonTranslatorDX
             TMP_FontAsset font;
             if (OriginalFont.TryGetValue(id, out font) && font != null)
             {
-                text.font = font;
+                TranslatorPlugin.SuppressFontRedirect++;
+                try { text.font = font; }
+                finally { TranslatorPlugin.SuppressFontRedirect--; }
                 OriginalFont.Remove(id);
             }
             Material material;
@@ -863,6 +865,10 @@ namespace NeonTranslatorDX
 
         private static readonly Dictionary<int, int> NameBaseSize = new Dictionary<int, int>();
         private static readonly Dictionary<int, int> NameAuthored = new Dictionary<int, int>();
+        private static readonly HashSet<int> FaceSkipReported = new HashSet<int>();
+        private static readonly HashSet<int> FaceOkReported = new HashSet<int>();
+        private static readonly Dictionary<int, int> NameFitSize = new Dictionary<int, int>();
+        private static readonly Dictionary<int, string> NameFitKey = new Dictionary<int, string>();
         private static readonly Dictionary<int, string> NameTraceLast = new Dictionary<int, string>();
         private static int _nameTraceLines;
 
@@ -898,7 +904,7 @@ namespace NeonTranslatorDX
                             if (n == "DialogueNameTag")
                             {
                                 mb.enabled = false;
-                                Log("NameTag script off: '" + t.name + "' (" + n + ")");
+                                Log("NameTag script off[f" + Time.frameCount + "]: '" + t.name + "' (" + n + ")");
                             }
                         }
                     }
@@ -936,20 +942,25 @@ namespace NeonTranslatorDX
 
         internal static void TraceName(TMP_Text text, string path)
         {
-            if (text == null || _nameTraceLines > 300) return;
+            if (text == null || _nameTraceLines > 800) return;
             DumpNameComponents(text);
             try
             {
                 int id = text.GetInstanceID();
                 string mat = text.fontSharedMaterial != null ? text.fontSharedMaterial.name : "-";
+                var rr = text.rectTransform != null ? text.rectTransform.rect : new Rect();
                 string state = (text.font != null ? text.font.name : "-") + "|"
                     + Mathf.RoundToInt(text.fontSize) + "|" + mat + "|"
-                    + text.fontStyle + "|" + text.color;
+                    + text.fontStyle + "|" + text.color
+                    + "|" + Mathf.RoundToInt(rr.width) + "x" + Mathf.RoundToInt(rr.height)
+                    + "/" + text.textInfo.lineCount + "L@"
+                    + Mathf.RoundToInt(text.transform.position.x) + ","
+                    + Mathf.RoundToInt(text.transform.position.y);
                 string prev;
                 if (NameTraceLast.TryGetValue(id, out prev) && prev == state) return;
                 NameTraceLast[id] = state;
                 _nameTraceLines++;
-                Log("NameTrace: '" + text.text + "' " + state
+                Log("NameTrace[f" + Time.frameCount + "]: '" + text.text + "' " + state
                     + (prev != null ? "  (было " + prev + ")" : "")
                     + " on " + path);
             }
@@ -996,17 +1007,50 @@ namespace NeonTranslatorDX
                 // корректный путь: имя обязано влезть в СВОЙ rect одной строкой,
                 // иначе аккуратно ужимаем кегль (2026-11-29).
                 text.enableWordWrapping = false;
-                text.fontSize = baseSize;
-                // Сколько РЕАЛЬНО видно текста: у плашки по краям «стрелки»
-                // (спрайт Draw arrow), поэтому её полезная ширина меньше rect.
+
+                // Ширина плашки приходит из layout'а (HorizontalLayoutGroup +
+                // ContentSizeFitter), а он пересчитывается в конце кадра. В
+                // момент открытия диалога rect ещё держит ширину ПРОШЛОГО
+                // имени: фит мерил по ней (50), а через кадр сжимал до 37 —
+                // виден прыжок кегля. Пересчитываем layout ДО замера, чтобы
+                // фит был верным сразу (2026-11-29).
+                float textW = trt.rect.width;
+                if (textW < 2f)
+                {
+                    ForceLayout(text.transform.parent);
+                    textW = trt.rect.width;
+                }
+
+                // Кэш: пока текст, ширина и база не изменились — ничего не
+                // делаем (иначе каждый кадр переназначали кегль 50 -> 37).
+                string key = text.text + "|" + Mathf.RoundToInt(textW) + "|" + baseSize;
+                int cachedSize;
+                string cachedKey;
+                bool hasCached = NameFitSize.TryGetValue(id, out cachedSize);
+                if (hasCached
+                    && NameFitKey.TryGetValue(id, out cachedKey) && cachedKey == key)
+                {
+                    if (Mathf.RoundToInt(text.fontSize) != cachedSize) text.fontSize = cachedSize;
+                    return;
+                }
+
                 float plateW = 0f;
                 Transform parent = text.transform.parent;
                 Transform node = FindChildNamed(parent, "NameTag", 2);
                 var prt = node as RectTransform;
                 if (prt != null) plateW = prt.rect.width;
-                float avail = trt.rect.width - 4f;
+                float avail = textW - 4f;
                 if (plateW > 1f) avail = Mathf.Min(avail, plateW - 92f);
-                if (avail <= 1f) return;
+                if (avail <= 1f)
+                {
+                    // Плашка ещё не размечена (диалог только открылся) — мерить
+                    // нечем. Показываем ПРОШЛЫЙ верный кегль, а не базовый:
+                    // иначе кадр виден в 50, а через кадр — в 37 (2026-11-29).
+                    if (hasCached && Mathf.RoundToInt(text.fontSize) != cachedSize)
+                        text.fontSize = cachedSize;
+                    return;
+                }
+                text.fontSize = baseSize;
                 float pref = text.GetPreferredValues(text.text, 0f, 0f).x;
                 int size = baseSize;
                 int guard = 0;
@@ -1016,12 +1060,31 @@ namespace NeonTranslatorDX
                     text.fontSize = size;
                     pref = text.GetPreferredValues(text.text, 0f, 0f).x;
                 }
+                NameFitSize[id] = size;
+                NameFitKey[id] = key;
                 if (NameFitReported.Add(id + text.text.GetHashCode() * 31 + size))
                     Log("NameFit: '" + text.text + "' pref=" + Mathf.RoundToInt(pref)
-                        + " textW=" + Mathf.RoundToInt(trt.rect.width) + " plate=" + Mathf.RoundToInt(plateW)
+                        + " textW=" + Mathf.RoundToInt(textW) + " plate=" + Mathf.RoundToInt(plateW)
                         + " avail=" + Mathf.RoundToInt(avail) + " size=" + size + "/" + baseSize);
             }
             catch (Exception ex) { Log("Fonts: name fit error - " + ex.Message); }
+        }
+
+        /// <summary>Пересчитать layout вверх по иерархии (ширина/высота плашки).</summary>
+        private static void ForceLayout(Transform t)
+        {
+            try
+            {
+                int depth = 0;
+                while (t != null && depth < 3)
+                {
+                    var rt = t as RectTransform;
+                    if (rt != null) UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+                    t = t.parent;
+                    depth++;
+                }
+            }
+            catch { }
         }
 
         /// <summary>Главное меню и заголовки: белая заливка + чёрная обводка.</summary>
@@ -1112,11 +1175,12 @@ namespace NeonTranslatorDX
                     NameAuthored[id] = authored;
                 }
                 SilenceNameTagScript(text);
-                text.enableAutoSizing = false;
-                text.fontStyle = FontStyles.Bold;
-                text.fontSize = Mathf.RoundToInt(authored * NeonUiConfig.NameScale);
+                if (text.enableAutoSizing) text.enableAutoSizing = false;
+                if (text.fontStyle != FontStyles.Bold) text.fontStyle = FontStyles.Bold;
+                int wanted = Mathf.RoundToInt(authored * NeonUiConfig.NameScale);
+                if (Mathf.RoundToInt(text.fontSize) != wanted) text.fontSize = wanted;
                 FitNameWidth(text);
-                text.color = new Color(1f, 1f, 1f, 1f);
+                if (text.color != Color.white) text.color = new Color(1f, 1f, 1f, 1f);
                 Material outlined = OutlinedMaterial(text.font);
                 if (outlined != null && text.fontSharedMaterial != outlined)
                     text.fontSharedMaterial = outlined;
@@ -1154,14 +1218,46 @@ namespace NeonTranslatorDX
                 OriginalMaterial[id] = text.fontSharedMaterial;
         }
 
+        /// <summary>
+        /// Какое лицо обязано быть у этого пути: имена и заголовки — всегда
+        /// наше, остальное решает обычный путь (null = не вмешиваемся).
+        /// </summary>
+        internal static TMP_FontAsset FaceForPath(string lang, string path, TMP_FontAsset primary)
+        {
+            if (!IsSpeakerNamePath(path) && !IsMenuTitlePath(path)) return null;
+            return AssetForLang(lang, primary);
+        }
+
+        /// <summary>Компактное состояние оформления (для трассы).</summary>
+        internal static string StyleState(TMP_Text text)
+        {
+            if (text == null) return "-";
+            try
+            {
+                return (text.font != null ? text.font.name : "-") + "|"
+                    + Mathf.RoundToInt(text.fontSize) + "|"
+                    + (text.fontSharedMaterial != null ? text.fontSharedMaterial.name : "-") + "|"
+                    + text.fontStyle;
+            }
+            catch { return "-"; }
+        }
+
+        internal static bool IsOurFace(TMP_FontAsset f)
+        {
+            return f != null && !string.IsNullOrEmpty(f.name)
+                && f.name.StartsWith("DX-", StringComparison.Ordinal);
+        }
+
         internal static void AssignFace(TMP_Text text, string lang, string value, string path)
         {
             if (text == null || string.IsNullOrEmpty(value)) return;
             try
             {
-                // Сначала вернуть родной шрифт: иначе после смены языка на
-                // латиницу остаётся клон с чужим атласом (битые глифы).
-                RestoreFont(text);
+                // Родной шрифт возвращаем ТОЛЬКО если лицо сейчас не наше.
+                // Иначе получался промежуточный кадр в игровом Orbitron
+                // («апперкейс и кривые стили»), который затем менялся на наш
+                // (2026-11-29, по логам WhoSets игра ничего не писала).
+                if (!IsOurFace(text.font)) RestoreFont(text);
                 // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
                 // лицо может совпасть с исходным, и цвет иначе не ставился.
                 if (IsSpeakerNamePath(path))
@@ -1174,6 +1270,20 @@ namespace NeonTranslatorDX
                 // (Rubik for Latin/Cyrillic, Noto for CJK), never the game's
                 // display font.
                 TMP_FontAsset readable = AssetForLang(lang, primary);
+                // Диагностика списка сохранений: почему лицо не подменилось.
+                if (path != null && path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    if (readable == null || readable == primary)
+                    {
+                        if (FaceSkipReported.Add(text.GetInstanceID()))
+                            Log("FaceSkip[f" + Time.frameCount + "]: primary="
+                                + (primary != null ? primary.name : "-") + " readable="
+                                + (readable != null ? readable.name : "null") + " on " + path);
+                    }
+                    else if (FaceOkReported.Add(text.GetInstanceID()))
+                        Log("FaceOk[f" + Time.frameCount + "]: " + primary.name + " -> "
+                            + readable.name + " on " + path);
+                }
                 if (readable != null && readable != primary)
                 {
                     AttachChainTo(readable, lang);

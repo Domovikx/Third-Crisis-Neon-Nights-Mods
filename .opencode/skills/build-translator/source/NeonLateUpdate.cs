@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace NeonTranslatorDX
 {
-    [DefaultExecutionOrder(10000)]
+    [DefaultExecutionOrder(30000)]
     public class NeonLateUpdate : MonoBehaviour
     {
         private void LateUpdate()

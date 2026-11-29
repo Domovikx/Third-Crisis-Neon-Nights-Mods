@@ -244,6 +244,42 @@ namespace NeonTranslatorDX
         /// Текст присвоен игрой: переводим ЗДЕСЬ (до отрисовки) и сразу применяем
         /// оформление. Рекурсия отсекается флагом `_inSet`.
         /// </summary>
+        private static int _textWriteLines;
+        private static int _locCallLines;
+
+        /// <summary>Трасса вызовов UILocalization (какой метод и какой текст).</summary>
+        internal static void LogLocCall(string method, TMP_Text text)
+        {
+            if (!_debugTrace) return;
+            if (_locCallLines > 150 || text == null) return;
+            try
+            {
+                string path = GetTransformPath(text.transform);
+                if (path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) < 0) return;
+                _locCallLines++;
+                Log("LocCall[f" + Time.frameCount + "]: " + method + " '" + Truncate(GetText(text), 40)
+                    + "' " + NeonFonts.StyleState(text) + " on " + path);
+            }
+            catch { }
+        }
+
+        /// <summary>Трасса записей текста в списке сохранений (кто и что пишет).</summary>
+        internal static void LogTextWrite(TMP_Text text, string value, string kind)
+        {
+            if (!_debugTrace) return;
+            if (text == null || string.IsNullOrEmpty(value) || _textWriteLines > 300) return;
+            try
+            {
+                string path = GetTransformPath(text.transform);
+                if (path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) < 0
+                    && path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) < 0) return;
+                _textWriteLines++;
+                Log("TextWrite[f" + Time.frameCount + "]: " + kind + "'" + Truncate(value, 40)
+                    + "' on " + path);
+            }
+            catch { }
+        }
+
         internal static void OnTextAssigned(Component c, ref string value)
         {
             if (_inTextSet || c == null || string.IsNullOrEmpty(value) || _translations == null) return;
@@ -255,10 +291,21 @@ namespace NeonTranslatorDX
                 string translated;
                 if (!TryTranslate(lookup, out translated) || translated == lookup)
                 {
-                    // Текст уже переведён (например, локализацией игры), но
-                    // оформление всё равно нужно СРАЗУ: иначе кадр виден в
-                    // игровом стиле («апперкейс и кривые стили»), а через кадр
-                    // мы его перекрашиваем (2026-11-29).
+                    // Текст переводить не нужно (числа, даты, имена файлов), но
+                    // ЛИЦО всё равно ставим сразу: иначе дата на карточке живёт
+                    // в тонком игровом Play до скана сцены (0.5–2 с) и «толстеет»
+                    // на глазах (2026-11-29).
+                    var same = c as TMP_Text;
+                    if (same != null)
+                    {
+                        string samePath = GetTransformPath(same.transform);
+                        NeonFonts.EnsureText(same, _currentLang, lookup);
+                        NeonFonts.AssignFace(same, _currentLang, lookup, samePath);
+                        ApplyTypography(same, samePath, lookup);
+                        if (_debugTrace && samePath.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0)
+                            Log("FaceAtWrite[f" + Time.frameCount + "]: '" + Truncate(lookup, 24)
+                                + "' " + NeonFonts.StyleState(same) + " on " + samePath);
+                    }
                     StyleNow(c, lookup);
                     return;
                 }
@@ -266,8 +313,19 @@ namespace NeonTranslatorDX
                 try { value = translated; }
                 finally { _inTextSet = false; }
                 string popPath = GetTransformPath(c.transform);
+                // Лицо ставим ЗДЕСЬ ЖЕ: кадровый проход этот компонент уже не
+                // увидит (текст совпадёт с записанным переводом), и метка
+                // оставалась в игровом шрифте (Level/Chapter на сохранениях,
+                // 2026-11-29).
+                var tmpComp = c as TMP_Text;
+                if (tmpComp != null)
+                    NeonFonts.AssignFace(tmpComp, _currentLang, translated, popPath);
                 ApplyTypography(c, popPath, lookup);
                 if (_lastSeen != null) _lastSeen[c] = translated;
+                if (popPath.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("Assign[f" + Time.frameCount + "]: '" + Truncate(lookup, 30)
+                        + "' -> '" + Truncate(translated, 30) + "' "
+                        + NeonFonts.StyleState(c as TMP_Text) + " on " + popPath);
             }
             catch (Exception ex) { Log("Hook error: " + ex.Message); }
         }
@@ -285,6 +343,11 @@ namespace NeonTranslatorDX
                     string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
                     _dllDir = dllDir;
                     NeonUiConfig.Load(Path.Combine(dllDir, "user-config.json"));
+                    // Диагностические трассы — ТОЛЬКО если рядом лежит файл
+                    // neon-trace.txt: в обычной игре они стоят денег (строки и
+                    // построение путей каждый кадр) (2026-11-29).
+                    try { _debugTrace = File.Exists(Path.Combine(dllDir, "neon-trace.txt")); }
+                    catch { _debugTrace = false; }
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -694,23 +757,60 @@ namespace NeonTranslatorDX
                 var harmony = new HarmonyLib.Harmony("neon.translator.dx");
                 // Патчим ПО ОДНОМУ классу: один несовместимый перегруженный
                 // метод не должен отменять все остальные хуки (2026-11-29).
-                Type[] patches =
-                {
-                    typeof(NeonHooks.TmpTextSetter),
-                    typeof(NeonHooks.TmpSetTextString),
-                    typeof(NeonHooks.TmpSetTextStringBool),
-                    typeof(NeonHooks.TmpSetTextBuilder),
-                    typeof(NeonHooks.LegacyTextSetter),
-                };
+                // Патчим ВСЕ вложенные классы хуков (в них и логгеры WhoSets).
+                var patches = new List<Type>();
+                foreach (Type nested in typeof(NeonHooks).GetNestedTypes(
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                    patches.Add(nested);
                 int ok = 0;
                 foreach (Type t in patches)
                 {
                     try { harmony.CreateClassProcessor(t).Patch(); ok++; }
                     catch (Exception ex) { Log("Harmony: " + t.Name + " — " + ex.Message); }
                 }
-                Log("Harmony: перехват сеттеров текста включён (" + ok + "/" + patches.Length + ")");
+                Log("Harmony: перехват сеттеров текста включён (" + ok + "/" + patches.Count + ")");
+                PatchNameTagComponent(harmony);
             }
             catch (Exception ex) { Log("Harmony: " + ex.Message + " (работаю покадровым путём)"); }
+        }
+
+        private static readonly HashSet<string> EnglishSeen = new HashSet<string>();
+
+        /// <summary>
+        /// Детектор «английский дожил до рендера»: текст ещё латиница, но у нас
+        /// для него есть перевод. Пишем путь и кадр — по нему видно, какая
+        /// ветка записи обходит хуки (2026-11-29).
+        /// </summary>
+        private static void DetectEnglishOnScreen()
+        {
+            if (!_debugTrace) return;
+            if (Time.frameCount % 15 != 0) return;
+            if (_cachedComponents == null || _translations == null) return;
+            if (EnglishSeen.Count > 200) return;
+            foreach (var c in _cachedComponents)
+            {
+                var t = c as TMP_Text;
+                if (t == null) continue;
+                string cur = GetText(c);
+                if (string.IsNullOrEmpty(cur)) continue;
+                string lookup = StripRichTags(cur).Trim();
+                if (lookup.Length < 3) continue;
+                bool hasLatin = false, hasCyr = false;
+                for (int i = 0; i < lookup.Length; i++)
+                {
+                    char ch = lookup[i];
+                    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) hasLatin = true;
+                    else if ((ch >= 'А' && ch <= 'я') || ch == 'Ё' || ch == 'ё') hasCyr = true;
+                    if (hasLatin && hasCyr) break;
+                }
+                if (!hasLatin || hasCyr) continue;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup) continue;
+                string path = PathOf(c);
+                if (!EnglishSeen.Add(path)) continue;
+                Log("EnglishOnScreen[f" + Time.frameCount + "]: '" + Truncate(lookup, 50)
+                    + "' on " + path);
+            }
         }
 
         /// <summary>Держим белый текст + обводку у меню/заголовков.</summary>
@@ -718,6 +818,7 @@ namespace NeonTranslatorDX
         {
             try
             {
+                DetectEnglishOnScreen();
                 if (_cachedComponents == null) return;
                 // Лицо правим только «вспышкой» после смены языка/сцены: в
                 // установившемся режиме подмена лица каждый кадр дралась с игрой
@@ -733,6 +834,9 @@ namespace NeonTranslatorDX
                         path = GetTransformPath(t.transform);
                         _paths[c] = path;
                     }
+                    if (_debugTrace && (path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0
+                        || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0))
+                        NeonFonts.TraceName(t, path);
                     if (NeonFonts.IsSpeakerNamePath(path))
                     {
                         NeonFonts.TraceName(t, path);
@@ -755,6 +859,127 @@ namespace NeonTranslatorDX
                 }
             }
             catch (Exception ex) { Log("TitleStyle error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Игровой `DialogueNameTag` каждый кадр возвращает имени свой стиль
+        /// (36/UpperCase/Orbitron) и перебивает наш. Глушим его Update/
+        /// LateUpdate: сам компонент жив (цвет плашки не ломаем), но стиль
+        /// больше не переписывается (2026-11-29).
+        /// </summary>
+        private static void PatchNameTagComponent(HarmonyLib.Harmony harmony)
+        {
+            try
+            {
+                Type t = HarmonyLib.AccessTools.TypeByName("DialogueNameTag");
+                if (t == null) { Log("NameTag hook: тип DialogueNameTag не найден"); return; }
+                var postfix = new HarmonyLib.HarmonyMethod(
+                    typeof(NeonHooks).GetMethod("RestyleNameTag",
+                        System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
+                var locPostfix = new HarmonyLib.HarmonyMethod(
+                    typeof(NeonHooks).GetMethod("AfterLocalization",
+                        System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
+                int n = 0;
+                var names = new List<string>();
+                foreach (string name in new[] { "OnEnable", "Start", "Awake", "Update", "LateUpdate" })
+                {
+                    var mi = HarmonyLib.AccessTools.Method(t, name);
+                    if (mi == null) continue;
+                    harmony.Patch(mi, postfix: postfix);
+                    n++;
+                    names.Add(name);
+                }
+                Log("NameTag hook: postfix на " + n + " методов (" + string.Join(",", names.ToArray()) + ")");
+
+                // Главный источник мигания (логи WhoSets 2026-11-29):
+                // DialogueUI.PopulateNameTag ставит имени игровой шрифт
+                // (Orbitron UI Black Outline NotifEntry) уже ПОСЛЕ нашего
+                // прохода — виден один «кривой» кадр. Ставим postfix и красим
+                // имена сразу, в том же вызове.
+                PatchDialogueNames(harmony);
+
+                // Стиль может применяться внутри UILocalization (у текста имени
+                // именно она). Вешаем postfix на её методы локализации/обновления.
+                Type loc = HarmonyLib.AccessTools.TypeByName("UILocalization");
+                if (loc != null)
+                {
+                    var sb = new System.Text.StringBuilder();
+                    int hits = 0;
+                    foreach (var mi in loc.GetMethods(System.Reflection.BindingFlags.Instance
+                        | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                    {
+                        string nm = mi.Name.ToLowerInvariant();
+                        if (!(nm.Contains("settext") || nm.Contains("localize") || nm.Contains("apply")
+                              || nm == "update" || nm.Contains("refresh") || nm.Contains("onlanguage")
+                              || nm == "onenable" || nm == "awake" || nm == "start" || nm.Contains("translate")))
+                            continue;
+                        try { harmony.Patch(mi, postfix: locPostfix); hits++; if (sb.Length > 0) sb.Append(","); sb.Append(mi.Name); }
+                        catch { }
+                    }
+                    Log("UILoc hook: postfix на " + hits + " методов (" + sb + ")");
+                }
+                else Log("UILoc hook: тип UILocalization не найден");
+            }
+            catch (Exception ex) { Log("NameTag hook error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Postfix на DialogueUI.PopulateNameTag(s): игра выставляет имена после
+        /// нас, поэтому сразу после её записи возвращаем наш стиль — в том же
+        /// кадре, до рендера (2026-11-29).
+        /// </summary>
+        private static void PatchDialogueNames(HarmonyLib.Harmony harmony)
+        {
+            try
+            {
+                Type t = HarmonyLib.AccessTools.TypeByName("DialogueUI");
+                if (t == null)
+                {
+                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        try
+                        {
+                            foreach (var candidate in asm.GetTypes())
+                            {
+                                if (candidate.Name != "DialogueUI") continue;
+                                t = candidate;
+                                break;
+                            }
+                        }
+                        catch { }
+                        if (t != null) break;
+                    }
+                }
+                if (t == null) { Log("DialogueUI hook: тип не найден"); return; }
+                var postfix = new HarmonyLib.HarmonyMethod(
+                    typeof(NeonHooks).GetMethod("RestyleDialogueNames",
+                        System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
+                int hits = 0;
+                var list = new System.Text.StringBuilder();
+                foreach (var mi in t.GetMethods(System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic
+                    | System.Reflection.BindingFlags.DeclaredOnly))
+                {
+                    if (mi.Name != "PopulateNameTag" && mi.Name != "PopulateNameTags") continue;
+                    try
+                    {
+                        harmony.Patch(mi, postfix: postfix);
+                        hits++;
+                        if (list.Length > 0) list.Append(",");
+                        list.Append(mi.Name).Append('(');
+                        var ps = mi.GetParameters();
+                        for (int i = 0; i < ps.Length; i++)
+                        {
+                            if (i > 0) list.Append(',');
+                            list.Append(ps[i].ParameterType.Name);
+                        }
+                        list.Append(')');
+                    }
+                    catch (Exception ex) { Log("DialogueUI patch " + mi.Name + ": " + ex.Message); }
+                }
+                Log("DialogueUI hook: postfix на " + hits + " (" + list + ")");
+            }
+            catch (Exception ex) { Log("DialogueUI hook error: " + ex.Message); }
         }
 
         private static void ScanAllUiLocs()
@@ -1133,6 +1358,105 @@ namespace NeonTranslatorDX
         /// <summary>
         /// Оформить имя/заголовок в момент присвоения текста (без перевода).
         /// </summary>
+        private static int _nameSetLines;
+
+        internal static bool IsNameLikePath(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            return path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
+                || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>Разовый лог «кто поставил шрифт/кегль» (не более 120 строк).</summary>
+        internal static void LogNameSet(string what)
+        {
+            if (!_debugTrace) return;
+            if (_nameSetLines > 600) return;
+            _nameSetLines++;
+            Log("WhoSets[f" + Time.frameCount + "]: " + what);
+        }
+
+        /// <summary>
+        /// Перевести и оформить ОДИН текст сразу при включении. Нужен для
+        /// клонов префабов (карточки сохранений): они включаются с игровым
+        /// шрифтом из префаба, set_font при этом не вызывается, и без этого
+        /// кадр виден чужим шрифтом (даты в списке сохранений, 2026-11-29).
+        /// </summary>
+        internal static bool TranslateAndStyleNow(TMP_Text text)
+        {
+            if (text == null) return false;
+            try
+            {
+                string current = GetText(text);
+                string lookup = StripRichTags(current).Trim();
+                if (lookup.Length == 0) return false;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup) return false;
+                string path = GetTransformPath(text.transform);
+                // Трасса только для списков (сохранения): состояние ДО и ПОСЛЕ
+                // сразу при включении — видно, остаётся ли чужой кадр (2026-11-29).
+                bool trace = path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0
+                    || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
+                string before = trace ? NeonFonts.StyleState(text) : null;
+                _inTextSet = true;
+                try { SetTextFieldDirect(text, translated); }
+                finally { _inTextSet = false; }
+                NeonFonts.EnsureText(text, _currentLang, translated);
+                NeonFonts.AssignFace(text, _currentLang, translated, path);
+                // Кегль/фит — ЗДЕСЬ ЖЕ: иначе надпись сначала видна в игровом
+                // крупном кегле и ужимается только на кадровом проходе
+                // («стили дёргаются», 2026-11-29).
+                ApplyTypography(text, path, lookup);
+                if (trace)
+                    Log("OnEnable[f" + Time.frameCount + "]: '" + Truncate(lookup, 40)
+                        + "' -> '" + Truncate(translated, 40) + "' " + before
+                        + " -> " + NeonFonts.StyleState(text) + " on " + path);
+                return true;
+            }
+            catch (Exception ex) { Log("TranslateAndStyleNow error: " + ex.Message); return false; }
+        }
+
+        /// <summary>Оформить заголовок (меню/TitleLabel) сразу после присвоения.</summary>
+        internal static void StyleTitleNow(TMP_Text text)
+        {
+            if (text == null) return;
+            try
+            {
+                string path = GetTransformPath(text.transform);
+                if (!NeonFonts.IsMenuTitlePath(path)) return;
+                NeonFonts.EnsureTitleFaceAndStyle(text, _currentLang, path);
+            }
+            catch (Exception ex) { Log("StyleTitleNow error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Регистрация нового текста в момент включения: дешёвая замена
+        /// периодическому FindObjectsOfType, который давал 13–48 мс фризы
+        /// (2026-11-29).
+        /// </summary>
+        internal static void RegisterText(TMP_Text text)
+        {
+            if (text == null || _cachedComponents == null) return;
+            try
+            {
+                if (_cachedComponents.Contains(text)) return;
+                _cachedComponents.Add(text);
+                if (_lastSeen != null) _lastSeen.Remove(text);
+            }
+            catch { }
+        }
+
+        /// <summary>Публично: переоформить имя после игрового скрипта.</summary>
+        internal static bool StyleNameNow(TMP_Text text)
+        {
+            if (text == null) return false;
+            string path = GetTransformPath(text.transform);
+            if (!NeonFonts.IsSpeakerNamePath(path)) return false;
+            NeonFonts.EnsureTitleFaceAndStyle(text, _currentLang, path);
+            NeonFonts.EnsureReadableName(text, path);
+            return true;
+        }
+
         private static void StyleNow(Component c, string text)
         {
             try
@@ -1196,10 +1520,38 @@ namespace NeonTranslatorDX
 
         private static int _logDetailCount = 0;
 
-        private static void PopulateAllText()
+        private static int _renderPassFrame = -1;
+
+        /// <summary>
+        /// Проход в момент сборки мешей TMP: только по уже известным
+        /// компонентам (без пересканирования сцены) — перевод и оформление
+        /// успевают в тот же кадр, что и отрисовка (2026-11-29).
+        /// </summary>
+        internal static void RenderTimePass()
+        {
+            if (_renderPassFrame == Time.frameCount) return;
+            _renderPassFrame = Time.frameCount;
+            var t0 = Time.realtimeSinceStartupAsDouble;
+            try
+            {
+                PopulateAllText(false);
+                EnforceTitleStyles();
+            }
+            catch (Exception ex) { Log("RenderTimePass error: " + ex.Message); }
+            _renderPassMs100 += (int)((Time.realtimeSinceStartupAsDouble - t0) * 100000.0);
+            if (++_renderPassCount >= 120)
+            {
+                Log("Perf: render pass avg " + ((_renderPassMs100 / 100.0) / _renderPassCount).ToString("0.000")
+                    + " ms");
+                _renderPassMs100 = 0; _renderPassCount = 0;
+            }
+        }
+
+        private static void PopulateAllText(bool discover = true)
         {
             if (_translations == null) return;
 
+            if (!_cacheValid && !discover) return;
             if (!_cacheValid)
             {
                 double findT0 = Time.realtimeSinceStartupAsDouble;
@@ -1386,6 +1738,25 @@ namespace NeonTranslatorDX
         private static double _perfMaxMs;
         private static float _scanInterval = 1f;
         private static int _styleBurstUntil;
+
+        /// <summary>Пока >0 — подмена шрифта в set_font выключена (наш RestoreFont).</summary>
+        internal static int SuppressFontRedirect;
+
+        /// <summary>
+        /// Перехват присвоения шрифта: имя/заголовок игра не сможет «вернуть» в
+        /// свой шрифт — в set_font приходит уже наш (2026-11-29).
+        /// </summary>
+        internal static void RedirectFont(TMP_Text text, ref TMP_FontAsset value)
+        {
+            try
+            {
+                if (text == null || value == null || SuppressFontRedirect > 0) return;
+                string path = GetTransformPath(text.transform);
+                TMP_FontAsset ours = NeonFonts.FaceForPath(_currentLang, path, value);
+                if (ours != null && ours != value) value = ours;
+            }
+            catch (Exception ex) { Log("RedirectFont error: " + ex.Message); }
+        }
         private static double _nextScanAt;
         private static double _findMs;
         private static double _findMaxMs;
@@ -1394,6 +1765,10 @@ namespace NeonTranslatorDX
         private static double _scanMs;
         private static double _scanMaxMs;
         private static string _dllDir = "";
+        /// <summary>Трассы шрифтов/записей — только при наличие neon-trace.txt.</summary>
+        private static bool _debugTrace;
+        private static int _renderPassMs100;
+        private static int _renderPassCount;
         [ThreadStatic] private static bool _inTextSet;
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
@@ -1657,9 +2032,15 @@ namespace NeonTranslatorDX
             catch { }
         }
 
+        /// <summary>Внешний вызов позднего прохода стилей (из LateUpdate).</summary>
+        public static void EnforceStylesPublic()
+        {
+            EnforceTitleStyles();
+        }
+
         public static void PopulateAllTextPublic()
         {
-            PopulateAllText();
+            PopulateAllText(true);
         }
 
         public static string CurrentLanguage
@@ -1840,7 +2221,9 @@ namespace NeonTranslatorDX
             {
                 int knownAfter = _cachedComponents != null ? _cachedComponents.Count : 0;
                 bool grew = knownAfter > knownBefore;
-                _scanInterval = grew ? 0.5f : Mathf.Min(_scanInterval * 2f, 2f);
+                // Новые тексты регистрируются из OnEnable, поэтому полный скан
+                // нужен редко: он дорогой (13–48 мс) и давал фризы (2026-11-29).
+                _scanInterval = grew ? 1f : Mathf.Min(_scanInterval * 2f, 10f);
                 _nextScanAt = popEnd + _scanInterval;
             }
             TrackPerf(popEnd - popT0, refresh, refresh ? popEnd - scanT0 : 0);
@@ -2105,6 +2488,17 @@ namespace NeonTranslatorDX
         }
 
         internal static string GetPath(Transform t) { return GetTransformPath(t); }
+
+        /// <summary>Путь компонента с кэшем (строить строку каждый кадр дорого).</summary>
+        private static string PathOf(Component c)
+        {
+            if (c == null) return "null";
+            string p;
+            if (_paths != null && _paths.TryGetValue(c, out p) && p != null) return p;
+            p = GetTransformPath(c.transform);
+            if (_paths != null) _paths[c] = p;
+            return p;
+        }
 
         private static string GetTransformPath(Transform t)
         {
