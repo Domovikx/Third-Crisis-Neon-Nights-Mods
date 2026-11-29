@@ -871,9 +871,73 @@ namespace NeonTranslatorDX
         /// (шрифт/кегль/материал/цвет) изменилась. Так видно, какие два
         /// состояния мигают и кто кого перебивает (2026-11-29).
         /// </summary>
+        private static readonly HashSet<int> NameCompsDumped = new HashSet<int>();
+        private static readonly HashSet<int> NameTagScriptOff = new HashSet<int>();
+
+        /// <summary>
+        /// Выключить игровой `DialogueNameTag` на плашке имени: он КАЖДЫЙ кадр
+        /// возвращает кегль 36 / UpperCase / свой материал и перебивает наш
+        /// стиль (логи NameTrace: 36/UpperCase ↔ 50/Bold). (2026-11-29)
+        /// </summary>
+        internal static void SilenceNameTagScript(TMP_Text text)
+        {
+            if (text == null) return;
+            try
+            {
+                Transform t = text.transform;
+                int depth = 0;
+                while (t != null && depth < 3)
+                {
+                    if (NameTagScriptOff.Add(t.GetInstanceID()))
+                    {
+                        foreach (Component c in t.GetComponents<Component>())
+                        {
+                            var mb = c as MonoBehaviour;
+                            if (mb == null || !mb.enabled) continue;
+                            string n = mb.GetType().Name;
+                            if (n == "DialogueNameTag")
+                            {
+                                mb.enabled = false;
+                                Log("NameTag script off: '" + t.name + "' (" + n + ")");
+                            }
+                        }
+                    }
+                    t = t.parent;
+                    depth++;
+                }
+            }
+            catch { }
+        }
+
+        /// <summary>Разово: какие компоненты висят на объекте имени и его родителях.</summary>
+        private static void DumpNameComponents(TMP_Text text)
+        {
+            if (text == null) return;
+            Transform t = text.transform;
+            int depth = 0;
+            while (t != null && depth < 3)
+            {
+                int id = t.GetInstanceID();
+                if (NameCompsDumped.Add(id))
+                {
+                    var sb = new System.Text.StringBuilder();
+                    foreach (Component c in t.GetComponents<Component>())
+                    {
+                        if (c == null) continue;
+                        if (sb.Length > 0) sb.Append(", ");
+                        sb.Append(c.GetType().Name);
+                    }
+                    Log("NameComps[" + depth + "]: '" + t.name + "' -> " + sb);
+                }
+                t = t.parent;
+                depth++;
+            }
+        }
+
         internal static void TraceName(TMP_Text text, string path)
         {
             if (text == null || _nameTraceLines > 300) return;
+            DumpNameComponents(text);
             try
             {
                 int id = text.GetInstanceID();
@@ -1047,6 +1111,7 @@ namespace NeonTranslatorDX
                     authored = Mathf.RoundToInt(text.fontSize);
                     NameAuthored[id] = authored;
                 }
+                SilenceNameTagScript(text);
                 text.enableAutoSizing = false;
                 text.fontStyle = FontStyles.Bold;
                 text.fontSize = Mathf.RoundToInt(authored * NeonUiConfig.NameScale);

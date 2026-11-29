@@ -742,7 +742,10 @@ namespace NeonTranslatorDX
                         // Лицо НЕ трогаем (его ставит AssignFace при переводе) —
                         // только кегль/подгонка/цвет/материал. Иначе каждый кадр
                         // RestoreFont+swap и шрифт мигает.
-                        if (burst) NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                        // Игровой DialogueNameTag уже выключен, поэтому лицо
+                        // можно держать всегда: подменяем только если оно
+                        // реально не наше (без драки каждый кадр).
+                        NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
                         NeonFonts.EnsureReadableName(t, path);
                         continue;
                     }
