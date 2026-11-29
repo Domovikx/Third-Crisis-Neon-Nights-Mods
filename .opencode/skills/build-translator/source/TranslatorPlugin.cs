@@ -1323,6 +1323,7 @@ namespace NeonTranslatorDX
 
         private static readonly HashSet<int> JournalDumped = new HashSet<int>();
         private static readonly HashSet<string> NameMissReported = new HashSet<string>();
+        private static readonly HashSet<string> NamePathReported = new HashSet<string>();
         // Производительность (2026-11-29): кэш последнего текста компонента и его
         // пути. Без него мы каждый кадр строили путь (конкатенация строк) и
         // гоняли словарь для КАЖДОГО текста в сцене — это и давало подёргивание.
@@ -1518,8 +1519,10 @@ namespace NeonTranslatorDX
                 NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, choiceBox);
                 // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
                 // теряется на фоне (2026-11-28).
-                if (NeonFonts.IsSpeakerNamePath(path))
+                if (NeonFonts.IsChoiceSpeakerPath(path))
                 {
+                    if (NamePathReported.Add(tmp.text + "|" + Mathf.RoundToInt(tmp.fontSize)))
+                        Log("NamePath: '" + tmp.text + "' size=" + Mathf.RoundToInt(tmp.fontSize) + " on " + path);
                     // Имя поверх арта (плашки нет): крупнее на четверть и жирным.
                     // Auto-size у игровых текстов ПЕРЕБИВАЕТ fontSize при рендере
                     // (кегль «не менялся» — проверено 2026-11-29), поэтому его

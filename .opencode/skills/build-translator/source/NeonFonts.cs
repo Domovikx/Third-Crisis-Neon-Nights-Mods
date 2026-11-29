@@ -862,6 +862,7 @@ namespace NeonTranslatorDX
         }
 
         private static readonly Dictionary<int, int> NameBaseSize = new Dictionary<int, int>();
+        private static readonly Dictionary<int, int> NameAuthored = new Dictionary<int, int>();
         private static readonly HashSet<int> NameFitReported = new HashSet<int>();
 
         private static Transform FindChildNamed(Transform root, string name, int depth)
@@ -904,7 +905,15 @@ namespace NeonTranslatorDX
                 // иначе аккуратно ужимаем кегль (2026-11-29).
                 text.enableWordWrapping = false;
                 text.fontSize = baseSize;
+                // Сколько РЕАЛЬНО видно текста: у плашки по краям «стрелки»
+                // (спрайт Draw arrow), поэтому её полезная ширина меньше rect.
+                float plateW = 0f;
+                Transform parent = text.transform.parent;
+                Transform node = FindChildNamed(parent, "NameTag", 2);
+                var prt = node as RectTransform;
+                if (prt != null) plateW = prt.rect.width;
                 float avail = trt.rect.width - 4f;
+                if (plateW > 1f) avail = Mathf.Min(avail, plateW - 92f);
                 if (avail <= 1f) return;
                 float pref = text.GetPreferredValues(text.text, 0f, 0f).x;
                 int size = baseSize;
@@ -915,10 +924,10 @@ namespace NeonTranslatorDX
                     text.fontSize = size;
                     pref = text.GetPreferredValues(text.text, 0f, 0f).x;
                 }
-                if (NameFitReported.Add(id))
+                if (NameFitReported.Add(id + text.text.GetHashCode() * 31 + size))
                     Log("NameFit: '" + text.text + "' pref=" + Mathf.RoundToInt(pref)
-                        + " textW=" + Mathf.RoundToInt(trt.rect.width)
-                        + " size=" + size + "/" + baseSize);
+                        + " textW=" + Mathf.RoundToInt(trt.rect.width) + " plate=" + Mathf.RoundToInt(plateW)
+                        + " avail=" + Mathf.RoundToInt(avail) + " size=" + size + "/" + baseSize);
             }
             catch (Exception ex) { Log("Fonts: name fit error - " + ex.Message); }
         }
@@ -999,6 +1008,21 @@ namespace NeonTranslatorDX
             if (IsChoiceSpeakerPath(path)) return;
             try
             {
+                // Кегль и подгонку тоже делаем ЗДЕСЬ: имена, переведённые через
+                // локализацию игры (UILocalization), не проходят через
+                // ApplyTypography, и раньше они оставались без нашего размера
+                // и вылезали за плашку (2026-11-29).
+                int id = text.GetInstanceID();
+                int authored;
+                if (!NameAuthored.TryGetValue(id, out authored) || authored <= 0)
+                {
+                    authored = Mathf.RoundToInt(text.fontSize);
+                    NameAuthored[id] = authored;
+                }
+                text.enableAutoSizing = false;
+                text.fontStyle = FontStyles.Bold;
+                text.fontSize = Mathf.RoundToInt(authored * NeonUiConfig.NameScale);
+                FitNameWidth(text);
                 text.color = new Color(1f, 1f, 1f, 1f);
                 Material outlined = OutlinedMaterial(text.font);
                 if (outlined != null && text.fontSharedMaterial != outlined)
