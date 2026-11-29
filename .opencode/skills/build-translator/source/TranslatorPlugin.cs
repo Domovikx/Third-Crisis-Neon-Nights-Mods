@@ -1029,6 +1029,11 @@ namespace NeonTranslatorDX
                     // нужен в любой ветке, иначе de/длинные языки снова
                     // вылезают за вьюпорт (BUG-0001).
                     if (IsJournalPath(popPath)) ApplyJournalLine(nativeText, current);
+                    // Плашка имени может менять тинт между репликами (белая ↔
+                    // тёмно-красная), а текст остаётся тем же: держим чернила в
+                    // соответствии с фоном каждый кадр (дешёво — один Image).
+                    if (nativeText != null && NeonFonts.IsSpeakerNamePath(popPath))
+                        NeonFonts.EnsureReadableName(nativeText, popPath);
                     // Не считаем промахом уже подставленный перевод (иначе на
                     // каждом кадре русский текст попадал бы в MISS).
                     string original;
