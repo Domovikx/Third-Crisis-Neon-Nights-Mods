@@ -206,6 +206,13 @@ namespace NeonTranslatorDX
             // with my head. )». Целой строки в словаре нет, но обе половины
             // (или хотя бы хвост) — есть. Склеиваем перевод из частей.
             if (TrySplitComposite(norm, out value)) return true;
+            // Игра обрезает реплику на rich-text теге: в словаре
+            // «(I can hear someone in there», в рантайме — «…there...)».
+            // Отрезаем ТОЛЬКО пунктуацию (буквы не трогаем — иначе можно
+            // «перевести» начало другой фразы) (2026-11-29).
+            if (TryPrefixPunctuation(norm, out value)) return true;
+            // Кнопки паузы приходят КАПСОМ («RESUME»), а в словаре «Resume».
+            if (TryTranslateIgnoreCase(norm, out value)) return true;
             // Строки, которые игра собирает в рантайме из слова + номера/имени:
             // «Autosave-1344…», «Save-1344…», «CH.1», «by RatedEhcs».
             if (TryRuntimeTemplate(norm, out value)) return true;
@@ -365,6 +372,7 @@ namespace NeonTranslatorDX
                     string manifestMessage = ModManifest.Ensure(dllDir, gameDir);
                     if (manifestMessage != null) Log(manifestMessage);
                     _translations = TranslationLoader.Load(dllDir, gameDir, lang);
+                    BuildCaseIndex();
                     _currentLang = lang;
                     Log("Lang: " + lang + ", source: " + TranslationLoader.LoadedSource);
                     Log("Translations: " + (_translations != null ? _translations.Count.ToString() : "null"));
@@ -1275,6 +1283,60 @@ namespace NeonTranslatorDX
         /// («(…», «...»). Это закрывает класс «игра разрезала строку» без
         /// эвристик по тексту (2026-11-29).
         /// </summary>
+        /// <summary>Индекс словаря по нижнему регистру (КАПС-надписи игры).</summary>
+        private static void BuildCaseIndex()
+        {
+            try
+            {
+                _translationsCI = new Dictionary<string, string>(StringComparer.Ordinal);
+                if (_translations == null) return;
+                foreach (var kv in _translations)
+                {
+                    if (string.IsNullOrEmpty(kv.Key) || string.IsNullOrEmpty(kv.Value)) continue;
+                    string lower = kv.Key.ToLowerInvariant();
+                    if (!_translationsCI.ContainsKey(lower)) _translationsCI[lower] = kv.Value;
+                }
+                Log("Translations CI: " + _translationsCI.Count);
+            }
+            catch (Exception ex) { Log("CI index error: " + ex.Message); }
+        }
+
+        /// <summary>Поиск без учёта регистра (КАПС-надписи, заголовки).</summary>
+        private static bool TryTranslateIgnoreCase(string key, out string value)
+        {
+            value = null;
+            if (_translationsCI == null || key.Length < 3) return false;
+            if (_translationsCI.TryGetValue(key, out value) && value != key) return true;
+            string lower = key.ToLowerInvariant();
+            if (lower != key && _translationsCI.TryGetValue(lower, out value) && value != lower) return true;
+            return false;
+        }
+
+        private static bool TryPrefixPunctuation(string key, out string value)
+        {
+            value = null;
+            if (_translations == null || key.Length < 14) return false;
+            int cut = 0;
+            while (cut < 10 && cut < key.Length - 12)
+            {
+                char ch = key[key.Length - 1 - cut];
+                if (" .…!?,;:)]»\"'".IndexOf(ch) < 0) break;
+                cut++;
+                string head = key.Substring(0, key.Length - cut).TrimEnd();
+                if (head.Length < 12) break;
+                if (_translations.TryGetValue(head, out value))
+                {
+                    if (_prefixLogCount < 40)
+                    {
+                        _prefixLogCount++;
+                        Log("Prefix: '" + Truncate(key, 50) + "' -> '" + Truncate(value, 50) + "'");
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static bool TrySplitComposite(string key, out string value)
         {
             value = null;
@@ -1391,18 +1453,25 @@ namespace NeonTranslatorDX
                 string lookup = StripRichTags(current).Trim();
                 if (lookup.Length == 0) return false;
                 string translated;
-                if (!TryTranslate(lookup, out translated) || translated == lookup) return false;
+                // Перевод может не найтись (КАПС-надписи, имена файлов) — лицо и
+                // кегль всё равно применяем: иначе кнопки паузы остаются в
+                // игровом шрифте (2026-11-29).
+                bool hasTranslation = TryTranslate(lookup, out translated) && translated != lookup;
                 string path = GetTransformPath(text.transform);
                 // Трасса только для списков (сохранения): состояние ДО и ПОСЛЕ
                 // сразу при включении — видно, остаётся ли чужой кадр (2026-11-29).
                 bool trace = path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0
                     || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
                 string before = trace ? NeonFonts.StyleState(text) : null;
-                _inTextSet = true;
-                try { SetTextFieldDirect(text, translated); }
-                finally { _inTextSet = false; }
-                NeonFonts.EnsureText(text, _currentLang, translated);
-                NeonFonts.AssignFace(text, _currentLang, translated, path);
+                if (hasTranslation)
+                {
+                    _inTextSet = true;
+                    try { SetTextFieldDirect(text, translated); }
+                    finally { _inTextSet = false; }
+                }
+                string shaped = hasTranslation ? translated : lookup;
+                NeonFonts.EnsureText(text, _currentLang, shaped);
+                NeonFonts.AssignFace(text, _currentLang, shaped, path);
                 // Кегль/фит — ЗДЕСЬ ЖЕ: иначе надпись сначала видна в игровом
                 // крупном кегле и ужимается только на кадровом проходе
                 // («стили дёргаются», 2026-11-29).
@@ -1767,6 +1836,9 @@ namespace NeonTranslatorDX
         private static string _dllDir = "";
         /// <summary>Трассы шрифтов/записей — только при наличие neon-trace.txt.</summary>
         private static bool _debugTrace;
+        private static int _prefixLogCount;
+        /// <summary>Словарь по нижнему регистру ключа (КАПС-надписи игры).</summary>
+        private static Dictionary<string, string> _translationsCI;
         private static int _renderPassMs100;
         private static int _renderPassCount;
         [ThreadStatic] private static bool _inTextSet;
@@ -2079,6 +2151,7 @@ namespace NeonTranslatorDX
                 // компоненты клонов (BUG-0001).
                 JournalDumped.Clear();
                 _translations = TranslationLoader.Reload(lang);
+                BuildCaseIndex();
                 if (_lastSeen != null) _lastSeen.Clear();
                 if (_paths != null) _paths.Clear();
                 _nextScanAt = 0;
