@@ -861,6 +861,53 @@ namespace NeonTranslatorDX
             try { return TranslatorPlugin.GetPath(text.transform); } catch { return "?"; }
         }
 
+        private static readonly Dictionary<int, int> NameBaseSize = new Dictionary<int, int>();
+
+        private static Transform FindChildNamed(Transform root, string name, int depth)
+        {
+            if (root == null) return null;
+            if (string.Equals(root.name, name, StringComparison.OrdinalIgnoreCase)) return root;
+            if (depth <= 0) return null;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildNamed(root.GetChild(i), name, depth - 1);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Имя должно влезть в плашку ОДНОЙ строкой: после нашего ×1.25 длинные
+        /// имена («Голограмма») переносились на две строки. Ужимаем кегль от
+        /// базового (а не от текущего — иначе ужималось бы каждый кадр) и
+        /// выключаем перенос (2026-11-29).
+        /// </summary>
+        internal static void FitNameWidth(TMP_Text text)
+        {
+            if (text == null || string.IsNullOrEmpty(text.text)) return;
+            int id = text.GetInstanceID();
+            int baseSize;
+            if (!NameBaseSize.TryGetValue(id, out baseSize) || baseSize <= 0)
+            {
+                baseSize = Mathf.RoundToInt(text.fontSize);
+                NameBaseSize[id] = baseSize;
+            }
+            Transform plate = text.transform.parent;
+            Transform node = FindChildNamed(plate, "NameTag", 2);
+            var prt = (node != null ? node : plate) as RectTransform;
+            float avail = prt != null ? prt.rect.width : 0f;
+            if (avail <= 1f) return;
+            text.enableWordWrapping = false;
+            int size = baseSize;
+            text.fontSize = size;
+            int guard = 0;
+            while (size > 10 && text.GetPreferredValues(text.text, 0f, 0f).x > avail - 16f && guard++ < 80)
+            {
+                size--;
+                text.fontSize = size;
+            }
+        }
+
         /// <summary>Главное меню и заголовки: белая заливка + чёрная обводка.</summary>
         internal static bool IsMenuTitlePath(string path)
         {
@@ -941,6 +988,7 @@ namespace NeonTranslatorDX
                 Material outlined = OutlinedMaterial(text.font);
                 if (outlined != null && text.fontSharedMaterial != outlined)
                     text.fontSharedMaterial = outlined;
+                FitNameWidth(text);
             }
             catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
         }
