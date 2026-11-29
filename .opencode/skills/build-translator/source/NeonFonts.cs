@@ -1024,6 +1024,10 @@ namespace NeonTranslatorDX
                     //   MissionWidgetCanvas→ обводка (заголовок контракта);
                     //   остальное          → как в игре (меню, диалоги, кнопки).
                     bool nameTag = IsSpeakerNamePath(path);
+                    // Заголовки экранов сохранения/паузы лежат на СВЕТЛОЙ плашке:
+                    // белый текст с тонкой обводкой на ней не читается (2026-11-29).
+                    bool titleLabel = path != null
+                        && path.IndexOf("TitleLabel", StringComparison.OrdinalIgnoreCase) >= 0;
                     // Только сам ЗАГОЛОВОК контракта (белая плашка), не строки
                     // целей: они на тёмном фоне и должны остаться светлыми.
                     bool missionTitle = path != null &&
@@ -1032,10 +1036,10 @@ namespace NeonTranslatorDX
                     bool loading = path != null &&
                         (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
                          || path.IndexOf("ChapterPopup", StringComparison.OrdinalIgnoreCase) >= 0);
-                    if (nameTag)
+                    if (nameTag || titleLabel)
                     {
-                        // Имя: с плашкой — тёмный текст, поверх арта — светлый с
-                        // тёмной обводкой (иначе буквы тонут в фоне).
+                        // Имя/заголовок: с плашкой — тёмный текст, поверх арта —
+                        // светлый (иначе буквы тонут в фоне).
                         EnsureReadableName(text, path);
                     }
                     else if (missionTitle)
