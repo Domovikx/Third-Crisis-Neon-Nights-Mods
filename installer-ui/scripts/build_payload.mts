@@ -54,6 +54,9 @@ export const PAYLOAD_LICENSES = [
   "LICENSE-OFL-NotoSans.txt",
 ];
 
+/** Harmony (MIT): хуки на сеттер текста, едет рядом с рантаймом. */
+export const HARMONY_DLL = "0Harmony.dll";
+
 export const LOADER = "dwmapi.dll";
 export const MOD_REL = "mods/NeonTranslatorDX";
 export const RUNTIME_DLL = "NeonTranslatorDX.dll";
@@ -163,6 +166,9 @@ function copyFromRepo(out: string, warnings: string[]): void {
   assertFile(runtime, "соберите рантайм: npm run build");
   cpSync(loader, join(out, LOADER));
   cpSync(runtime, join(layout, RUNTIME_DLL));
+  const harmony = join(REPO_ROOT, "vendor", "harmony", HARMONY_DLL);
+  if (existsSync(harmony)) cpSync(harmony, join(layout, HARMONY_DLL));
+  else warnings.push(`нет vendor/harmony/${HARMONY_DLL}`);
 
   const real = join(REPO_ROOT, "dwmapi_real.dll");
   if (existsSync(real)) cpSync(real, join(layout, "dwmapi_real.dll"));

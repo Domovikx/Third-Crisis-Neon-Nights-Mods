@@ -158,6 +158,14 @@ export function planDeploy(
     kind: "copy",
     optional: false,
   });
+  // Harmony (MIT) — хуки на сеттеры текста, лежит рядом с DLL.
+  add({
+    what: "Harmony (хуки на текст)",
+    from: join(repoRoot, "vendor", "harmony", "0Harmony.dll"),
+    to: join(target, "0Harmony.dll"),
+    kind: "copy",
+    optional: true, // нет файла — остаётся покадровый путь
+  });
   add({
     what: `шрифт ${MAIN_FONT}`,
     from: join(repoRoot, "fonts", MAIN_FONT),

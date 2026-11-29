@@ -39,6 +39,7 @@ export const SOURCE_FILES = [
   "NeonPageData.g.cs",
   "NeonFontCore.cs",
   "NeonUiConfig.cs",
+  "NeonHooks.cs",
   "NeonFonts.cs",
   "NeonTypography.cs",
   "NeonFit.cs",
@@ -234,6 +235,10 @@ export function buildRuntime(o: BuildOptions = {}): BuildResult {
 
   const managed = join(gameDir, GAME_DATA_FOLDER, "Managed");
   const { refs, missing: noRefs } = collectRefs(managed);
+  // Harmony вендорится в репозиторий: нужен для хуков на сеттеры текста.
+  const harmonyDll = join(repoRoot, "vendor", "harmony", "0Harmony.dll");
+  if (existsSync(harmonyDll)) refs.push(harmonyDll);
+  else throw new Error(`нет ${harmonyDll} (вендор Harmony, MIT)`);
   if (refs.length < MIN_REFS) {
     throw new Error(
       `в ${managed} мало сборок Unity: ${refs.length} из ${REF_DLLS.length}` +

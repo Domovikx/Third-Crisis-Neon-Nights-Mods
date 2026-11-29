@@ -851,6 +851,27 @@ namespace NeonTranslatorDX
                 && path.IndexOf("ChoiceTextBox", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        /// <summary>
+        /// Принудительная обводка на ИНСТАНСЕ материала (не на общем): толстая
+        /// тёмная линия вокруг белого текста. Нужна заголовкам, у которых
+        /// запечённая обводка потерялась при подмене лица (2026-11-29).
+        /// </summary>
+        internal static void ForceOutline(TMP_Text text, float width)
+        {
+            if (text == null) return;
+            try
+            {
+                Material mat = text.fontMaterial;
+                if (mat == null) return;
+                if (!mat.HasProperty(ShaderUtilities.ID_OutlineWidth)) return;
+                mat.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
+                mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0f, 0f, 0f, 1f));
+                if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
+                    mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.08f);
+            }
+            catch (Exception ex) { Log("Fonts: outline error - " + ex.Message); }
+        }
+
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
         internal static bool IsLightPlate(TMP_Text text)
         {
@@ -1036,11 +1057,18 @@ namespace NeonTranslatorDX
                     bool loading = path != null &&
                         (path.IndexOf("LoadingScreen", StringComparison.OrdinalIgnoreCase) >= 0
                          || path.IndexOf("ChapterPopup", StringComparison.OrdinalIgnoreCase) >= 0);
-                    if (nameTag || titleLabel)
+                    if (nameTag)
                     {
-                        // Имя/заголовок: с плашкой — тёмный текст, поверх арта —
-                        // светлый (иначе буквы тонут в фоне).
                         EnsureReadableName(text, path);
+                    }
+                    else if (titleLabel)
+                    {
+                        // Владелец: заголовок оставить БЕЛЫМ, но утолстить
+                        // обводку — тёмные чернила на плашке он забраковал
+                        // (2026-11-29). Белое с чёрной обводкой читается и на
+                        // светлой плашке, и на тёмном арте.
+                        text.color = new Color(1f, 1f, 1f, 1f);
+                        ForceOutline(text, 0.35f);
                     }
                     else if (missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);

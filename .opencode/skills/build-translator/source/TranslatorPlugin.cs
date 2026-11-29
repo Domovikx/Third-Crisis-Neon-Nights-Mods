@@ -212,6 +212,58 @@ namespace NeonTranslatorDX
             return NeonPageData.RuntimeLookup(_currentLang, norm, out value);
         }
 
+        /// <summary>
+        /// Резолвер 0Harmony: сборка лежит рядом с нашей DLL (папка мода), а CLR
+        /// ищет её в папке игры. Регистрируем ДО первого обращения к Harmony.
+        /// </summary>
+        static TranslatorPlugin()
+        {
+            try { AppDomain.CurrentDomain.AssemblyResolve += ResolveAssembly; }
+            catch { }
+        }
+
+        private static Assembly ResolveAssembly(object sender, ResolveEventArgs args)
+        {
+            try
+            {
+                if (args != null && args.Name != null
+                    && args.Name.StartsWith("0Harmony", StringComparison.Ordinal))
+                {
+                    string dir = _dllDir;
+                    if (string.IsNullOrEmpty(dir))
+                        dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                    string path = Path.Combine(dir, "0Harmony.dll");
+                    if (File.Exists(path)) return Assembly.LoadFrom(path);
+                }
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>
+        /// Текст присвоен игрой: переводим ЗДЕСЬ (до отрисовки) и сразу применяем
+        /// оформление. Рекурсия отсекается флагом `_inSet`.
+        /// </summary>
+        internal static void OnTextAssigned(Component c, ref string value)
+        {
+            if (_inTextSet || c == null || string.IsNullOrEmpty(value) || _translations == null) return;
+            try
+            {
+                if (IsSwitcherOwned(c) || NeonFontDebug.Owns(c)) return;
+                string lookup = StripRichTags(value).Trim();
+                if (lookup.Length == 0) return;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup) return;
+                _inTextSet = true;
+                try { value = translated; }
+                finally { _inTextSet = false; }
+                string popPath = GetTransformPath(c.transform);
+                ApplyTypography(c, popPath, lookup);
+                if (_lastSeen != null) _lastSeen[c] = translated;
+            }
+            catch (Exception ex) { Log("Hook error: " + ex.Message); }
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -248,6 +300,7 @@ namespace NeonTranslatorDX
                     RegisterShippedFonts(dllDir);
                     NeonFonts.Configure(dllDir);
                     NeonTypography.Configure(dllDir);
+                    InstallHooks(dllDir);
                 }
 
                 InitReflection();
@@ -608,6 +661,32 @@ namespace NeonTranslatorDX
             if (unityEvent == null) return;
             var invokeMethod = unityEvent.GetType().GetMethod("Invoke", Type.EmptyTypes);
             if (invokeMethod != null) invokeMethod.Invoke(unityEvent, null);
+        }
+
+        /// <summary>
+        /// Поставить хуки Harmony на сеттеры текста. `noharmony.txt` рядом с DLL
+        /// отключает их (аварийный выключатель), при ошибке — просто лог.
+        /// </summary>
+        private static void InstallHooks(string dllDir)
+        {
+            try
+            {
+                if (File.Exists(Path.Combine(dllDir, "noharmony.txt")))
+                {
+                    Log("Harmony: отключён файлом noharmony.txt");
+                    return;
+                }
+                string path = Path.Combine(dllDir, "0Harmony.dll");
+                if (!File.Exists(path))
+                {
+                    Log("Harmony: нет 0Harmony.dll — работаю покадровым путём");
+                    return;
+                }
+                var harmony = new HarmonyLib.Harmony("neon.translator.dx");
+                harmony.PatchAll(typeof(NeonHooks).Assembly);
+                Log("Harmony: перехват сеттеров текста включён");
+            }
+            catch (Exception ex) { Log("Harmony: " + ex.Message + " (работаю покадровым путём)"); }
         }
 
         private static void ScanAllUiLocs()
@@ -1213,6 +1292,7 @@ namespace NeonTranslatorDX
         private static double _scanMs;
         private static double _scanMaxMs;
         private static string _dllDir = "";
+        [ThreadStatic] private static bool _inTextSet;
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
         private static int _journalPhase;
