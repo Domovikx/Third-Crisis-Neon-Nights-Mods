@@ -1790,7 +1790,9 @@ namespace NeonTranslatorDX
             // перерисовке/смене языка, а скип неизменённых текстов не даёт
             // нам это заметить. Держим вид отдельным дешёвым проходом
             // (2026-11-29).
-            if ((_frame % 5) == 0) EnforceTitleStyles();
+            // Владелец: обновлять чаще — каждые 2 кадра (проход дешёвый: строка
+            // пути + сравнение материала у имён/заголовков).
+            if ((_frame % 2) == 0) EnforceTitleStyles();
             double popEnd = Time.realtimeSinceStartupAsDouble;
             if (refresh)
             {
