@@ -787,42 +787,7 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("Fonts: outline copy error - " + ex.Message); }
         }
 
-        /// <summary>
-        /// Адаптивный цвет: яркость ближайшей плашки (Image) под текстом; при
-        /// слабом контрасте ставим тёмный/светлый вариант (2026-11-28).
-        /// </summary>
-        private static void AdaptTextColor(TMP_Text text, string path)
-        {
-            try
-            {
-                float plateLum;
-                string plateName;
-                if (!TryFindPlate(text, out plateLum, out plateName)) return;
-                float textLum = text.color.grayscale;
-                if (Mathf.Abs(plateLum - textLum) >= 0.35f) return;
-                bool light = plateLum > 0.55f;
-                Color ink = light
-                    ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
-                    : new Color(0.95f, 0.97f, 1f, text.color.a);
-                if (AssignedReported.Add(text.GetInstanceID() * 17))
-                    Log("Readability: '" + text.text + "' plate=" + plateLum.ToString("0.00")
-                        + " (" + plateName + ") text=" + textLum.ToString("0.00")
-                        + " -> " + (light ? "ink" : "white") + " on " + path);
-                text.color = ink;
-            }
-            catch (Exception ex) { Log("Readability error: " + ex.Message); }
-        }
 
-        /// <summary>
-        /// Яркость плашки под текстом. Сначала родители (Image). Если их нет —
-        /// только СОСЕДИ позади текста, которые пересекаются с ним и не являются
-        /// большим фоном (vignette/highlight): берём самую тесную.
-        /// </summary>
-        internal static bool HasPlate(TMP_Text text)
-        {
-            float lum; string who;
-            return TryFindPlate(text, out lum, out who);
-        }
 
         /// <summary>
         /// Это имя спикера? Два вида: плашка диалога (`…/LeftNameTag/Text`,
@@ -953,12 +918,6 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("Fonts: title face error - " + ex.Message); }
         }
 
-        /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
-        internal static bool IsLightPlate(TMP_Text text)
-        {
-            float lum; string who;
-            return TryFindPlate(text, out lum, out who) && lum > 0.55f;
-        }
 
         /// <summary>
         /// Читаемость имени. Плашка ЕСТЬ (светлая или цветная) → только цвет:
@@ -972,86 +931,18 @@ namespace NeonTranslatorDX
         internal static void EnsureReadableName(TMP_Text text, string path)
         {
             if (text == null) return;
-            // Подпись над блоком выбора не трогаем вообще: ни цвета, ни обводки —
-            // владелец просил менять ТОЛЬКО кегль (2026-11-29).
+            // Подпись над выбором — только кегль (владелец просил не трогать
+            // цвет), остальные имена: БЕЛАЯ заливка + чёрная обводка, как в
+            // меню (2026-11-29).
             if (IsChoiceSpeakerPath(path)) return;
             try
             {
-                // Синтетической обводки на именах нет (решение владельца):
-                // только чернила по яркости плашки, и всё.
-                float lum; string who;
-                bool hasPlate = TryFindPlate(text, out lum, out who);
-                bool lightPlate = hasPlate && lum > 0.55f;
-                text.color = lightPlate
-                    ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
-                    : new Color(0.96f, 0.98f, 1f, 1f);
+                text.color = new Color(1f, 1f, 1f, 1f);
+                Material outlined = OutlinedMaterial(text.font);
+                if (outlined != null && text.fontSharedMaterial != outlined)
+                    text.fontSharedMaterial = outlined;
             }
             catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
-        }
-
-        private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
-        {
-            lum = 0f; who = null;
-            Rect textRect = WorldRect(text.rectTransform);
-
-            // 1) родители: ближайший Image с непрозрачностью.
-            Transform t = text.transform.parent;
-            while (t != null)
-            {
-                var img = t.GetComponent<UnityEngine.UI.Image>();
-                if (img != null && img.color.a > 0.2f)
-                {
-                    lum = img.color.grayscale; who = t.name; return true;
-                }
-                t = t.parent;
-            }
-
-            // 2) соседи позади (плашка часто отдельный объект под текстом).
-            float textArea = Mathf.Max(1f, textRect.width * textRect.height);
-            Transform cur = text.transform;
-            for (int depth = 0; cur != null && depth < 4; depth++, cur = cur.parent)
-            {
-                Transform parent = cur.parent;
-                if (parent == null) break;
-                int curIndex = cur.GetSiblingIndex();
-                float bestArea = float.MaxValue;
-                float bestLum = 0f;
-                string bestName = null;
-                for (int i = 0; i < parent.childCount; i++)
-                {
-                    Transform ch = parent.GetChild(i);
-                    if (ch == cur) continue;
-                    if (ch.GetSiblingIndex() >= curIndex) continue; // только позади
-                    var img = ch.GetComponent<UnityEngine.UI.Image>();
-                    if (img == null || img.color.a <= 0.2f) continue;
-                    var rt = ch as RectTransform;
-                    if (rt == null) continue;
-                    Rect r = WorldRect(rt);
-                    float area = Mathf.Max(1f, r.width * r.height);
-                    if (area > textArea * 8f) continue; // фон, а не плашка
-                    if (OverlapArea(textRect, r) < textArea * 0.6f) continue;
-                    if (area < bestArea) { bestArea = area; bestLum = img.color.grayscale; bestName = ch.name; }
-                }
-                if (bestName != null) { lum = bestLum; who = bestName; return true; }
-            }
-            return false;
-        }
-
-        private static Rect WorldRect(RectTransform rt)
-        {
-            var c = new Vector3[4];
-            rt.GetWorldCorners(c);
-            return new Rect(c[0].x, c[0].y, c[2].x - c[0].x, c[2].y - c[0].y);
-        }
-
-        private static float OverlapArea(Rect a, Rect b)
-        {
-            float x = Mathf.Max(a.xMin, b.xMin);
-            float y = Mathf.Max(a.yMin, b.yMin);
-            float x2 = Mathf.Min(a.xMax, b.xMax);
-            float y2 = Mathf.Min(a.yMax, b.yMax);
-            if (x2 <= x || y2 <= y) return 0f;
-            return (x2 - x) * (y2 - y);
         }
 
         /// <summary>Плашка под текстом светлая? Идём вверх по иерархии до Image.</summary>

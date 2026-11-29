@@ -1518,8 +1518,7 @@ namespace NeonTranslatorDX
                 NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, choiceBox);
                 // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
                 // теряется на фоне (2026-11-28).
-                if (NeonFonts.IsSpeakerNamePath(path)
-                    && (NeonFonts.IsChoiceSpeakerPath(path) || !NeonFonts.IsLightPlate(tmp)))
+                if (NeonFonts.IsSpeakerNamePath(path))
                 {
                     // Имя поверх арта (плашки нет): крупнее на четверть и жирным.
                     // Auto-size у игровых текстов ПЕРЕБИВАЕТ fontSize при рендере
