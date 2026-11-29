@@ -1991,7 +1991,7 @@ dependencies = [
 
 [[package]]
 name = "neon-translator-dx-manager"
-version = "2026.11.26-1"
+version = "2026.11.29"
 dependencies = [
  "neon-manager-core",
  "serde",

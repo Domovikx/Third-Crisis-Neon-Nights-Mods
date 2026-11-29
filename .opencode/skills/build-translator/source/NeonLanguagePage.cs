@@ -43,6 +43,11 @@ namespace NeonTranslatorDX
         private NeonPageData.Str _s;
         private string _openLang;
         private bool _changed;
+        // Размер холста, под который собран макет: при смене разрешения окна
+        // страница пересобирается (иначе всё остаётся в старых координатах и
+        // прилипает влево — баг 2026-11-29).
+        private float _builtW, _builtH;
+        private bool _resizeHooked;
 
         public NeonLanguagePage(Transform parent, Font font, Font fontBold,
             Func<string> current, Action<string> select, HashSet<string> available)
@@ -67,6 +72,8 @@ namespace NeonTranslatorDX
             {
                 BuildGlow();
                 BuildPage();
+                var crt = _root.transform.parent as RectTransform;
+                if (crt != null) { _builtW = crt.rect.width; _builtH = crt.rect.height; }
                 _root.SetActive(false);
                 TranslatorPlugin.Log("Page: ready (" + NeonPageData.Languages.Length + " langs)");
             }
@@ -84,6 +91,7 @@ namespace NeonTranslatorDX
         {
             if (_root == null) return;
             bool open = !_root.activeSelf;
+            if (open) RebuildIfResized();
             _root.SetActive(open);
             if (open)
             {
@@ -91,6 +99,41 @@ namespace NeonTranslatorDX
                 _changed = false;
                 Refresh();
             }
+        }
+
+        /// <summary>
+        /// Пересобрать макет, если холст изменился (смена разрешения/окна).
+        /// Сравниваем с размером, под который считались абсолютные координаты.
+        /// </summary>
+        private void RebuildIfResized()
+        {
+            try
+            {
+                var canvasRt = _root.transform.parent as RectTransform;
+                if (canvasRt == null) return;
+                float w = canvasRt.rect.width, h = canvasRt.rect.height;
+                if (w <= 1f || h <= 1f) return;
+                if (_builtW < 1f) { _builtW = w; _builtH = h; return; }
+                if (Mathf.Abs(w - _builtW) < 1f && Mathf.Abs(h - _builtH) < 1f) return;
+                TranslatorPlugin.Log("Page: canvas " + Mathf.RoundToInt(_builtW) + "x" + Mathf.RoundToInt(_builtH)
+                    + " -> " + Mathf.RoundToInt(w) + "x" + Mathf.RoundToInt(h) + ", пересборка");
+                for (int i = _root.transform.childCount - 1; i >= 0; i--)
+                    UnityEngine.Object.Destroy(_root.transform.GetChild(i).gameObject);
+                _tileBg.Clear();
+                _tileBar.Clear();
+                _tileName.Clear();
+                _tileTag.Clear();
+                _chrome.Clear();
+                _chromeFonts.Clear();
+                _eyebrow = null; _title = null; _subtitle = null; _thanks = null;
+                _logLabel = null; _closeLabel = null; _hint = null; _bugLabel = null;
+                _supportLabel = null; _closeBg = null;
+                BuildGlow();
+                BuildPage();
+                _builtW = w;
+                _builtH = h;
+            }
+            catch (Exception ex) { TranslatorPlugin.Log("Page rebuild error: " + ex.Message); }
         }
 
         public void Close()

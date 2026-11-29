@@ -1,6 +1,6 @@
 [package]
 name = "neon-translator-dx-manager"
-version = "2026.11.26-1"
+version = "2026.11.29"
 edition = "2021"
 description = "NeonTranslatorDX Manager (Tauri 2 shell over neon-manager-core)"
 license = "MIT"

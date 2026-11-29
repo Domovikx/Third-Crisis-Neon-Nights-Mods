@@ -202,6 +202,10 @@ namespace NeonTranslatorDX
             // переводами строк («From: The Cartel» + описание): целиком такой
             // строки в словаре нет — переводим построчно (2026-11-28).
             if (TryCompositeLines(norm, out value)) return true;
+            // Игра режет реплику на куски: «(…» + «That dream must be messing
+            // with my head. )». Целой строки в словаре нет, но обе половины
+            // (или хотя бы хвост) — есть. Склеиваем перевод из частей.
+            if (TrySplitComposite(norm, out value)) return true;
             // Строки, которые игра собирает в рантайме из слова + номера/имени:
             // «Autosave-1344…», «Save-1344…», «CH.1», «by RatedEhcs».
             if (TryRuntimeTemplate(norm, out value)) return true;
@@ -886,6 +890,61 @@ namespace NeonTranslatorDX
             return true;
         }
 
+        private static int _splitDepth;
+
+        /// <summary>
+        /// Склейка из кусков: ищем разрез, где переводится ПРАВАЯ часть (хвост
+        /// реплики), а левая либо тоже переводится, либо это чистая пунктуация
+        /// («(…», «...»). Это закрывает класс «игра разрезала строку» без
+        /// эвристик по тексту (2026-11-29).
+        /// </summary>
+        private static bool TrySplitComposite(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || key.Length < 8 || _splitDepth > 1) return false;
+            _splitDepth++;
+            try
+            {
+                int tried = 0;
+                for (int i = key.Length - 2; i >= 1 && tried < 80; i--, tried++)
+                {
+                    string left = key.Substring(0, i);
+                    string right = key.Substring(i);
+                    if (!HasLetters(right)) continue;
+                    string trRight;
+                    if (!TryTranslate(right, out trRight) || trRight == right) continue;
+                    string trLeft;
+                    if (TryTranslate(left, out trLeft) && trLeft != left)
+                    {
+                        value = trLeft + trRight;
+                        return true;
+                    }
+                    if (IsPunctuationOnly(left))
+                    {
+                        value = left + trRight;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            finally { _splitDepth--; }
+        }
+
+        private static bool HasLetters(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+                if (char.IsLetter(s[i])) return true;
+            return false;
+        }
+
+        private static bool IsPunctuationOnly(string s)
+        {
+            if (string.IsNullOrEmpty(s) || s.Length > 6) return false;
+            for (int i = 0; i < s.Length; i++)
+                if (char.IsLetterOrDigit(s[i])) return false;
+            return true;
+        }
+
         /// <summary>
         /// Многострочный текст (панель квеста, подсказки): если целиком его в
         /// словаре нет, переводим КАЖДУЮ строку отдельно и склеиваем обратно.
@@ -972,6 +1031,7 @@ namespace NeonTranslatorDX
             {
                 _cachedComponents = FindAllTextComponents();
                 _cacheValid = true;
+                PruneTextCaches();
             }
 
             int replaced = 0;
@@ -1344,6 +1404,21 @@ namespace NeonTranslatorDX
             _componentOriginalText = null;
         }
 
+        /// <summary>Убрать из кэшей уничтоженные компоненты (сцена сменилась).</summary>
+        private static void PruneTextCaches()
+        {
+            try
+            {
+                if (_lastSeen != null)
+                    foreach (var key in new List<Component>(_lastSeen.Keys))
+                        if (key == null) _lastSeen.Remove(key);
+                if (_paths != null)
+                    foreach (var key in new List<Component>(_paths.Keys))
+                        if (key == null) _paths.Remove(key);
+            }
+            catch { }
+        }
+
         public static void PopulateAllTextPublic()
         {
             PopulateAllText();
@@ -1385,6 +1460,8 @@ namespace NeonTranslatorDX
                 // компоненты клонов (BUG-0001).
                 JournalDumped.Clear();
                 _translations = TranslationLoader.Reload(lang);
+                if (_lastSeen != null) _lastSeen.Clear();
+                if (_paths != null) _paths.Clear();
                 ForceGameLanguageEnglish();
                 NeonFonts.ResetEnsured();
                 Log("Lang switched: " + lang + ", source: " + TranslationLoader.LoadedSource);
@@ -1493,8 +1570,11 @@ namespace NeonTranslatorDX
             // Поиск всех текстов (FindObjectsOfType) и сканирование UILocalization
             // дорогие: делаем их не каждый кадр, а ~4 раза в секунду и при смене
             // сцены/языка. Новые тексты подхватываются максимум через 0.25 с.
+            // Раз в секунду: поиск всех текстов нужен только чтобы заметить
+            // НОВЫЕ компоненты (смена сцены, открытие журнала). 4 раза в секунду
+            // ничего не добавляли, только жгли CPU (2026-11-29).
             _frame++;
-            bool refresh = (_frame % 15) == 0;
+            bool refresh = (_frame % 60) == 0;
             double t0 = refresh ? Time.realtimeSinceStartupAsDouble : 0;
             if (refresh)
             {

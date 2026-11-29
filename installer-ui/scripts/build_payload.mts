@@ -34,17 +34,24 @@ import { join, relative, resolve, sep } from "node:path";
 import process from "node:process";
 
 import { translateLangs } from "../../scripts/languages.mts";
+import { CJK_FONTS, MAIN_FONT } from "../../.opencode/skills/deploy-translator/scripts/deploy.mts";
 
 export const REPO_ROOT = resolve(import.meta.dirname, "../..");
 export const DEFAULT_OUT = join(REPO_ROOT, "installer-ui", "payload");
 
-/** Шрифты, которые кладутся в пакет: латиница/кириллица + CJK + штрихи. */
-export const PAYLOAD_FONTS = [
-  "RobotoCondensed-Regular.ttf",
-  "NotoSansSC.ttf",
-  "NotoSansJP.ttf",
-  "NotoSansKR.ttf",
-  "NotoSansMarks.ttf",
+/**
+ * Шрифты пакета — РОВНО те, что грузит рантайм (единый источник: модуль
+ * деплоя). Раньше здесь жил устаревший список с RobotoCondensed: в архиве не
+ * оказывалось Rubik, и чистая установка не могла собрать латинское лицо —
+ * русский текст падал в игровой шрифт без кириллицы (2026-11-29).
+ */
+export const PAYLOAD_FONTS = [MAIN_FONT, ...CJK_FONTS];
+
+/** Лицензии шрифтов обязаны ехать рядом (OFL/Apache), см. docs/fonts.md. */
+export const PAYLOAD_LICENSES = [
+  "LICENSE-OFL-Rubik.txt",
+  "LICENSE-OFL-Noto.txt",
+  "LICENSE-OFL-NotoSans.txt",
 ];
 
 export const LOADER = "dwmapi.dll";
@@ -167,6 +174,11 @@ function copyFromRepo(out: string, warnings: string[]): void {
       continue;
     }
     cpSync(from, join(layout, "fonts", font));
+  }
+  for (const license of PAYLOAD_LICENSES) {
+    const from = join(REPO_ROOT, "fonts", license);
+    if (existsSync(from)) cpSync(from, join(layout, "fonts", license));
+    else warnings.push(`лицензия шрифта отсутствует: fonts/${license}`);
   }
   const typography = join(REPO_ROOT, "fonts", "typography.json");
   if (existsSync(typography)) cpSync(typography, join(layout, "fonts", "typography.json"));

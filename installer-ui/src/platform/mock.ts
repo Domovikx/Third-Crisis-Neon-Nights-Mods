@@ -12,7 +12,7 @@ import type {
 } from "@/core/types";
 
 export const MOCK_GAME_PATH = "C:\\Games\\Third Crisis Neon Nights";
-export const MOCK_VERSION = "2026.11.25";
+export const MOCK_VERSION = "2026.11.29";
 
 const SAMPLE_FILES = [
   "dwmapi.dll",
