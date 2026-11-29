@@ -189,7 +189,10 @@ RTX-машина разработчика.
 - ⚠️ **Имя спикера — ДВА разных объекта.** Проверено 2026-11-29: кроме
   `DialogueCanvas/…/LeftNameTag|RightNameTag/Text` есть подпись над текстом
   выбора — `DialogueCanvas/Menu/TextBox/ChoiceContainer/ChoiceTextBox/Speaker`.
-  Она висит прямо на арте (плашки нет), поэтому правила «тёмные чернила на
-  плашке» к ней не применяются: нужен белый текст, Bold, ×1.25 и обводка.
-  Класс определяет `NeonFonts.IsSpeakerNamePath` (журнальные
-  `DialogueHistoryLine/…/Speaker` исключены — там список).
+  Владелец просил для неё менять ТОЛЬКО кегль: цвет и обводку не трогаем
+  (2026-11-29). На имени вообще нет синтетической обводки — только чернила по
+  яркости плашки у `NameTag`. Кегль ×1.25 и Bold включаются через
+  `enableAutoSizing = false`: у игрового текста auto-size перебивает `fontSize`
+  и правка размера не видна. Класс — `NeonFonts.IsSpeakerNamePath`, для подписи
+  выбора — `IsChoiceSpeakerPath` (журнальные `DialogueHistoryLine/…/Speaker`
+  исключены — там список).

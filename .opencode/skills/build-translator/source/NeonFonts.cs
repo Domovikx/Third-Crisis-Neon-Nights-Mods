@@ -838,6 +838,19 @@ namespace NeonTranslatorDX
                 && path.IndexOf("DialogueHistoryLine", StringComparison.OrdinalIgnoreCase) < 0;
         }
 
+        /// <summary>
+        /// Подпись над блоком выбора (`…/ChoiceTextBox/Speaker`): она ВСЕГДА на
+        /// арте, без плашки. Определять «плашку» тут нельзя — рядом лежат
+        /// светлые рамки/подсветки, эвристика принимала их за фон и красила имя
+        /// в тёмный цвет на тёмном (2026-11-29).
+        /// </summary>
+        internal static bool IsChoiceSpeakerPath(string path)
+        {
+            return !string.IsNullOrEmpty(path)
+                && path.EndsWith("/Speaker", StringComparison.OrdinalIgnoreCase)
+                && path.IndexOf("ChoiceTextBox", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
         internal static bool IsLightPlate(TMP_Text text)
         {
@@ -854,27 +867,22 @@ namespace NeonTranslatorDX
         /// «Method has zero rva» и обрывал AssignFace (из-за этого отваливался
         /// клик по чипу языка — он строится тем же вызовом).
         /// </summary>
-        internal static void EnsureReadableName(TMP_Text text)
+        internal static void EnsureReadableName(TMP_Text text, string path)
         {
             if (text == null) return;
+            // Подпись над блоком выбора не трогаем вообще: ни цвета, ни обводки —
+            // владелец просил менять ТОЛЬКО кегль (2026-11-29).
+            if (IsChoiceSpeakerPath(path)) return;
             try
             {
+                // Синтетической обводки на именах нет (решение владельца):
+                // только чернила по яркости плашки, и всё.
                 float lum; string who;
                 bool hasPlate = TryFindPlate(text, out lum, out who);
                 bool lightPlate = hasPlate && lum > 0.55f;
                 text.color = lightPlate
                     ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
                     : new Color(0.96f, 0.98f, 1f, 1f);
-                if (hasPlate) return;
-                Material mat = text.fontMaterial;
-                if (mat == null) return;
-                if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
-                {
-                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.22f);
-                    mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0.02f, 0.02f, 0.04f, 0.9f));
-                    if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
-                        mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.12f);
-                }
             }
             catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
         }
@@ -985,7 +993,7 @@ namespace NeonTranslatorDX
                 // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
                 // лицо может совпасть с исходным, и цвет иначе не ставился.
                 if (IsSpeakerNamePath(path))
-                    EnsureReadableName(text);
+                    EnsureReadableName(text, path);
                 // Материал игры до подмены: в нём живёт обводка (белый текст на
                 // белой плашке читается только благодаря ей) — 2026-11-28.
                 Material sourceMaterial = text.fontSharedMaterial;
@@ -1028,7 +1036,7 @@ namespace NeonTranslatorDX
                     {
                         // Имя: с плашкой — тёмный текст, поверх арта — светлый с
                         // тёмной обводкой (иначе буквы тонут в фоне).
-                        EnsureReadableName(text);
+                        EnsureReadableName(text, path);
                     }
                     else if (missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
