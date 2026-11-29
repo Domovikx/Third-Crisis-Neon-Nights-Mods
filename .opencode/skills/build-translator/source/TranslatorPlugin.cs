@@ -287,6 +287,7 @@ namespace NeonTranslatorDX
                 _fontInitDelay = 3;
             PurgeDeadOriginals();
             InvalidateCache();
+            _nextScanAt = 0; // новая сцена — пересканировать сразу
             ScanAllUiLocs();
             PopulateAllText();
             DumpTranslationsToFile();
@@ -1188,6 +1189,11 @@ namespace NeonTranslatorDX
         private static int _perfFrames;
         private static double _perfMs;
         private static double _perfMaxMs;
+        private static float _scanInterval = 1f;
+        private static double _nextScanAt;
+        private static int _scanCount;
+        private static double _scanMs;
+        private static double _scanMaxMs;
         private static string _dllDir = "";
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
@@ -1404,6 +1410,34 @@ namespace NeonTranslatorDX
             _componentOriginalText = null;
         }
 
+        /// <summary>
+        /// Метрика: `Perf` — дешёвый проход по известным текстам (каждый кадр),
+        /// `PerfScan` — дорогой поиск новых компонентов (раз в секунду).
+        /// По этим цифрам и выбирается интервал (2026-11-29).
+        /// </summary>
+        private static void TrackPerf(double populateSec, bool scan, double scanSec)
+        {
+            _perfMs += populateSec * 1000.0;
+            if (populateSec * 1000.0 > _perfMaxMs) _perfMaxMs = populateSec * 1000.0;
+            _perfFrames++;
+            if (_perfFrames >= 300)
+            {
+                Log("Perf: populate avg " + (_perfMs / _perfFrames).ToString("0.000") + " ms, max "
+                    + _perfMaxMs.ToString("0.000") + " ms (texts " + (_cachedComponents != null ? _cachedComponents.Count : 0) + ")");
+                _perfMs = 0; _perfMaxMs = 0; _perfFrames = 0;
+            }
+            if (!scan) return;
+            _scanCount++;
+            _scanMs += scanSec * 1000.0;
+            if (scanSec * 1000.0 > _scanMaxMs) _scanMaxMs = scanSec * 1000.0;
+            if (_scanCount >= 30)
+            {
+                Log("PerfScan: avg " + (_scanMs / _scanCount).ToString("0.000") + " ms, max "
+                    + _scanMaxMs.ToString("0.000") + " ms (раз в " + (_scanCount > 0 ? "60 кадров" : "-") + ")");
+                _scanMs = 0; _scanMaxMs = 0; _scanCount = 0;
+            }
+        }
+
         /// <summary>Убрать из кэшей уничтоженные компоненты (сцена сменилась).</summary>
         private static void PruneTextCaches()
         {
@@ -1462,6 +1496,7 @@ namespace NeonTranslatorDX
                 _translations = TranslationLoader.Reload(lang);
                 if (_lastSeen != null) _lastSeen.Clear();
                 if (_paths != null) _paths.Clear();
+                _nextScanAt = 0;
                 ForceGameLanguageEnglish();
                 NeonFonts.ResetEnsured();
                 Log("Lang switched: " + lang + ", source: " + TranslationLoader.LoadedSource);
@@ -1570,32 +1605,34 @@ namespace NeonTranslatorDX
             // Поиск всех текстов (FindObjectsOfType) и сканирование UILocalization
             // дорогие: делаем их не каждый кадр, а ~4 раза в секунду и при смене
             // сцены/языка. Новые тексты подхватываются максимум через 0.25 с.
-            // Раз в секунду: поиск всех текстов нужен только чтобы заметить
-            // НОВЫЕ компоненты (смена сцены, открытие журнала). 4 раза в секунду
-            // ничего не добавляли, только жгли CPU (2026-11-29).
-            _frame++;
-            bool refresh = (_frame % 60) == 0;
-            double t0 = refresh ? Time.realtimeSinceStartupAsDouble : 0;
+            // Поиск новых компонентов — раз в секунду (смена сцены ловится
+            // мгновенно через sceneLoaded). Дешёвый проход по известному списку
+            // идёт каждый кадр, поэтому реплики переводятся без задержки.
+            // Частота поиска новых компонентов АДАПТИВНАЯ: пока UI меняется
+            // (появляются новые тексты) — раз в секунду, в покое интервал
+            // удваивается до 5 с. Смена сцены/языка сбрасывает его на «сразу».
+            double now = Time.realtimeSinceStartupAsDouble;
+            int knownBefore = _cachedComponents != null ? _cachedComponents.Count : 0;
+            bool refresh = now >= _nextScanAt;
+            double scanT0 = 0;
             if (refresh)
             {
+                scanT0 = now;
                 InvalidateCache();
                 ScanAllUiLocs();
             }
             _journalSeen = false;
+            double popT0 = Time.realtimeSinceStartupAsDouble;
             PopulateAllText();
-            if (t0 > 0)
+            double popEnd = Time.realtimeSinceStartupAsDouble;
+            if (refresh)
             {
-                _perfMs += (Time.realtimeSinceStartupAsDouble - t0) * 1000.0;
-                double took = (Time.realtimeSinceStartupAsDouble - t0) * 1000.0;
-                if (took > _perfMaxMs) _perfMaxMs = took;
-                _perfFrames++;
-                if (_perfFrames >= 120)
-                {
-                    Log("Perf: avg " + (_perfMs / _perfFrames).ToString("0.00") + " ms, max "
-                        + _perfMaxMs.ToString("0.00") + " ms per scan (texts " + _cachedComponents.Count + ")");
-                    _perfMs = 0; _perfMaxMs = 0; _perfFrames = 0;
-                }
+                int knownAfter = _cachedComponents != null ? _cachedComponents.Count : 0;
+                bool grew = knownAfter > knownBefore;
+                _scanInterval = grew ? 1f : Mathf.Min(_scanInterval * 2f, 5f);
+                _nextScanAt = popEnd + _scanInterval;
             }
+            TrackPerf(popEnd - popT0, refresh, refresh ? popEnd - scanT0 : 0);
             if (JournalDelay > 0)
             {
                 JournalDelay--;
