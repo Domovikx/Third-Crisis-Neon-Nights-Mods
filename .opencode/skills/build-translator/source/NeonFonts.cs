@@ -625,6 +625,7 @@ namespace NeonTranslatorDX
         internal static void ResetEnsured()
         {
             EnsuredTexts.Clear();
+            TitleMats.Clear();
         }
 
         private static bool SafeHas(TMP_FontAsset f, char ch)
@@ -852,6 +853,7 @@ namespace NeonTranslatorDX
         }
 
         private static readonly Dictionary<int, Material> TitleMats = new Dictionary<int, Material>();
+        private static readonly HashSet<int> TitleStyleReported = new HashSet<int>();
 
         /// <summary>
         /// ОТДЕЛЬНЫЙ материал для заголовков с толстой обводкой. Нельзя менять
@@ -862,7 +864,10 @@ namespace NeonTranslatorDX
         internal static Material OutlinedMaterial(TMP_FontAsset face)
         {
             if (face == null || face.material == null) return null;
-            int id = face.GetInstanceID();
+            // Ключ — пара (лицо, его материал): после смены языка материал
+            // пересоздаётся, и старый «обводочный» больше не годится
+            // (иначе обводка пропадала при переключении, 2026-11-29).
+            int id = face.GetInstanceID() * 397 ^ face.material.GetInstanceID();
             Material mat;
             if (TitleMats.TryGetValue(id, out mat) && mat != null) return mat;
             try
@@ -871,7 +876,7 @@ namespace NeonTranslatorDX
                 mat.name = face.name + " (outlined)";
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
                 {
-                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.35f);
+                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.55f);
                     mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0f, 0f, 0f, 1f));
                     if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
                         mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.08f);
@@ -884,6 +889,50 @@ namespace NeonTranslatorDX
                 Log("Fonts: title material error - " + ex.Message);
                 return null;
             }
+        }
+
+        private static string GetTransformPathOf(TMP_Text text)
+        {
+            try { return TranslatorPlugin.GetPath(text.transform); } catch { return "?"; }
+        }
+
+        /// <summary>Главное меню и заголовки: белая заливка + чёрная обводка.</summary>
+        internal static bool IsMenuTitlePath(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            return path.IndexOf("Main Menu", StringComparison.OrdinalIgnoreCase) >= 0
+                || path.IndexOf("TitleLabel", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>
+        /// Идемпотентно привести заголовок к виду «белый + обводка». Вызывается
+        /// каждый кадр: игра при смене языка/перерисовке возвращает свой материал,
+        /// и обводка слетала (2026-11-29).
+        /// </summary>
+        internal static void EnsureTitleStyle(TMP_Text text)
+        {
+            if (text == null) return;
+            try
+            {
+                Material outlined = OutlinedMaterial(text.font);
+                if (outlined == null) return;
+                Color white = new Color(1f, 1f, 1f, 1f);
+                if (text.color != white) text.color = white;
+                if (text.fontSharedMaterial != outlined) text.fontSharedMaterial = outlined;
+                // Диагностика (раз на текст): какое лицо/материал/кегль реально.
+                if (TitleStyleReported.Add(text.GetInstanceID()))
+                {
+                    float w = -1f;
+                    var m = text.fontSharedMaterial;
+                    if (m != null && m.HasProperty(ShaderUtilities.ID_OutlineWidth))
+                        w = m.GetFloat(ShaderUtilities.ID_OutlineWidth);
+                    Log("TitleStyle: font='" + (text.font != null ? text.font.name : "-")
+                        + "' mat='" + (m != null ? m.name : "-") + "' width=" + w.ToString("0.00")
+                        + " color=" + text.color + " style=" + text.fontStyle + " size=" + text.fontSize
+                        + " on " + GetTransformPathOf(text));
+                }
+            }
+            catch (Exception ex) { Log("Fonts: title style error - " + ex.Message); }
         }
 
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
@@ -1063,6 +1112,8 @@ namespace NeonTranslatorDX
                     // белый текст с тонкой обводкой на ней не читается (2026-11-29).
                     bool titleLabel = path != null
                         && path.IndexOf("TitleLabel", StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool isMainMenu = path != null
+                        && path.IndexOf("Main Menu", StringComparison.OrdinalIgnoreCase) >= 0;
                     // Только сам ЗАГОЛОВОК контракта (белая плашка), не строки
                     // целей: они на тёмном фоне и должны остаться светлыми.
                     bool missionTitle = path != null &&
@@ -1075,12 +1126,14 @@ namespace NeonTranslatorDX
                     {
                         EnsureReadableName(text, path);
                     }
-                    else if (titleLabel)
+                    else if (titleLabel || isMainMenu)
                     {
                         // Владелец: заголовок оставить БЕЛЫМ, но утолстить
                         // обводку — тёмные чернила на плашке он забраковал
                         // (2026-11-29). Белое с чёрной обводкой читается и на
                         // светлой плашке, и на тёмном арте.
+                        // Решение владельца 2026-11-29: чёрная обводка + БЕЛАЯ
+                        // заливка. Так читается и на светлой плашке, и на арте.
                         text.color = new Color(1f, 1f, 1f, 1f);
                         Material outlined = OutlinedMaterial(text.font);
                         if (outlined != null) text.fontSharedMaterial = outlined;

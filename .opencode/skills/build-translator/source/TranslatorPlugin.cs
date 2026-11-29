@@ -683,8 +683,23 @@ namespace NeonTranslatorDX
                     return;
                 }
                 var harmony = new HarmonyLib.Harmony("neon.translator.dx");
-                harmony.PatchAll(typeof(NeonHooks).Assembly);
-                Log("Harmony: перехват сеттеров текста включён");
+                // Патчим ПО ОДНОМУ классу: один несовместимый перегруженный
+                // метод не должен отменять все остальные хуки (2026-11-29).
+                Type[] patches =
+                {
+                    typeof(NeonHooks.TmpTextSetter),
+                    typeof(NeonHooks.TmpSetTextString),
+                    typeof(NeonHooks.TmpSetTextStringBool),
+                    typeof(NeonHooks.TmpSetTextBuilder),
+                    typeof(NeonHooks.LegacyTextSetter),
+                };
+                int ok = 0;
+                foreach (Type t in patches)
+                {
+                    try { harmony.CreateClassProcessor(t).Patch(); ok++; }
+                    catch (Exception ex) { Log("Harmony: " + t.Name + " — " + ex.Message); }
+                }
+                Log("Harmony: перехват сеттеров текста включён (" + ok + "/" + patches.Length + ")");
             }
             catch (Exception ex) { Log("Harmony: " + ex.Message + " (работаю покадровым путём)"); }
         }
@@ -1165,6 +1180,7 @@ namespace NeonTranslatorDX
                     popPath = GetTransformPath(c.transform);
                     _paths[c] = popPath;
                 }
+
                 if (!_originalTexts.ContainsKey(c))
                     _originalTexts[c] = current;
                 // Рантайм использует типографские кавычки (`You’re`), а ключи в
@@ -1235,6 +1251,16 @@ namespace NeonTranslatorDX
                         for (int i = 0; i < lookup.Length; i++) sb.Append("U+").Append(((int)lookup[i]).ToString("X4")).Append(' ');
                         Log("NameMiss: [" + lookup + "] codes=" + sb + " on " + popPath);
                     }
+                }
+                // Заголовки/меню: ПОСЛЕ перевода и всего оформления приводим
+                // лицо и материал к нужному виду. Игра при перерисовке/смене
+                // языка возвращает свой шрифт и материал — из-за этого обводка
+                // «слетала» (2026-11-29).
+                var styleText = c as TMP_Text;
+                if (styleText != null && NeonFonts.IsMenuTitlePath(popPath))
+                {
+                    NeonFonts.AssignFace(styleText, _currentLang, styleText.text, popPath);
+                    NeonFonts.EnsureTitleStyle(styleText);
                 }
             }
             if (replaced > 0)
@@ -1989,6 +2015,8 @@ namespace NeonTranslatorDX
             return s.Replace("\\", "\\\\").Replace("\"", "\\\"")
                     .Replace("\n", "\\n").Replace("\r", "\\r").Replace("\t", "\\t");
         }
+
+        internal static string GetPath(Transform t) { return GetTransformPath(t); }
 
         private static string GetTransformPath(Transform t)
         {
