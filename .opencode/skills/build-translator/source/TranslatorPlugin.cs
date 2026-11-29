@@ -720,6 +720,17 @@ namespace NeonTranslatorDX
                         path = GetTransformPath(t.transform);
                         _paths[c] = path;
                     }
+                    if (NeonFonts.IsSpeakerNamePath(path))
+                    {
+                        // Имя: кегль/подгонка могли посчитаться до того, как
+                        // игра выставила шрифт и размеры (баг «то вылезает, то
+                        // нет»), поэтому держим их этим же проходом (2026-11-29).
+                        // Сначала вернуть языковое лицо (иначе метрики для
+                        // фита — от чужого шрифта), потом кегль и подгонку.
+                        NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                        NeonFonts.EnsureReadableName(t, path);
+                        continue;
+                    }
                     if (!NeonFonts.IsMenuTitlePath(path)) continue;
                     NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
                 }
