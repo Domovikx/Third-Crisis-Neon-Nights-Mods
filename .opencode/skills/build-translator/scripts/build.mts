@@ -38,6 +38,7 @@ export const SOURCE_FILES = [
   "NeonLanguagePage.cs",
   "NeonPageData.g.cs",
   "NeonFontCore.cs",
+  "NeonUiConfig.cs",
   "NeonFonts.cs",
   "NeonTypography.cs",
   "NeonFit.cs",

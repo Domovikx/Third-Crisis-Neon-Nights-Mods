@@ -219,6 +219,8 @@ namespace NeonTranslatorDX
                 {
                     _initialized = true;
                     string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                    _dllDir = dllDir;
+                    NeonUiConfig.Load(Path.Combine(dllDir, "user-config.json"));
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -925,6 +927,7 @@ namespace NeonTranslatorDX
                     return;
                 }
                 _translations = TranslationLoader.Reload(_currentLang);
+                NeonUiConfig.Load(Path.Combine(_dllDir, "user-config.json"));
                 Log("HotReload: словарь " + _currentLang + " перечитан, строк "
                     + (_translations != null ? _translations.Count : 0));
             }
@@ -1114,6 +1117,7 @@ namespace NeonTranslatorDX
 
         private static readonly HashSet<int> JournalDumped = new HashSet<int>();
         private static readonly HashSet<string> NameMissReported = new HashSet<string>();
+        private static string _dllDir = "";
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
         private static int _journalPhase;
@@ -1299,7 +1303,7 @@ namespace NeonTranslatorDX
                     // выключаем, иначе правка размера не видна.
                     tmp.enableAutoSizing = false;
                     tmp.fontStyle = FontStyles.Bold;
-                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * 1.4f);
+                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * NeonUiConfig.NameScale);
                 }
                 NeonFit.StretchCategory(tmp, path);
                 // Реплика/текст выбора: если перевод переносится на больше
