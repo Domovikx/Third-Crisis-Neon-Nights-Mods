@@ -7,7 +7,8 @@ namespace NeonTranslatorDX
     {
         private void LateUpdate()
         {
-            TranslatorPlugin.PopulateAllTextPublic();
+            // Population живёт в OnPreRender (Canvas.willRenderCanvases): второй
+            // полный проход в LateUpdate был чистым дублем и грел CPU.
             NeonFontDebug.HandleInput();
             // TEMPORARY UI research hook: F10 dumps the metrics of whatever
             // screen is open (used to measure the game's own popups).

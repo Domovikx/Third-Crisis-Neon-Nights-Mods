@@ -673,19 +673,27 @@ namespace NeonTranslatorDX
         internal static string GetText(Component c)
         {
             if (c == null) return null;
-            var prop = c.GetType().GetProperty("text");
-            if (prop == null) return null;
-            return prop.GetValue(c) as string;
+            // Типизированный доступ вместо рефлексии: `GetProperty("text")` на
+            // каждый текст каждый кадр — это микросекунды и аллокации, из-за
+            // которых игра подёргивалась (2026-11-29).
+            var tmp = c as TMP_Text;
+            if (tmp != null) return tmp.text;
+            var legacy = c as UnityEngine.UI.Text;
+            if (legacy != null) return legacy.text;
+            return null;
         }
 
         internal static void SetTextFieldDirect(Component c, string value)
         {
             if (c == null) return;
-            var prop = c.GetType().GetProperty("text");
-            if (prop != null && prop.CanWrite)
+            var tmp = c as TMP_Text;
+            if (tmp != null)
             {
-                prop.SetValue(c, value);
+                tmp.text = value;
+                return;
             }
+            var legacy = c as UnityEngine.UI.Text;
+            if (legacy != null) legacy.text = value;
         }
 
         private static List<Component> FindAllTextComponents()
@@ -974,6 +982,12 @@ namespace NeonTranslatorDX
                 if (IsSwitcherOwned(c)) continue;
                 if (NeonFontDebug.Owns(c)) continue;
                 string current = GetText(c);
+                // Ничего не изменилось с прошлого кадра — не трогаем компонент.
+                string seen;
+                if (!string.IsNullOrEmpty(current) && _lastSeen.TryGetValue(c, out seen)
+                    && string.Equals(seen, current, StringComparison.Ordinal))
+                    continue;
+                _lastSeen[c] = current;
                 string lookup = StripRichTags(current).Trim();
                 if (string.IsNullOrEmpty(lookup))
                 {
@@ -990,7 +1004,12 @@ namespace NeonTranslatorDX
                     }
                 }
                 string translated;
-                string popPath = GetTransformPath(c.transform);
+                string popPath;
+                if (!_paths.TryGetValue(c, out popPath))
+                {
+                    popPath = GetTransformPath(c.transform);
+                    _paths[c] = popPath;
+                }
                 if (!_originalTexts.ContainsKey(c))
                     _originalTexts[c] = current;
                 // Рантайм использует типографские кавычки (`You’re`), а ключи в
@@ -1100,6 +1119,15 @@ namespace NeonTranslatorDX
 
         private static readonly HashSet<int> JournalDumped = new HashSet<int>();
         private static readonly HashSet<string> NameMissReported = new HashSet<string>();
+        // Производительность (2026-11-29): кэш последнего текста компонента и его
+        // пути. Без него мы каждый кадр строили путь (конкатенация строк) и
+        // гоняли словарь для КАЖДОГО текста в сцене — это и давало подёргивание.
+        private static Dictionary<Component, string> _lastSeen = new Dictionary<Component, string>();
+        private static Dictionary<Component, string> _paths = new Dictionary<Component, string>();
+        private static int _frame;
+        private static int _perfFrames;
+        private static double _perfMs;
+        private static double _perfMaxMs;
         private static string _dllDir = "";
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
@@ -1462,10 +1490,32 @@ namespace NeonTranslatorDX
                     NeonFontDebug.OpenIfConfigured(modDir);
                 }
             }
-            InvalidateCache();
-            ScanAllUiLocs();
+            // Поиск всех текстов (FindObjectsOfType) и сканирование UILocalization
+            // дорогие: делаем их не каждый кадр, а ~4 раза в секунду и при смене
+            // сцены/языка. Новые тексты подхватываются максимум через 0.25 с.
+            _frame++;
+            bool refresh = (_frame % 15) == 0;
+            double t0 = refresh ? Time.realtimeSinceStartupAsDouble : 0;
+            if (refresh)
+            {
+                InvalidateCache();
+                ScanAllUiLocs();
+            }
             _journalSeen = false;
             PopulateAllText();
+            if (t0 > 0)
+            {
+                _perfMs += (Time.realtimeSinceStartupAsDouble - t0) * 1000.0;
+                double took = (Time.realtimeSinceStartupAsDouble - t0) * 1000.0;
+                if (took > _perfMaxMs) _perfMaxMs = took;
+                _perfFrames++;
+                if (_perfFrames >= 120)
+                {
+                    Log("Perf: avg " + (_perfMs / _perfFrames).ToString("0.00") + " ms, max "
+                        + _perfMaxMs.ToString("0.00") + " ms per scan (texts " + _cachedComponents.Count + ")");
+                    _perfMs = 0; _perfMaxMs = 0; _perfFrames = 0;
+                }
+            }
             if (JournalDelay > 0)
             {
                 JournalDelay--;
