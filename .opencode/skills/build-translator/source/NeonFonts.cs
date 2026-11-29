@@ -851,25 +851,39 @@ namespace NeonTranslatorDX
                 && path.IndexOf("ChoiceTextBox", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        private static readonly Dictionary<int, Material> TitleMats = new Dictionary<int, Material>();
+
         /// <summary>
-        /// Принудительная обводка на ИНСТАНСЕ материала (не на общем): толстая
-        /// тёмная линия вокруг белого текста. Нужна заголовкам, у которых
-        /// запечённая обводка потерялась при подмене лица (2026-11-29).
+        /// ОТДЕЛЬНЫЙ материал для заголовков с толстой обводкой. Нельзя менять
+        /// общий материал лица: `fontMaterial` на части текстов возвращает
+        /// шаренный ассет, и обводка утекала на все надписи этим шрифтом
+        /// (меню стало «жирным», 2026-11-29).
         /// </summary>
-        internal static void ForceOutline(TMP_Text text, float width)
+        internal static Material OutlinedMaterial(TMP_FontAsset face)
         {
-            if (text == null) return;
+            if (face == null || face.material == null) return null;
+            int id = face.GetInstanceID();
+            Material mat;
+            if (TitleMats.TryGetValue(id, out mat) && mat != null) return mat;
             try
             {
-                Material mat = text.fontMaterial;
-                if (mat == null) return;
-                if (!mat.HasProperty(ShaderUtilities.ID_OutlineWidth)) return;
-                mat.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
-                mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0f, 0f, 0f, 1f));
-                if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
-                    mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.08f);
+                mat = new Material(face.material);
+                mat.name = face.name + " (outlined)";
+                if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
+                {
+                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.35f);
+                    mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0f, 0f, 0f, 1f));
+                    if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
+                        mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.08f);
+                }
+                TitleMats[id] = mat;
+                return mat;
             }
-            catch (Exception ex) { Log("Fonts: outline error - " + ex.Message); }
+            catch (Exception ex)
+            {
+                Log("Fonts: title material error - " + ex.Message);
+                return null;
+            }
         }
 
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
@@ -1068,7 +1082,8 @@ namespace NeonTranslatorDX
                         // (2026-11-29). Белое с чёрной обводкой читается и на
                         // светлой плашке, и на тёмном арте.
                         text.color = new Color(1f, 1f, 1f, 1f);
-                        ForceOutline(text, 0.35f);
+                        Material outlined = OutlinedMaterial(text.font);
+                        if (outlined != null) text.fontSharedMaterial = outlined;
                     }
                     else if (missionTitle)
                         text.color = new Color(0.043f, 0.055f, 0.086f, text.color.a);
