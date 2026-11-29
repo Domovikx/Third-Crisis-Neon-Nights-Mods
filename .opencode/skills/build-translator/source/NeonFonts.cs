@@ -862,6 +862,7 @@ namespace NeonTranslatorDX
         }
 
         private static readonly Dictionary<int, int> NameBaseSize = new Dictionary<int, int>();
+        private static readonly HashSet<int> NameFitReported = new HashSet<int>();
 
         private static Transform FindChildNamed(Transform root, string name, int depth)
         {
@@ -885,27 +886,49 @@ namespace NeonTranslatorDX
         internal static void FitNameWidth(TMP_Text text)
         {
             if (text == null || string.IsNullOrEmpty(text.text)) return;
-            int id = text.GetInstanceID();
-            int baseSize;
-            if (!NameBaseSize.TryGetValue(id, out baseSize) || baseSize <= 0)
+            try
             {
-                baseSize = Mathf.RoundToInt(text.fontSize);
-                NameBaseSize[id] = baseSize;
+                var trt = text.rectTransform;
+                if (trt == null) return;
+                int id = text.GetInstanceID();
+                int baseSize;
+                if (!NameBaseSize.TryGetValue(id, out baseSize) || baseSize <= 0)
+                {
+                    baseSize = Mathf.RoundToInt(text.fontSize);
+                    NameBaseSize[id] = baseSize;
+                }
+                // Плашка имени — отдельный Image (NameTag), он ШИРЕ текста:
+                // 360 против ~200. Сначала расширяем САМ ТЕКСТ до плашки
+                // (кегль сохраняется), и только если и этого мало — ужимаем.
+                float plateW = 0f;
+                Transform plate = text.transform.parent;
+                Transform node = FindChildNamed(plate, "NameTag", 2);
+                var prt = node as RectTransform;
+                if (prt != null) plateW = prt.rect.width;
+                float maxW = plateW > 1f ? plateW - 20f : trt.rect.width;
+                text.enableWordWrapping = false;
+                text.fontSize = baseSize;
+                float pref = text.GetPreferredValues(text.text, 0f, 0f).x;
+                if (pref > trt.rect.width && pref <= maxW)
+                {
+                    Vector2 sd = trt.sizeDelta;
+                    trt.sizeDelta = new Vector2(sd.x + (pref - trt.rect.width), sd.y);
+                    return;
+                }
+                int size = baseSize;
+                int guard = 0;
+                while (size > 10 && pref > maxW && guard++ < 80)
+                {
+                    size--;
+                    text.fontSize = size;
+                    pref = text.GetPreferredValues(text.text, 0f, 0f).x;
+                }
+                if (NameFitReported.Add(id))
+                    Log("NameFit: '" + text.text + "' pref=" + Mathf.RoundToInt(pref)
+                        + " textW=" + Mathf.RoundToInt(trt.rect.width) + " plateW=" + Mathf.RoundToInt(plateW)
+                        + " size=" + size + "/" + baseSize);
             }
-            Transform plate = text.transform.parent;
-            Transform node = FindChildNamed(plate, "NameTag", 2);
-            var prt = (node != null ? node : plate) as RectTransform;
-            float avail = prt != null ? prt.rect.width : 0f;
-            if (avail <= 1f) return;
-            text.enableWordWrapping = false;
-            int size = baseSize;
-            text.fontSize = size;
-            int guard = 0;
-            while (size > 10 && text.GetPreferredValues(text.text, 0f, 0f).x > avail - 16f && guard++ < 80)
-            {
-                size--;
-                text.fontSize = size;
-            }
+            catch (Exception ex) { Log("Fonts: name fit error - " + ex.Message); }
         }
 
         /// <summary>Главное меню и заголовки: белая заливка + чёрная обводка.</summary>
@@ -988,7 +1011,6 @@ namespace NeonTranslatorDX
                 Material outlined = OutlinedMaterial(text.font);
                 if (outlined != null && text.fontSharedMaterial != outlined)
                     text.fontSharedMaterial = outlined;
-                FitNameWidth(text);
             }
             catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
         }

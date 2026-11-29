@@ -1527,6 +1527,9 @@ namespace NeonTranslatorDX
                     tmp.enableAutoSizing = false;
                     tmp.fontStyle = FontStyles.Bold;
                     tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * NeonUiConfig.NameScale);
+                    // После увеличения имя обязано влезть в СВОЙ rect одной
+                    // строкой (иначе «Голограмма» рвалась на две).
+                    NeonFonts.FitNameWidth(tmp);
                 }
                 NeonFit.StretchCategory(tmp, path);
                 // Реплика/текст выбора: если перевод переносится на больше
