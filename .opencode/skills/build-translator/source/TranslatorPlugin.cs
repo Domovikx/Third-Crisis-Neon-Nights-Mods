@@ -909,6 +909,28 @@ namespace NeonTranslatorDX
             return true;
         }
 
+        /// <summary>
+        /// Перечитать словарь на горячую (F8). Managed-сборку в IL2CPP не
+        /// выгрузить, но переводы — это данные: `patch_<lang>.dat` читается
+        /// заново, а покадровый Populate подхватит новые строки без перезапуска
+        /// (2026-11-29). Собирать словарь: `npm run hot [lang]`.
+        /// </summary>
+        internal static void HotReload()
+        {
+            try
+            {
+                if (_currentLang == "en")
+                {
+                    Log("HotReload: язык en — словаря нет");
+                    return;
+                }
+                _translations = TranslationLoader.Reload(_currentLang);
+                Log("HotReload: словарь " + _currentLang + " перечитан, строк "
+                    + (_translations != null ? _translations.Count : 0));
+            }
+            catch (Exception ex) { Log("HotReload error: " + ex.Message); }
+        }
+
         /// <summary>Типографские кавычки → прямые (ключи POT хранят прямые).</summary>
         internal static string NormalizeQuotes(string s)
         {
