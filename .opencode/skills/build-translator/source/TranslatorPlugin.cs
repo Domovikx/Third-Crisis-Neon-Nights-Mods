@@ -704,6 +704,29 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("Harmony: " + ex.Message + " (работаю покадровым путём)"); }
         }
 
+        /// <summary>Держим белый текст + обводку у меню/заголовков.</summary>
+        private static void EnforceTitleStyles()
+        {
+            try
+            {
+                if (_cachedComponents == null) return;
+                foreach (var c in _cachedComponents)
+                {
+                    var t = c as TMP_Text;
+                    if (t == null) continue;
+                    string path;
+                    if (!_paths.TryGetValue(c, out path))
+                    {
+                        path = GetTransformPath(t.transform);
+                        _paths[c] = path;
+                    }
+                    if (!NeonFonts.IsMenuTitlePath(path)) continue;
+                    NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
+                }
+            }
+            catch (Exception ex) { Log("TitleStyle error: " + ex.Message); }
+        }
+
         private static void ScanAllUiLocs()
         {
             if (!_reflectionReady) return;
@@ -1747,6 +1770,11 @@ namespace NeonTranslatorDX
             _journalSeen = false;
             double popT0 = Time.realtimeSinceStartupAsDouble;
             PopulateAllText();
+            // Заголовки/меню: игра возвращает свой шрифт и материал при
+            // перерисовке/смене языка, а скип неизменённых текстов не даёт
+            // нам это заметить. Держим вид отдельным дешёвым проходом
+            // (2026-11-29).
+            if ((_frame % 5) == 0) EnforceTitleStyles();
             double popEnd = Time.realtimeSinceStartupAsDouble;
             if (refresh)
             {

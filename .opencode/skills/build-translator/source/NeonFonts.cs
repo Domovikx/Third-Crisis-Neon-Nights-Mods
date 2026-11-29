@@ -935,6 +935,24 @@ namespace NeonTranslatorDX
             catch (Exception ex) { Log("Fonts: title style error - " + ex.Message); }
         }
 
+        /// <summary>
+        /// Привести лицо и материал заголовка к нужному виду, если игра их
+        /// вернула. Дешёвый путь: сначала сравнение материала/лица, тяжёлый
+        /// AssignFace — только когда действительно сбилось (2026-11-29).
+        /// </summary>
+        internal static void EnsureTitleFaceAndStyle(TMP_Text text, string lang, string path)
+        {
+            if (text == null) return;
+            try
+            {
+                TMP_FontAsset want = AssetForLang(lang, text.font);
+                if (want != null && text.font != want)
+                    AssignFace(text, lang, text.text, path);
+                EnsureTitleStyle(text);
+            }
+            catch (Exception ex) { Log("Fonts: title face error - " + ex.Message); }
+        }
+
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
         internal static bool IsLightPlate(TMP_Text text)
         {
