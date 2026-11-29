@@ -1258,7 +1258,14 @@ namespace NeonTranslatorDX
                 // Fixed-width plates are the main-menu buttons; everything else
                 // gets the CJK size/line bonus but keeps its authored size.
                 bool plate = path != null && path.IndexOf("Main Menu") >= 0;
-                NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, false);
+                // Текст блока выбора не ужимаем: у кнопки на момент Populate
+                // rect ещё префабный (128 px), и фит сжимал «Отказаться»
+                // 35 → 21, хотя плашка широкая (2026-11-29). Перенос и раскладку
+                // делает сама игра.
+                bool choiceBox = path != null
+                    && (path.IndexOf("ChoiceUI", StringComparison.OrdinalIgnoreCase) >= 0
+                        || path.IndexOf("ChoiceTextBox", StringComparison.OrdinalIgnoreCase) >= 0);
+                NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, choiceBox);
                 // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
                 // теряется на фоне (2026-11-28).
                 if (NeonFonts.IsSpeakerNamePath(path)
@@ -1270,7 +1277,7 @@ namespace NeonTranslatorDX
                     // выключаем, иначе правка размера не видна.
                     tmp.enableAutoSizing = false;
                     tmp.fontStyle = FontStyles.Bold;
-                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * 1.25f);
+                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * 1.4f);
                 }
                 NeonFit.StretchCategory(tmp, path);
                 ProveRender(tmp, path, tmp.text);
