@@ -704,9 +704,13 @@ namespace NeonTranslatorDX
         private static List<Component> FindAllTextComponents()
         {
             var result = new List<Component>();
+            // includeInactive: у игры куча панелей создана НО ВЫКЛЮЧЕНА на старте.
+            // Без этого они попадали в список только после включения и до
+            // следующего скана висели английскими (владелец: «многое на
+            // английском, потом переключается», 2026-11-29).
             if (_tmpType != null)
             {
-                var found = UnityEngine.Object.FindObjectsOfType(_tmpType);
+                var found = UnityEngine.Object.FindObjectsOfType(_tmpType, true);
                 foreach (var obj in found)
                 {
                     result.Add((Component)obj);
@@ -714,7 +718,7 @@ namespace NeonTranslatorDX
             }
             if (_legacyType != null)
             {
-                var found = UnityEngine.Object.FindObjectsOfType(_legacyType);
+                var found = UnityEngine.Object.FindObjectsOfType(_legacyType, true);
                 foreach (var obj in found)
                 {
                     result.Add((Component)obj);
@@ -1030,7 +1034,18 @@ namespace NeonTranslatorDX
 
             if (!_cacheValid)
             {
+                double findT0 = Time.realtimeSinceStartupAsDouble;
                 _cachedComponents = FindAllTextComponents();
+                double findMs = (Time.realtimeSinceStartupAsDouble - findT0) * 1000.0;
+                _findMs += findMs;
+                _findCount++;
+                if (findMs > _findMaxMs) _findMaxMs = findMs;
+                if (_findCount >= 15)
+                {
+                    Log("PerfFind: avg " + (_findMs / _findCount).ToString("0.000") + " ms, max "
+                        + _findMaxMs.ToString("0.000") + " ms (texts " + _cachedComponents.Count + ")");
+                    _findMs = 0; _findMaxMs = 0; _findCount = 0;
+                }
                 _cacheValid = true;
                 PruneTextCaches();
             }
@@ -1191,6 +1206,9 @@ namespace NeonTranslatorDX
         private static double _perfMaxMs;
         private static float _scanInterval = 1f;
         private static double _nextScanAt;
+        private static double _findMs;
+        private static double _findMaxMs;
+        private static int _findCount;
         private static int _scanCount;
         private static double _scanMs;
         private static double _scanMaxMs;
@@ -1619,7 +1637,6 @@ namespace NeonTranslatorDX
             {
                 scanT0 = now;
                 InvalidateCache();
-                ScanAllUiLocs();
             }
             _journalSeen = false;
             double popT0 = Time.realtimeSinceStartupAsDouble;
@@ -1629,7 +1646,7 @@ namespace NeonTranslatorDX
             {
                 int knownAfter = _cachedComponents != null ? _cachedComponents.Count : 0;
                 bool grew = knownAfter > knownBefore;
-                _scanInterval = grew ? 1f : Mathf.Min(_scanInterval * 2f, 5f);
+                _scanInterval = grew ? 0.5f : Mathf.Min(_scanInterval * 2f, 2f);
                 _nextScanAt = popEnd + _scanInterval;
             }
             TrackPerf(popEnd - popT0, refresh, refresh ? popEnd - scanT0 : 0);
