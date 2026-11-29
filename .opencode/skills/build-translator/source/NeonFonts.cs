@@ -897,27 +897,43 @@ namespace NeonTranslatorDX
                     baseSize = Mathf.RoundToInt(text.fontSize);
                     NameBaseSize[id] = baseSize;
                 }
-                // Плашка имени — отдельный Image (NameTag), он ШИРЕ текста:
-                // 360 против ~200. Сначала расширяем САМ ТЕКСТ до плашки
-                // (кегль сохраняется), и только если и этого мало — ужимаем.
-                float plateW = 0f;
-                Transform plate = text.transform.parent;
-                Transform node = FindChildNamed(plate, "NameTag", 2);
-                var prt = node as RectTransform;
-                if (prt != null) plateW = prt.rect.width;
-                float maxW = plateW > 1f ? plateW - 20f : trt.rect.width;
                 text.enableWordWrapping = false;
                 text.fontSize = baseSize;
                 float pref = text.GetPreferredValues(text.text, 0f, 0f).x;
-                if (pref > trt.rect.width && pref <= maxW)
+
+                // Плашка имени (Image `NameTag`) — 9-slice спрайт: расширяем ЕЁ
+                // под текст, иначе имя вылезает за края плашки (2026-11-29).
+                Transform parent = text.transform.parent;
+                Transform node = FindChildNamed(parent, "NameTag", 2);
+                var plateRt = node as RectTransform;
+                var plateImg = node != null ? node.GetComponent<UnityEngine.UI.Image>() : null;
+                float plateW = plateRt != null ? plateRt.rect.width : 0f;
+                bool canStretch = plateImg != null && plateImg.sprite != null
+                    && plateImg.sprite.border != Vector4.zero;
+                float needed = pref + 56f;                     // запас под «стрелки» плашки
+                float canvasW = 1600f;
+                var canvas = text.canvas;
+                if (canvas != null) canvasW = ((RectTransform)canvas.transform).rect.width;
+                float maxPlate = canvasW * 0.75f;
+
+                if (canStretch && plateRt != null && needed > plateW && needed <= maxPlate)
                 {
-                    Vector2 sd = trt.sizeDelta;
-                    trt.sizeDelta = new Vector2(sd.x + (pref - trt.rect.width), sd.y);
+                    plateImg.type = UnityEngine.UI.Image.Type.Sliced;
+                    plateRt.sizeDelta = new Vector2(needed, plateRt.sizeDelta.y);
+                    trt.sizeDelta = new Vector2(needed - 24f, trt.sizeDelta.y);
+                    if (NameFitReported.Add(id))
+                        Log("NameFit: '" + text.text + "' pref=" + Mathf.RoundToInt(pref)
+                            + " plate " + Mathf.RoundToInt(plateW) + "->" + Mathf.RoundToInt(needed)
+                            + " size=" + baseSize + " (расширили плашку)");
                     return;
                 }
+
+                float avail = (plateW > 1f ? plateW : trt.rect.width) - 20f;
+                if (avail <= 1f) return;
+                trt.sizeDelta = new Vector2(Mathf.Min(avail, Mathf.Max(trt.rect.width, pref)), trt.sizeDelta.y);
                 int size = baseSize;
                 int guard = 0;
-                while (size > 10 && pref > maxW && guard++ < 80)
+                while (size > 10 && pref > avail && guard++ < 80)
                 {
                     size--;
                     text.fontSize = size;
@@ -926,7 +942,7 @@ namespace NeonTranslatorDX
                 if (NameFitReported.Add(id))
                     Log("NameFit: '" + text.text + "' pref=" + Mathf.RoundToInt(pref)
                         + " textW=" + Mathf.RoundToInt(trt.rect.width) + " plateW=" + Mathf.RoundToInt(plateW)
-                        + " size=" + size + "/" + baseSize);
+                        + " size=" + size + "/" + baseSize + " (ужали кегль)");
             }
             catch (Exception ex) { Log("Fonts: name fit error - " + ex.Message); }
         }
