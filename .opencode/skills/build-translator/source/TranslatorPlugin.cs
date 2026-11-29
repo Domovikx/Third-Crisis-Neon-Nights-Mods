@@ -1280,6 +1280,13 @@ namespace NeonTranslatorDX
                     tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * 1.4f);
                 }
                 NeonFit.StretchCategory(tmp, path);
+                // Реплика/текст выбора: если перевод переносится на больше
+                // строк, чем влезает, он уезжает под кнопки (CJK). Подгоняем по
+                // высоте, а не по ширине.
+                if (path != null
+                    && (path.IndexOf("ChoiceTextBox/Text", StringComparison.OrdinalIgnoreCase) >= 0
+                        || path.EndsWith("/TextBox/Text", StringComparison.OrdinalIgnoreCase)))
+                    NeonFit.FitHeight(tmp, path);
                 ProveRender(tmp, path, tmp.text);
                 return;
             }

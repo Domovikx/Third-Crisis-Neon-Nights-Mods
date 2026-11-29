@@ -179,6 +179,49 @@ namespace NeonTranslatorDX
             catch (Exception ex) { TranslatorPlugin.Log("Fit: tmp error - " + ex.Message); }
         }
 
+        /// <summary>
+        /// Вертикальный фит для блока текста в диалоге/выборе: если перевод
+        /// переносится на больше строк, чем влезает в rect (CJK длиннее), текст
+        /// уезжает под кнопки. Уменьшаем кегль шагом на 1 px, пока высота не
+        /// влезет, но не ниже 60 % авторского; если и на полу не влезает —
+        /// сдвигаем блок вверх на остаток (в пределах доступного места).
+        /// Горизонталь не трогаем: перенос уже сделан шириной rect (2026-11-29).
+        /// </summary>
+        internal static void FitHeight(TMP_Text text, string path)
+        {
+            if (text == null) return;
+            try
+            {
+                RectTransform rt = text.rectTransform;
+                if (rt == null) return;
+                float width = rt.rect.width;
+                float height = rt.rect.height;
+                if (width <= 1f || height <= 1f) return;
+                Vector2 pref = text.GetPreferredValues(text.text, width, 0f);
+                if (pref.y <= height + 1f) return;
+                int start = Mathf.RoundToInt(text.fontSize);
+                int floor = Mathf.Max(10, Mathf.RoundToInt(start * 0.6f));
+                int size = start;
+                while (size > floor && pref.y > height + 1f)
+                {
+                    size -= 1;
+                    text.fontSize = size;
+                    pref = text.GetPreferredValues(text.text, width, 0f);
+                }
+                if (pref.y > height + 1f)
+                {
+                    // Даже на полу не влезает — поднимаем блок вверх на остаток.
+                    float shift = Mathf.Min(pref.y - height, height * 0.35f);
+                    Vector2 pos = rt.anchoredPosition;
+                    rt.anchoredPosition = new Vector2(pos.x, pos.y + shift);
+                }
+                TranslatorPlugin.Log("FitHeight: '" + Trim(text.text) + "' " + start + "->" + size
+                    + " pref=" + Mathf.RoundToInt(pref.y) + " rect=" + Mathf.RoundToInt(height)
+                    + " on " + path);
+            }
+            catch (Exception ex) { TranslatorPlugin.Log("FitHeight error: " + ex.Message); }
+        }
+
         /// Same rules for legacy UGUI Text (language panel rows).
         internal static void ApplyLegacy(Text text, string lang)
         {
