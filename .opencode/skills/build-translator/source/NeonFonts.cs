@@ -823,6 +823,21 @@ namespace NeonTranslatorDX
             return TryFindPlate(text, out lum, out who);
         }
 
+        /// <summary>
+        /// Это имя спикера? Два вида: плашка диалога (`…/LeftNameTag/Text`,
+        /// `…/RightNameTag/Text`) и подпись над текстом выбора
+        /// (`…/ChoiceContainer/ChoiceTextBox/Speaker`) — она висит прямо на арте
+        /// и в игре меньше, чем хочется (2026-11-29). Журнальные строки
+        /// (`DialogueHistoryLine/…/Speaker`) — список, их не трогаем.
+        /// </summary>
+        internal static bool IsSpeakerNamePath(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            if (path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return path.EndsWith("/Speaker", StringComparison.OrdinalIgnoreCase)
+                && path.IndexOf("DialogueHistoryLine", StringComparison.OrdinalIgnoreCase) < 0;
+        }
+
         /// <summary>Плашка под текстом светлая (тёмные чернила читаются).</summary>
         internal static bool IsLightPlate(TMP_Text text)
         {
@@ -969,7 +984,7 @@ namespace NeonTranslatorDX
                 RestoreFont(text);
                 // Имена — тёмный текст сразу, до ветвления по шрифту: для CJK
                 // лицо может совпасть с исходным, и цвет иначе не ставился.
-                if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (IsSpeakerNamePath(path))
                     EnsureReadableName(text);
                 // Материал игры до подмены: в нём живёт обводка (белый текст на
                 // белой плашке читается только благодаря ей) — 2026-11-28.
@@ -1000,8 +1015,7 @@ namespace NeonTranslatorDX
                     //   LoadingScreen      → обводка (белый текст на светлой плашке);
                     //   MissionWidgetCanvas→ обводка (заголовок контракта);
                     //   остальное          → как в игре (меню, диалоги, кнопки).
-                    bool nameTag = path != null &&
-                        path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool nameTag = IsSpeakerNamePath(path);
                     // Только сам ЗАГОЛОВОК контракта (белая плашка), не строки
                     // целей: они на тёмном фоне и должны остаться светлыми.
                     bool missionTitle = path != null &&

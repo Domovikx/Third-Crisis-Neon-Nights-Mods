@@ -1261,11 +1261,12 @@ namespace NeonTranslatorDX
                 NeonFit.ApplyTmp(tmp, _currentLang, plate, englishOriginal, false);
                 // Имя поверх арта (без плашки): чуть крупнее и жирнее — иначе
                 // теряется на фоне (2026-11-28).
-                if (path != null && path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
-                    && !NeonFonts.IsLightPlate(tmp))
+                if (NeonFonts.IsSpeakerNamePath(path) && !NeonFonts.IsLightPlate(tmp))
                 {
+                    // Имя поверх арта (плашки нет): крупнее на четверть и жирным.
+                    // Разово на строку: ApplyTmp уже вернул базовый кегль.
                     tmp.fontStyle = FontStyles.Bold;
-                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize) + 3;
+                    tmp.fontSize = Mathf.RoundToInt(tmp.fontSize * 1.25f);
                 }
                 NeonFit.StretchCategory(tmp, path);
                 ProveRender(tmp, path, tmp.text);

@@ -185,3 +185,11 @@ RTX-машина разработчика.
   (тёмный текст), строки целей на тёмном фоне (светлые). Условие — в пути и
   `MissionWidgetCanvas`, и `Title`. Для непрозрачных «запечённых» обводок
   синтетическую ставить 0.3 и только классам `LoadingScreen`/`ChapterPopup`.
+
+- ⚠️ **Имя спикера — ДВА разных объекта.** Проверено 2026-11-29: кроме
+  `DialogueCanvas/…/LeftNameTag|RightNameTag/Text` есть подпись над текстом
+  выбора — `DialogueCanvas/Menu/TextBox/ChoiceContainer/ChoiceTextBox/Speaker`.
+  Она висит прямо на арте (плашки нет), поэтому правила «тёмные чернила на
+  плашке» к ней не применяются: нужен белый текст, Bold, ×1.25 и обводка.
+  Класс определяет `NeonFonts.IsSpeakerNamePath` (журнальные
+  `DialogueHistoryLine/…/Speaker` исключены — там список).
