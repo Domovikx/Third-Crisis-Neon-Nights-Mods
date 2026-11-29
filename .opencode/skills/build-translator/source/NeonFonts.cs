@@ -883,197 +883,54 @@ namespace NeonTranslatorDX
                 text.color = lightPlate
                     ? new Color(0.043f, 0.055f, 0.086f, text.color.a)
                     : new Color(0.96f, 0.98f, 1f, 1f);
-                if (PlateReported.Add(text.GetInstanceID()))
-                {
-                    var img = hasPlate ? PlateImage(text) : null;
-                    bool readable = img != null && img.sprite != null && img.sprite.texture != null
-                        && img.sprite.texture.isReadable;
-                    Log("NamePlate: plate=" + (hasPlate ? "'" + who + "'" : "-")
-                        + " lum=" + lum.ToString("0.00") + " ink=" + (lightPlate ? "dark" : "white")
-                        + " color=" + (img != null ? img.color.ToString() : "-")
-                        + " cr=" + (img != null ? img.canvasRenderer.GetColor().ToString() : "-")
-                        + " sprite=" + (img != null && img.sprite != null ? img.sprite.name : "-")
-                        + " readable=" + readable
-                        + " on " + path);
-                }
             }
             catch (Exception ex) { Log("Fonts: name style error - " + ex.Message); }
         }
 
-        private static readonly Dictionary<int, float> SpriteLum = new Dictionary<int, float>();
-
-        /// <summary>
-        /// Яркость СПРАЙТА плашки (средняя по пикселям). `Image.color` у игровых
-        /// плашек часто белый, а тёмный цвет лежит в тинте/спрайте, поэтому
-        /// спрайт и тинт учитываются отдельно и перемножаются на месте.
-        /// Текстура бандла нечитаема (isReadable=False) — берём через GPU.
-        /// </summary>
-        private static float LumOf(UnityEngine.UI.Image img)
-        {
-            Sprite sp = img != null ? img.sprite : null;
-            if (sp == null || sp.texture == null) return img != null ? img.color.grayscale : 0f;
-            int id = sp.GetInstanceID();
-            float cached;
-            if (SpriteLum.TryGetValue(id, out cached)) return cached;
-            float lum = -1f;
-            Texture2D tex = sp.texture;
-            try
-            {
-                if (tex.isReadable)
-                {
-                    Rect r = sp.textureRect;
-                    int x = Mathf.Clamp((int)r.x, 0, tex.width - 1);
-                    int y = Mathf.Clamp((int)r.y, 0, tex.height - 1);
-                    int w = Mathf.Clamp((int)r.width, 1, tex.width - x);
-                    int h = Mathf.Clamp((int)r.height, 1, tex.height - y);
-                    lum = AveragePixels(tex.GetPixels(x, y, w, h), 400);
-                }
-                else
-                {
-                    lum = AverageViaRenderTexture(tex, sp.textureRect);
-                }
-            }
-            catch { }
-            if (lum < 0f) lum = img != null ? img.color.grayscale : 0f;
-            SpriteLum[id] = lum;
-            return lum;
-        }
-
-        private static float AveragePixels(Color[] px, int maxSamples)
-        {
-            double sum = 0;
-            int n = 0;
-            int step = Mathf.Max(1, px.Length / Mathf.Max(1, maxSamples));
-            for (int i = 0; i < px.Length; i += step)
-            {
-                if (px[i].a < 0.3f) continue;
-                sum += px[i].grayscale;
-                n++;
-            }
-            return n > 0 ? (float)(sum / n) : -1f;
-        }
-
-        /// <summary>
-        /// Яркость области спрайта через GPU: `Graphics.Blit` с UV-сдвигом в
-        /// крошечный RenderTexture и `ReadPixels`. Работает и для текстур с
-        /// `isReadable = false`; считается один раз на спрайт.
-        /// </summary>
-        private static float AverageViaRenderTexture(Texture2D tex, Rect spriteRect)
-        {
-            int w = Mathf.Max(1, Mathf.Min(16, tex.width));
-            int h = Mathf.Max(1, Mathf.Min(16, tex.height));
-            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0,
-                RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            RenderTexture prev = RenderTexture.active;
-            try
-            {
-                float uw = Mathf.Clamp01(spriteRect.width / tex.width);
-                float uh = Mathf.Clamp01(spriteRect.height / tex.height);
-                float ux = Mathf.Clamp01(spriteRect.x / tex.width);
-                float uy = Mathf.Clamp01(spriteRect.y / tex.height);
-                Graphics.Blit(tex, rt, new Vector2(uw, uh), new Vector2(ux, uy));
-                RenderTexture.active = rt;
-                var copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
-                copy.ReadPixels(new Rect(0, 0, w, h), 0, 0);
-                copy.Apply(false, false);
-                Color[] px = copy.GetPixels();
-                UnityEngine.Object.Destroy(copy);
-                return AveragePixels(px, 256);
-            }
-            finally
-            {
-                RenderTexture.active = prev;
-                RenderTexture.ReleaseTemporary(rt);
-            }
-        }
-
-        private static readonly HashSet<int> PlateReported = new HashSet<int>();
-        private static readonly HashSet<string> NameTreeReported = new HashSet<string>();
-
-        private static Transform FindDeep(Transform root, string name, int maxDepth)
-        {
-            if (root == null) return null;
-            if (string.Equals(root.name, name, StringComparison.OrdinalIgnoreCase)) return root;
-            if (maxDepth <= 0) return null;
-            for (int i = 0; i < root.childCount; i++)
-            {
-                Transform found = FindDeep(root.GetChild(i), name, maxDepth - 1);
-                if (found != null) return found;
-            }
-            return null;
-        }
-
-        /// <summary>Найти Image плашки по имени (для диагностики).</summary>
-        private static UnityEngine.UI.Image PlateImage(TMP_Text text)
-        {
-            Transform t = text.transform.parent;
-            while (t != null)
-            {
-                var img = t.GetComponent<UnityEngine.UI.Image>();
-                if (img != null && img.color.a > 0.2f) return img;
-                t = t.parent;
-            }
-            return null;
-        }
         private static bool TryFindPlate(TMP_Text text, out float lum, out string who)
         {
             lum = 0f; who = null;
             Rect textRect = WorldRect(text.rectTransform);
 
-            // 0) Видимая плашка имени — дочерний `NameTag` (спрайт
-            // `Dialogue_Nameplate`). Её цвет задаётся ТИНТОМ Image
-            // (RGBA(0.384,0,0) = тёмно-красная), сам спрайт белый: яркость =
-            // спрайт × тинт (2026-11-29).
-            Transform plateRoot = text.transform.parent;
-            for (int up = 0; plateRoot != null && up < 2; up++)
-            {
-                Transform plateNode = FindDeep(plateRoot, "NameTag", 2);
-                if (plateNode != null)
-                {
-                    var plateImg = plateNode.GetComponent<UnityEngine.UI.Image>();
-                    if (plateImg != null && plateImg.color.a > 0.2f)
-                    {
-                        lum = LumOf(plateImg) * plateImg.color.grayscale;
-                        who = plateNode.name;
-                        return true;
-                    }
-                }
-                plateRoot = plateRoot.parent;
-            }
-
-            // 1) БЛИЖАЙШИЙ сосед ПОЗАДИ текста — что реально нарисовано под ним.
-            Transform owner = text.transform;
-            if (owner.parent != null)
-            {
-                int idx = owner.GetSiblingIndex();
-                for (int i = idx - 1; i >= 0; i--)
-                {
-                    Transform ch = owner.parent.GetChild(i);
-                    var img = ch.GetComponent<UnityEngine.UI.Image>();
-                    if (img == null || img.color.a <= 0.2f) continue;
-                    var rt = ch as RectTransform;
-                    if (rt == null) continue;
-                    Rect r = WorldRect(rt);
-                    float area = Mathf.Max(1f, r.width * r.height);
-                    float textArea = Mathf.Max(1f, textRect.width * textRect.height);
-                    if (area > textArea * 8f) continue;
-                    if (OverlapArea(textRect, r) < textArea * 0.6f) continue;
-                    lum = LumOf(img) * img.color.grayscale;
-                    who = ch.name;
-                    return true;
-                }
-            }
-
-            // 2) родители: ближайший Image с непрозрачностью.
+            // 1) родители: ближайший Image с непрозрачностью.
             Transform t = text.transform.parent;
             while (t != null)
             {
                 var img = t.GetComponent<UnityEngine.UI.Image>();
                 if (img != null && img.color.a > 0.2f)
                 {
-                    lum = LumOf(img) * img.color.grayscale; who = t.name; return true;
+                    lum = img.color.grayscale; who = t.name; return true;
                 }
                 t = t.parent;
+            }
+
+            // 2) соседи позади (плашка часто отдельный объект под текстом).
+            float textArea = Mathf.Max(1f, textRect.width * textRect.height);
+            Transform cur = text.transform;
+            for (int depth = 0; cur != null && depth < 4; depth++, cur = cur.parent)
+            {
+                Transform parent = cur.parent;
+                if (parent == null) break;
+                int curIndex = cur.GetSiblingIndex();
+                float bestArea = float.MaxValue;
+                float bestLum = 0f;
+                string bestName = null;
+                for (int i = 0; i < parent.childCount; i++)
+                {
+                    Transform ch = parent.GetChild(i);
+                    if (ch == cur) continue;
+                    if (ch.GetSiblingIndex() >= curIndex) continue; // только позади
+                    var img = ch.GetComponent<UnityEngine.UI.Image>();
+                    if (img == null || img.color.a <= 0.2f) continue;
+                    var rt = ch as RectTransform;
+                    if (rt == null) continue;
+                    Rect r = WorldRect(rt);
+                    float area = Mathf.Max(1f, r.width * r.height);
+                    if (area > textArea * 8f) continue; // фон, а не плашка
+                    if (OverlapArea(textRect, r) < textArea * 0.6f) continue;
+                    if (area < bestArea) { bestArea = area; bestLum = img.color.grayscale; bestName = ch.name; }
+                }
+                if (bestName != null) { lum = bestLum; who = bestName; return true; }
             }
             return false;
         }
