@@ -1,5 +1,5 @@
 /**
- * Контракты меню мода: порядок языков, геометрия панели и CJK-типографика.
+ * Контракты меню мода: порядок языков и CJK-типографика.
  *
  * Проверяются не «картинки», а инварианты, из-за которых панель наезжала на
  * кнопки главного меню или язык приходил в неправильном порядке:
@@ -7,9 +7,10 @@
  * - порядок языков в `NeonLanguageSwitcher` = `config/language-priority.mts`
  *   (тест читает JSON-артефакт `config/language-priority.json`)
  *   (единый источник истины для любых списков языков);
- * - панель (правый нижний угол, 360×392 при 1920×1080) не заходит на кнопки:
- *   правый край кнопок главного меню по замерам E2E — 0.758·W, панель должна
- *   начинаться правее с зазором ≥ 8 px на 1600×900, 1920×1080, 2560×1080;
+ * - панель больше не живёт в свитчере: страница языка — отдельный
+ *   полноэкранный модал (см. lang_page.test.mts), поэтому проверка «панель не
+ *   заходит на кнопки меню» снята вместе с константами PanelW/PanelH
+ *   (2026-11-30).
  * - `fonts/typography.json` содержит ровно те масштабы, что в docs/fonts.md,
  *   и покрывает все языки из language-priority.
  */
@@ -42,52 +43,8 @@ function switcherCodes(): string[] {
   return [...block.matchAll(/new string\[\]\s*\{\s*"([a-z]{2})"/g)].map((m) => m[1]);
 }
 
-function numberConst(name: string): number {
-  const src = readFileSync(SWITCHER, "utf8");
-  const m = new RegExp(`const float ${name} = ([0-9.]+)f`).exec(src);
-  assert.ok(m, `константа ${name} не найдена`);
-  return Number(m[1]);
-}
-
-/** CanvasScaler: ScaleWithScreenSize, reference 1920×1080, match 0.5. */
-function uiScale(width: number, height: number): number {
-  return Math.sqrt((width / 1920) * (height / 1080));
-}
-
-/** Замерено E2E-пробой: правый край кнопок главного меню, доля ширины экрана. */
-const MENU_RIGHT = 0.758;
-const CLEARANCE = 8;
-
 test("порядок языков в свитчере = config/language-priority.mts", () => {
   assert.deepEqual(switcherCodes(), priority());
-});
-
-test("панель языка не заходит на кнопки главного меню", () => {
-  const panelW = numberConst("PanelW");
-  const margin = numberConst("Margin");
-  const miniH = numberConst("MiniH");
-  const panelH = numberConst("PanelH");
-
-  for (const [w, h] of [
-    [1600, 900],
-    [1920, 1080],
-    [2560, 1080],
-    [1440, 1080],
-  ]) {
-    const scale = uiScale(w, h);
-    const panelLeft = w - (margin + panelW) * scale;
-    const menuRight = MENU_RIGHT * w;
-    assert.ok(
-      panelLeft - menuRight >= CLEARANCE,
-      `${w}x${h}: панель начинается на ${panelLeft.toFixed(0)}px, кнопки кончаются ` +
-        `${menuRight.toFixed(0)}px — нужен зазор ${CLEARANCE}px`,
-    );
-
-    // Панель висит НАД мини-кнопкой, не перекрывая её.
-    const panelBottom = (margin + miniH + 20) * scale;
-    assert.ok(panelBottom > (margin + miniH) * scale, `${w}x${h}: панель выше мини-кнопки`);
-    assert.ok(panelBottom + panelH * scale <= h, `${w}x${h}: панель целиком в экране по высоте`);
-  }
 });
 
 test("CJK-типографика: значения и покрытие языков", () => {
