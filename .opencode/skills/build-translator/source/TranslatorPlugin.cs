@@ -339,6 +339,57 @@ namespace NeonTranslatorDX
 
         private static int _pauseDumps;
 
+        private static readonly string[] PauseEnglish = new string[]
+        {
+            "RESUME", "SAVE GAME", "LOAD GAME", "DIALOGUE LOG",
+            "OPTIONS", "BUG REPORT", "MAIN MENU", "EXIT TO DESKTOP"
+        };
+        private static int _huntDone;
+
+        /// <summary>Ищем английские подписи паузы и печатаем, где они живут.</summary>
+        internal static void HuntPauseEnglish(string kind, Component c, string value)
+        {
+            if (_huntDone > 60) return;
+            try
+            {
+                for (int i = 0; i < PauseEnglish.Length; i++)
+                {
+                    if (string.CompareOrdinal(value, PauseEnglish[i]) != 0) continue;
+                    _huntDone++;
+                    var g = c as UnityEngine.UI.Graphic;
+                    string cvName = (g != null && g.canvas != null) ? g.canvas.name : "-";
+                    Log("Hunt[f" + Time.frameCount + "]: " + kind + " '" + value + "' canvas="
+                        + cvName + " active=" + c.gameObject.activeInHierarchy
+                        + " on " + PathOf(c));
+                    return;
+                }
+            }
+            catch { }
+        }
+
+        /// <summary>Дамп legacy-текстов с латиницей: ищем второй набор подписей.</summary>
+        internal static void DumpLegacy()
+        {
+            try
+            {
+                var all = UnityEngine.Object.FindObjectsOfType<UnityEngine.UI.Text>(true);
+                int shown = 0;
+                Log("LegacyDump: всего legacy=" + all.Length + " f" + Time.frameCount);
+                foreach (var t in all)
+                {
+                    if (t == null || shown > 40) continue;
+                    string v = t.text;
+                    if (string.IsNullOrEmpty(v) || !HasLatinLetter(v)) continue;
+                    shown++;
+                    Log("LegacyDump: '" + Truncate(v, 22) + "' active=" + t.gameObject.activeInHierarchy
+                        + " on=" + (t.canvas != null && t.canvas.isActiveAndEnabled)
+                        + " canvas=" + (t.canvas != null ? t.canvas.name : "-")
+                        + " on " + PathOf(t));
+                }
+            }
+            catch (Exception ex) { Log("DumpLegacy error: " + ex.Message); }
+        }
+
         /// <summary>Полный дамп канвасов и их текстов при открытии паузы.</summary>
         internal static void DumpCanvases()
         {
@@ -466,6 +517,14 @@ namespace NeonTranslatorDX
                     if (_lastSeen != null) _lastSeen.Remove(t);
                     _sweepSeen.Remove(t);
                 }
+                // Legacy-кнопки панели (пауза/настройки — это UI.Text).
+                UnityEngine.UI.Text[] legacy;
+                try { legacy = cv.GetComponentsInChildren<UnityEngine.UI.Text>(true); }
+                catch { legacy = null; }
+                if (legacy != null)
+                    for (int k = 0; k < legacy.Length; k++)
+                        if (legacy[k] != null) TranslateLegacyNow(legacy[k]);
+                _forceScan = true;
             }
         }
 
@@ -651,6 +710,8 @@ namespace NeonTranslatorDX
                     catch { _debugTrace = false; }
                     try { _styleWatch = File.Exists(Path.Combine(dllDir, "neon-watch.txt")); }
                     catch { _styleWatch = false; }
+                    try { _testMark = File.Exists(Path.Combine(dllDir, "neon-test.txt")); }
+                    catch { _testMark = false; }
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -1949,7 +2010,8 @@ namespace NeonTranslatorDX
                 if (lookup.Length < 2 || !HasLatinLetter(lookup)) return;
                 string translated;
                 if (!TryTranslate(lookup, out translated) || translated == lookup) return;
-                t.text = translated;
+                bool pause = PathOf(t).IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0;
+                t.text = (_testMark && pause) ? translated + "  -- TEST" : translated;
                 NeonFit.ApplyLegacy(t, _currentLang);
                 if (_styleWatch)
                     Log("LegacyTr[f" + Time.frameCount + "]: '" + Truncate(lookup, 22) + "' -> '"
@@ -2063,6 +2125,13 @@ namespace NeonTranslatorDX
             double t0 = Time.realtimeSinceStartupAsDouble;
             try
             {
+                // Список канвасов обновляем каждые 10 кадров: панель паузы
+                // создаётся позже и в старом списке её нет (2026-11-30).
+                if (Time.frameCount % 10 == 0)
+                {
+                    try { _canvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true); }
+                    catch { }
+                }
                 WatchCanvasGrowth();
                 WatchCanvases();
                 // Пауза: игра уже показывает панель, а её кнопки нам ещё
@@ -2080,8 +2149,12 @@ namespace NeonTranslatorDX
                     {
                         _pauseSeq = 0;
                         _pauseFromFrame = Time.frameCount;
+                        // Панель приходит с английским из префаба: сбрасываем
+                        // «нет перевода» и «уже видели», чтобы добивка сработала.
+                        _noTranslation.Clear();
+                        _sweepSeen.Clear();
                         _dumpAt = null;
-                        DumpCanvases();
+
                     }
                     if (_pauseSeq < PauseScanOffsets.Length
                         && Time.frameCount - _pauseFromFrame >= PauseScanOffsets[_pauseSeq])
@@ -2151,7 +2224,14 @@ namespace NeonTranslatorDX
                 var c = _cachedComponents[i];
                 if (c == null) continue;
                 var t = c as TMP_Text;
-                if (t == null) continue;
+                if (t == null)
+                {
+                    // Legacy UI.Text (кнопки паузы/настроек) — тоже добиваем
+                    // перед рендером, иначе кадр английский (2026-11-30).
+                    var lt = c as UnityEngine.UI.Text;
+                    if (lt != null) TranslateLegacyNow(lt);
+                    continue;
+                }
                 string cur = GetText(c);
                 if (string.IsNullOrEmpty(cur) || !HasLatinLetter(cur)) continue;
                 // Тот же текст, что в прошлом кадре, — ничего не делаем. Без этого
@@ -2161,11 +2241,13 @@ namespace NeonTranslatorDX
                 _sweepSeen[c] = cur;
                 string lookup = StripRichTags(cur).Trim();
                 if (lookup.Length < 2) continue;
-                if (_noTranslation.Contains(lookup)) continue;
+                // Короткие строки (кнопки) не кэшируем как «нет перевода»:
+                // иначе один промах навсегда оставлял их английскими.
+                if (lookup.Length > 24 && _noTranslation.Contains(lookup)) continue;
                 string translated;
                 if (!TryTranslate(lookup, out translated) || translated == lookup)
                 {
-                    _noTranslation.Add(lookup);
+                    if (lookup.Length > 24) _noTranslation.Add(lookup);
                     continue;
                 }
                 string path = PathOf(c);
@@ -2346,6 +2428,8 @@ namespace NeonTranslatorDX
                         NeonFonts.EnsureText(tmpComp, _currentLang, translated);
                         NeonFonts.AssignFace(tmpComp, _currentLang, translated, popPath);
                     }
+                    if (_testMark && popPath.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                        translated = translated + "  -- TEST";
                     SetTextFieldDirect(c, translated);
                     ApplyTypography(c, popPath, lookup);
                     replaced++;
@@ -2493,6 +2577,8 @@ namespace NeonTranslatorDX
         private static bool _debugTrace;
         /// <summary>Вотчер стиля диалога/журнала: включается файлом neon-watch.txt.</summary>
         private static bool _styleWatch;
+        /// <summary>Отладка: дописывать "-- TEST" к переведённым надписям паузы.</summary>
+        private static bool _testMark;
         private static int _prefixLogCount;
         /// <summary>Словарь по нижнему регистру ключа (КАПС-надписи игры).</summary>
         private static Dictionary<string, string> _translationsCI;
@@ -2500,7 +2586,7 @@ namespace NeonTranslatorDX
         private static int _renderPassMs100;
         private static int _renderPassCount;
         /// <summary>Когда делать полный скан после старта паузы (кадры).</summary>
-        private static readonly int[] PauseScanOffsets = new int[] { 0, 15, 45 };
+        private static readonly int[] PauseScanOffsets = new int[] { 0, 3, 8, 20, 45 };
         private static int _pauseSeq = -1;
         private static int _pauseFromFrame;
         private static double _pauseScanMs;

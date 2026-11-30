@@ -301,6 +301,24 @@ namespace NeonTranslatorDX
             }
         }
 
+        /// <summary>
+        /// `Graphic.OnEnable` — прямое событие «элемент включён»: для legacy
+        /// `UI.Text` (кнопки паузы/настроек) переводим сразу, для TMP —
+        /// регистрируем. Это снимает зависимость от timeScale/кадров.
+        /// </summary>
+        [HarmonyPatch(typeof(UnityEngine.UI.Graphic), "OnEnable")]
+        internal static class GraphicOnEnable
+        {
+            private static void Postfix(UnityEngine.UI.Graphic __instance)
+            {
+                if (__instance == null) return;
+                var tmp = __instance as TMP_Text;
+                if (tmp != null) { TranslatorPlugin.RegisterText(tmp); return; }
+                var legacy = __instance as UnityEngine.UI.Text;
+                if (legacy != null) TranslatorPlugin.TranslateLegacyNow(legacy);
+            }
+        }
+
         /// <summary>Любой клик по UI-кнопке — повод перечитать сцену: панели
         /// показываются без SetActive, иначе их тексты ждут скана (2026-11-30).</summary>
         [HarmonyPatch(typeof(UnityEngine.UI.Button), "Press")]
@@ -355,6 +373,7 @@ namespace NeonTranslatorDX
             private static void Prefix(TMP_Text __instance, ref string value)
             {
                 TranslatorPlugin.LogTextWrite(__instance, value, "text=");
+                TranslatorPlugin.HuntPauseEnglish("text", __instance, value);
                 TranslatorPlugin.OnTextAssigned(__instance, ref value);
             }
         }
