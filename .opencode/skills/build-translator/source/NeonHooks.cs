@@ -186,6 +186,32 @@ namespace NeonTranslatorDX
             }
         }
 
+        /// <summary>
+        /// Универсальный сигнал «текст сейчас перерисуют»: `SetVerticesDirty` /
+        /// `SetLayoutDirty` вызываются у ЛЮБОГО TMP-текста (включая подклассы)
+        /// при показе панели, смене текста и т.п. Регистрируем сразу — это
+        /// закрывает панели, которые включаются без SetActive (2026-11-30).
+        /// </summary>
+        [HarmonyPatch(typeof(UnityEngine.UI.Graphic), "SetVerticesDirty")]
+        internal static class GraphicVerticesDirty
+        {
+            private static void Postfix(UnityEngine.UI.Graphic __instance)
+            {
+                var t = __instance as TMP_Text;
+                if (t != null) TranslatorPlugin.RegisterText(t);
+            }
+        }
+
+        [HarmonyPatch(typeof(UnityEngine.UI.Graphic), "SetLayoutDirty")]
+        internal static class GraphicLayoutDirty
+        {
+            private static void Postfix(UnityEngine.UI.Graphic __instance)
+            {
+                var t = __instance as TMP_Text;
+                if (t != null) TranslatorPlugin.RegisterText(t);
+            }
+        }
+
         /// <summary>Любой клик по UI-кнопке — повод перечитать сцену: панели
         /// показываются без SetActive, иначе их тексты ждут скана (2026-11-30).</summary>
         [HarmonyPatch(typeof(UnityEngine.UI.Button), "Press")]

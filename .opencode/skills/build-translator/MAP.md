@@ -401,3 +401,12 @@ drawn` откачен (`Revert …`, `docs(bugs)`). Не возвращать к
   мышью** и по Esc → в том же кадре `FindAllTextComponents` (10–30 мс разово)
   и перевод до отрисовки. Кнопочный хук `UI.Button.Press` не помог: у игры
   свои компоненты кнопок.
+
+- ⚠️ **Клон панели: тексты из префаба «не грязнятся».** Проверено 2026-11-30:
+  в `PauseCanvas(Clone)` регистрировался только заголовок, а кнопки
+  (`MenuButtons/*/Text`) оставались английскими, потому что TMP их не
+  перерисовывает и ни один хук не срабатывает. Лечение: в `RegisterText` при
+  первом тексте канваса регистрируем ВЕСЬ канвас
+  (`Canvas.GetComponentsInChildren<TMP_Text>(true)`, один раз на канвас).
+  Хуки `SetVerticesDirty`/`SetLayoutDirty` — на `UnityEngine.UI.Graphic`
+  (у `TMP_Text` их нет: `Patching exception in method null`).

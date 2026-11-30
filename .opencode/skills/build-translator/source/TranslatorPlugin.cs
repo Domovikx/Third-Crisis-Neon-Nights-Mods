@@ -1628,19 +1628,48 @@ namespace NeonTranslatorDX
         /// периодическому FindObjectsOfType, который давал 13–48 мс фризы
         /// (2026-11-29).
         /// </summary>
+        private static readonly HashSet<TMP_Text> _known = new HashSet<TMP_Text>();
+        /// <summary>Канвасы, чьи тексты мы уже целиком зарегистрировали.</summary>
+        private static readonly HashSet<int> _canvasScanned = new HashSet<int>();
+
         internal static void RegisterText(TMP_Text text)
         {
             if (text == null || _cachedComponents == null) return;
             try
             {
-                if (_cachedComponents.Contains(text)) return;
+                // Первый текст канваса — регистрируем ВЕСЬ канвас: клоны панелей
+                // приходят с текстами из префаба и сами «не грязнятся»
+                // (PauseCanvas(Clone), 2026-11-30).
+                try
+                {
+                    Canvas cv = text.canvas;
+                    if (cv != null && _canvasScanned.Add(cv.GetInstanceID()))
+                    {
+                        TMP_Text[] all = cv.GetComponentsInChildren<TMP_Text>(true);
+                        for (int i = 0; i < all.Length; i++)
+                        {
+                            TMP_Text t2 = all[i];
+                            if (t2 == null) continue;
+                            if (_known.Add(t2)) _cachedComponents.Add(t2);
+                            if (_lastSeen != null) _lastSeen.Remove(t2);
+                            _sweepSeen.Remove(t2);
+                        }
+                        _known.Add(text);
+                        if (!_cachedComponents.Contains(text)) _cachedComponents.Add(text);
+                        if (_lastSeen != null) _lastSeen.Remove(text);
+                        return;
+                    }
+                }
+                catch { }
+                if (!_known.Add(text)) return;
                 _cachedComponents.Add(text);
                 if (_lastSeen != null) _lastSeen.Remove(text);
                 if (_styleWatch && _regLogLines < 200)
                 {
                     string p = PathOf(text);
                     if (p.IndexOf("Options", StringComparison.OrdinalIgnoreCase) >= 0
-                        || p.IndexOf("Settings", StringComparison.OrdinalIgnoreCase) >= 0)
+                        || p.IndexOf("Settings", StringComparison.OrdinalIgnoreCase) >= 0
+                        || p.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         _regLogLines++;
                         Log("Reg[f" + Time.frameCount + "]: '" + Truncate(GetText(text), 24) + "' on " + p);
@@ -1658,11 +1687,36 @@ namespace NeonTranslatorDX
         /// момент — сразу после клика по кнопке (2026-11-30).
         /// </summary>
         private static bool _forceScan;
+        private static int _forceScanUntil = -1;
+        private static int _forceScanFrame = -1;
 
         internal static void RequestRefresh()
         {
             _nextScanAt = 0;
             _forceScan = true;
+            // Панели (пауза) собираются на несколько кадров позже клика/Esc —
+            // догоняем их несколько кадров подряд (2026-11-30).
+            _forceScanFrame = Time.frameCount;
+            _forceScanUntil = Time.frameCount + 6;
+        }
+
+        /// <summary>Дешёвый до-скан: регистрируем тексты уже известных канвасов.</summary>
+        private static void ScanCanvasesForNewTexts()
+        {
+            if (_canvases == null) return;
+            for (int i = 0; i < _canvases.Length; i++)
+            {
+                Canvas cv = _canvases[i];
+                if (cv == null || !cv.isActiveAndEnabled) continue;
+                TMP_Text[] texts;
+                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
+                catch { continue; }
+                for (int k = 0; k < texts.Length; k++)
+                {
+                    if (texts[k] == null) continue;
+                    RegisterText(texts[k]);
+                }
+            }
         }
 
         internal static void ReloadConfig()
@@ -1771,9 +1825,21 @@ namespace NeonTranslatorDX
             try
             {
                 WatchCanvases();
-                bool discover = _forceScan;
-                _forceScan = false;
-                PopulateAllText(discover);
+                if (_forceScan && Time.frameCount <= _forceScanUntil)
+                {
+                    if (Time.frameCount == _forceScanFrame) PopulateAllText(true);
+                    else
+                    {
+                        ScanCanvasesForNewTexts();
+                        PopulateAllText(false);
+                    }
+                    _forceScan = false;
+                }
+                else
+                {
+                    _forceScan = false;
+                    PopulateAllText(false);
+                }
                 double t1 = Time.realtimeSinceStartupAsDouble;
                 SweepUntranslated();
                 double t2 = Time.realtimeSinceStartupAsDouble;
@@ -1876,6 +1942,13 @@ namespace NeonTranslatorDX
                     _findMs = 0; _findMaxMs = 0; _findCount = 0;
                 }
                 _cacheValid = true;
+                _known.Clear();
+                if (_cachedComponents != null)
+                    for (int i = 0; i < _cachedComponents.Count; i++)
+                    {
+                        var k = _cachedComponents[i] as TMP_Text;
+                        if (k != null) _known.Add(k);
+                    }
                 PruneTextCaches();
             }
 
