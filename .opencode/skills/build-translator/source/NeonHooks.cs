@@ -125,6 +125,7 @@ namespace NeonTranslatorDX
             private static void Postfix(TMP_Text __instance)
             {
                 if (__instance == null) return;
+                if (TranslatorPlugin.StyleDepth > 0) return;
                 if (TranslatorPlugin.StyleNameNow(__instance)) return;
                 TranslatorPlugin.StyleTitleNow(__instance);
             }

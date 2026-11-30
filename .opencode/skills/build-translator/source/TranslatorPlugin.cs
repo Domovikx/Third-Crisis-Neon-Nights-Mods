@@ -1446,7 +1446,8 @@ namespace NeonTranslatorDX
         /// </summary>
         internal static bool TranslateAndStyleNow(TMP_Text text)
         {
-            if (text == null) return false;
+            if (text == null || StyleDepth > 0) return false;
+            StyleDepth++;
             try
             {
                 string current = GetText(text);
@@ -1483,12 +1484,14 @@ namespace NeonTranslatorDX
                 return true;
             }
             catch (Exception ex) { Log("TranslateAndStyleNow error: " + ex.Message); return false; }
+            finally { StyleDepth--; }
         }
 
         /// <summary>Оформить заголовок (меню/TitleLabel) сразу после присвоения.</summary>
         internal static void StyleTitleNow(TMP_Text text)
         {
-            if (text == null) return;
+            if (text == null || StyleDepth > 0) return;
+            StyleDepth++;
             try
             {
                 string path = GetTransformPath(text.transform);
@@ -1496,6 +1499,7 @@ namespace NeonTranslatorDX
                 NeonFonts.EnsureTitleFaceAndStyle(text, _currentLang, path);
             }
             catch (Exception ex) { Log("StyleTitleNow error: " + ex.Message); }
+            finally { StyleDepth--; }
         }
 
         /// <summary>
@@ -1518,12 +1522,17 @@ namespace NeonTranslatorDX
         /// <summary>Публично: переоформить имя после игрового скрипта.</summary>
         internal static bool StyleNameNow(TMP_Text text)
         {
-            if (text == null) return false;
-            string path = GetTransformPath(text.transform);
-            if (!NeonFonts.IsSpeakerNamePath(path)) return false;
-            NeonFonts.EnsureTitleFaceAndStyle(text, _currentLang, path);
-            NeonFonts.EnsureReadableName(text, path);
-            return true;
+            if (text == null || StyleDepth > 0) return false;
+            StyleDepth++;
+            try
+            {
+                string path = GetTransformPath(text.transform);
+                if (!NeonFonts.IsSpeakerNamePath(path)) return false;
+                NeonFonts.EnsureTitleFaceAndStyle(text, _currentLang, path);
+                NeonFonts.EnsureReadableName(text, path);
+                return true;
+            }
+            finally { StyleDepth--; }
         }
 
         private static void StyleNow(Component c, string text)
@@ -1810,6 +1819,13 @@ namespace NeonTranslatorDX
 
         /// <summary>Пока >0 — подмена шрифта в set_font выключена (наш RestoreFont).</summary>
         internal static int SuppressFontRedirect;
+
+        /// <summary>
+        /// Глубина «мы сейчас оформляем». Нужна, чтобы postfix на `set_font`
+        /// не запускал оформление заново: AssignFace ставит шрифт → хук →
+        /// StyleTitleNow → AssignFace → ... (stack overflow, 2026-11-30).
+        /// </summary>
+        internal static int StyleDepth;
 
         /// <summary>
         /// Перехват присвоения шрифта: имя/заголовок игра не сможет «вернуть» в
@@ -2130,6 +2146,35 @@ namespace NeonTranslatorDX
             if (_switcherRoot == null || c == null) return false;
             try { return c.transform.IsChildOf(_switcherRoot); }
             catch { return false; }
+        }
+
+        /// <summary>
+        /// Перезапуск игры по явной кнопке (язык применяется и без него).
+        /// </summary>
+        internal static void RestartGame()
+        {
+            try
+            {
+                string exe = null;
+                try { exe = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName; }
+                catch { }
+                if (string.IsNullOrEmpty(exe))
+                    exe = Path.Combine(Path.GetDirectoryName(Application.dataPath),
+                        "Third Crisis Neon Nights.exe");
+                Log("Restart: " + exe);
+                if (File.Exists(exe))
+                {
+                    var psi = new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = exe,
+                        WorkingDirectory = Path.GetDirectoryName(exe),
+                        UseShellExecute = true,
+                    };
+                    System.Diagnostics.Process.Start(psi);
+                }
+            }
+            catch (Exception ex) { Log("Restart error: " + ex.Message); }
+            Application.Quit();
         }
 
         public static void SetLanguage(string lang)
