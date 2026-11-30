@@ -108,6 +108,12 @@ namespace NeonTranslatorDX
                     f.File = Path.Combine(_fontsDir, "Rubik-Regular.ttf");
                     f.Family = "Rubik";
                     break;
+                case "light":
+                    // Вес 300 для служебных подписей (версия игры): тот же
+                    // Rubik, но тоньше Regular (2026-11-30).
+                    f.File = Path.Combine(_fontsDir, "Rubik-Light.ttf");
+                    f.Family = "Rubik";
+                    break;
                 case "zh":
                     f.File = Path.Combine(_fontsDir, "NotoSansSC.ttf");
                     f.Family = "Noto Sans SC";
@@ -828,25 +834,27 @@ namespace NeonTranslatorDX
         /// шаренный ассет, и обводка утекала на все надписи этим шрифтом
         /// (меню стало «жирным», 2026-11-29).
         /// </summary>
-        internal static Material OutlinedMaterial(TMP_FontAsset face)
+        internal static Material OutlinedMaterial(TMP_FontAsset face, float width = 0.55f,
+            float softness = 0.08f)
         {
             if (face == null || face.material == null) return null;
             // Ключ — пара (лицо, его материал): после смены языка материал
             // пересоздаётся, и старый «обводочный» больше не годится
             // (иначе обводка пропадала при переключении, 2026-11-29).
-            int id = face.GetInstanceID() * 397 ^ face.material.GetInstanceID();
+            int id = face.GetInstanceID() * 397 ^ face.material.GetInstanceID()
+                ^ Mathf.RoundToInt(width * 1000f) ^ (Mathf.RoundToInt(softness * 1000f) << 1);
             Material mat;
             if (TitleMats.TryGetValue(id, out mat) && mat != null) return mat;
             try
             {
                 mat = new Material(face.material);
-                mat.name = face.name + " (outlined)";
+                mat.name = face.name + " (outlined " + width.ToString("0.##") + ")";
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
                 {
-                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.55f);
+                    mat.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
                     mat.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0f, 0f, 0f, 1f));
                     if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness))
-                        mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0.08f);
+                        mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, softness);
                 }
                 TitleMats[id] = mat;
                 return mat;
@@ -1248,9 +1256,57 @@ namespace NeonTranslatorDX
                 && f.name.StartsWith("DX-", StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Служебные подписи (версия игры, отладочный оверлей) не переводим и
+        /// лицо им не меняем: наш Rubik по весу тяжелее игрового Orbitron
+        /// Regular, и «v 0.5.8-sr» выглядела жирной (2026-11-30).
+        /// </summary>
+        private static bool IsServiceLabel(string path, string value)
+        {
+            // Подпись версии и отладочный оверлей — отдельное ЛЁГКОЕ лицо
+            // (Rubik Light, вес 300): Regular на них выглядел жирным.
+            if (!string.IsNullOrEmpty(path)
+                && (path.IndexOf("Version UI", StringComparison.OrdinalIgnoreCase) >= 0
+                    || path.IndexOf("Graphy", StringComparison.OrdinalIgnoreCase) >= 0))
+                return true;
+            return false;
+        }
+
+        private static TMP_FontAsset _lightFace;
+
+        /// <summary>Rubik Light (вес 300) — только для служебных подписей.</summary>
+        internal static TMP_FontAsset AssetForLight(TMP_FontAsset primary)
+        {
+            if (_lightFace != null) return _lightFace;
+            _lightFace = BuildFace(GetFace("light"), primary);
+            if (_lightFace != null) AttachChainTo(_lightFace, _lastLang);
+            return _lightFace;
+        }
+
         internal static void AssignFace(TMP_Text text, string lang, string value, string path)
         {
             if (text == null || string.IsNullOrEmpty(value)) return;
+            if (IsServiceLabel(path, value))
+            {
+                // Служебная подпись: Rubik Light (если он есть в пакете).
+                TMP_FontAsset lightFace = AssetForLight(text.font);
+                if (lightFace != null && lightFace != text.font)
+                {
+                    RememberOriginalFont(text);
+                    text.font = lightFace;
+                    text.fontStyle = FontStyles.Normal;
+                }
+                if (lightFace != null)
+                {
+                    // Владелец 2026-11-30: белый текст + ТОНКАЯ чёрная обводка
+                    // (у имён 0.55 — тут 0.22, иначе «жирнит»).
+                    text.color = new Color(1f, 1f, 1f, 1f);
+                    // Ровно как у кнопок меню: width 0.55, softness 0.08.
+                    Material thin = OutlinedMaterial(lightFace);
+                    if (thin != null && text.fontSharedMaterial != thin) text.fontSharedMaterial = thin;
+                }
+                return;
+            }
             try
             {
                 // Родной шрифт возвращаем ТОЛЬКО если лицо сейчас не наше.

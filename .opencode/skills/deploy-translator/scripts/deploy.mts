@@ -81,6 +81,8 @@ export const CJK_FONTS = [
 
 /** Основной шрифт с кириллицей (обязателен). */
 export const MAIN_FONT = "Rubik-Regular.ttf";
+/** Тонкое начертание для служебных подписей (версия игры) — та же OFL. */
+export const LIGHT_FONT = "Rubik-Light.ttf";
 
 /** Политика CJK-типографики: кладётся рядом со шрифтами, читается рантаймом. */
 export const TYPOGRAPHY = "typography.json";
@@ -172,6 +174,13 @@ export function planDeploy(
     to: join(fontsTarget, MAIN_FONT),
     kind: "copy",
     optional: false,
+  });
+  add({
+    what: `шрифт ${LIGHT_FONT} (тонкое начертание для версии)`,
+    from: join(repoRoot, "fonts", LIGHT_FONT),
+    to: join(fontsTarget, LIGHT_FONT),
+    kind: "copy",
+    optional: true, // нет файла — версия останется на Regular
   });
   // OFL требует, чтобы текст лицензии шрифта ехал вместе со шрифтом.
   for (const license of [

@@ -45,7 +45,7 @@ export const DEFAULT_OUT = join(REPO_ROOT, "installer-ui", "payload");
  * оказывалось Rubik, и чистая установка не могла собрать латинское лицо —
  * русский текст падал в игровой шрифт без кириллицы (2026-11-29).
  */
-export const PAYLOAD_FONTS = [MAIN_FONT, ...CJK_FONTS];
+export const PAYLOAD_FONTS = [MAIN_FONT, "Rubik-Light.ttf", ...CJK_FONTS];
 
 /** Лицензии шрифтов обязаны ехать рядом (OFL/Apache), см. docs/fonts.md. */
 export const PAYLOAD_LICENSES = [
