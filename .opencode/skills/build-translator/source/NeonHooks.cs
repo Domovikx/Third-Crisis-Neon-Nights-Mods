@@ -226,6 +226,15 @@ namespace NeonTranslatorDX
             }
         }
 
+        [HarmonyPatch(typeof(TMP_Text), "SetText", new Type[] { typeof(char[]), typeof(int), typeof(int) })]
+        internal static class TmpSetTextCharsRange
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
         [HarmonyPatch(typeof(TMP_Text), "SetCharArray", new Type[] { typeof(char[]) })]
         internal static class TmpSetCharArrayAll
         {
@@ -261,6 +270,34 @@ namespace NeonTranslatorDX
             private static void Postfix(TMP_Text __instance)
             {
                 TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
+        /// <summary>
+        /// Клонирование объектов (`Object.Instantiate`, центральный путь —
+        /// `Internal_CloneSingle`). Панели паузы/настроек пересоздаются из
+        /// префаба при каждом открытии, и их тексты никто не пишет — ловим
+        /// в момент создания и регистрируем весь новый объект (2026-11-30).
+        /// </summary>
+        [HarmonyPatch]
+        internal static class InstantiateHook
+        {
+            private static System.Reflection.MethodBase TargetMethod()
+            {
+                Type t = typeof(UnityEngine.Object);
+                // Публичные обёртки: generic Instantiate<T> зовёт именно их.
+                var m = HarmonyLib.AccessTools.Method(t, "Instantiate",
+                    new Type[] { typeof(UnityEngine.Object) });
+                if (m == null)
+                    m = HarmonyLib.AccessTools.Method(t, "Instantiate",
+                        new Type[] { typeof(UnityEngine.Object), typeof(UnityEngine.Vector3),
+                                     typeof(UnityEngine.Quaternion) });
+                return m;
+            }
+
+            private static void Postfix(UnityEngine.Object __result)
+            {
+                TranslatorPlugin.RegisterHierarchy(__result);
             }
         }
 

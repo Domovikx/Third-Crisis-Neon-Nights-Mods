@@ -270,6 +270,138 @@ namespace NeonTranslatorDX
         /// срабатывает и кнопки паузы/настроек жили по-английски до скана
         /// (2026-11-30). Здесь регистрируем тексты канваса сразу.
         /// </summary>
+        private static readonly Dictionary<int, int> _canvasSig = new Dictionary<int, int>();
+
+        /// <summary>
+        /// Каждый кадр (дёшево): если у активного канваса изменилось число
+        /// объектов в иерархии — там что-то создали (панель паузы собирается
+        /// на секунду позже Esc). Сканируем ТОЛЬКО этот канвас (2026-11-30).
+        /// </summary>
+        private static readonly HashSet<int> _marked = new HashSet<int>();
+        private static RectTransform _markerCanvas;
+
+        /// <summary>Красная метка на ЭКРАНЕ в мировой позиции текста (отладка).</summary>
+        internal static void MarkScreen(Vector3 worldPos, float size)
+        {
+            try
+            {
+                if (_markerCanvas == null)
+                {
+                    var go = new GameObject("DXMarkerCanvas");
+                    UnityEngine.Object.DontDestroyOnLoad(go);
+                    go.hideFlags = HideFlags.HideAndDontSave;
+                    var cv = go.AddComponent<Canvas>();
+                    cv.renderMode = RenderMode.ScreenSpaceOverlay;
+                    cv.sortingOrder = 32000;
+                    go.AddComponent<UnityEngine.UI.CanvasScaler>();
+                    _markerCanvas = go.GetComponent<RectTransform>();
+                }
+                var mgo = new GameObject("mark");
+                var img = mgo.AddComponent<UnityEngine.UI.Image>();
+                img.color = new Color(1f, 0f, 0f, 0.85f);
+                img.raycastTarget = false;
+                var mrt = img.rectTransform;
+                mrt.SetParent(_markerCanvas, false);
+                mrt.anchorMin = Vector2.zero;
+                mrt.anchorMax = Vector2.zero;
+                mrt.pivot = Vector2.zero;
+                Vector2 screen = RectTransformUtility.WorldToScreenPoint(null, worldPos);
+                mrt.anchoredPosition = screen;
+                mrt.sizeDelta = new Vector2(size, size);
+            }
+            catch { }
+        }
+
+        /// <summary>
+        /// Отладка: рисуем цветной квадрат поверх текста, который переводим —
+        /// видно, тот ли это объект, что на экране (2026-11-30).
+        /// </summary>
+        internal static void MarkText(TMP_Text t, Color color)
+        {
+            if (t == null) return;
+            try
+            {
+                if (!_marked.Add(t.GetInstanceID())) return;
+                var rt = t.transform as RectTransform;
+                if (rt == null) return;
+                var go = new GameObject("DXMarker");
+                var img = go.AddComponent<UnityEngine.UI.Image>();
+                img.color = color;
+                img.raycastTarget = false;
+                var mrt = img.rectTransform;
+                mrt.SetParent(rt, false);
+                mrt.sizeDelta = new Vector2(24f, 24f);
+                mrt.anchoredPosition = Vector2.zero;
+                mrt.SetAsLastSibling();
+            }
+            catch { }
+        }
+
+        private static int _pauseDumps;
+        private static int[] _dumpAt;
+        private static int _dumpSeq;
+
+        /// <summary>
+        /// Разовый дамп всех текстов паузы: путь, текст, экранная позиция,
+        /// активен ли канвас. Нужен, чтобы отличить видимую копию от
+        /// переводимой (два канваса с одним именем), 2026-11-30.
+        /// </summary>
+        internal static void DumpPauseTexts()
+        {
+            if (_pauseDumps++ > 6) return;
+            try
+            {
+                var all = UnityEngine.Object.FindObjectsOfType<TMP_Text>(true);
+                int shown = 0;
+                Log("PauseDump: === f" + Time.frameCount + " texts=" + all.Length + " ===");
+                foreach (var t in all)
+                {
+                    if (t == null || shown > 80) continue;
+                    string path = PathOf(t);
+                    var rt = t.transform as RectTransform;
+                    Vector3 pos = rt != null ? rt.position : t.transform.position;
+                    // экранный центр: кнопки паузы примерно x 800..1100, y 300..900
+                    if (pos.x < 600f || pos.x > 1400f || pos.y < 250f || pos.y > 1000f) continue;
+                    Canvas cv = t.canvas;
+                    bool cvOn = cv != null && cv.isActiveAndEnabled;
+                    Log("PauseDump: '" + Truncate(GetText(t), 20) + "' pos="
+                        + Mathf.RoundToInt(pos.x) + "," + Mathf.RoundToInt(pos.y)
+                        + " canvas=" + (cv != null ? cv.name : "-") + " on=" + cvOn
+                        + " active=" + t.gameObject.activeInHierarchy + " on " + path);
+                    shown++;
+                }
+            }
+            catch (Exception ex) { Log("DumpPauseTexts error: " + ex.Message); }
+        }
+
+        private static void WatchCanvasGrowth()
+        {
+            if (_canvases == null) return;
+            for (int i = 0; i < _canvases.Length; i++)
+            {
+                Canvas cv = _canvases[i];
+                if (cv == null || !cv.isActiveAndEnabled) continue;
+                int id = cv.GetInstanceID();
+                int sig;
+                try { sig = cv.transform.hierarchyCount; }
+                catch { continue; }
+                int old;
+                if (_canvasSig.TryGetValue(id, out old) && old == sig) continue;
+                _canvasSig[id] = sig;
+                if (old == 0) continue; // первый замер — без скана
+                TMP_Text[] texts;
+                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
+                catch { continue; }
+                for (int k = 0; k < texts.Length; k++)
+                {
+                    if (texts[k] == null) continue;
+                    RegisterText(texts[k]);
+                    if (_lastSeen != null) _lastSeen.Remove(texts[k]);
+                    _sweepSeen.Remove(texts[k]);
+                }
+            }
+        }
+
         private static void WatchCanvases()
         {
             if (_canvases == null || _canvases.Length == 0) return;
@@ -282,6 +414,8 @@ namespace NeonTranslatorDX
                 bool was;
                 if (_canvasWasActive.TryGetValue(id, out was) && was == active) continue;
                 _canvasWasActive[id] = active;
+                if (_styleWatch && cv.name.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("PauseCanvasVis[f" + Time.frameCount + "]: '" + cv.name + "' active=" + active);
                 if (!active) continue;
                 TMP_Text[] texts;
                 try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
@@ -378,13 +512,24 @@ namespace NeonTranslatorDX
         }
 
         /// <summary>Трасса записей текста в списке сохранений (кто и что пишет).</summary>
+        private static int _pauseWriteLines;
+
         internal static void LogTextWrite(TMP_Text text, string value, string kind)
         {
             if (!_debugTrace && !_styleWatch) return;
-            if (text == null || string.IsNullOrEmpty(value) || _textWriteLines > 3000) return;
+            if (text == null || string.IsNullOrEmpty(value)) return;
             try
             {
                 string path = GetTransformPath(text.transform);
+                // Пути паузы пишем ВСЕГДА (свой лимит), иначе общий кап съедает их.
+                if (path.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    if (_pauseWriteLines++ < 500)
+                        Log("PauseWrite[f" + Time.frameCount + "]: " + kind + "'"
+                            + Truncate(value, 40) + "' on " + path);
+                    return;
+                }
+                if (_textWriteLines > 3000) return;
                 if (!_styleWatch
                     && path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) < 0
                     && path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) < 0) return;
@@ -1672,6 +1817,18 @@ namespace NeonTranslatorDX
                     }
                 }
                 catch { }
+                if (_styleWatch)
+                {
+                    string regPath = PathOf(text);
+                    if (regPath.IndexOf("MenuButtons", StringComparison.OrdinalIgnoreCase) >= 0
+                        && regPath.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0
+                        && _pauseWriteLines < 400)
+                    {
+                        _pauseWriteLines++;
+                        Log("PauseBtnReg[f" + Time.frameCount + "]: '" + Truncate(GetText(text), 24)
+                            + "' on " + regPath);
+                    }
+                }
                 if (!_known.Add(text)) return;
                 _cachedComponents.Add(text);
                 if (_lastSeen != null) _lastSeen.Remove(text);
@@ -1838,7 +1995,39 @@ namespace NeonTranslatorDX
             double t0 = Time.realtimeSinceStartupAsDouble;
             try
             {
+                WatchCanvasGrowth();
                 WatchCanvases();
+                // Пауза: игра уже показывает панель, а её кнопки нам ещё
+                // неизвестны (и канвасов с одним именем может быть ДВА — пути
+                // не различить). Пока timeScale == 0 — полный скан раз в 5
+                // кадров: пауза статична, 15 мс каждые 5 кадров не видно.
+                if (Time.timeScale > 0.0001f) _pauseSeq = -1;
+                if (Time.timeScale <= 0.0001f)
+                {
+                    double p0 = Time.realtimeSinceStartupAsDouble;
+                    ScanCanvasesForNewTexts();
+                    // Полный скан НЕ каждый кадр, а трижды после старта паузы:
+                    // 0 / +15 / +45 кадров. Панель появляется в этом окне, а
+                    // дальше цена нулевая (2026-11-30).
+                    if (_pauseSeq < 0)
+                    {
+                        _pauseSeq = 0;
+                        _pauseFromFrame = Time.frameCount;
+                        _dumpAt = null;
+                    }
+                    if (_pauseSeq < PauseScanOffsets.Length
+                        && Time.frameCount - _pauseFromFrame >= PauseScanOffsets[_pauseSeq])
+                    {
+                        _forceScan = true;
+                        _pauseSeq++;
+                    }
+                    _pauseScanMs += (Time.realtimeSinceStartupAsDouble - p0) * 1000.0;
+                    if (++_pauseScanCount >= 120)
+                    {
+                        Log("PerfPause: canvas scan avg " + (_pauseScanMs / _pauseScanCount).ToString("0.000") + " ms");
+                        _pauseScanMs = 0; _pauseScanCount = 0;
+                    }
+                }
                 if (Time.frameCount <= _forceFullUntil || (_forceScan && Time.frameCount <= _forceScanUntil))
                 {
                     if (Time.frameCount <= _forceFullUntil) PopulateAllText(true);
@@ -1921,8 +2110,35 @@ namespace NeonTranslatorDX
                 NeonFonts.AssignFace(t, _currentLang, translated, path);
                 ApplyTypography(t, path, lookup);
                 if (_lastSeen != null) _lastSeen[c] = translated;
+
                 _sweepSeen[c] = translated;
             }
+        }
+
+        /// <summary>Зарегистрировать все TMP-тексты нового объекта (после Instantiate).</summary>
+        internal static void RegisterHierarchy(UnityEngine.Object obj)
+        {
+            if (obj == null || _cachedComponents == null) return;
+            try
+            {
+                GameObject go = obj as GameObject;
+                if (go == null)
+                {
+                    var comp = obj as Component;
+                    if (comp != null) go = comp.gameObject;
+                }
+                if (go == null) return;
+                TMP_Text[] texts = go.GetComponentsInChildren<TMP_Text>(true);
+                for (int i = 0; i < texts.Length; i++)
+                {
+                    if (texts[i] == null) continue;
+                    RegisterText(texts[i]);
+                    if (_styleWatch && PathOf(texts[i]).IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                        Log("CloneText[f" + Time.frameCount + "]: '" + Truncate(GetText(texts[i]), 22)
+                            + "' on " + PathOf(texts[i]));
+                }
+            }
+            catch { }
         }
 
         /// <summary>
@@ -2045,6 +2261,9 @@ namespace NeonTranslatorDX
                 if (found && translated != lookup)
                 {
                     QaLog("REPLACED", popPath, lookup + " => " + translated);
+                if (_styleWatch && popPath.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("PauseTrans[f" + Time.frameCount + "]: '" + Truncate(lookup, 22) + "' -> '"
+                        + Truncate(translated, 22) + "' on " + popPath);
                     if (_logDetailCount < 200)
                     {
                         _logDetailCount++;
@@ -2211,6 +2430,12 @@ namespace NeonTranslatorDX
         private static double _passPopMs, _passSweepMs, _passStyleMs;
         private static int _renderPassMs100;
         private static int _renderPassCount;
+        /// <summary>Когда делать полный скан после старта паузы (кадры).</summary>
+        private static readonly int[] PauseScanOffsets = new int[] { 0, 15, 45 };
+        private static int _pauseSeq = -1;
+        private static int _pauseFromFrame;
+        private static double _pauseScanMs;
+        private static int _pauseScanCount;
         [ThreadStatic] private static bool _inTextSet;
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;
