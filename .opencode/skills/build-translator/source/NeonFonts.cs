@@ -1401,7 +1401,8 @@ namespace NeonTranslatorDX
                     text.color = new Color(1f, 1f, 1f, 1f);
                     // Толщина — из user-config (outlineWidths). 0 = без обводки
                     // вообще: ставим обычный материал лица (2026-11-30).
-                    float width = NeonUiConfig.OutlineWidthFor(path);
+                    // У служебных подписей дефолт — без обводки.
+                    float width = NeonUiConfig.OutlineWidthFor(path, 0f);
                     Material thin = width <= 0.001f
                         ? SoftMaterial(lightFace)
                         : OutlinedMaterial(lightFace, width);

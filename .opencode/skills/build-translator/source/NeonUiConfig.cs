@@ -28,7 +28,7 @@ namespace NeonTranslatorDX
         internal static string LoadedFrom = "";
 
         /// <summary>Толщина обводки по умолчанию (как было до точечных правок).</summary>
-        internal const float DefaultOutlineWidth = 0.55f;
+        internal const float DefaultOutlineWidth = 0.25f;
         internal const float DefaultOutlineSoftness = 0.08f;
         /// <summary>Переопределения толщины по фрагменту пути (см. user-config.json).</summary>
         internal static readonly Dictionary<string, float> OutlineByPath =
@@ -38,10 +38,11 @@ namespace NeonTranslatorDX
         /// Толщина обводки для конкретного места: самый длинный совпавший
         /// фрагмент пути из `"outlineWidths": { "Main Menu": 0.4 }`.
         /// </summary>
-        internal static float OutlineWidthFor(string path)
+        internal static float OutlineWidthFor(string path, float fallback = -1f)
         {
-            if (string.IsNullOrEmpty(path) || OutlineByPath.Count == 0) return DefaultOutlineWidth;
-            float best = DefaultOutlineWidth;
+            float def = fallback >= 0f ? fallback : DefaultOutlineWidth;
+            if (string.IsNullOrEmpty(path) || OutlineByPath.Count == 0) return def;
+            float best = def;
             int bestLen = -1;
             foreach (var kv in OutlineByPath)
             {
