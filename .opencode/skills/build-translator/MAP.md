@@ -410,3 +410,17 @@ drawn` откачен (`Revert …`, `docs(bugs)`). Не возвращать к
   (`Canvas.GetComponentsInChildren<TMP_Text>(true)`, один раз на канвас).
   Хуки `SetVerticesDirty`/`SetLayoutDirty` — на `UnityEngine.UI.Graphic`
   (у `TMP_Text` их нет: `Patching exception in method null`).
+
+- ℹ️ **Набор перегрузок записи текста сверен с XUnity.AutoTranslator**
+  (2026-11-30, их `Hooks/TextMeshProHooks.cs`): `TMP_Text.text`,
+  `SetText(string)`, `SetText(string,bool)`, `SetText(StringBuilder)`,
+  `SetText(char[])`, `SetCharArray(char[])`, `SetCharArray(char[],int,int)`,
+  `SetCharArray(int[],int,int)`, `TextMeshProUGUI.OnEnable`, `TextMeshPro.OnEnable`.
+  Без `SetCharArray(char[])` и `TextMeshPro.OnEnable` часть панелей не ловилась
+  вообще (в логе не было ни одной `TextWrite` для их текстов).
+
+- ℹ️ **E2E-фокус: `AttachThreadInput` + `PrintWindow`.** Проверено 2026-11-30:
+  `SetForegroundWindow` Windows блокирует (клавиши уходят в другое окно), а
+  `CopyFromScreen`/`gdigrab` снимают верхнее окно. Рабочая связка —
+  `tmp/e2e/focus_input.ps1` (attach к потоку игры → Esc/клик) и
+  `tmp/e2e/cap_printwindow.ps1` (снимок окна игры из-под любого окна).

@@ -380,12 +380,13 @@ namespace NeonTranslatorDX
         /// <summary>Трасса записей текста в списке сохранений (кто и что пишет).</summary>
         internal static void LogTextWrite(TMP_Text text, string value, string kind)
         {
-            if (!_debugTrace) return;
-            if (text == null || string.IsNullOrEmpty(value) || _textWriteLines > 300) return;
+            if (!_debugTrace && !_styleWatch) return;
+            if (text == null || string.IsNullOrEmpty(value) || _textWriteLines > 3000) return;
             try
             {
                 string path = GetTransformPath(text.transform);
-                if (path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) < 0
+                if (!_styleWatch
+                    && path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) < 0
                     && path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) < 0) return;
                 _textWriteLines++;
                 Log("TextWrite[f" + Time.frameCount + "]: " + kind + "'" + Truncate(value, 40)
@@ -427,6 +428,9 @@ namespace NeonTranslatorDX
                 try { value = translated; }
                 finally { _inTextSet = false; }
                 string popPath = GetTransformPath(c.transform);
+                if (_styleWatch && popPath.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("Write[f" + Time.frameCount + "]: '" + Truncate(lookup, 30) + "' -> '"
+                        + Truncate(translated, 30) + "' on " + popPath);
                 // Лицо ставим ЗДЕСЬ ЖЕ: кадровый проход этот компонент уже не
                 // увидит (текст совпадёт с записанным переводом), и метка
                 // оставалась в игровом шрифте (Level/Chapter на сохранениях,
@@ -1646,6 +1650,13 @@ namespace NeonTranslatorDX
                     if (cv != null && _canvasScanned.Add(cv.GetInstanceID()))
                     {
                         TMP_Text[] all = cv.GetComponentsInChildren<TMP_Text>(true);
+                        if (_styleWatch)
+                        {
+                            Log("CanvasNew[f" + Time.frameCount + "]: '" + cv.name + "' texts=" + all.Length);
+                            for (int d = 0; d < all.Length && d < 40; d++)
+                                if (all[d] != null)
+                                    Log("  · '" + Truncate(GetText(all[d]), 20) + "' on " + PathOf(all[d]));
+                        }
                         for (int i = 0; i < all.Length; i++)
                         {
                             TMP_Text t2 = all[i];
@@ -1689,6 +1700,8 @@ namespace NeonTranslatorDX
         private static bool _forceScan;
         private static int _forceScanUntil = -1;
         private static int _forceScanFrame = -1;
+        /// <summary>До этого кадра — ПОЛНЫЙ скан (панели появляются на 1-2 кадра позже).</summary>
+        private static int _forceFullUntil = -1;
 
         internal static void RequestRefresh()
         {
@@ -1698,6 +1711,7 @@ namespace NeonTranslatorDX
             // догоняем их несколько кадров подряд (2026-11-30).
             _forceScanFrame = Time.frameCount;
             _forceScanUntil = Time.frameCount + 6;
+            _forceFullUntil = Time.frameCount + 3;
         }
 
         /// <summary>Дешёвый до-скан: регистрируем тексты уже известных канвасов.</summary>
@@ -1825,9 +1839,9 @@ namespace NeonTranslatorDX
             try
             {
                 WatchCanvases();
-                if (_forceScan && Time.frameCount <= _forceScanUntil)
+                if (Time.frameCount <= _forceFullUntil || (_forceScan && Time.frameCount <= _forceScanUntil))
                 {
-                    if (Time.frameCount == _forceScanFrame) PopulateAllText(true);
+                    if (Time.frameCount <= _forceFullUntil) PopulateAllText(true);
                     else
                     {
                         ScanCanvasesForNewTexts();
@@ -1897,6 +1911,9 @@ namespace NeonTranslatorDX
                     continue;
                 }
                 string path = PathOf(c);
+                if (_styleWatch && path.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("Sweep[f" + Time.frameCount + "]: '" + Truncate(lookup, 24) + "' -> '"
+                        + Truncate(translated, 24) + "' on " + path);
                 _inTextSet = true;
                 try { SetTextFieldDirect(c, translated); }
                 finally { _inTextSet = false; }
@@ -1906,6 +1923,36 @@ namespace NeonTranslatorDX
                 if (_lastSeen != null) _lastSeen[c] = translated;
                 _sweepSeen[c] = translated;
             }
+        }
+
+        /// <summary>
+        /// Игра записала текст путём мимо наших хуков: читаем итог, переводим,
+        /// если есть перевод. Вызывается из postfix'ов `SetCharArray`.
+        /// </summary>
+        internal static void AfterUnhookedWrite(TMP_Text text)
+        {
+            if (text == null || _inTextSet || _translations == null) return;
+            try
+            {
+                string cur = text.text;
+                if (string.IsNullOrEmpty(cur)) return;
+                string lookup = StripRichTags(cur).Trim();
+                if (lookup.Length < 2) return;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup) return;
+                string path = PathOf(text);
+                _inTextSet = true;
+                try { SetTextFieldDirect(text, translated); }
+                finally { _inTextSet = false; }
+                NeonFonts.EnsureText(text, _currentLang, translated);
+                NeonFonts.AssignFace(text, _currentLang, translated, path);
+                ApplyTypography(text, path, lookup);
+                if (_lastSeen != null) _lastSeen[text] = translated;
+                if (_styleWatch && path.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("CharsWrite[f" + Time.frameCount + "]: '" + Truncate(lookup, 26) + "' -> '"
+                        + Truncate(translated, 26) + "' on " + path);
+            }
+            catch (Exception ex) { Log("AfterUnhookedWrite error: " + ex.Message); }
         }
 
         /// <summary>Есть ли в строке латинская буква (быстрая проверка).</summary>

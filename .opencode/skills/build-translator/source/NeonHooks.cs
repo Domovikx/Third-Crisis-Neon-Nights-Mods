@@ -212,6 +212,58 @@ namespace NeonTranslatorDX
             }
         }
 
+        /// <summary>
+        /// Запись мимо `text`/`SetText(string)`: игра может ставить текст через
+        /// `char[]` (`SetCharArray`, `SetText(char[])`). После вызова сразу
+        /// переводим — иначе кнопки паузы ждут скана (2026-11-30).
+        /// </summary>
+        [HarmonyPatch(typeof(TMP_Text), "SetCharArray", new Type[] { typeof(char[]), typeof(int), typeof(int) })]
+        internal static class TmpSetCharArray
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
+        [HarmonyPatch(typeof(TMP_Text), "SetCharArray", new Type[] { typeof(char[]) })]
+        internal static class TmpSetCharArrayAll
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
+        [HarmonyPatch(typeof(TMP_Text), "SetCharArray", new Type[] { typeof(int[]), typeof(int), typeof(int) })]
+        internal static class TmpSetCharArrayInts
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
+        [HarmonyPatch(typeof(TMPro.TextMeshPro), "OnEnable")]
+        internal static class Tmp3DOnEnable
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                if (__instance == null) return;
+                TranslatorPlugin.RegisterText(__instance);
+                TranslatorPlugin.TranslateAndStyleNow(__instance);
+            }
+        }
+
+        [HarmonyPatch(typeof(TMP_Text), "SetText", new Type[] { typeof(char[]) })]
+        internal static class TmpSetTextChars
+        {
+            private static void Postfix(TMP_Text __instance)
+            {
+                TranslatorPlugin.AfterUnhookedWrite(__instance);
+            }
+        }
+
         /// <summary>Любой клик по UI-кнопке — повод перечитать сцену: панели
         /// показываются без SetActive, иначе их тексты ждут скана (2026-11-30).</summary>
         [HarmonyPatch(typeof(UnityEngine.UI.Button), "Press")]
