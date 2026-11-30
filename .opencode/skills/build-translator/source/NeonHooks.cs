@@ -164,7 +164,11 @@ namespace NeonTranslatorDX
         {
             private static void Prefix(TMP_Text __instance, FontStyles value)
             {
-                if (__instance != null) LogWho("style=" + value, __instance);
+                if (__instance != null)
+                {
+                    LogWho("style=" + value, __instance);
+                    TranslatorPlugin.WatchStyle(__instance, "set style=" + value);
+                }
             }
         }
 
@@ -173,7 +177,11 @@ namespace NeonTranslatorDX
         {
             private static void Prefix(TMP_Text __instance, Material value)
             {
-                if (__instance != null && value != null) LogWho("mat=" + value.name, __instance);
+                if (__instance != null && value != null)
+                {
+                    LogWho("mat=" + value.name, __instance);
+                    TranslatorPlugin.WatchStyle(__instance, "set mat=" + value.name);
+                }
             }
         }
 

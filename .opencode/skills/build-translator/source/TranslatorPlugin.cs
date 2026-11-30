@@ -251,6 +251,60 @@ namespace NeonTranslatorDX
         /// Текст присвоен игрой: переводим ЗДЕСЬ (до отрисовки) и сразу применяем
         /// оформление. Рекурсия отсекается флагом `_inSet`.
         /// </summary>
+        private static int _styleWatchLines;
+
+        /// <summary>
+        /// Точечный лог стиля диалога/журнала: БЕЗ стека и без полного пути —
+        /// стоит копейки и работает всегда (ресёрч «жирный шрифт переезжает
+        /// в чат», 2026-11-30).
+        /// </summary>
+        internal static void WatchStyle(TMP_Text text, string what)
+        {
+            if (!_styleWatch || text == null || _styleWatchLines > 200) return;
+            try
+            {
+                string path = PathOf(text);
+                bool dialogue = path.IndexOf("/TextBox/Text", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool journal = path.IndexOf("DialogueHistory", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (!dialogue && !journal) return;
+                _styleWatchLines++;
+                string matInfo = "-";
+                try
+                {
+                    var m = text.fontSharedMaterial;
+                    if (m != null)
+                    {
+                        float dilate = m.HasProperty(ShaderUtilities.ID_FaceDilate)
+                            ? m.GetFloat(ShaderUtilities.ID_FaceDilate) : -1f;
+                        float ow = m.HasProperty(ShaderUtilities.ID_OutlineWidth)
+                            ? m.GetFloat(ShaderUtilities.ID_OutlineWidth) : -1f;
+                        float wN = m.HasProperty(ShaderUtilities.ID_WeightNormal)
+                            ? m.GetFloat(ShaderUtilities.ID_WeightNormal) : -1f;
+                        float wB = m.HasProperty(ShaderUtilities.ID_WeightBold)
+                            ? m.GetFloat(ShaderUtilities.ID_WeightBold) : -1f;
+                        matInfo = m.name + " dilate=" + dilate.ToString("0.00")
+                            + " outline=" + ow.ToString("0.00")
+                            + " wN=" + wN.ToString("0.00") + " wB=" + wB.ToString("0.00");
+                    }
+                }
+                catch { }
+                string weight = "?";
+                try
+                {
+                    var prop = typeof(TMP_Text).GetProperty("fontWeight");
+                    if (prop != null && prop.PropertyType == typeof(int))
+                        weight = ((int)prop.GetValue(text, null)).ToString();
+                }
+                catch { }
+                Log("Watch[f" + Time.frameCount + "]: " + what + " | font="
+                    + (text.font != null ? text.font.name : "-") + " style=" + text.fontStyle
+                    + " weight=" + weight + " size=" + Mathf.RoundToInt(text.fontSize)
+                    + " mat=" + matInfo
+                    + " | " + (journal ? "journal" : "chat"));
+            }
+            catch { }
+        }
+
         private static int _textWriteLines;
         private static int _locCallLines;
 
@@ -355,6 +409,8 @@ namespace NeonTranslatorDX
                     // построение путей каждый кадр) (2026-11-29).
                     try { _debugTrace = File.Exists(Path.Combine(dllDir, "neon-trace.txt")); }
                     catch { _debugTrace = false; }
+                    try { _styleWatch = File.Exists(Path.Combine(dllDir, "neon-watch.txt")); }
+                    catch { _styleWatch = false; }
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -843,7 +899,9 @@ namespace NeonTranslatorDX
                         _paths[c] = path;
                     }
                     if (_debugTrace && (path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0
-                        || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0))
+                        || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0
+                        || path.IndexOf("DialogueHistory", StringComparison.OrdinalIgnoreCase) >= 0
+                        || path.IndexOf("/TextBox/Text", StringComparison.OrdinalIgnoreCase) >= 0))
                         NeonFonts.TraceName(t, path);
                     if (NeonFonts.IsSpeakerNamePath(path))
                     {
@@ -861,9 +919,16 @@ namespace NeonTranslatorDX
                         NeonFonts.EnsureReadableName(t, path);
                         continue;
                     }
+                    // Служебные подписи (версия): держим оформление каждым
+                    // кадром, чтобы F8-правки обводки применялись сразу.
+                    if (path.IndexOf("Version UI", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        NeonFonts.AssignFace(t, _currentLang, NeonFonts.StyleState(t), path);
+                        continue;
+                    }
                     if (!NeonFonts.IsMenuTitlePath(path)) continue;
                     if (burst) NeonFonts.EnsureTitleFaceAndStyle(t, _currentLang, path);
-                    else NeonFonts.EnsureTitleStyle(t);
+                    else NeonFonts.EnsureTitleStyle(t, path);
                 }
             }
             catch (Exception ex) { Log("TitleStyle error: " + ex.Message); }
@@ -1426,7 +1491,10 @@ namespace NeonTranslatorDX
         {
             if (string.IsNullOrEmpty(path)) return false;
             return path.IndexOf("NameTag", StringComparison.OrdinalIgnoreCase) >= 0
-                || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0;
+                || path.IndexOf("LoadCanvas", StringComparison.OrdinalIgnoreCase) >= 0
+                // Ресёрч «жирный шрифт журнала переезжает в чат» (2026-11-30).
+                || path.IndexOf("DialogueHistory", StringComparison.OrdinalIgnoreCase) >= 0
+                || path.IndexOf("/TextBox/Text", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         /// <summary>Разовый лог «кто поставил шрифт/кегль» (не более 120 строк).</summary>
@@ -1517,6 +1585,20 @@ namespace NeonTranslatorDX
                 if (_lastSeen != null) _lastSeen.Remove(text);
             }
             catch { }
+        }
+
+        /// <summary>Перечитать user-config.json на горячую (F8): правки обводок
+        /// и кеглей применяются без перезапуска игры.</summary>
+        internal static void ReloadConfig()
+        {
+            try
+            {
+                string dir = !string.IsNullOrEmpty(_dllDir)
+                    ? _dllDir : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                NeonUiConfig.Load(Path.Combine(dir, "user-config.json"));
+                Log("UiConfig reloaded (F8)");
+            }
+            catch (Exception ex) { Log("ReloadConfig error: " + ex.Message); }
         }
 
         /// <summary>Публично: переоформить имя после игрового скрипта.</summary>
@@ -1919,6 +2001,8 @@ namespace NeonTranslatorDX
         private static string _dllDir = "";
         /// <summary>Трассы шрифтов/записей — только при наличие neon-trace.txt.</summary>
         private static bool _debugTrace;
+        /// <summary>Вотчер стиля диалога/журнала: включается файлом neon-watch.txt.</summary>
+        private static bool _styleWatch;
         private static int _prefixLogCount;
         /// <summary>Словарь по нижнему регистру ключа (КАПС-надписи игры).</summary>
         private static Dictionary<string, string> _translationsCI;

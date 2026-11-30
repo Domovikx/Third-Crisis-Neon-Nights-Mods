@@ -108,6 +108,12 @@ namespace NeonTranslatorDX
                     f.File = Path.Combine(_fontsDir, "Rubik-Regular.ttf");
                     f.Family = "Rubik";
                     break;
+                case "semi":
+                    // Вес 600 для кнопок меню и заголовков (2026-11-30):
+                    // начертание статическое, сгенерировано из вариативного Rubik.
+                    f.File = Path.Combine(_fontsDir, "Rubik-SemiBold.ttf");
+                    f.Family = "Rubik";
+                    break;
                 case "light":
                     // Вес 300 для служебных подписей (версия игры): тот же
                     // Rubik, но тоньше Regular (2026-11-30).
@@ -834,6 +840,58 @@ namespace NeonTranslatorDX
         /// шаренный ассет, и обводка утекала на все надписи этим шрифтом
         /// (меню стало «жирным», 2026-11-29).
         /// </summary>
+        /// <summary>
+        /// Убрать «раздувание» заливки: TMP создаёт материал динамического
+        /// атласа с `_FaceDilate = 0.5`, из-за чего текст выглядит жирным
+        /// (у нативного материала игры 0.0). Проверено 2026-11-30.
+        /// </summary>
+        internal static void NormalizeMaterial(Material m)
+        {
+            if (m == null) return;
+            try
+            {
+                if (m.HasProperty(ShaderUtilities.ID_FaceDilate))
+                    m.SetFloat(ShaderUtilities.ID_FaceDilate, 0f);
+            }
+            catch { }
+        }
+
+        private static readonly Dictionary<int, Material> SoftMats = new Dictionary<int, Material>();
+
+        /// <summary>
+        /// Материал без обводки, но с максимально мягким краем: для служебной
+        /// подписи версии («сглаживание максимум», владелец 2026-11-30).
+        /// Копия лица один раз, фильтрация атласа — билинейная, `_Sharpness`
+        /// в минус (TMP 3.2+), иначе остаётся дефолт.
+        /// </summary>
+        internal static Material SoftMaterial(TMP_FontAsset face)
+        {
+            if (face == null) return null;
+            int id = face.GetInstanceID();
+            Material cached;
+            if (SoftMats.TryGetValue(id, out cached) && cached != null) return cached;
+            try
+            {
+                Material _softMat = new Material(face.material);
+                _softMat.name = face.name + " (soft)";
+                NormalizeMaterial(_softMat);
+                if (_softMat.HasProperty(ShaderUtilities.ID_OutlineWidth))
+                    _softMat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0f);
+                if (_softMat.HasProperty("_Sharpness"))
+                    _softMat.SetFloat("_Sharpness", -0.6f);
+                if (_softMat.mainTexture != null) _softMat.mainTexture.filterMode = FilterMode.Bilinear;
+                SoftMats[id] = _softMat;
+                Log("Fonts: soft material for service labels (sharpness "
+                    + (_softMat.HasProperty("_Sharpness") ? "-0.6" : "n/a") + ", face " + face.name + ")");
+                return _softMat;
+            }
+            catch (Exception ex)
+            {
+                Log("Fonts: soft material error - " + ex.Message);
+                return face.material;
+            }
+        }
+
         internal static Material OutlinedMaterial(TMP_FontAsset face, float width = 0.55f,
             float softness = 0.08f)
         {
@@ -848,6 +906,7 @@ namespace NeonTranslatorDX
             try
             {
                 mat = new Material(face.material);
+                NormalizeMaterial(mat);
                 mat.name = face.name + " (outlined " + width.ToString("0.##") + ")";
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth))
                 {
@@ -1108,12 +1167,27 @@ namespace NeonTranslatorDX
         /// каждый кадр: игра при смене языка/перерисовке возвращает свой материал,
         /// и обводка слетала (2026-11-29).
         /// </summary>
-        internal static void EnsureTitleStyle(TMP_Text text)
+        internal static void EnsureTitleStyle(TMP_Text text, string path = null)
         {
             if (text == null) return;
             try
             {
-                Material outlined = OutlinedMaterial(text.font);
+                // Кнопки главного меню: тёмные чернила, обычный материал, БЕЗ
+                // обводки (владелец 2026-11-30). Иначе покадровый проход
+                // возвращал белый контур поверх нашего же решения.
+                bool menuButton = path != null
+                    && path.IndexOf("Main Menu", StringComparison.OrdinalIgnoreCase) >= 0
+                    && path.IndexOf("TitleLabel", StringComparison.OrdinalIgnoreCase) < 0;
+                if (menuButton)
+                {
+                    Color ink = new Color(0.043f, 0.055f, 0.086f, 1f);
+                    if (text.color != ink) text.color = ink;
+                    Material plain = text.font != null ? text.font.material : null;
+                    if (plain != null && text.fontSharedMaterial != plain)
+                        text.fontSharedMaterial = plain;
+                    return;
+                }
+                Material outlined = OutlinedMaterial(text.font, NeonUiConfig.OutlineWidthFor(path));
                 if (outlined == null) return;
                 Color white = new Color(1f, 1f, 1f, 1f);
                 if (text.color != white) text.color = white;
@@ -1189,7 +1263,7 @@ namespace NeonTranslatorDX
                 if (Mathf.RoundToInt(text.fontSize) != wanted) text.fontSize = wanted;
                 FitNameWidth(text);
                 if (text.color != Color.white) text.color = new Color(1f, 1f, 1f, 1f);
-                Material outlined = OutlinedMaterial(text.font);
+                Material outlined = OutlinedMaterial(text.font, NeonUiConfig.OutlineWidthFor(path));
                 if (outlined != null && text.fontSharedMaterial != outlined)
                     text.fontSharedMaterial = outlined;
             }
@@ -1233,6 +1307,11 @@ namespace NeonTranslatorDX
         internal static TMP_FontAsset FaceForPath(string lang, string path, TMP_FontAsset primary)
         {
             if (!IsSpeakerNamePath(path) && !IsMenuTitlePath(path)) return null;
+            if (UsesSemiFace(path))
+            {
+                TMP_FontAsset semi = AssetForSemi(primary);
+                if (semi != null) return semi;
+            }
             return AssetForLang(lang, primary);
         }
 
@@ -1272,7 +1351,25 @@ namespace NeonTranslatorDX
             return false;
         }
 
-        private static TMP_FontAsset _lightFace;
+        private static TMP_FontAsset _lightFace, _semiFace;
+
+        /// <summary>Rubik SemiBold (600) — кнопки меню и заголовки экранов.</summary>
+        internal static TMP_FontAsset AssetForSemi(TMP_FontAsset primary)
+        {
+            if (_semiFace != null) return _semiFace;
+            _semiFace = BuildFace(GetFace("semi"), primary);
+            if (_semiFace != null) AttachChainTo(_semiFace, _lastLang);
+            return _semiFace;
+        }
+
+        /// <summary>Меню и заголовки — начертание 600.</summary>
+        internal static bool UsesSemiFace(string path)
+        {
+            // Меню вернули на Regular 400 (владелец 2026-11-30); SemiBold
+            // оставлен только для заголовков экранов.
+            if (string.IsNullOrEmpty(path)) return false;
+            return path.IndexOf("TitleLabel", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
 
         /// <summary>Rubik Light (вес 300) — только для служебных подписей.</summary>
         internal static TMP_FontAsset AssetForLight(TMP_FontAsset primary)
@@ -1289,7 +1386,8 @@ namespace NeonTranslatorDX
             if (IsServiceLabel(path, value))
             {
                 // Служебная подпись: Rubik Light (если он есть в пакете).
-                TMP_FontAsset lightFace = AssetForLight(text.font);
+                // Вес 400 (владелец 2026-11-30): раньше тут был Light 300.
+                TMP_FontAsset lightFace = AssetForLang(_lastLang, text.font) ?? AssetForLight(text.font);
                 if (lightFace != null && lightFace != text.font)
                 {
                     RememberOriginalFont(text);
@@ -1301,8 +1399,12 @@ namespace NeonTranslatorDX
                     // Владелец 2026-11-30: белый текст + ТОНКАЯ чёрная обводка
                     // (у имён 0.55 — тут 0.22, иначе «жирнит»).
                     text.color = new Color(1f, 1f, 1f, 1f);
-                    // Ровно как у кнопок меню: width 0.55, softness 0.08.
-                    Material thin = OutlinedMaterial(lightFace);
+                    // Толщина — из user-config (outlineWidths). 0 = без обводки
+                    // вообще: ставим обычный материал лица (2026-11-30).
+                    float width = NeonUiConfig.OutlineWidthFor(path);
+                    Material thin = width <= 0.001f
+                        ? SoftMaterial(lightFace)
+                        : OutlinedMaterial(lightFace, width);
                     if (thin != null && text.fontSharedMaterial != thin) text.fontSharedMaterial = thin;
                 }
                 return;
@@ -1325,7 +1427,9 @@ namespace NeonTranslatorDX
                 // Readability first: every label uses our per-language face
                 // (Rubik for Latin/Cyrillic, Noto for CJK), never the game's
                 // display font.
-                TMP_FontAsset readable = AssetForLang(lang, primary);
+                TMP_FontAsset readable = UsesSemiFace(path)
+                    ? (AssetForSemi(primary) ?? AssetForLang(lang, primary))
+                    : AssetForLang(lang, primary);
                 // Диагностика списка сохранений: почему лицо не подменилось.
                 if (path != null && path.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
@@ -1380,16 +1484,21 @@ namespace NeonTranslatorDX
                     {
                         EnsureReadableName(text, path);
                     }
-                    else if (titleLabel || isMainMenu)
+                    else if (isMainMenu)
                     {
-                        // Владелец: заголовок оставить БЕЛЫМ, но утолстить
-                        // обводку — тёмные чернила на плашке он забраковал
-                        // (2026-11-29). Белое с чёрной обводкой читается и на
-                        // светлой плашке, и на тёмном арте.
-                        // Решение владельца 2026-11-29: чёрная обводка + БЕЛАЯ
-                        // заливка. Так читается и на светлой плашке, и на арте.
+                        // Владелец 2026-11-30: в меню — обычный Rubik Regular
+                        // тёмными чернилами на белой плашке, БЕЗ обводки.
+                        // Белые «контурные» буквы на белом читались как полые.
+                        text.color = new Color(0.043f, 0.055f, 0.086f, 1f);
+                        if (text.font != null && text.font.material != null)
+                            text.fontSharedMaterial = text.font.material;
+                    }
+                    else if (titleLabel)
+                    {
+                        // Заголовки экранов (загрузка/сохранение) — белые с
+                        // чёрной обводкой: игра сама рисует их так (2026-11-29).
                         text.color = new Color(1f, 1f, 1f, 1f);
-                        Material outlined = OutlinedMaterial(text.font);
+                        Material outlined = OutlinedMaterial(text.font, NeonUiConfig.OutlineWidthFor(path));
                         if (outlined != null) text.fontSharedMaterial = outlined;
                     }
                     else if (missionTitle)
@@ -1495,6 +1604,9 @@ namespace NeonTranslatorDX
             if (mat == null) return;
             try
             {
+                // Копия шаблона наследует _FaceDilate игры (0.5) — из-за этого
+                // весь наш текст выглядел жирнее нативного (2026-11-30).
+                if (mat.HasProperty(ShaderUtilities.ID_FaceDilate)) mat.SetFloat(ShaderUtilities.ID_FaceDilate, 0f);
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineWidth)) mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0f);
                 if (mat.HasProperty(ShaderUtilities.ID_OutlineSoftness)) mat.SetFloat(ShaderUtilities.ID_OutlineSoftness, 0f);
                 if (mat.HasProperty(ShaderUtilities.ID_UnderlaySoftness)) mat.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0f);
