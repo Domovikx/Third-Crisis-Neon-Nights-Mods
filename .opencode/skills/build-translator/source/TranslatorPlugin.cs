@@ -1609,20 +1609,87 @@ namespace NeonTranslatorDX
         {
             if (_renderPassFrame == Time.frameCount) return;
             _renderPassFrame = Time.frameCount;
-            var t0 = Time.realtimeSinceStartupAsDouble;
+            double t0 = Time.realtimeSinceStartupAsDouble;
             try
             {
                 PopulateAllText(false);
+                double t1 = Time.realtimeSinceStartupAsDouble;
+                SweepUntranslated();
+                double t2 = Time.realtimeSinceStartupAsDouble;
                 EnforceTitleStyles();
+                double t3 = Time.realtimeSinceStartupAsDouble;
+                _passPopMs += (t1 - t0) * 1000.0;
+                _passSweepMs += (t2 - t1) * 1000.0;
+                _passStyleMs += (t3 - t2) * 1000.0;
             }
             catch (Exception ex) { Log("RenderTimePass error: " + ex.Message); }
             _renderPassMs100 += (int)((Time.realtimeSinceStartupAsDouble - t0) * 100000.0);
             if (++_renderPassCount >= 120)
             {
                 Log("Perf: render pass avg " + ((_renderPassMs100 / 100.0) / _renderPassCount).ToString("0.000")
-                    + " ms");
+                    + " ms | populate " + (_passPopMs / _renderPassCount).ToString("0.000")
+                    + " | sweep " + (_passSweepMs / _renderPassCount).ToString("0.000")
+                    + " | style " + (_passStyleMs / _renderPassCount).ToString("0.000"));
                 _renderPassMs100 = 0; _renderPassCount = 0;
+                _passPopMs = 0; _passSweepMs = 0; _passStyleMs = 0;
             }
+        }
+
+        /// <summary>
+        /// Перевести всё, что ещё латиница и имеет перевод. Идёт в рендер-проходе;
+        /// после первого перевода строка становится кириллицей и больше не
+        /// трогается, поэтому в установившемся режиме это дешёвый перебор.
+        /// </summary>
+        private static readonly Dictionary<Component, string> _sweepSeen =
+            new Dictionary<Component, string>();
+        private static readonly HashSet<string> _noTranslation = new HashSet<string>();
+
+        private static void SweepUntranslated()
+        {
+            if (_cachedComponents == null || _translations == null) return;
+            for (int i = 0; i < _cachedComponents.Count; i++)
+            {
+                var c = _cachedComponents[i];
+                if (c == null) continue;
+                var t = c as TMP_Text;
+                if (t == null) continue;
+                string cur = GetText(c);
+                if (string.IsNullOrEmpty(cur) || !HasLatinLetter(cur)) continue;
+                // Тот же текст, что в прошлом кадре, — ничего не делаем. Без этого
+                // полный TryTranslate по всем строкам стоил 100+ мс в кадре.
+                string seen;
+                if (_sweepSeen.TryGetValue(c, out seen) && seen == cur) continue;
+                _sweepSeen[c] = cur;
+                string lookup = StripRichTags(cur).Trim();
+                if (lookup.Length < 2) continue;
+                if (_noTranslation.Contains(lookup)) continue;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup)
+                {
+                    _noTranslation.Add(lookup);
+                    continue;
+                }
+                string path = PathOf(c);
+                _inTextSet = true;
+                try { SetTextFieldDirect(c, translated); }
+                finally { _inTextSet = false; }
+                NeonFonts.EnsureText(t, _currentLang, translated);
+                NeonFonts.AssignFace(t, _currentLang, translated, path);
+                ApplyTypography(t, path, lookup);
+                if (_lastSeen != null) _lastSeen[c] = translated;
+                _sweepSeen[c] = translated;
+            }
+        }
+
+        /// <summary>Есть ли в строке латинская буква (быстрая проверка).</summary>
+        private static bool HasLatinLetter(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+            {
+                char ch = s[i];
+                if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) return true;
+            }
+            return false;
         }
 
         private static void PopulateAllText(bool discover = true)
@@ -1855,6 +1922,7 @@ namespace NeonTranslatorDX
         private static int _prefixLogCount;
         /// <summary>Словарь по нижнему регистру ключа (КАПС-надписи игры).</summary>
         private static Dictionary<string, string> _translationsCI;
+        private static double _passPopMs, _passSweepMs, _passStyleMs;
         private static int _renderPassMs100;
         private static int _renderPassCount;
         [ThreadStatic] private static bool _inTextSet;
@@ -2199,6 +2267,8 @@ namespace NeonTranslatorDX
                 BuildCaseIndex();
                 if (_lastSeen != null) _lastSeen.Clear();
                 if (_paths != null) _paths.Clear();
+                _sweepSeen.Clear();
+                _noTranslation.Clear();
                 _nextScanAt = 0;
                 _styleBurstUntil = Time.frameCount + 90; // ~1.5 с после переключения
                 ForceGameLanguageEnglish();
