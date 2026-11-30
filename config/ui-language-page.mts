@@ -22,6 +22,10 @@ export interface UiStrings {
   support: string;
   qa: string;
   qaOn: string;
+  /** Подпись у галочки «применить» (рядом с кнопкой). */
+  applyHint: string;
+  /** Подсказка/aria для самой галочки. */
+  restart: string;
 }
 
 export interface UiLanguage {
@@ -117,6 +121,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Support the translation",
       qa: "Enable logging",
       qaOn: "Disable logging",
+      applyHint: "Apply: the game will restart",
+      restart: "Apply and restart game",
     },
     zh: {
       eyebrow: "翻译 · Domovikx",
@@ -130,6 +136,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "支持翻译",
       qa: "启用日志",
       qaOn: "关闭日志",
+      applyHint: "应用：游戏将重新启动",
+      restart: "应用并重启游戏",
     },
     ru: {
       eyebrow: "Перевод · Domovikx",
@@ -143,6 +151,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Поддержать перевод",
       qa: "Включить логирование",
       qaOn: "Выключить логирование",
+      applyHint: "Применить: игра перезапустится",
+      restart: "Применить и перезагрузить игру",
     },
     es: {
       eyebrow: "Traducción · Domovikx",
@@ -156,6 +166,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Apoyar la traducción",
       qa: "Activar registro",
       qaOn: "Desactivar registro",
+      applyHint: "Aplicar: el juego se reiniciará",
+      restart: "Aplicar y reiniciar el juego",
     },
     pt: {
       eyebrow: "Tradução · Domovikx",
@@ -169,6 +181,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Apoiar a tradução",
       qa: "Ativar registro",
       qaOn: "Desativar registro",
+      applyHint: "Aplicar: o jogo será reiniciado",
+      restart: "Aplicar e reiniciar o jogo",
     },
     de: {
       eyebrow: "Übersetzung · Domovikx",
@@ -182,6 +196,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Übersetzung unterstützen",
       qa: "Protokoll aktivieren",
       qaOn: "Protokoll deaktivieren",
+      applyHint: "Anwenden: Das Spiel wird neu gestartet",
+      restart: "Anwenden und Spiel neu starten",
     },
     ja: {
       eyebrow: "翻訳 · Domovikx",
@@ -195,6 +211,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "翻訳を支援",
       qa: "ログを有効化",
       qaOn: "ログを無効化",
+      applyHint: "適用：ゲームが再起動します",
+      restart: "適用してゲームを再起動",
     },
     fr: {
       eyebrow: "Traduction · Domovikx",
@@ -208,6 +226,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Soutenir la traduction",
       qa: "Activer le journal",
       qaOn: "Désactiver le journal",
+      applyHint: "Appliquer : le jeu redémarrera",
+      restart: "Appliquer et redémarrer le jeu",
     },
     pl: {
       eyebrow: "Tłumaczenie · Domovikx",
@@ -221,6 +241,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Wesprzyj tłumaczenie",
       qa: "Włącz logowanie",
       qaOn: "Wyłącz logowanie",
+      applyHint: "Zastosuj: gra zostanie uruchomiona ponownie",
+      restart: "Zastosuj i uruchom ponownie grę",
     },
     ko: {
       eyebrow: "번역 · Domovikx",
@@ -234,6 +256,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "번역 후원하기",
       qa: "로그 켜기",
       qaOn: "로그 끄기",
+      applyHint: "적용: 게임이 다시 시작됩니다",
+      restart: "적용하고 게임 다시 시작",
     },
     it: {
       eyebrow: "Traduzione · Domovikx",
@@ -247,6 +271,8 @@ export const UI_LANGUAGE_PAGE = {
       support: "Sostieni la traduzione",
       qa: "Attiva registro",
       qaOn: "Disattiva registro",
+      applyHint: "Applica: il gioco verrà riavviato",
+      restart: "Applica e riavvia il gioco",
     },
   } satisfies Record<string, UiStrings>,
 

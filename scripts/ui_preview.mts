@@ -122,20 +122,20 @@ export function writeCs(): string {
   L.push("        internal sealed class Str");
   L.push("        {");
   L.push(
-    "            internal readonly string Eyebrow, Title, Subtitle, Thanks, Hotkey, Done, Close, Bug, Support, Qa, QaOn;",
+    "            internal readonly string Eyebrow, Title, Subtitle, Thanks, Hotkey, Done, Close, Bug, Support, Qa, QaOn, Restart, ApplyHint;",
   );
   L.push(
     "            internal Str(string eyebrow, string title, string subtitle, string thanks, string hotkey,",
   );
   L.push(
-    "                string done, string close, string bug, string support, string qa, string qaOn)",
+    "                string done, string close, string bug, string support, string qa, string qaOn, string restart, string applyHint)",
   );
   L.push("            {");
   L.push(
     "                Eyebrow = eyebrow; Title = title; Subtitle = subtitle; Thanks = thanks; Hotkey = hotkey;",
   );
   L.push(
-    "                Done = done; Close = close; Bug = bug; Support = support; Qa = qa; QaOn = qaOn;",
+    "                Done = done; Close = close; Bug = bug; Support = support; Qa = qa; QaOn = qaOn; Restart = restart; ApplyHint = applyHint;",
   );
   L.push("            }");
   L.push("        }");
@@ -159,6 +159,8 @@ export function writeCs(): string {
           st.support,
           st.qa,
           st.qaOn,
+          st.restart,
+          st.applyHint,
         ]
           .map(csStr)
           .join(", ") +
@@ -266,8 +268,9 @@ export function writeHtml(): string {
   .top { width:100%; max-width:var(--content); margin:0 auto;
     display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .topactions { display:flex; align-items:center; gap:12px; }
   .iconbtn { width:${P.sizes.closeSize}px; height:${P.sizes.closeSize}px; display:grid; place-items:center;
-    border-radius:2px; border:1px solid rgba(234,242,255,.14); background:transparent; color:var(--text);
+    border-radius:6px; border:1px solid var(--line); background:transparent; background:transparent; color:var(--text);
     cursor:pointer; font-size:22px; line-height:1; }
   .iconbtn:hover { background:#161c28; }
   .iconbtn.is-done { background:var(--pink); border-color:var(--pink); color:var(--ink); }
@@ -297,6 +300,9 @@ export function writeHtml(): string {
   .footer { margin-top:clamp(18px, 2.6vh, 28px); padding-top:16px; border-top:1px solid var(--line);
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .actions { display:flex; align-items:center; gap:var(--action-gap); flex-wrap:wrap; }
+  .applyhint { color: var(--muted); font-size: 13px; letter-spacing: .01em; }
+  .applybtn { background: var(--pink); border-color: var(--line); color:#fff; font-weight:700; }
+  .applybtn:hover { background: var(--pink); filter: brightness(1.08); }
   .linkbtn { min-height:44px; padding:0 4px; background:none; border:0; color:#a6aec2; font:inherit;
     font-size:var(--action-size); font-weight:500; cursor:pointer; }
   .linkbtn:hover { color:var(--cyan); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
@@ -341,7 +347,11 @@ export function writeHtml(): string {
 <div class="page" role="dialog" aria-modal="true" aria-labelledby="title">
   <header class="top">
     <div class="eyebrow" id="eyebrow"></div>
-    <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
+    <div class="topactions">
+      <span class="applyhint" id="applyhint"></span>
+      <button class="iconbtn applybtn" id="restart"></button>
+      <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
+    </div>
   </header>
   <main>
     <h1 id="title"></h1>
@@ -372,6 +382,10 @@ document.getElementById("subtitle").textContent = S.subtitle;
 document.getElementById("thanks").textContent = S.thanks;
 document.getElementById("hotkey").textContent = S.hotkey;
 document.getElementById("qa").textContent = S.qa;
+document.getElementById("restart").textContent = "✓";
+document.getElementById("restart").title = S.restart;
+document.getElementById("restart").setAttribute("aria-label", S.restart);
+document.getElementById("applyhint").textContent = S.applyHint;
 
 const actions = document.getElementById("actions");
 for (const a of SPEC.actions) {

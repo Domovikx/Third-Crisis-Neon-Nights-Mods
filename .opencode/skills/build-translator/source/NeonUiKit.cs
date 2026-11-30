@@ -100,6 +100,59 @@ namespace NeonTranslatorDX
             return sprite;
         }
 
+        /// <summary>Повесить кольцо-рамку поверх/под элементом (одна толщина при любом размере).</summary>
+        internal static Image Ring(RectTransform rt, Color color, int radius, float thickness)
+        {
+            var node = Node("Ring", rt);
+            node.anchorMin = Vector2.zero;
+            node.anchorMax = Vector2.one;
+            node.offsetMin = Vector2.zero;
+            node.offsetMax = Vector2.zero;
+            var img = node.gameObject.AddComponent<Image>();
+            img.sprite = RoundedRing(radius, 64, thickness);
+            img.type = Image.Type.Sliced;
+            img.color = color;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        /// <summary>Кольцо (рамка) со скруглением: прозрачная середина + контур.</summary>
+        internal static Sprite RoundedRing(int radius = 6, int size = 48, float thickness = 1f)
+        {
+            string key = "ring:" + radius + ":" + size + ":" + thickness;
+            Sprite cached;
+            if (Cache.TryGetValue(key, out cached) && cached != null) return cached;
+
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.name = key;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            var px = new Color32[size * size];
+            float inner = size - 2f * thickness;
+            float innerR = Mathf.Max(0f, radius - thickness);
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float outerA = RoundedCoverage(x + 0.5f, y + 0.5f, size, size, radius);
+                    float innerA = (inner > 1f && innerR >= 0f)
+                        ? RoundedCoverage(x + 0.5f - thickness, y + 0.5f - thickness, inner, inner, innerR)
+                        : 0f;
+                    float a = Mathf.Clamp01(outerA - innerA);
+                    px[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            int border = Mathf.RoundToInt(radius + thickness + 2f);
+            var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f),
+                100f, 0, SpriteMeshType.FullRect,
+                new Vector4(border, border, border, border));
+            sprite.name = key;
+            Cache[key] = sprite;
+            return sprite;
+        }
+
         private static float RoundedCoverage(float x, float y, float w, float h, float r)
         {
             float cx = Mathf.Clamp(x, r, w - r);
