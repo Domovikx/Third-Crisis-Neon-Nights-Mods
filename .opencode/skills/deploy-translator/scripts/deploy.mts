@@ -176,6 +176,13 @@ export function planDeploy(
     optional: false,
   });
   add({
+    what: "шрифт Rubik-SemiBold.ttf (меню/заголовки, вес 600)",
+    from: join(repoRoot, "fonts", "Rubik-SemiBold.ttf"),
+    to: join(fontsTarget, "Rubik-SemiBold.ttf"),
+    kind: "copy",
+    optional: true, // нет файла — меню останется на Regular
+  });
+  add({
     what: `шрифт ${LIGHT_FONT} (тонкое начертание для версии)`,
     from: join(repoRoot, "fonts", LIGHT_FONT),
     to: join(fontsTarget, LIGHT_FONT),
