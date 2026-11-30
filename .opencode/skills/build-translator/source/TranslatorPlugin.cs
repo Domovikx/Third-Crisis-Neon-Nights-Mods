@@ -338,6 +338,44 @@ namespace NeonTranslatorDX
         }
 
         private static int _pauseDumps;
+
+        /// <summary>Полный дамп канвасов и их текстов при открытии паузы.</summary>
+        internal static void DumpCanvases()
+        {
+            try
+            {
+                var cvs = UnityEngine.Object.FindObjectsOfType<Canvas>(true);
+                Log("CanvasDump: всего канвасов " + cvs.Length);
+                foreach (var cv in cvs)
+                {
+                    if (cv == null) continue;
+                    TMP_Text[] ts;
+                    try { ts = cv.GetComponentsInChildren<TMP_Text>(true); } catch { continue; }
+                    int latin = 0;
+                    for (int i = 0; i < ts.Length; i++)
+                    {
+                        if (ts[i] == null) continue;
+                        string v = GetText(ts[i]);
+                        if (!string.IsNullOrEmpty(v) && HasLatinLetter(v)) latin++;
+                    }
+                    Log("CanvasDump: '" + cv.name + "' id=" + cv.GetInstanceID()
+                        + " on=" + cv.isActiveAndEnabled + " order=" + cv.sortingOrder
+                        + " texts=" + ts.Length + " latin=" + latin
+                        + " root=" + (cv.rootCanvas != null ? cv.rootCanvas.name : "-"));
+                    if (cv.name.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0
+                        || latin > 0 && cv.name.IndexOf("Menu", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        for (int i = 0; i < ts.Length && i < 14; i++)
+                        {
+                            if (ts[i] == null) continue;
+                            Log("   · '" + Truncate(GetText(ts[i]), 18) + "' id=" + ts[i].GetInstanceID()
+                                + " active=" + ts[i].gameObject.activeInHierarchy);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) { Log("DumpCanvases error: " + ex.Message); }
+        }
         private static int[] _dumpAt;
         private static int _dumpSeq;
 
@@ -1881,13 +1919,43 @@ namespace NeonTranslatorDX
                 if (cv == null || !cv.isActiveAndEnabled) continue;
                 TMP_Text[] texts;
                 try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
-                catch { continue; }
-                for (int k = 0; k < texts.Length; k++)
-                {
-                    if (texts[k] == null) continue;
-                    RegisterText(texts[k]);
-                }
+                catch { texts = null; }
+                if (texts != null)
+                    for (int k = 0; k < texts.Length; k++)
+                    {
+                        if (texts[k] == null) continue;
+                        RegisterText(texts[k]);
+                    }
+                // Кнопки паузы/настроек — LEGACY Text, не TMP (проверено
+                // 2026-11-30): без этого они жили по-английски до общего скана.
+                UnityEngine.UI.Text[] legacy;
+                try { legacy = cv.GetComponentsInChildren<UnityEngine.UI.Text>(true); }
+                catch { legacy = null; }
+                if (legacy == null) continue;
+                for (int k = 0; k < legacy.Length; k++)
+                    if (legacy[k] != null) TranslateLegacyNow(legacy[k]);
             }
+        }
+
+        /// <summary>Перевести legacy-текст сразу (если есть перевод).</summary>
+        internal static void TranslateLegacyNow(UnityEngine.UI.Text t)
+        {
+            if (t == null || _translations == null) return;
+            try
+            {
+                string cur = t.text;
+                if (string.IsNullOrEmpty(cur)) return;
+                string lookup = StripRichTags(cur).Trim();
+                if (lookup.Length < 2 || !HasLatinLetter(lookup)) return;
+                string translated;
+                if (!TryTranslate(lookup, out translated) || translated == lookup) return;
+                t.text = translated;
+                NeonFit.ApplyLegacy(t, _currentLang);
+                if (_styleWatch)
+                    Log("LegacyTr[f" + Time.frameCount + "]: '" + Truncate(lookup, 22) + "' -> '"
+                        + Truncate(translated, 22) + "' on " + PathOf(t));
+            }
+            catch { }
         }
 
         internal static void ReloadConfig()
@@ -2005,7 +2073,6 @@ namespace NeonTranslatorDX
                 if (Time.timeScale <= 0.0001f)
                 {
                     double p0 = Time.realtimeSinceStartupAsDouble;
-                    ScanCanvasesForNewTexts();
                     // Полный скан НЕ каждый кадр, а трижды после старта паузы:
                     // 0 / +15 / +45 кадров. Панель появляется в этом окне, а
                     // дальше цена нулевая (2026-11-30).
@@ -2014,10 +2081,12 @@ namespace NeonTranslatorDX
                         _pauseSeq = 0;
                         _pauseFromFrame = Time.frameCount;
                         _dumpAt = null;
+                        DumpCanvases();
                     }
                     if (_pauseSeq < PauseScanOffsets.Length
                         && Time.frameCount - _pauseFromFrame >= PauseScanOffsets[_pauseSeq])
                     {
+                        ScanCanvasesForNewTexts();
                         _forceScan = true;
                         _pauseSeq++;
                     }
