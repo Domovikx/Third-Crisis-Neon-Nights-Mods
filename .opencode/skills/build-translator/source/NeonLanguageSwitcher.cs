@@ -49,6 +49,9 @@ namespace NeonTranslatorDX
         private Canvas _canvas;
         private NeonLanguagePage _page;
         private Text _miniLabel;
+        private RectTransform _miniRoot;
+        private Canvas _pauseCanvas, _menuCanvas;
+        private int _visFrame = -999;
         private Font _font;
         private Font _fontBold;
 
@@ -88,6 +91,11 @@ namespace NeonTranslatorDX
 
         private void Update()
         {
+            try
+            {
+                UpdateChipVisibility();
+            }
+            catch { }
             try
             {
                 if (Input.GetKeyDown(KeyCode.Escape) && _page != null && _page.IsOpen)
@@ -269,6 +277,40 @@ namespace NeonTranslatorDX
             catch { }
         }
 
+        /// <summary>
+        /// Чип языка виден только в главном меню и на паузе (владелец
+        /// 2026-11-30): в игре справа-снизу живут игровые иконки, и чип с ними
+        /// пересекался. Место не меняем — просто не показываем в геймплее.
+        /// </summary>
+        private void UpdateChipVisibility()
+        {
+            if (_miniRoot == null) return;
+            if (_pauseCanvas == null || _menuCanvas == null || Time.frameCount - _visFrame > 240)
+            {
+                _visFrame = Time.frameCount;
+                _pauseCanvas = null;
+                _menuCanvas = null;
+                try
+                {
+                    foreach (Canvas c in UnityEngine.Object.FindObjectsOfType<Canvas>(true))
+                    {
+                        if (c == null) continue;
+                        string n = c.gameObject.name;
+                        if (n == "PauseCanvas") _pauseCanvas = c;
+                        else if (n.IndexOf("TCNN Main Menu", StringComparison.OrdinalIgnoreCase) >= 0
+                                 && n.IndexOf("(deactivate)") < 0) _menuCanvas = c;
+                    }
+                }
+                catch { }
+            }
+            bool pauseOn = _pauseCanvas != null && _pauseCanvas.isActiveAndEnabled;
+            bool menuOn = _menuCanvas != null && _menuCanvas.isActiveAndEnabled;
+            bool show = pauseOn || menuOn;
+            if (_miniRoot.gameObject.activeSelf != show) _miniRoot.gameObject.SetActive(show);
+            // Страница языка не должна висеть открытой поверх геймплея.
+            if (!show && _page != null && _page.IsOpen) _page.Close();
+        }
+
         private void BuildMiniButton(GameObject canvasGo)
         {
             // Один слой: тёмная полупрозрачная плашка + текст. Ни рамок, ни тени,
@@ -283,6 +325,7 @@ namespace NeonTranslatorDX
             // Только мышь: Button принимал бы клавиатурный Submit (E в игре).
             var click = rt.gameObject.AddComponent<NeonPointerClick>();
             click.OnClick = TogglePanel;
+            _miniRoot = rt;
 
             _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU", 16,
                 new Color(0.95f, 0.97f, 1f, 0.95f), TextAnchor.MiddleCenter, _font, false);
