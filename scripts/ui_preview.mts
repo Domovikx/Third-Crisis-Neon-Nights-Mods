@@ -6,7 +6,7 @@
  *
  * Источник — `config/ui-language-page.mts`; руками HTML не правим.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -268,6 +268,7 @@ export function writeHtml(): string {
   .top { width:100%; max-width:var(--content); margin:0 auto;
     display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .topleft { display:flex; align-items:center; gap:18px; }
   .topactions { display:flex; align-items:center; gap:12px; }
   .iconbtn { width:${P.sizes.closeSize}px; height:${P.sizes.closeSize}px; display:grid; place-items:center;
     border-radius:6px; border:1px solid var(--line); background:transparent; background:transparent; color:var(--text);
@@ -323,6 +324,8 @@ export function writeHtml(): string {
     letter-spacing:.06em; }
   .chip .dot { width:6px; height:6px; background:var(--pink); flex:0 0 6px; }
   .chip-specimen { margin-top:14px; display:flex; align-items:center; gap:14px; color:var(--muted); font-size:13px; }
+  /* Подпись версии, как в углу игры, но НАШИМ Rubik — для сравнения с нативной. */
+  .ver { font-family: Rubik, sans-serif; font-size:24px; line-height:1; color:#9aa3b2; letter-spacing:.01em; }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
   @media (max-width: 1000px) {
     .tile, .fill { width:calc((100% - ${(3 - 1) * P.sizes.tileGap}px)/3); }
@@ -338,15 +341,23 @@ export function writeHtml(): string {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TCNN · язык интерфейса (превью из спека)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Шрифты — НАШИ, из папки fonts (в игре ровно они): макет не должен
+       тянуть Google Fonts и показывать другой Rubik. Копируются рядом с HTML. -->
+<style>
+@font-face { font-family: Rubik; src: url("fonts/Rubik-Regular.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Sans SC"; src: url("fonts/NotoSansSC.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Sans KR"; src: url("fonts/NotoSansKR.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+</style>
 <style>${css}</style>
 </head>
 <body>
 <div class="page" role="dialog" aria-modal="true" aria-labelledby="title">
   <header class="top">
-    <div class="eyebrow" id="eyebrow"></div>
+    <div class="topleft">
+      <span class="ver" title="Подпись версии нашим Rubik (в игре сейчас нативная)">v 0.5.8-sr</span>
+      <div class="eyebrow" id="eyebrow"></div>
+    </div>
     <div class="topactions">
       <span class="applyhint" id="applyhint"></span>
       <button class="iconbtn applybtn" id="restart"></button>
@@ -451,6 +462,13 @@ document.getElementById("qa").onclick = function () {
 </html>
 `;
   mkdirSync(dirname(HTML_PATH), { recursive: true });
+  // Локальные шрифты рядом с превью: наши TTF, без CDN.
+  const fontsOut = join(dirname(HTML_PATH), "fonts");
+  mkdirSync(fontsOut, { recursive: true });
+  for (const name of ["Rubik-Regular.ttf", "NotoSansSC.ttf", "NotoSansJP.ttf", "NotoSansKR.ttf"]) {
+    const src = join(ROOT, "fonts", name);
+    if (existsSync(src)) copyFileSync(src, join(fontsOut, name));
+  }
   writeFileSync(HTML_PATH, html);
   return HTML_PATH;
 }
