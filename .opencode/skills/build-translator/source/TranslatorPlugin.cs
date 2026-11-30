@@ -261,8 +261,6 @@ namespace NeonTranslatorDX
         private static int _enableLogLines;
         private static int _regLogLines;
 
-        private static Canvas[] _canvases;
-        private static readonly Dictionary<int, bool> _canvasWasActive = new Dictionary<int, bool>();
 
         /// <summary>
         /// Дешёвый детектор «канвас стал видимым»: игра включает панели через
@@ -270,7 +268,6 @@ namespace NeonTranslatorDX
         /// срабатывает и кнопки паузы/настроек жили по-английски до скана
         /// (2026-11-30). Здесь регистрируем тексты канваса сразу.
         /// </summary>
-        private static readonly Dictionary<int, int> _canvasSig = new Dictionary<int, int>();
 
         /// <summary>
         /// Каждый кадр (дёшево): если у активного канваса изменилось число
@@ -337,197 +334,17 @@ namespace NeonTranslatorDX
             catch { }
         }
 
-        private static int _pauseDumps;
 
-        private static readonly string[] PauseEnglish = new string[]
-        {
-            "RESUME", "SAVE GAME", "LOAD GAME", "DIALOGUE LOG",
-            "OPTIONS", "BUG REPORT", "MAIN MENU", "EXIT TO DESKTOP"
-        };
-        private static int _huntDone;
 
         /// <summary>Ищем английские подписи паузы и печатаем, где они живут.</summary>
-        internal static void HuntPauseEnglish(string kind, Component c, string value)
-        {
-            if (_huntDone > 60) return;
-            try
-            {
-                for (int i = 0; i < PauseEnglish.Length; i++)
-                {
-                    if (string.CompareOrdinal(value, PauseEnglish[i]) != 0) continue;
-                    _huntDone++;
-                    var g = c as UnityEngine.UI.Graphic;
-                    string cvName = (g != null && g.canvas != null) ? g.canvas.name : "-";
-                    Log("Hunt[f" + Time.frameCount + "]: " + kind + " '" + value + "' canvas="
-                        + cvName + " active=" + c.gameObject.activeInHierarchy
-                        + " on " + PathOf(c));
-                    return;
-                }
-            }
-            catch { }
-        }
-
         /// <summary>Дамп legacy-текстов с латиницей: ищем второй набор подписей.</summary>
-        internal static void DumpLegacy()
-        {
-            try
-            {
-                var all = UnityEngine.Object.FindObjectsOfType<UnityEngine.UI.Text>(true);
-                int shown = 0;
-                Log("LegacyDump: всего legacy=" + all.Length + " f" + Time.frameCount);
-                foreach (var t in all)
-                {
-                    if (t == null || shown > 40) continue;
-                    string v = t.text;
-                    if (string.IsNullOrEmpty(v) || !HasLatinLetter(v)) continue;
-                    shown++;
-                    Log("LegacyDump: '" + Truncate(v, 22) + "' active=" + t.gameObject.activeInHierarchy
-                        + " on=" + (t.canvas != null && t.canvas.isActiveAndEnabled)
-                        + " canvas=" + (t.canvas != null ? t.canvas.name : "-")
-                        + " on " + PathOf(t));
-                }
-            }
-            catch (Exception ex) { Log("DumpLegacy error: " + ex.Message); }
-        }
-
         /// <summary>Полный дамп канвасов и их текстов при открытии паузы.</summary>
-        internal static void DumpCanvases()
-        {
-            try
-            {
-                var cvs = UnityEngine.Object.FindObjectsOfType<Canvas>(true);
-                Log("CanvasDump: всего канвасов " + cvs.Length);
-                foreach (var cv in cvs)
-                {
-                    if (cv == null) continue;
-                    TMP_Text[] ts;
-                    try { ts = cv.GetComponentsInChildren<TMP_Text>(true); } catch { continue; }
-                    int latin = 0;
-                    for (int i = 0; i < ts.Length; i++)
-                    {
-                        if (ts[i] == null) continue;
-                        string v = GetText(ts[i]);
-                        if (!string.IsNullOrEmpty(v) && HasLatinLetter(v)) latin++;
-                    }
-                    Log("CanvasDump: '" + cv.name + "' id=" + cv.GetInstanceID()
-                        + " on=" + cv.isActiveAndEnabled + " order=" + cv.sortingOrder
-                        + " texts=" + ts.Length + " latin=" + latin
-                        + " root=" + (cv.rootCanvas != null ? cv.rootCanvas.name : "-"));
-                    if (cv.name.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0
-                        || latin > 0 && cv.name.IndexOf("Menu", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        for (int i = 0; i < ts.Length && i < 14; i++)
-                        {
-                            if (ts[i] == null) continue;
-                            Log("   · '" + Truncate(GetText(ts[i]), 18) + "' id=" + ts[i].GetInstanceID()
-                                + " active=" + ts[i].gameObject.activeInHierarchy);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex) { Log("DumpCanvases error: " + ex.Message); }
-        }
-        private static int[] _dumpAt;
-        private static int _dumpSeq;
 
         /// <summary>
         /// Разовый дамп всех текстов паузы: путь, текст, экранная позиция,
         /// активен ли канвас. Нужен, чтобы отличить видимую копию от
         /// переводимой (два канваса с одним именем), 2026-11-30.
         /// </summary>
-        internal static void DumpPauseTexts()
-        {
-            if (_pauseDumps++ > 6) return;
-            try
-            {
-                var all = UnityEngine.Object.FindObjectsOfType<TMP_Text>(true);
-                int shown = 0;
-                Log("PauseDump: === f" + Time.frameCount + " texts=" + all.Length + " ===");
-                foreach (var t in all)
-                {
-                    if (t == null || shown > 80) continue;
-                    string path = PathOf(t);
-                    var rt = t.transform as RectTransform;
-                    Vector3 pos = rt != null ? rt.position : t.transform.position;
-                    // экранный центр: кнопки паузы примерно x 800..1100, y 300..900
-                    if (pos.x < 600f || pos.x > 1400f || pos.y < 250f || pos.y > 1000f) continue;
-                    Canvas cv = t.canvas;
-                    bool cvOn = cv != null && cv.isActiveAndEnabled;
-                    Log("PauseDump: '" + Truncate(GetText(t), 20) + "' pos="
-                        + Mathf.RoundToInt(pos.x) + "," + Mathf.RoundToInt(pos.y)
-                        + " canvas=" + (cv != null ? cv.name : "-") + " on=" + cvOn
-                        + " active=" + t.gameObject.activeInHierarchy + " on " + path);
-                    shown++;
-                }
-            }
-            catch (Exception ex) { Log("DumpPauseTexts error: " + ex.Message); }
-        }
-
-        private static void WatchCanvasGrowth()
-        {
-            if (_canvases == null) return;
-            for (int i = 0; i < _canvases.Length; i++)
-            {
-                Canvas cv = _canvases[i];
-                if (cv == null || !cv.isActiveAndEnabled) continue;
-                int id = cv.GetInstanceID();
-                int sig;
-                try { sig = cv.transform.hierarchyCount; }
-                catch { continue; }
-                int old;
-                if (_canvasSig.TryGetValue(id, out old) && old == sig) continue;
-                _canvasSig[id] = sig;
-                if (old == 0) continue; // первый замер — без скана
-                TMP_Text[] texts;
-                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
-                catch { continue; }
-                for (int k = 0; k < texts.Length; k++)
-                {
-                    if (texts[k] == null) continue;
-                    RegisterText(texts[k]);
-                    if (_lastSeen != null) _lastSeen.Remove(texts[k]);
-                    _sweepSeen.Remove(texts[k]);
-                }
-            }
-        }
-
-        private static void WatchCanvases()
-        {
-            if (_canvases == null || _canvases.Length == 0) return;
-            for (int i = 0; i < _canvases.Length; i++)
-            {
-                Canvas cv = _canvases[i];
-                if (cv == null) continue;
-                int id = cv.GetInstanceID();
-                bool active = cv.isActiveAndEnabled && cv.gameObject.activeInHierarchy;
-                bool was;
-                if (_canvasWasActive.TryGetValue(id, out was) && was == active) continue;
-                _canvasWasActive[id] = active;
-                if (_styleWatch && cv.name.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
-                    Log("PauseCanvasVis[f" + Time.frameCount + "]: '" + cv.name + "' active=" + active);
-                if (!active) continue;
-                TMP_Text[] texts;
-                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
-                catch { continue; }
-                for (int k = 0; k < texts.Length; k++)
-                {
-                    TMP_Text t = texts[k];
-                    if (t == null) continue;
-                    RegisterText(t);
-                    if (_lastSeen != null) _lastSeen.Remove(t);
-                    _sweepSeen.Remove(t);
-                }
-                // Legacy-кнопки панели (пауза/настройки — это UI.Text).
-                UnityEngine.UI.Text[] legacy;
-                try { legacy = cv.GetComponentsInChildren<UnityEngine.UI.Text>(true); }
-                catch { legacy = null; }
-                if (legacy != null)
-                    for (int k = 0; k < legacy.Length; k++)
-                        if (legacy[k] != null) TranslateLegacyNow(legacy[k]);
-                _forceScan = true;
-            }
-        }
-
         /// <summary>Точечно: сработал ли OnEnable у текстов паузы (neon-watch.txt).</summary>
         internal static void LogEnable(TMP_Text text)
         {
@@ -1971,33 +1788,6 @@ namespace NeonTranslatorDX
         }
 
         /// <summary>Дешёвый до-скан: регистрируем тексты уже известных канвасов.</summary>
-        private static void ScanCanvasesForNewTexts()
-        {
-            if (_canvases == null) return;
-            for (int i = 0; i < _canvases.Length; i++)
-            {
-                Canvas cv = _canvases[i];
-                if (cv == null || !cv.isActiveAndEnabled) continue;
-                TMP_Text[] texts;
-                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
-                catch { texts = null; }
-                if (texts != null)
-                    for (int k = 0; k < texts.Length; k++)
-                    {
-                        if (texts[k] == null) continue;
-                        RegisterText(texts[k]);
-                    }
-                // Кнопки паузы/настроек — LEGACY Text, не TMP (проверено
-                // 2026-11-30): без этого они жили по-английски до общего скана.
-                UnityEngine.UI.Text[] legacy;
-                try { legacy = cv.GetComponentsInChildren<UnityEngine.UI.Text>(true); }
-                catch { legacy = null; }
-                if (legacy == null) continue;
-                for (int k = 0; k < legacy.Length; k++)
-                    if (legacy[k] != null) TranslateLegacyNow(legacy[k]);
-            }
-        }
-
         /// <summary>Перевести legacy-текст сразу (если есть перевод).</summary>
         internal static void TranslateLegacyNow(UnityEngine.UI.Text t)
         {
@@ -2125,66 +1915,25 @@ namespace NeonTranslatorDX
             double t0 = Time.realtimeSinceStartupAsDouble;
             try
             {
-                // Список канвасов обновляем каждые 10 кадров: панель паузы
-                // создаётся позже и в старом списке её нет (2026-11-30).
-                if (Time.frameCount % 10 == 0)
-                {
-                    try { _canvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true); }
-                    catch { }
-                }
-                WatchCanvasGrowth();
-                WatchCanvases();
-                // Пауза: игра уже показывает панель, а её кнопки нам ещё
-                // неизвестны (и канвасов с одним именем может быть ДВА — пути
-                // не различить). Пока timeScale == 0 — полный скан раз в 5
-                // кадров: пауза статична, 15 мс каждые 5 кадров не видно.
-                if (Time.timeScale > 0.0001f) _pauseSeq = -1;
+                // Вход в паузу: панели приходят с английским из префаба, а
+                // переводят их хуки OnEnable/Instantiate. Сбрасываем кэши
+                // «уже видели»/«нет перевода», чтобы добивка не пропустила.
                 if (Time.timeScale <= 0.0001f)
                 {
-                    double p0 = Time.realtimeSinceStartupAsDouble;
-                    // Полный скан НЕ каждый кадр, а трижды после старта паузы:
-                    // 0 / +15 / +45 кадров. Панель появляется в этом окне, а
-                    // дальше цена нулевая (2026-11-30).
                     if (_pauseSeq < 0)
                     {
                         _pauseSeq = 0;
-                        _pauseFromFrame = Time.frameCount;
-                        // Панель приходит с английским из префаба: сбрасываем
-                        // «нет перевода» и «уже видели», чтобы добивка сработала.
                         _noTranslation.Clear();
                         _sweepSeen.Clear();
-                        _dumpAt = null;
+                    }
+                }
+                else _pauseSeq = -1;
 
-                    }
-                    if (_pauseSeq < PauseScanOffsets.Length
-                        && Time.frameCount - _pauseFromFrame >= PauseScanOffsets[_pauseSeq])
-                    {
-                        ScanCanvasesForNewTexts();
-                        _forceScan = true;
-                        _pauseSeq++;
-                    }
-                    _pauseScanMs += (Time.realtimeSinceStartupAsDouble - p0) * 1000.0;
-                    if (++_pauseScanCount >= 120)
-                    {
-                        Log("PerfPause: canvas scan avg " + (_pauseScanMs / _pauseScanCount).ToString("0.000") + " ms");
-                        _pauseScanMs = 0; _pauseScanCount = 0;
-                    }
-                }
-                if (Time.frameCount <= _forceFullUntil || (_forceScan && Time.frameCount <= _forceScanUntil))
-                {
-                    if (Time.frameCount <= _forceFullUntil) PopulateAllText(true);
-                    else
-                    {
-                        ScanCanvasesForNewTexts();
-                        PopulateAllText(false);
-                    }
-                    _forceScan = false;
-                }
-                else
-                {
-                    _forceScan = false;
-                    PopulateAllText(false);
-                }
+                // Клик/Esc — один полный скан в этом кадре (страховка на случай
+                // панели, которую не поймали хуки).
+                bool discover = Time.frameCount <= _forceFullUntil;
+                _forceScan = false;
+                PopulateAllText(discover);
                 double t1 = Time.realtimeSinceStartupAsDouble;
                 SweepUntranslated();
                 double t2 = Time.realtimeSinceStartupAsDouble;
@@ -2223,6 +1972,13 @@ namespace NeonTranslatorDX
             {
                 var c = _cachedComponents[i];
                 if (c == null) continue;
+                string cur = GetText(c);
+                if (string.IsNullOrEmpty(cur) || !HasLatinLetter(cur)) continue;
+                // Тот же текст, что в прошлом кадре — не трогаем (иначе полный
+                // TryTranslate по всем строкам каждый кадр = 8-10 мс).
+                string seenCur;
+                if (_sweepSeen.TryGetValue(c, out seenCur) && seenCur == cur) continue;
+                _sweepSeen[c] = cur;
                 var t = c as TMP_Text;
                 if (t == null)
                 {
@@ -2232,13 +1988,10 @@ namespace NeonTranslatorDX
                     if (lt != null) TranslateLegacyNow(lt);
                     continue;
                 }
-                string cur = GetText(c);
-                if (string.IsNullOrEmpty(cur) || !HasLatinLetter(cur)) continue;
                 // Тот же текст, что в прошлом кадре, — ничего не делаем. Без этого
                 // полный TryTranslate по всем строкам стоил 100+ мс в кадре.
                 string seen;
                 if (_sweepSeen.TryGetValue(c, out seen) && seen == cur) continue;
-                _sweepSeen[c] = cur;
                 string lookup = StripRichTags(cur).Trim();
                 if (lookup.Length < 2) continue;
                 // Короткие строки (кнопки) не кэшируем как «нет перевода»:
@@ -2342,9 +2095,6 @@ namespace NeonTranslatorDX
             {
                 double findT0 = Time.realtimeSinceStartupAsDouble;
                 _cachedComponents = FindAllTextComponents();
-                try { _canvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true); }
-                catch { _canvases = null; }
-                _canvasWasActive.Clear();
                 double findMs = (Time.realtimeSinceStartupAsDouble - findT0) * 1000.0;
                 _findMs += findMs;
                 _findCount++;
@@ -2585,12 +2335,7 @@ namespace NeonTranslatorDX
         private static double _passPopMs, _passSweepMs, _passStyleMs;
         private static int _renderPassMs100;
         private static int _renderPassCount;
-        /// <summary>Когда делать полный скан после старта паузы (кадры).</summary>
-        private static readonly int[] PauseScanOffsets = new int[] { 0, 3, 8, 20, 45 };
         private static int _pauseSeq = -1;
-        private static int _pauseFromFrame;
-        private static double _pauseScanMs;
-        private static int _pauseScanCount;
         [ThreadStatic] private static bool _inTextSet;
         private static readonly List<Component> JournalPending = new List<Component>();
         private static int JournalDelay = -1;

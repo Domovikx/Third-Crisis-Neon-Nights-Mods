@@ -373,7 +373,6 @@ namespace NeonTranslatorDX
             private static void Prefix(TMP_Text __instance, ref string value)
             {
                 TranslatorPlugin.LogTextWrite(__instance, value, "text=");
-                TranslatorPlugin.HuntPauseEnglish("text", __instance, value);
                 TranslatorPlugin.OnTextAssigned(__instance, ref value);
             }
         }
