@@ -258,6 +258,59 @@ namespace NeonTranslatorDX
         /// стоит копейки и работает всегда (ресёрч «жирный шрифт переезжает
         /// в чат», 2026-11-30).
         /// </summary>
+        private static int _enableLogLines;
+        private static int _regLogLines;
+
+        private static Canvas[] _canvases;
+        private static readonly Dictionary<int, bool> _canvasWasActive = new Dictionary<int, bool>();
+
+        /// <summary>
+        /// Дешёвый детектор «канвас стал видимым»: игра включает панели через
+        /// Canvas.enabled, а не SetActive, поэтому OnEnable текстов НЕ
+        /// срабатывает и кнопки паузы/настроек жили по-английски до скана
+        /// (2026-11-30). Здесь регистрируем тексты канваса сразу.
+        /// </summary>
+        private static void WatchCanvases()
+        {
+            if (_canvases == null || _canvases.Length == 0) return;
+            for (int i = 0; i < _canvases.Length; i++)
+            {
+                Canvas cv = _canvases[i];
+                if (cv == null) continue;
+                int id = cv.GetInstanceID();
+                bool active = cv.isActiveAndEnabled && cv.gameObject.activeInHierarchy;
+                bool was;
+                if (_canvasWasActive.TryGetValue(id, out was) && was == active) continue;
+                _canvasWasActive[id] = active;
+                if (!active) continue;
+                TMP_Text[] texts;
+                try { texts = cv.GetComponentsInChildren<TMP_Text>(true); }
+                catch { continue; }
+                for (int k = 0; k < texts.Length; k++)
+                {
+                    TMP_Text t = texts[k];
+                    if (t == null) continue;
+                    RegisterText(t);
+                    if (_lastSeen != null) _lastSeen.Remove(t);
+                    _sweepSeen.Remove(t);
+                }
+            }
+        }
+
+        /// <summary>Точечно: сработал ли OnEnable у текстов паузы (neon-watch.txt).</summary>
+        internal static void LogEnable(TMP_Text text)
+        {
+            if (!_styleWatch || text == null || _enableLogLines > 200) return;
+            try
+            {
+                string path = PathOf(text);
+                if (path.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) < 0) return;
+                _enableLogLines++;
+                Log("Enable[f" + Time.frameCount + "]: '" + Truncate(GetText(text), 28) + "' on " + path);
+            }
+            catch { }
+        }
+
         internal static void WatchStyle(TMP_Text text, string what)
         {
             if (!_styleWatch || text == null || _styleWatchLines > 200) return;
@@ -1583,12 +1636,35 @@ namespace NeonTranslatorDX
                 if (_cachedComponents.Contains(text)) return;
                 _cachedComponents.Add(text);
                 if (_lastSeen != null) _lastSeen.Remove(text);
+                if (_styleWatch && _regLogLines < 200)
+                {
+                    string p = PathOf(text);
+                    if (p.IndexOf("Options", StringComparison.OrdinalIgnoreCase) >= 0
+                        || p.IndexOf("Settings", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        _regLogLines++;
+                        Log("Reg[f" + Time.frameCount + "]: '" + Truncate(GetText(text), 24) + "' on " + p);
+                    }
+                }
             }
             catch { }
         }
 
         /// <summary>Перечитать user-config.json на горячую (F8): правки обводок
         /// и кеглей применяются без перезапуска игры.</summary>
+        /// <summary>
+        /// Попросить немедленный перескан: панели (настройки, пауза) создаются
+        /// заранее и показываются без SetActive, поэтому единственный надёжный
+        /// момент — сразу после клика по кнопке (2026-11-30).
+        /// </summary>
+        private static bool _forceScan;
+
+        internal static void RequestRefresh()
+        {
+            _nextScanAt = 0;
+            _forceScan = true;
+        }
+
         internal static void ReloadConfig()
         {
             try
@@ -1694,7 +1770,10 @@ namespace NeonTranslatorDX
             double t0 = Time.realtimeSinceStartupAsDouble;
             try
             {
-                PopulateAllText(false);
+                WatchCanvases();
+                bool discover = _forceScan;
+                _forceScan = false;
+                PopulateAllText(discover);
                 double t1 = Time.realtimeSinceStartupAsDouble;
                 SweepUntranslated();
                 double t2 = Time.realtimeSinceStartupAsDouble;
@@ -1783,6 +1862,9 @@ namespace NeonTranslatorDX
             {
                 double findT0 = Time.realtimeSinceStartupAsDouble;
                 _cachedComponents = FindAllTextComponents();
+                try { _canvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true); }
+                catch { _canvases = null; }
+                _canvasWasActive.Clear();
                 double findMs = (Time.realtimeSinceStartupAsDouble - findT0) * 1000.0;
                 _findMs += findMs;
                 _findCount++;

@@ -144,6 +144,7 @@ namespace NeonTranslatorDX
                 // Новый текст сразу в список обрабатываемых — без дорогого
                 // FindObjectsOfType (фризы при движении, 2026-11-29).
                 TranslatorPlugin.RegisterText(__instance);
+                TranslatorPlugin.LogEnable(__instance);
                 // Клон префаба включается с игровым шрифтом — оформляем сразу.
                 TranslatorPlugin.TranslateAndStyleNow(__instance);
                 TranslatorPlugin.StyleNameNow(__instance);
@@ -182,6 +183,38 @@ namespace NeonTranslatorDX
                     LogWho("mat=" + value.name, __instance);
                     TranslatorPlugin.WatchStyle(__instance, "set mat=" + value.name);
                 }
+            }
+        }
+
+        /// <summary>Любой клик по UI-кнопке — повод перечитать сцену: панели
+        /// показываются без SetActive, иначе их тексты ждут скана (2026-11-30).</summary>
+        [HarmonyPatch(typeof(UnityEngine.UI.Button), "Press")]
+        internal static class ButtonPress
+        {
+            private static void Postfix()
+            {
+                TranslatorPlugin.RequestRefresh();
+            }
+        }
+
+        /// <summary>
+        /// TMP сообщает о каждом тексте, который будет перерисован в этом кадре
+        /// (`RegisterTextObjectForUpdate`). Это единственный надёжный сигнал для
+        /// панелей, которые показывают через CanvasGroup/альфу: ни OnEnable, ни
+        /// смена Canvas.enabled там не срабатывают (2026-11-30).
+        /// </summary>
+        [HarmonyPatch]
+        internal static class TmpRegisterText
+        {
+            private static System.Reflection.MethodBase TargetMethod()
+            {
+                Type t = HarmonyLib.AccessTools.TypeByName("TMPro.TMP_UpdateManager");
+                return t != null ? HarmonyLib.AccessTools.Method(t, "RegisterTextObjectForUpdate") : null;
+            }
+
+            private static void Postfix(TMP_Text textObject)
+            {
+                if (textObject != null) TranslatorPlugin.RegisterText(textObject);
             }
         }
 
