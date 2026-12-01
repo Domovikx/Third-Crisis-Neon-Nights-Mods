@@ -26,11 +26,16 @@ export const Screenshots = () => {
   const { t } = useTranslation();
   const base = import.meta.env.BASE_URL;
   const [active, setActive] = useState(0);
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  /** Куда едем: активная стрелка/клавиша считается от цели, а не от состояния. */
+  const targetRef = useRef(0);
+  /** Пока идёт наш smooth-скролл, промежуточные scroll-события active не трогают. */
+  const programmatic = useRef(false);
+  const settleRef = useRef<number | undefined>(undefined);
 
   const motion = (): ScrollBehavior =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -38,19 +43,28 @@ export const Screenshots = () => {
       : "smooth";
 
   const goTo = (i: number): void => {
-    const stage = stageRef.current;
     const next = Math.max(0, Math.min(LAST, i));
-    if (stage) stage.scrollTo({ left: next * stage.clientWidth, behavior: motion() });
+    targetRef.current = next;
     setActive(next);
+    const stage = stageRef.current;
+    if (!stage) return;
+    programmatic.current = true;
+    if (settleRef.current) window.clearTimeout(settleRef.current);
+    settleRef.current = window.setTimeout(() => {
+      programmatic.current = false;
+    }, 700);
+    stage.scrollTo({ left: next * stage.clientWidth, behavior: motion() });
   };
 
   const openAt = (i: number, opener: HTMLButtonElement): void => {
+    targetRef.current = i;
+    setActive(i);
     openerRef.current = opener;
-    setOpen(i);
+    setOpen(true);
   };
 
-  // Скролл — единственный источник истины: стрелки/миниатюры двигают его, а
-  // scroll-обработчик обновляет active (тач-свайп работает бесплатно).
+  // Пользовательский скролл (свайп, колесо) — единственный случай, когда active
+  // берётся из позиции; программный скролл игнорируется, иначе счётчик откатывается.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -58,55 +72,59 @@ export const Screenshots = () => {
     const onScroll = (): void => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (programmatic.current) return;
         const total = stage.clientWidth;
         if (!total) return;
         const i = Math.round(stage.scrollLeft / total);
-        if (i >= 0 && i <= LAST) setActive((prev) => (prev === i ? prev : i));
+        if (i >= 0 && i <= LAST) {
+          targetRef.current = i;
+          setActive((prev) => (prev === i ? prev : i));
+        }
       });
     };
     stage.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       stage.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
+      if (settleRef.current) window.clearTimeout(settleRef.current);
     };
+  }, []);
+
+  // Смена размера окна: слайд = 100% ширины, позицию надо пересчитать.
+  useEffect(() => {
+    const onResize = (): void => {
+      const stage = stageRef.current;
+      if (stage) stage.scrollTo({ left: targetRef.current * stage.clientWidth, behavior: "auto" });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open !== null && !dialog.open) {
+    if (open && !dialog.open) {
       dialog.showModal();
       closeRef.current?.focus();
     }
-    if (open === null && dialog.open) dialog.close();
+    if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const step = (delta: number): void =>
-    setOpen((cur) => (cur === null ? cur : (cur + delta + SHOTS.length) % SHOTS.length));
+  const step = (delta: number): void => goTo(targetRef.current + delta);
 
-  const onStageKey = (event: KeyboardEvent): void => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goTo(active + 1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goTo(active - 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      goTo(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      goTo(LAST);
-    }
-  };
-
-  const onDialogKey = (event: KeyboardEvent): void => {
+  const onFrameKey = (event: KeyboardEvent): void => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
       step(1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goTo(LAST);
     }
   };
 
@@ -122,49 +140,51 @@ export const Screenshots = () => {
         className={cx(styles.gallery)}
         role="group"
         aria-label={t("Screenshots")}
-        onKeyDown={onStageKey}
         data-testid={`${ROOT}--gallery`}
       >
-        <div className={cx(styles.stage)} ref={stageRef} data-testid={`${ROOT}--grid`}>
-          <ul className={cx(styles.track)}>
-            {SHOTS.map(([file, caption], i) => (
-              <li
-                className={cx(styles.slide)}
-                key={file}
-                data-testid={`${ROOT}--${i}`}
-                aria-label={`${i + 1} / ${SHOTS.length}`}
-              >
-                <button
-                  type="button"
-                  className={cx(styles.shotBtn)}
-                  tabIndex={i === active ? 0 : -1}
-                  onClick={(event) => openAt(i, event.currentTarget)}
-                  aria-label={t(caption)}
+        <div className={cx(styles.frame)} onKeyDown={onFrameKey}>
+          <div className={cx(styles.stage)} ref={stageRef} data-testid={`${ROOT}--grid`}>
+            <ul className={cx(styles.track)}>
+              {SHOTS.map(([file, caption], i) => (
+                <li
+                  className={cx(styles.slide)}
+                  key={file}
+                  data-testid={`${ROOT}--${i}`}
+                  aria-label={`${i + 1} / ${SHOTS.length}`}
                 >
-                  <img
-                    className={cx(styles.img)}
-                    src={`${base}shots/${file}`}
-                    srcSet={`${base}shots/${file.replace(/\.jpg$/, "@720.jpg")} 720w, ${base}shots/${file} 1440w`}
-                    sizes="(max-width: 700px) 100vw, min(900px, 70vw)"
-                    width={1440}
-                    height={810}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    fetchPriority={i === 0 ? "high" : "auto"}
-                    decoding="async"
-                    alt={t(caption)}
-                  />
-                </button>
-                <p className={cx(styles.caption)} aria-hidden="true">
-                  {t(caption)}
-                </p>
-              </li>
-            ))}
-          </ul>
+                  <button
+                    type="button"
+                    className={cx(styles.shotBtn)}
+                    tabIndex={i === active ? 0 : -1}
+                    onClick={(event) => openAt(i, event.currentTarget)}
+                    aria-label={t(caption)}
+                  >
+                    <img
+                      className={cx(styles.img)}
+                      src={`${base}shots/${file}`}
+                      srcSet={`${base}shots/${file.replace(/\.jpg$/, "@720.jpg")} 720w, ${base}shots/${file} 1440w`}
+                      sizes="(max-width: 700px) 100vw, min(900px, 70vw)"
+                      width={1440}
+                      height={810}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : "auto"}
+                      decoding="async"
+                      alt={t(caption)}
+                    />
+                  </button>
+                  <p className={cx(styles.caption)} aria-hidden="true">
+                    {t(caption)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <button
             type="button"
             className={cx(styles.arrow, styles.arrowLeft)}
-            onClick={() => goTo(active - 1)}
+            onClick={() => step(-1)}
+            disabled={active === 0}
             aria-label={t("Previous screenshot")}
             data-testid={`${ROOT}--prev`}
           >
@@ -173,7 +193,8 @@ export const Screenshots = () => {
           <button
             type="button"
             className={cx(styles.arrow, styles.arrowRight)}
-            onClick={() => goTo(active + 1)}
+            onClick={() => step(1)}
+            disabled={active === LAST}
             aria-label={t("Next screenshot")}
             data-testid={`${ROOT}--next`}
           >
@@ -225,13 +246,21 @@ export const Screenshots = () => {
         ref={dialogRef}
         aria-label={t("Screenshots")}
         onClose={() => {
-          setOpen(null);
+          setOpen(false);
           openerRef.current?.focus();
         }}
         onClick={(event) => {
           if (event.target === dialogRef.current) dialogRef.current?.close();
         }}
-        onKeyDown={onDialogKey}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            step(1);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            step(-1);
+          }
+        }}
         data-testid={`${ROOT}--lightbox`}
       >
         <div className={cx(styles.lightbox)}>
@@ -248,42 +277,40 @@ export const Screenshots = () => {
             type="button"
             className={cx(styles.lbArrow, styles.lbPrev)}
             onClick={() => step(-1)}
+            disabled={active === 0}
             aria-label={t("Previous screenshot")}
           >
             ‹
           </button>
-          {open !== null ? (
-            <img
-              className={cx(styles.lbImg)}
-              src={`${base}shots/${SHOTS[open][0]}`}
-              width={1440}
-              height={810}
-              alt={t(SHOTS[open][1])}
-            />
-          ) : null}
+          <img
+            className={cx(styles.lbImg)}
+            src={`${base}shots/${SHOTS[active][0]}`}
+            width={1440}
+            height={810}
+            alt={t(SHOTS[active][1])}
+          />
           <button
             type="button"
             className={cx(styles.lbArrow, styles.lbNext)}
             onClick={() => step(1)}
+            disabled={active === LAST}
             aria-label={t("Next screenshot")}
           >
             ›
           </button>
           <div className={cx(styles.lbMeta)}>
             <span className={cx(styles.counter)}>
-              {open === null ? 0 : open + 1} / {SHOTS.length}
+              {active + 1} / {SHOTS.length}
             </span>
-            <span>{open === null ? "" : t(SHOTS[open][1])}</span>
-            {open !== null ? (
-              <a
-                className={cx(styles.lbLink)}
-                href={`${base}shots/${SHOTS[open][0]}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t("Open original")}
-              </a>
-            ) : null}
+            <span>{t(SHOTS[active][1])}</span>
+            <a
+              className={cx(styles.lbLink)}
+              href={`${base}shots/${SHOTS[active][0]}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("Open original")}
+            </a>
           </div>
         </div>
       </dialog>

@@ -9,8 +9,10 @@ export const styles = stylex.create({
   gallery: {
     position: "relative",
   },
-  stage: {
+  frame: {
     position: "relative",
+  },
+  stage: {
     overflowX: "auto",
     overscrollBehaviorX: "contain",
     scrollSnapType: "x mandatory",
@@ -79,6 +81,7 @@ export const styles = stylex.create({
     cursor: "pointer",
     ":hover": { backgroundColor: "rgba(8, 10, 16, 0.92)" },
     ":focus-visible": { outline: "2px solid var(--link)", outlineOffset: 2 },
+    ":disabled": { opacity: 0.35, cursor: "default" },
   },
   arrowLeft: { left: 10 },
   arrowRight: { right: 10 },
@@ -198,6 +201,7 @@ export const styles = stylex.create({
     cursor: "pointer",
     ":hover": { backgroundColor: "rgba(8, 10, 16, 0.95)" },
     ":focus-visible": { outline: "2px solid var(--link)", outlineOffset: 2 },
+    ":disabled": { opacity: 0.35, cursor: "default" },
   },
   lbPrev: { left: 10 },
   lbNext: { right: 10 },
