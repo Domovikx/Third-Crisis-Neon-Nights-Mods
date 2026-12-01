@@ -39,6 +39,10 @@ jobs:
       - name: Format check
         run: npm run format:check
 
+      # NeonPageData.g.cs — артефакт (в git не хранится), его ждёт build.test.
+      - name: Generate page data (C#)
+        run: npm run ui:preview
+
       - name: Tests
         run: npm test
 
