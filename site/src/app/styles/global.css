@@ -64,6 +64,7 @@ body {
 
   a {
     color: var(--link);
+    text-decoration: none;
   }
 
   a:not([class]):hover {

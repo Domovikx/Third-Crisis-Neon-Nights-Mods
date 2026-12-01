@@ -10,7 +10,7 @@ export const LINKS = {
   releases: "https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases",
   steam: "https://store.steampowered.com/app/3400350/Third_Crisis_Neon_Nights/",
   boosty: "https://boosty.to/domovikx",
-  kofi: "https://ko-fi.com/domovikx",
+  patreon: "https://www.patreon.com/c/domovikx",
 } as const;
 
 /** Каталог мода и лоадер — для секции установки. */
