@@ -161,14 +161,6 @@ fn cp_len(s: &str) -> usize {
     s.chars().count()
 }
 
-/// Срез `s[:n]` по code points (как `pySlice`).
-fn py_slice(s: &str, n: usize) -> &str {
-    match s.char_indices().nth(n) {
-        Some((idx, _)) => &s[..idx],
-        None => s,
-    }
-}
-
 fn py_is_upper_char(c: char) -> bool {
     c.is_uppercase()
 }
@@ -316,10 +308,11 @@ fn serialize_list(items: &[Val]) -> Option<J> {
     }
 }
 
+/// Строки и поля типизированного объекта, флаг FSM и число значений.
+pub type TypedFields = (Vec<(String, J)>, Vec<(String, J)>, bool, usize);
+
 /// Разложить типизированный объект на `strings`/`fields` (+ признак FSM).
-pub fn collect_typed_fields(
-    typed: &[(String, Val)],
-) -> (Vec<(String, J)>, Vec<(String, J)>, bool, usize) {
+pub fn collect_typed_fields(typed: &[(String, Val)]) -> TypedFields {
     // Сортировка ссылок вместо «sort ключей + find по каждому»: у объектов
     // бывает до сотни полей, и O(n²) на 578 474 объектах заметен.
     let mut items: Vec<&(String, Val)> = typed.iter().collect();
@@ -327,7 +320,7 @@ pub fn collect_typed_fields(
 
     let mut strings: Vec<(String, J)> = Vec::new();
     let mut fields: Vec<(String, J)> = Vec::new();
-    let mut cut_values = 0usize;
+    let cut_values = 0usize;
 
     for (key, value) in items {
         if key.starts_with('_') || SKIP_ATTRS.contains(&key.as_str()) {
@@ -1066,7 +1059,7 @@ fn counter_most_common(values: &[String]) -> J {
             order.push((name.clone(), 1));
         }
     }
-    order.sort_by(|a, b| b.1.cmp(&a.1));
+    order.sort_by_key(|a| std::cmp::Reverse(a.1));
     J::Obj(
         order
             .into_iter()

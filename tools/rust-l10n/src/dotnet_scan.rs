@@ -208,11 +208,11 @@ fn decode_utf16le(bytes: &[u8]) -> String {
         return String::new();
     }
     let mut units: Vec<u16> = Vec::with_capacity(bytes.len() / 2 + 1);
-    let mut chunks = bytes.chunks_exact(2);
-    for chunk in &mut chunks {
-        units.push(u16::from_le_bytes([chunk[0], chunk[1]]));
+    let (chunks, rest) = bytes.as_chunks::<2>();
+    for chunk in chunks {
+        units.push(u16::from_le_bytes(*chunk));
     }
-    if !chunks.remainder().is_empty() {
+    if !rest.is_empty() {
         units.push(0xFFFD);
     }
     if units.first() == Some(&0xFEFF) {
@@ -446,7 +446,7 @@ pub fn scan_dotnet_settings(data: &[u8]) -> Vec<SettingEntry> {
             key_start + 2
         };
         let utf16_bytes = total_bytes - 1;
-        if utf16_bytes < 10 || utf16_bytes > 200 || utf16_bytes % 2 != 0 {
+        if !(10..=200).contains(&utf16_bytes) || utf16_bytes % 2 != 0 {
             i = pos + 1;
             continue;
         }
@@ -487,7 +487,7 @@ pub fn scan_dotnet_settings(data: &[u8]) -> Vec<SettingEntry> {
 /// Похоже ли на подпись UI (порт `_looks_like_display_text`).
 pub fn looks_like_display_text(s: &str) -> bool {
     let length = cp_len(s);
-    if s.is_empty() || length < 2 || length > 80 {
+    if s.is_empty() || !(2..=80).contains(&length) {
         return false;
     }
     if s.starts_with("Settings.") || s.starts_with("System.") {
@@ -569,7 +569,7 @@ pub fn scan_dotnet_ui_strings(
             continue;
         };
         let utf16_bytes = total_bytes - 1;
-        if utf16_bytes < 2 || utf16_bytes > 300 || utf16_bytes % 2 != 0 {
+        if !(2..=300).contains(&utf16_bytes) || utf16_bytes % 2 != 0 {
             i += prefix_size;
             continue;
         }
@@ -591,7 +591,7 @@ pub fn scan_dotnet_ui_strings(
         i = data_end + 1;
 
         let length = cp_len(&s);
-        if seen.contains(&s) || length < 3 || length > 80 {
+        if seen.contains(&s) || !(3..=80).contains(&length) {
             continue;
         }
         if !looks_like_display_text(&s) {
@@ -801,7 +801,8 @@ mod tests {
 
     #[test]
     fn read_compressed_int_matches_oracle() {
-        let cases: &[(&[u8], Option<(i32, usize)>)] = &[
+        type Case = (&'static [u8], Option<(i32, usize)>);
+        let cases: &[Case] = &[
             (&[0x00], Some((0, 1))),
             (&[0x7f], Some((127, 1))),
             (&[0x80, 0x05], Some((5, 2))),
