@@ -105,16 +105,15 @@ export const styles = stylex.create({
   },
   thumbs: {
     display: "flex",
+    flexWrap: "wrap",
     gap: 8,
     margin: 0,
     padding: "2px 0 6px",
     listStyle: "none",
-    overflowX: "auto",
-    scrollbarWidth: "none",
   },
   thumbBtn: {
     display: "block",
-    width: 120,
+    width: 92,
     padding: 0,
     borderWidth: 2,
     borderStyle: "solid",
@@ -126,7 +125,7 @@ export const styles = stylex.create({
     opacity: 0.68,
     transition: "opacity 120ms ease, border-color 120ms ease",
     ":hover": { opacity: 1 },
-    "@media (max-width: 640px)": { width: 84 },
+    "@media (max-width: 640px)": { width: 64 },
   },
   thumbActive: {
     borderColor: "var(--accent)",

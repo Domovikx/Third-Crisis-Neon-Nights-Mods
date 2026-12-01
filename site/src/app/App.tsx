@@ -33,7 +33,7 @@ export const App = () => {
 
   return (
     <>
-      <a className={cx(styles.skip)} href="#main">
+      <a className={cx(styles.skip)} href="#main" data-testid="SkipLink">
         {t("Skip to content")}
       </a>
       <Header />

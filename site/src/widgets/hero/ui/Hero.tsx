@@ -35,11 +35,15 @@ export const Hero = () => {
           )}
         </p>
         <div className={cx(styles.badges)} data-testid={`${ROOT}--badges`}>
-          <span className={cx(styles.badge, styles.accent)}>
+          <span className={cx(styles.badge, styles.accent)} data-testid={`${ROOT}--badge-langs`}>
             {t("{langs} languages · 100% of the text", { langs: String(SITE.langs) })}
           </span>
-          <span className={cx(styles.badge)}>{t("Free")}</span>
-          <span className={cx(styles.badge, styles.age)}>{t("18+ · uncensored")}</span>
+          <span className={cx(styles.badge)} data-testid={`${ROOT}--badge-free`}>
+            {t("Free")}
+          </span>
+          <span className={cx(styles.badge, styles.age)} data-testid={`${ROOT}--badge-age`}>
+            {t("18+ · uncensored")}
+          </span>
         </div>
         <div className={cx(styles.cta)} data-testid={`${ROOT}--cta`}>
           <a className={cx(styles.primary)} href={LINKS.releases} data-testid={`${ROOT}--manager`}>

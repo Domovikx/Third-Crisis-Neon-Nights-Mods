@@ -23,7 +23,7 @@ export const Footer = () => {
         <h2 className={cx(styles.title)}>{t("Links")}</h2>
         <ul className={cx(styles.links)}>
           <li className={cx(styles.item)}>
-            <a className={cx(styles.link)} href={LINKS.github}>
+            <a className={cx(styles.link)} href={LINKS.github} data-testid={`${ROOT}--github`}>
               <GitHubIcon size={17} />
               {t("GitHub — source and releases")}
             </a>
@@ -32,15 +32,15 @@ export const Footer = () => {
             </span>
           </li>
           <li className={cx(styles.item)}>
-            <a className={cx(styles.link)} href={LINKS.boosty}>
+            <a className={cx(styles.link)} href={LINKS.boosty} data-testid={`${ROOT}--boosty`}>
               {t("Boosty — support the author")}
             </a>
             <span className={cx(styles.note)}>{t("Project news and voluntary support.")}</span>
           </li>
           <li className={cx(styles.item)}>
-            <a className={cx(styles.link)} href={LINKS.kofi}>
+            <a className={cx(styles.link)} href={LINKS.patreon} data-testid={`${ROOT}--patreon`}>
               <HeartIcon size={17} />
-              {t("Ko-fi — support the author")}
+              {t("Patreon — support the author")}
             </a>
             <span className={cx(styles.note)}>
               {t("An alternative way to support the project.")}
@@ -48,7 +48,7 @@ export const Footer = () => {
           </li>
         </ul>
 
-        <p className={cx(styles.built)}>
+        <p className={cx(styles.built)} data-testid={`${ROOT}--built`}>
           <a href={LINKS.github}>Third-Crisis-Neon-Nights-Mods</a> ·{" "}
           {t("Data updated {date}.", { date: SITE.builtAt })}
         </p>

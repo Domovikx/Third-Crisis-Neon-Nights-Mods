@@ -35,7 +35,7 @@ export const Install = () => {
                 "Unpack the archive into the game folder — that's the whole install. Nothing to run. Useful when antivirus blocks executables.",
               )}
             </p>
-            <a className={cx(styles.link)} href={LINKS.releases}>
+            <a className={cx(styles.link)} href={LINKS.releases} data-testid={`${ROOT}--archive`}>
               {t("Download the archive")}
             </a>
           </article>
@@ -44,9 +44,11 @@ export const Install = () => {
         <h3 className={cx(styles.subhead)}>{t("Two steps")}</h3>
         <p className={cx(styles.note)}>
           {t("Requires the Steam version — you already have it.")}{" "}
-          <a href={LINKS.steam}>{t("Open the Steam page")}</a>
+          <a href={LINKS.steam} data-testid={`${ROOT}--steam-link`}>
+            {t("Open the Steam page")}
+          </a>
         </p>
-        <ol className={cx(styles.steps)}>
+        <ol className={cx(styles.steps)} data-testid={`${ROOT}--steps`}>
           <li>{t("Download and run the manager — it finds the game itself.")}</li>
           <li>{t("Start the game and pick the language in the mod menu.")}</li>
         </ol>
@@ -57,7 +59,7 @@ export const Install = () => {
           )}
         </p>
 
-        <div className={cx(styles.callout)}>
+        <div className={cx(styles.callout)} data-testid={`${ROOT}--uninstall`}>
           <h3 className={cx(styles.cardTitle)}>{t("Uninstall without leftovers")}</h3>
           <p className={cx(styles.text)}>
             {t(

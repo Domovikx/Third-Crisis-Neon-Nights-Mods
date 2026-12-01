@@ -214,7 +214,11 @@ export const Screenshots = () => {
           <span className={cx(styles.hint)}>{t("Choose a screenshot")}</span>
         </div>
 
-        <ul className={cx(styles.thumbs)} aria-label={t("Choose a screenshot")}>
+        <ul
+          className={cx(styles.thumbs)}
+          aria-label={t("Choose a screenshot")}
+          data-testid={`${ROOT}--thumbs`}
+        >
           {SHOTS.map(([file, caption], i) => (
             <li key={file}>
               <button
@@ -270,6 +274,7 @@ export const Screenshots = () => {
             ref={closeRef}
             onClick={() => dialogRef.current?.close()}
             aria-label={t("Close")}
+            data-testid={`${ROOT}--close`}
           >
             ×
           </button>
@@ -279,11 +284,13 @@ export const Screenshots = () => {
             onClick={() => step(-1)}
             disabled={active === 0}
             aria-label={t("Previous screenshot")}
+            data-testid={`${ROOT}--lb-prev`}
           >
             ‹
           </button>
           <img
             className={cx(styles.lbImg)}
+            data-testid={`${ROOT}--lb-img`}
             src={`${base}shots/${SHOTS[active][0]}`}
             width={1440}
             height={810}
@@ -295,6 +302,7 @@ export const Screenshots = () => {
             onClick={() => step(1)}
             disabled={active === LAST}
             aria-label={t("Next screenshot")}
+            data-testid={`${ROOT}--lb-next`}
           >
             ›
           </button>
@@ -308,6 +316,7 @@ export const Screenshots = () => {
               href={`${base}shots/${SHOTS[active][0]}`}
               target="_blank"
               rel="noreferrer"
+              data-testid={`${ROOT}--original`}
             >
               {t("Open original")}
             </a>

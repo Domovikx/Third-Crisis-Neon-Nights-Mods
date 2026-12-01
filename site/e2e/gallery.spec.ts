@@ -91,6 +91,17 @@ test.describe("галерея скриншотов", () => {
     await expect(thumb(page, 3)).toHaveAttribute("aria-current", "true");
   });
 
+  test("все девять миниатюр видны и последняя кликается", async ({ page }) => {
+    await page.goto(BASE);
+    await page.locator("#shots").scrollIntoViewIfNeeded();
+    await expect(page.getByTestId("Screenshots--thumbs").locator("button")).toHaveCount(N);
+    const last = await box(page, "Screenshots--thumb-8");
+    expect(last.y).toBeGreaterThan(0);
+    await thumb(page, 8).click();
+    await expect(counter(page)).toHaveText(`${N} / ${N}`);
+    await expect(thumb(page, 8)).toHaveAttribute("aria-current", "true");
+  });
+
   test("лайтбокс: открытие, Esc, возврат фокуса", async ({ page }) => {
     await page.goto(BASE);
     const opener = shot(page, 0).locator("button");

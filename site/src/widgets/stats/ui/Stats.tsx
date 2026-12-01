@@ -23,11 +23,15 @@ export const Stats = () => {
             <span className={cx(styles.label)}>{t("lines of story and UI per language")}</span>
           </div>
           <div className={cx(styles.item)}>
-            <span className={cx(styles.value)}>{SITE.langs}</span>
+            <span className={cx(styles.value)} data-testid={`${ROOT}--langs`}>
+              {SITE.langs}
+            </span>
             <span className={cx(styles.label)}>{t("languages + the English original")}</span>
           </div>
           <div className={cx(styles.item)}>
-            <span className={cx(styles.value)}>{SITE.missing}</span>
+            <span className={cx(styles.value)} data-testid={`${ROOT}--missing`}>
+              {SITE.missing}
+            </span>
             <span className={cx(styles.label)}>{t("lines left in English")}</span>
           </div>
         </div>
