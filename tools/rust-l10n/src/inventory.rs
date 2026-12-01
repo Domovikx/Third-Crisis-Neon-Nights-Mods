@@ -215,7 +215,7 @@ pub fn is_apostrophe_continuation(current: &str, next_raw: &str) -> bool {
 /// Именно это отличает `You're` от склейки `wonderin' + you` (g-dropping)
 /// и от разреза по пробелу `skin + until` — такие случаи не склеиваем.
 fn is_contraction_tail(next: &str) -> bool {
-    let starts_word = |rest: &str| rest.chars().next().map_or(true, |c| !c.is_alphabetic());
+    let starts_word = |rest: &str| rest.chars().next().is_none_or(|c| !c.is_alphabetic());
     for tail in ["re", "ll", "ve"] {
         if next.len() >= tail.len()
             && next.is_char_boundary(tail.len())
