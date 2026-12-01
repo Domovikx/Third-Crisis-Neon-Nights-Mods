@@ -18,6 +18,18 @@ jobs:
 
       - run: npm ci
 
+      # Деплой-тесты зовут release-бинарник rust-l10n: он собирает словари .dat.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.0"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/rust-l10n
+
+      - name: Build l10n (deploy tests)
+        run: cargo build --release --manifest-path tools/rust-l10n/Cargo.toml
+
       - name: Typecheck
         run: npm run typecheck
 

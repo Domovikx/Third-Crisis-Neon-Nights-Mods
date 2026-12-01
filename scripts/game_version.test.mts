@@ -4,7 +4,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 
 import {
   compareSnapshots,
@@ -56,10 +56,10 @@ test("parseAcf: плоские пары ключ-значение", () => {
 });
 
 test("steamappsDir: <lib>/steamapps/common/<game> -> <lib>/steamapps", () => {
-  assert.equal(
-    steamappsDir("C:/Steam/steamapps/common/Third Crisis Neon Nights").replace(/\//g, "\\"),
-    "C:\\Steam\\steamapps",
-  );
+  // Абсолютный путь Windows на Linux resolve() считает относительным и
+  // приклеивает cwd, поэтому проверяем структуру на нейтральном пути.
+  const game = join("Steam", "steamapps", "common", "Third Crisis Neon Nights");
+  assert.equal(basename(steamappsDir(game)), "steamapps");
 });
 
 test("findAppManifest: находит манифест по installdir, чужие игнорирует", () => {
