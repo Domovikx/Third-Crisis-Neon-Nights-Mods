@@ -1,27 +1,51 @@
 import { describe, expect, it } from "vitest";
 
-import { MESSAGES, errorText, parseError, t } from "@/i18n";
+import { LOCALES, MESSAGES, errorText, parseError, t } from "@/i18n";
 
-describe("i18n", () => {
-  it("ru и en содержат ровно один набор ключей", () => {
-    const ru = Object.keys(MESSAGES.ru).sort();
-    const en = Object.keys(MESSAGES.en).sort();
-    expect(en).toEqual(ru);
-    expect(ru.length).toBeGreaterThan(50);
-  });
-
-  it("ни одна строка не пустая", () => {
-    for (const locale of ["ru", "en"] as const) {
-      for (const [key, value] of Object.entries(MESSAGES[locale])) {
-        expect(value.trim().length, `${locale}.${key}`).toBeGreaterThan(0);
+describe("i18n: 11 языков", () => {
+  it("у каждого ключа есть все 11 локалей", () => {
+    const keys = Object.keys(MESSAGES);
+    expect(keys.length).toBeGreaterThan(80);
+    for (const key of keys) {
+      for (const locale of LOCALES) {
+        const value = MESSAGES[key as keyof typeof MESSAGES][locale];
+        expect(typeof value, `${key}.${locale}`).toBe("string");
       }
     }
   });
 
-  it("подставляет параметры и не теряет неизвестные плейсхолдеры", () => {
-    expect(t("ru", "doneCopied", { count: 7 })).toBe("Записано файлов: 7");
+  it("ни одна строка не пустая", () => {
+    for (const [key, row] of Object.entries(MESSAGES)) {
+      for (const locale of LOCALES) {
+        expect(row[locale].trim(), `${key}.${locale}`).not.toBe("");
+      }
+    }
+  });
+
+  it("плейсхолдеры английского сохранены во всех переводах", () => {
+    const tokens = (text: string): string[] =>
+      [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!).sort();
+    for (const [key, row] of Object.entries(MESSAGES)) {
+      const expected = tokens(row.en);
+      if (!expected.length) continue;
+      for (const locale of LOCALES) {
+        expect(tokens(row[locale]), `${key}.${locale}`).toEqual(expected);
+      }
+    }
+  });
+
+  it("подставляет параметры, а метки Done без плейсхолдеров", () => {
     expect(t("en", "progressFile", { done: 2, total: 5, path: "a.dat" })).toBe("2 of 5: a.dat");
-    expect(t("ru", "doneCopied")).toContain("{count}");
+    expect(t("ru", "doneCopied")).toBe("Записано файлов");
+    for (const key of [
+      "doneCopied",
+      "doneSkipped",
+      "doneRemoved",
+      "doneSize",
+      "doneVersion",
+    ] as const) {
+      for (const locale of LOCALES) expect(t(locale, key)).not.toContain("{");
+    }
   });
 
   it("разбирает ошибку Rust и переводит известные коды", () => {

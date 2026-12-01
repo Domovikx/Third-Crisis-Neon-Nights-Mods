@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 
 import { initialState, localeFromSystem, reduce } from "@/core/flow";
+import type { Locale } from "@/i18n";
 import type { Screen } from "@/core/flow";
 import type { InstallerPlatform } from "@/core/types";
 
@@ -132,7 +133,7 @@ export function useManager(platform: InstallerPlatform) {
     dispatch({ type: "navigate", screen });
   }, []);
 
-  const setLocale = useCallback((locale: "ru" | "en") => {
+  const setLocale = useCallback((locale: Locale) => {
     dispatch({ type: "setLocale", locale });
   }, []);
 

@@ -10,7 +10,8 @@ describe("App (SSR-смоук)", () => {
     expect(markup).toContain("NeonTranslatorDX Manager");
     expect(markup).toContain("Состояние мода");
     expect(markup).toContain("Демо-режим без Tauri");
-    expect(markup).toContain('data-testid="App--locale-en"');
+    expect(markup).toContain('data-testid="LangSwitcher"');
+    expect(markup).toContain("/flags/ru.svg");
   });
 
   it("обратная связь: кнопка ведёт на форму бага в GitHub Issues", () => {

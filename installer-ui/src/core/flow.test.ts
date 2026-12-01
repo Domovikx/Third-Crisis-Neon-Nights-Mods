@@ -186,7 +186,9 @@ describe("языки", () => {
   it("язык из системы: en/ru", () => {
     expect(localeFromSystem("en-US")).toBe("en");
     expect(localeFromSystem("ru-RU")).toBe("ru");
-    expect(localeFromSystem("de-DE")).toBe("ru");
+    expect(localeFromSystem("de-DE")).toBe("de");
+    expect(localeFromSystem("fr-CA")).toBe("fr");
+    expect(localeFromSystem("xx-YY")).toBe("en");
   });
 
   it("без busy и при отсутствии данных применять нельзя", () => {

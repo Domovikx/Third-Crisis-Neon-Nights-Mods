@@ -6,7 +6,7 @@
  * после операции снова статус.
  */
 
-import type { Locale } from "@/i18n";
+import { LOCALES, type Locale } from "@/i18n";
 
 import type {
   GameInfo,
@@ -82,9 +82,10 @@ export function initialState(locale: Locale = "ru"): ManagerState {
   };
 }
 
-/** Язык по умолчанию: ru/en из системы, иначе ru. */
+/** Язык по умолчанию: первый поддерживаемый код из системы, иначе en. */
 export function localeFromSystem(system: string): Locale {
-  return system.toLowerCase().startsWith("en") ? "en" : "ru";
+  const base = system.toLowerCase().split(/[-_]/)[0];
+  return (LOCALES as readonly string[]).includes(base) ? (base as Locale) : "en";
 }
 
 /** Статус после операции: не ждём повторного опроса, чтобы не мигать. */
@@ -225,8 +226,8 @@ export function isInstalled(state: ManagerState): boolean {
 export function updateAvailable(state: Pick<ManagerState, "status" | "payload">): boolean {
   const installed = state.status;
   const payload = state.payload;
-  if (!installed?.installed || !payload?.exists) return false;
-  return !installed.version || installed.version !== payload.version;
+  if (!installed?.installed || !payload?.exists || !installed.version) return false;
+  return installed.version !== payload.version;
 }
 
 /** Процент выполнения (0..100); без данных — 0. */

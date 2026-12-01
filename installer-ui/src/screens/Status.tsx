@@ -51,6 +51,7 @@ export function Status(props: {
     t(locale, key, vars);
   const installed = Boolean(status?.installed);
   const hasUpdate = updateAvailable({ status, payload });
+  const unknownVersion = Boolean(installed && payload?.exists && !status?.version);
   const payloadReady = Boolean(payload?.exists);
 
   return (
@@ -66,7 +67,6 @@ export function Status(props: {
           {tr("refresh")}
         </Button>
       </div>
-      <p className={cx(common.lead)}>{tr("statusLead")}</p>
 
       {props.error ? <Note tone="error">{errorText(locale, props.error)}</Note> : null}
       {detecting ? <Note>{tr("statusSearching")}</Note> : null}
@@ -84,7 +84,7 @@ export function Status(props: {
 
           {installed && status ? (
             <>
-              <Row label={tr("rowVersion")} value={status.version ?? "—"} />
+              <Row label={tr("rowVersion")} value={status.version ?? tr("versionUnknown")} />
               <Row label={tr("rowLang")} value={status.lang ? status.lang.toUpperCase() : "—"} />
               <Row label={tr("rowFiles")} value={status.files} />
               <IntegrityNote locale={locale} status={status} />
@@ -111,6 +111,10 @@ export function Status(props: {
                     to: payload?.version ?? "—",
                   })}
                 </Note>
+              ) : unknownVersion ? (
+                <Note tone="warn">
+                  {tr("updateFromUnknown", { version: payload?.version ?? "—" })}
+                </Note>
               ) : null}
             </>
           ) : (
@@ -131,7 +135,7 @@ export function Status(props: {
                 </Button>
               ) : (
                 <Button
-                  variant={hasUpdate ? "primary" : "default"}
+                  variant={hasUpdate || unknownVersion ? "primary" : "default"}
                   onClick={props.onUpdate}
                   disabled={!payloadReady || busy}
                   testId={`${ROOT}--update`}

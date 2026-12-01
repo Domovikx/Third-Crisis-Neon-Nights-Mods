@@ -1,4 +1,7 @@
-import { LOCALE_LABELS, LOCALES, t } from "@/i18n";
+import { useEffect } from "react";
+
+import { t } from "@/i18n";
+import { LangSwitcher } from "@/components/LangSwitcher";
 import type { InstallerPlatform } from "@/core/types";
 import { createPlatform } from "@/platform";
 import { useManager } from "@/hooks/useManager";
@@ -26,27 +29,20 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
   const { state } = manager;
   const tr = (key: Parameters<typeof t>[1]) => t(state.locale, key);
 
+  useEffect(() => {
+    document.documentElement.lang = state.locale;
+  }, [state.locale]);
+
   return (
     <div className={cx(styles.app)}>
       <header className={cx(styles.header)}>
         <div className={cx(styles.brand)}>
           <span className={cx(styles.brandTitle)}>{tr("appTitle")}</span>
-          <span className={cx(styles.brandSub)}>
-            {tr("appSubtitle")} · {tr("winNote")}
-          </span>
+          <span className={cx(styles.brandSub)}>{tr("appSubtitle")}</span>
         </div>
         <div className={cx(styles.headerRight)}>
           <span className={cx(styles.langLabel)}>{tr("langLabel")}</span>
-          {LOCALES.map((locale) => (
-            <Button
-              key={locale}
-              variant={locale === state.locale ? "primary" : "ghost"}
-              onClick={() => manager.setLocale(locale)}
-              testId={`App--locale-${locale}`}
-            >
-              {LOCALE_LABELS[locale]}
-            </Button>
-          ))}
+          <LangSwitcher lang={state.locale} onChange={manager.setLocale} />
         </div>
       </header>
 
@@ -69,7 +65,7 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
             onInstall={manager.install}
             onUpdate={manager.update}
             onVerify={manager.verify}
-            onUninstall={manager.uninstall}
+            onUninstall={() => manager.navigate("uninstall")}
           />
         ) : null}
 
@@ -122,7 +118,6 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
         <span>
           {tr("appTitle")} · v{APP_VERSION}
         </span>
-        <span>{tr("winNote")}</span>
         <Button
           variant="ghost"
           onClick={() => void platform.openExternal(FEEDBACK_URL)}
