@@ -165,7 +165,7 @@ export const Screenshots = () => {
                       srcSet={`${base}shots/${file.replace(/\.jpg$/, "@720.jpg")} 720w, ${base}shots/${file} 1440w`}
                       sizes="(max-width: 700px) 100vw, min(900px, 70vw)"
                       width={1440}
-                      height={810}
+                      height={900}
                       loading={i === 0 ? "eager" : "lazy"}
                       fetchPriority={i === 0 ? "high" : "auto"}
                       decoding="async"
@@ -234,7 +234,7 @@ export const Screenshots = () => {
                   className={cx(styles.thumbImg)}
                   src={`${base}shots/${file.replace(/\.jpg$/, "@360.jpg")}`}
                   width={360}
-                  height={203}
+                  height={225}
                   loading="lazy"
                   decoding="async"
                   alt=""
@@ -293,7 +293,7 @@ export const Screenshots = () => {
             data-testid={`${ROOT}--lb-img`}
             src={`${base}shots/${SHOTS[active][0]}`}
             width={1440}
-            height={810}
+            height={900}
             alt={t(SHOTS[active][1])}
           />
           <button

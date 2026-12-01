@@ -140,6 +140,21 @@ test.describe("галерея скриншотов", () => {
     await expect(counter(page)).toHaveText(`5 / ${N}`);
   });
 
+  test("кадры не обрезаются: contain, без cover", async ({ page }) => {
+    await page.goto(BASE);
+    for (const i of [0, 2, 8]) {
+      const fit = await shot(page, i)
+        .locator("img")
+        .evaluate((el) => getComputedStyle(el).objectFit);
+      expect(fit).toBe("contain");
+    }
+    const thumbFit = await page
+      .getByTestId("Screenshots--thumb-0")
+      .locator("img")
+      .evaluate((el) => getComputedStyle(el).objectFit);
+    expect(thumbFit).toBe("contain");
+  });
+
   test("первый кадр eager, остальные lazy, превью с srcset", async ({ page }) => {
     await page.goto(BASE);
     const imgs = stage(page).locator("img");
