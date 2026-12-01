@@ -37,7 +37,10 @@ test("хуки записи текста TMP на месте", () => {
 
 test("хуки включения и клонирования на месте", () => {
   const s = src(HOOKS);
-  assert.ok(s.includes('[HarmonyPatch(typeof(UnityEngine.UI.Graphic), "OnEnable")]'), "Graphic.OnEnable");
+  assert.ok(
+    s.includes('[HarmonyPatch(typeof(UnityEngine.UI.Graphic), "OnEnable")]'),
+    "Graphic.OnEnable",
+  );
   assert.ok(s.includes('[HarmonyPatch(typeof(TextMeshProUGUI), "OnEnable")]'), "TMP OnEnable");
   assert.ok(s.includes('[HarmonyPatch(typeof(TMPro.TextMeshPro), "OnEnable")]'), "3D TMP OnEnable");
   assert.ok(s.includes('"Instantiate"'), "Instantiate-хук");

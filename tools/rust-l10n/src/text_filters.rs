@@ -232,7 +232,15 @@ mod speech_tests {
 
     #[test]
     fn односложные_реплики_не_теряются() {
-        for s in ["Yeah!", "Cute.", "W-What?", "Yesss...!~", "Fhaaa..!!", "Thanks.", "Ow?"] {
+        for s in [
+            "Yeah!",
+            "Cute.",
+            "W-What?",
+            "Yesss...!~",
+            "Fhaaa..!!",
+            "Thanks.",
+            "Ow?",
+        ] {
             assert!(is_speech_without_space(s), "реплика потеряна: {s}");
         }
     }

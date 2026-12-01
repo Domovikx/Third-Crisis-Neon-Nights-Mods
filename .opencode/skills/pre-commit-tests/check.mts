@@ -79,7 +79,8 @@ export function testsFor(file: string): Plan {
   if (EXEMPT.some((re) => re.test(f))) return { file: f, tests: [], exempt: true };
 
   const extra = EXTRA_MAP[f];
-  if (extra) return { file: f, tests: extra.filter((p) => existsSync(join(ROOT, p))), note: "явная пара" };
+  if (extra)
+    return { file: f, tests: extra.filter((p) => existsSync(join(ROOT, p))), note: "явная пара" };
 
   // Сам тест изменили — прогоняем его.
   if (/\.test\.(mts|ts)$/.test(f)) return { file: f, tests: [f] };
@@ -90,7 +91,11 @@ export function testsFor(file: string): Plan {
     const t = [`scripts/${m[1]}.test.mts`, `scripts/${m[1]}.test.ts`].filter((p) =>
       existsSync(join(ROOT, p)),
     );
-    return { file: f, tests: t, note: t.length ? undefined : "в scripts/ нет теста с таким именем" };
+    return {
+      file: f,
+      tests: t,
+      note: t.length ? undefined : "в scripts/ нет теста с таким именем",
+    };
   }
 
   // config/foo.mts → config/foo.test.mts
@@ -160,7 +165,10 @@ function runTest(file: string): { ok: boolean; out: string } {
     return { ok: true, out: "" };
   } catch (e) {
     const err = e as { stdout?: string; stderr?: string; message?: string };
-    return { ok: false, out: `${err.stdout ?? ""}${err.stderr ?? ""}${err.message ?? ""}`.slice(-4000) };
+    return {
+      ok: false,
+      out: `${err.stdout ?? ""}${err.stderr ?? ""}${err.message ?? ""}`.slice(-4000),
+    };
   }
 }
 
@@ -169,10 +177,14 @@ function main(): number {
   if (ALL) {
     // Весь набор: берём из package.json script "test" ровно то, что гоняет CI.
     const pkg = JSON.parse(
-      execFileSync(process.execPath, ["-e", "process.stdout.write(require('fs').readFileSync('package.json','utf8'))"], {
-        cwd: ROOT,
-        encoding: "utf8",
-      }),
+      execFileSync(
+        process.execPath,
+        ["-e", "process.stdout.write(require('fs').readFileSync('package.json','utf8'))"],
+        {
+          cwd: ROOT,
+          encoding: "utf8",
+        },
+      ),
     ) as { scripts?: Record<string, string> };
     const cmd = pkg.scripts?.test ?? "";
     console.log(`npm test → ${cmd.slice(0, 120)}…`);
@@ -220,7 +232,10 @@ function main(): number {
     console.log("--strict: изменения без тестов считаются ошибкой.");
     return 1;
   }
-  if (warnings.length) console.log("Подсказка: если это новая логика — добавь тест (--strict сделает это обязательным).");
+  if (warnings.length)
+    console.log(
+      "Подсказка: если это новая логика — добавь тест (--strict сделает это обязательным).",
+    );
   return 0;
 }
 

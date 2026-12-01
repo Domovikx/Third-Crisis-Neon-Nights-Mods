@@ -268,7 +268,10 @@ fn bug_0014_однословные_лейблы_и_не_бандловые_кл�
     };
 
     let arm = find("Arm", ItemKind::Raw).expect("Arm обязан попасть в инвентарь");
-    assert_eq!(arm.src, "raw:MonoBehaviour", "метка поднята до живого источника");
+    assert_eq!(
+        arm.src, "raw:MonoBehaviour",
+        "метка поднята до живого источника"
+    );
     let chapter = find("Chapter", ItemKind::Raw).expect("Chapter обязан попасть в инвентарь");
     assert_eq!(chapter.src, "raw:MonoBehaviour");
 
@@ -277,7 +280,10 @@ fn bug_0014_однословные_лейблы_и_не_бандловые_кл�
     assert_eq!(ah.source, "sharedassets3");
     // В сценовом ассете `line_X` — переменные PlayMaker: соседняя строка это
     // имя переменной/пресета, а не спикер. Текст собираем, персонажа не врём.
-    assert_eq!(ah.speaker, "", "спикер в не-бандловом клипе не придумывается");
+    assert_eq!(
+        ah.speaker, "",
+        "спикер в не-бандловом клипе не придумывается"
+    );
     assert!(
         !inventory
             .items
@@ -316,7 +322,10 @@ fn bug_0014_однословные_лейблы_и_не_бандловые_кл�
         "Empty room - (0 / Room 202)",
         false
     ));
-    assert!(rust_l10n::inventory::is_ui_string_field("Camera (v1.2)", false));
+    assert!(rust_l10n::inventory::is_ui_string_field(
+        "Camera (v1.2)",
+        false
+    ));
 
     let _ = std::fs::remove_dir_all(&dir);
 }

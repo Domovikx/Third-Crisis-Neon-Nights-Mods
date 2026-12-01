@@ -31,16 +31,16 @@ node .opencode/skills/pre-commit-tests/check.mts --all      # весь npm test 
 
 ## Правила соответствия «файл → тест»
 
-| Изменено                                      | Что прогоняется                                   |
-| --------------------------------------------- | ------------------------------------------------- |
-| `scripts/foo.mts`                             | `scripts/foo.test.mts` (если есть)                |
-| `config/foo.mts`                              | `config/foo.test.mts` (если есть)                 |
-| `.opencode/skills/<s>/scripts/foo.mts`        | `<s>/tests/foo.test.mts`, затем `<s>/scripts/…`    |
-| `.opencode/skills/<s>/source/*.cs`            | все `<s>/tests/*.test.mts` (C# без Unity)         |
-| `.opencode/skills/<s>/**`                     | все `<s>/tests/*.test.mts`                        |
-| `*.test.mts`                                  | сам этот тест                                     |
-| `site/**`, `installer-ui/**`, `patches/**`    | не запускается, печатается нужная команда         |
-| `docs/**`, `*.md`, `*.g.cs`, `*.json`-мосты   | освобождены (тесты не нужны)                      |
+| Изменено                                    | Что прогоняется                                 |
+| ------------------------------------------- | ----------------------------------------------- |
+| `scripts/foo.mts`                           | `scripts/foo.test.mts` (если есть)              |
+| `config/foo.mts`                            | `config/foo.test.mts` (если есть)               |
+| `.opencode/skills/<s>/scripts/foo.mts`      | `<s>/tests/foo.test.mts`, затем `<s>/scripts/…` |
+| `.opencode/skills/<s>/source/*.cs`          | все `<s>/tests/*.test.mts` (C# без Unity)       |
+| `.opencode/skills/<s>/**`                   | все `<s>/tests/*.test.mts`                      |
+| `*.test.mts`                                | сам этот тест                                   |
+| `site/**`, `installer-ui/**`, `patches/**`  | не запускается, печатается нужная команда       |
+| `docs/**`, `*.md`, `*.g.cs`, `*.json`-мосты | освобождены (тесты не нужны)                    |
 
 Правила живут в `check.mts` рядом с этим файлом — добавляй новые пути туда же,
 а не в разрозненные инструкции.

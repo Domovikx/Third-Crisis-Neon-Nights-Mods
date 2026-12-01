@@ -73,7 +73,10 @@ test("кнопка «применить» и подпись переведены
     const s = (P.strings as Record<string, Record<string, string>>)[code];
     hints.add(s.applyHint);
     restarts.add(s.restart);
-    assert.ok(!/[\u0400-\u04FF]/.test(s.applyHint) || code === "ru", `${code}.applyHint не переведена`);
+    assert.ok(
+      !/[\u0400-\u04FF]/.test(s.applyHint) || code === "ru",
+      `${code}.applyHint не переведена`,
+    );
   }
   assert.equal(hints.size, LANGS.length, "подпись у галочки должна отличаться по языкам");
   assert.equal(restarts.size, LANGS.length, "подсказка галочки должна отличаться по языкам");

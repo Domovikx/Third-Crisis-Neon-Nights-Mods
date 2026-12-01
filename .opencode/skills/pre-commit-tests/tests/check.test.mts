@@ -34,7 +34,12 @@ test("пути из git с обратными слэшами нормализу�
 });
 
 test("доки и сгенерированное освобождены", () => {
-  for (const f of ["docs/vortex.md", "bugs/BUG-0001.md", "README.md", "config/ui-language-page.json"]) {
+  for (const f of [
+    "docs/vortex.md",
+    "bugs/BUG-0001.md",
+    "README.md",
+    "config/ui-language-page.json",
+  ]) {
     const plan = testsFor(f);
     assert.equal(plan.exempt, true, `${f} должен быть освобождён`);
     assert.deepEqual(plan.tests, []);

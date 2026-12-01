@@ -217,7 +217,8 @@ pub fn is_apostrophe_continuation(current: &str, next_raw: &str) -> bool {
 fn is_contraction_tail(next: &str) -> bool {
     let starts_word = |rest: &str| rest.chars().next().map_or(true, |c| !c.is_alphabetic());
     for tail in ["re", "ll", "ve"] {
-        if next.len() >= tail.len() && next.is_char_boundary(tail.len())
+        if next.len() >= tail.len()
+            && next.is_char_boundary(tail.len())
             && next[..tail.len()].eq_ignore_ascii_case(tail)
             && starts_word(&next[tail.len()..])
         {
@@ -1208,9 +1209,7 @@ impl DumpScanner {
             }
             return;
         }
-        let list = self
-            .chunk_ui
-            .get_or_insert_with(asset, Vec::<UiText>::new);
+        let list = self.chunk_ui.get_or_insert_with(asset, Vec::<UiText>::new);
         let index = list.len();
         list.push(UiText {
             text: text.to_string(),
