@@ -83,6 +83,8 @@ test("набор .ico содержит 16/24/32/48/64/128/256", () => {
 
 test("мелкие размеры кадрируют внешнюю рамку, крупные — нет", () => {
   assert.match(scaleFilter(16), /crop=iw\*0\.82/);
+  assert.doesNotMatch(scaleFilter(16, true), /crop=|unsharp=/);
+  assert.match(scaleFilter(16, true), /scale=16:16/);
   assert.match(scaleFilter(32), /crop=iw\*0\.82/);
   assert.doesNotMatch(scaleFilter(128), /crop=/);
   assert.match(scaleFilter(256), /scale=256:256/);

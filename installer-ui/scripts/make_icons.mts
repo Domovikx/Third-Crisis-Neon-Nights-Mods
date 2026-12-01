@@ -55,8 +55,11 @@ function runFfmpeg(args: string[], maxBuffer = 64 * 1024 * 1024): Buffer {
   return result.stdout;
 }
 
-/** Фильтр масштаба: мелкие размеры — с кропом рамки и лёгкой резкостью. */
-export function scaleFilter(size: number): string {
+/** Фильтр масштаба: мелкие размеры — с кропом рамки и лёгкой резкостью.
+ *  `pixelExact` — источник уже нарисован ровно в этом размере (16 px):
+ *  кроп и unsharp не нужны и только портят пиксели. */
+export function scaleFilter(size: number, pixelExact = false): string {
+  if (pixelExact) return `scale=${size}:${size}:flags=lanczos`;
   const parts: string[] = [];
   if (size < SMALL_CROP_UNTIL) {
     const crop = SMALL_CROP_FRACTION;
@@ -68,14 +71,14 @@ export function scaleFilter(size: number): string {
 }
 
 /** PNG указанного размера (буфер). */
-export function pngAt(src: string, size: number): Buffer {
+export function pngAt(src: string, size: number, pixelExact = false): Buffer {
   return runFfmpeg([
     "-v",
     "error",
     "-i",
     src,
     "-vf",
-    scaleFilter(size),
+    scaleFilter(size, pixelExact),
     "-frames:v",
     "1",
     "-f",
@@ -87,14 +90,14 @@ export function pngAt(src: string, size: number): Buffer {
 }
 
 /** Сырой BGRA (top-down, как у ffmpeg) для BMP-записи .ico. */
-export function bgraAt(src: string, size: number): Buffer {
+export function bgraAt(src: string, size: number, pixelExact = false): Buffer {
   const out = runFfmpeg([
     "-v",
     "error",
     "-i",
     src,
     "-vf",
-    scaleFilter(size),
+    scaleFilter(size, pixelExact),
     "-frames:v",
     "1",
     "-f",
@@ -177,21 +180,28 @@ export interface IconReport {
   icoBytes: number;
 }
 
-export function makeIcons(src: string, out: string): IconReport {
+export function makeIcons(src: string, out: string, smallSrc?: string): IconReport {
   if (!existsSync(src)) throw new Error(`нет исходника: ${src}`);
+  if (smallSrc && !existsSync(smallSrc)) throw new Error(`нет мелкого исходника: ${smallSrc}`);
   mkdirSync(out, { recursive: true });
+  const sourceFor = (size: number): [string, boolean] =>
+    size === 16 && smallSrc ? [smallSrc, true] : [src, false];
 
   const pngs: string[] = [];
   for (const size of PNG_SIZES) {
+    const [file, exact] = sourceFor(size);
     const path = join(out, `${size}x${size}.png`);
-    writeFileSync(path, pngAt(src, size));
+    writeFileSync(path, pngAt(file, size, exact));
     pngs.push(path);
   }
   // Имена, которых ждёт tauri.conf.json (32/128 из набора выше + 2x/иконка).
   writeFileSync(join(out, "128x128@2x.png"), readFileSync(join(out, "256x256.png")));
   writeFileSync(join(out, "icon.png"), readFileSync(join(out, "512x512.png")));
 
-  const images: IcoImage[] = ICO_SIZES.map((size) => ({ size, bgra: bgraAt(src, size) }));
+  const images: IcoImage[] = ICO_SIZES.map((size) => {
+    const [file, exact] = sourceFor(size);
+    return { size, bgra: bgraAt(file, size, exact) };
+  });
   const ico = join(out, "icon.ico");
   const icoBytes = buildIco(images);
   writeFileSync(ico, icoBytes);
@@ -200,14 +210,16 @@ export function makeIcons(src: string, out: string): IconReport {
 
 const USAGE = `Иконки менеджера из одного исходника
 
-  node installer-ui/scripts/make_icons.mts --src <png|jpg> [--out <папка>]
+  node installer-ui/scripts/make_icons.mts --src <png|jpg> [--small <png>] [--out <папка>]
 
-  --src   исходный арт (квадрат, лучше ≥1024×1024)
-  --out   куда писать (по умолчанию installer-ui/src-tauri/icons)
+  --src    исходный арт (квадрат, лучше ≥1024×1024)
+  --small  отдельный рисунок ровно 16×16 (без кропа и unsharp)
+  --out    куда писать (по умолчанию installer-ui/src-tauri/icons)
 `;
 
 function main(argv: string[]): number {
   let src = "";
+  let small = "";
   let out = DEFAULT_OUT;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -217,6 +229,8 @@ function main(argv: string[]): number {
     }
     if (arg === "--src") src = argv[++i] ?? "";
     else if (arg.startsWith("--src=")) src = arg.slice("--src=".length);
+    else if (arg === "--small") small = argv[++i] ?? "";
+    else if (arg.startsWith("--small=")) small = arg.slice("--small=".length);
     else if (arg === "--out") out = resolve(argv[++i] ?? "");
     else if (arg.startsWith("--out=")) out = resolve(arg.slice("--out=".length));
     else throw new Error(`неизвестная опция: ${arg}`);
@@ -225,7 +239,7 @@ function main(argv: string[]): number {
     console.error(USAGE);
     return 1;
   }
-  const report = makeIcons(resolve(src), out);
+  const report = makeIcons(resolve(src), out, small ? resolve(small) : undefined);
   console.log(`==> иконки: ${report.out}`);
   console.log(`    .ico ${report.icoBytes} байт (${ICO_SIZES.join("/")})`);
   console.log(`    png: ${PNG_SIZES.join("/")}`);
