@@ -59,6 +59,15 @@ export const Install = () => {
           )}
         </p>
 
+        <div className={cx(styles.callout)} data-testid={`${ROOT}--smartscreen`}>
+          <h3 className={cx(styles.cardTitle)}>{t("Windows blocked the manager?")}</h3>
+          <p className={cx(styles.text)}>
+            {t(
+              "SmartScreen warns about unsigned programs: click “More info” → “Run anyway”. If antivirus deleted files, use the 7z archive above.",
+            )}
+          </p>
+        </div>
+
         <div className={cx(styles.callout)} data-testid={`${ROOT}--uninstall`}>
           <h3 className={cx(styles.cardTitle)}>{t("Uninstall without leftovers")}</h3>
           <p className={cx(styles.text)}>
