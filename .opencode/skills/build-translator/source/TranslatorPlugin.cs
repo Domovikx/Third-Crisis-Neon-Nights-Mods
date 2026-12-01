@@ -529,6 +529,8 @@ namespace NeonTranslatorDX
                     catch { _styleWatch = false; }
                     try { _testMark = File.Exists(Path.Combine(dllDir, "neon-test.txt")); }
                     catch { _testMark = false; }
+                    try { _hudProbe = File.Exists(Path.Combine(dllDir, "neon-hud.txt")); }
+                    catch { _hudProbe = false; }
                     // <game>/mods/NeonTranslatorDX -> <game>
                     string gameDir = Path.GetDirectoryName(Path.GetDirectoryName(dllDir));
                     string lang = "en";
@@ -1763,6 +1765,80 @@ namespace NeonTranslatorDX
             catch { }
         }
 
+        private static int _hudDumped;
+
+        /// <summary>
+        /// Дамп HUD-кнопок (огонь/сумка) — геометрия и компоненты, чтобы
+        /// повторить форму своим UI. Включается файлом neon-hud.txt.
+        /// </summary>
+        /// <summary>Поля/события игровых компонентов кнопки — чтобы перенаправить клик.</summary>
+        private static void DumpButtonApi(GameObject go)
+        {
+            foreach (var c in go.GetComponents<Component>())
+            {
+                if (c == null) continue;
+                string tn = c.GetType().Name;
+                if (tn != "ANButton" && tn != "NNGenericButtonUI") continue;
+                Log("BtnApi: " + tn + " on " + go.name);
+                var t = c.GetType();
+                foreach (var f in t.GetFields(System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                {
+                    object v = null;
+                    try { v = f.GetValue(c); } catch { }
+                    Log("BtnApi:  field " + f.FieldType.Name + " " + f.Name + " = "
+                        + (v == null ? "null" : Truncate(v.ToString(), 40)));
+                }
+                foreach (var pr in t.GetProperties(System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                {
+                    if (pr.GetIndexParameters().Length > 0) continue;
+                    Log("BtnApi:  prop " + pr.PropertyType.Name + " " + pr.Name);
+                }
+            }
+        }
+
+        internal static void DumpHud()
+        {
+            if (_hudDumped > 0) return;
+            try
+            {
+                var canvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true);
+                foreach (var cv in canvases)
+                {
+                    if (cv == null) continue;
+                    string n = cv.gameObject.name;
+                    if (n.IndexOf("Quick Menu", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    var all = cv.GetComponentsInChildren<RectTransform>(true);
+                    Log("HudDump: canvas '" + n + "' rects=" + all.Length);
+                    foreach (var rt in all)
+                    {
+                        if (rt == null || _hudDumped > 120) continue;
+                        string rn = rt.gameObject.name;
+                        var img = rt.GetComponent<UnityEngine.UI.Image>();
+                        string sp = img != null && img.sprite != null ? img.sprite.name : "-";
+                        string col = img != null ? img.color.ToString() : "-";
+                        var comps = new System.Text.StringBuilder();
+                        foreach (var c in rt.GetComponents<Component>())
+                        {
+                            if (c == null) continue;
+                            if (comps.Length > 0) comps.Append(",");
+                            comps.Append(c.GetType().Name);
+                        }
+                        if (rn == "HornyHudToggleButton" || rn == "ItemQuickAccessToggleButton")
+                            DumpButtonApi(rt.gameObject);
+                        Log("HudDump: '" + rn + "' size=" + rt.rect.width.ToString("0")
+                            + "x" + rt.rect.height.ToString("0") + " rot=" + rt.localEulerAngles.z.ToString("0")
+                            + " sprite=" + sp + " color=" + Truncate(col, 24)
+                            + " comps=" + Truncate(comps.ToString(), 70));
+                        _hudDumped++;
+                    }
+                    if (_hudDumped > 120) return;
+                }
+            }
+            catch (Exception ex) { Log("DumpHud error: " + ex.Message); }
+        }
+
         /// <summary>Перечитать user-config.json на горячую (F8): правки обводок
         /// и кеглей применяются без перезапуска игры.</summary>
         /// <summary>
@@ -1931,6 +2007,7 @@ namespace NeonTranslatorDX
 
                 // Клик/Esc — один полный скан в этом кадре (страховка на случай
                 // панели, которую не поймали хуки).
+                if (_hudProbe && Time.frameCount % 240 == 0) DumpHud();
                 bool discover = Time.frameCount <= _forceFullUntil;
                 _forceScan = false;
                 PopulateAllText(discover);
@@ -2329,6 +2406,7 @@ namespace NeonTranslatorDX
         private static bool _styleWatch;
         /// <summary>Отладка: дописывать "-- TEST" к переведённым надписям паузы.</summary>
         private static bool _testMark;
+        private static bool _hudProbe;
         private static int _prefixLogCount;
         /// <summary>Словарь по нижнему регистру ключа (КАПС-надписи игры).</summary>
         private static Dictionary<string, string> _translationsCI;
