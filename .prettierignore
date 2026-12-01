@@ -5,8 +5,9 @@ runtime/
 output/
 tmp/
 node_modules/
-site/index.html
-site/en.html
+site/dist/
+site/test-results/
+site/src/shared/config/site.generated.ts
 package-lock.json
 *.dat
 *.po

@@ -15,9 +15,11 @@ runtime/*.dll
 *.exp
 *.exe
 
-# Сайт собирается из site/template.html (в CI перед Pages, локально — npm run build:site)
-site/index.html
-site/en.html
+# Сайт (Vite + React): артефакты сборки, зависимости и прогоны e2e
+site/dist/
+site/node_modules/
+site/test-results/
+site/playwright-report/
 
 # Python-остров (dump-assets/UnityPy) — кэши
 __pycache__/

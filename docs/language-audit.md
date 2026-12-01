@@ -53,7 +53,8 @@
 - **Сборка и деплой** (`build`, `build_proxy`, `deploy`). Обёртки над `csc.exe`/`cl.exe` и
   копирование файлов — I/O.
 - **Инсталлятор CLI** (`installer/install.mts`). Тонкая обёртка над деплоем; ресурсы неважны.
-- **Сайт** (`scripts/build_site.mts`). Генерация одного HTML.
+- **Сайт** (`site/`). Vite + React 19 + StyleX + i18next, FSD; данные (языки,
+  покрытие) генерирует `scripts/site_data.mts` из `po/` и `config/language-priority.json`.
 - ~~**Харнессы** (`dump_parity`, `dump_bench`).~~ Удалены 2026-11-24 вместе с TS-дампером;
   их роль заняли золотые фикстуры (`scripts/assemble_parity.test.mts`).
 

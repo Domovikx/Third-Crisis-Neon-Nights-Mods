@@ -94,7 +94,7 @@ npm install
 npm run check:game     # найти установку игры (или задать TCNN_GAME_DIR)
 npm run check:langs    # языки в po/ совпадают с приоритетом
 npm run po2dat -- ru   # po/ru.po -> runtime/patch_ru.dat
-npm run build:site     # собрать site/index.html (цифры — из po/)
+npm run build:site     # собрать лендинг (Vite + React, 11 языков; цифры — из po/)
 npm run mod:install    # план установки в игру (dry-run)
 npm test               # тесты (node --test)
 npm run verify         # typecheck + lint + format + langs + tests + e2e
@@ -105,9 +105,15 @@ npm run verify         # typecheck + lint + format + langs + tests + e2e
 
 ## Сайт и установка
 
-- **Сайт (GitHub Pages).** `site/template.html` + `site/styles.css`; `npm run build:site`
-  собирает `site/index.html`, подставляя языки и **реальное покрытие** из `po/*.po`.
-  Цифры руками не правятся — иначе страница начнёт врать. Публикация — workflow `pages`.
+- **Сайт (GitHub Pages).** `site/` — Vite + React 19 + StyleX + i18next по FSD
+  (`app > widgets > features > shared`, у каждого слайса `index.ts`, стили в
+  `<Компонент>.styles.ts`). 11 языков с переключателем и флагами (`public/flags/`,
+  circle-flags MIT), авто-определение по браузеру, мета-теги синхронизируются при
+  смене языка. Цифры и порядок языков генерирует `scripts/site_data.mts` из
+  `po/*.po` и `config/language-priority.json` (`site.generated.ts`) — руками не
+  правятся. Команды: `npm --prefix site run dev`, `npm run build:site`,
+  `npm run test:site` (Playwright: FSD-страж, структура, локали, переключатель).
+  Публикация — workflow `pages` (собирает `site/dist`).
 - **Менеджер (exe).** `installer-ui/` — `NeonTranslatorDX Manager` на Tauri 2
   (Rust + React 19 + StyleX): находит игру по Steam, показывает состояние мода
   (версия, язык, целостность) и из одного окна **ставит, обновляет, проверяет и
@@ -170,7 +176,7 @@ npm run verify         # typecheck + lint + format + langs + tests + e2e
 
 ## Где посмотреть и послушать
 
-- **Сайт (опубликован):** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/ — RU/EN.
+- **Сайт (опубликован):** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/ — 11 языков (en + 10 переводов).
 - **Релиз:** https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/tag/v2026.12.01
   (`NeonTranslatorDXManager-2026.12.1-x64-setup.exe` — менеджер со словарями внутри;
   `manual.7z` — ручная установка без исполняемых файлов).

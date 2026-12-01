@@ -42,8 +42,14 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Site build and tests
-        run: npm run build:site && npm run test:site
+      - name: Site dependencies
+        run: npm --prefix site ci
+
+      - name: Site build
+        run: npm run build:site
+
+      - name: Site guards (FSD, structure, locales)
+        run: npm run test:site:static
 
       # Контракт POT: структурные инварианты без дампа (полный прогон требует данных игры).
       - name: POT contract

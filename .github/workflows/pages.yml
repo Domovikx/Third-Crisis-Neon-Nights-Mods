@@ -9,7 +9,7 @@ on:
       - "site/**"
       - "config/**"
       - "po/**"
-      - "scripts/build_site.mts"
+      - "scripts/site_data.mts"
       - "scripts/languages.mts"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -36,6 +36,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Install site dependencies
+        run: npm --prefix site ci
+
       - name: Build site
         run: npm run build:site
 
@@ -43,7 +46,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site/dist
 
   deploy:
     needs: build

@@ -13,7 +13,7 @@
     "check:langs": "node scripts/languages.mts --check",
     "fonts:check": "node scripts/font_coverage.mts",
     "kaizen": "node ../indie-ops/skills/kaizen/kaizen_check.mts --root .opencode/skills",
-    "build:site": "node scripts/build_site.mts",
+    "build:site": "npm --prefix site run build",
     "mod:install": "node installer/install.mts",
     "potgen": "node scripts/text_cli.mts potgen",
     "po2dat": "node scripts/text_cli.mts po2dat",
@@ -29,7 +29,7 @@
     "payload": "node installer-ui/scripts/build_payload.mts",
     "manual:archive": "node installer-ui/scripts/build_manual_archive.mts",
     "test:installer": "cd installer-ui && cargo test && npm test",
-    "test:site": "node --test scripts/build_site.test.mts",
+    "test:site": "npm --prefix site run test:e2e",
     "test:e2e": "node --test .opencode/skills/extract-text/tests/pipeline.e2e.test.mts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
@@ -67,7 +67,8 @@
     "ui:preview": "node scripts/ui_preview.mts",
     "rt:pass": "node scripts/rich_pass.mts",
     "manual": "node installer-ui/scripts/build_manual_archive.mts",
-    "hot": "node scripts/hot_dat.mts"
+    "hot": "node scripts/hot_dat.mts",
+    "test:site:static": "npm --prefix site run test:static"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

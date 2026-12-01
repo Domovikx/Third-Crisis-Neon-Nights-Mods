@@ -1,0 +1,124 @@
+/* Единственный css-файл: документ/body/токены + хост инъекции StyleX. */
+@layer base, stylex;
+
+:root {
+  color-scheme: dark;
+  --bg: #080a10;
+  --panel: #10141f;
+  --panel-2: #151a27;
+  --text: #e8ecf5;
+  --muted: #9aa4b8;
+  --accent: #ff2f7a;
+  --accent-fg: #ff8ab8;
+  --accent-hover: #d81f63;
+  --link: #4ad9ff;
+  --border: #232a3a;
+  --steam-fg: #ffffff;
+  --steam-bg: #1b2838;
+  --steam-border: #66c0f4;
+  --age-fg: #ffb3cf;
+  --age-bg: #2a1020;
+  --age-border: #5c1f3c;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    "Noto Sans SC",
+    "Noto Sans JP",
+    "Noto Sans KR",
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Hiragino Sans",
+    "Malgun Gothic",
+    sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font:
+      16px/1.6 -apple-system,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      "Noto Sans",
+      "Noto Sans SC",
+      "Noto Sans JP",
+      "Noto Sans KR",
+      sans-serif;
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  a:not([class]):hover {
+    filter: brightness(1.15);
+  }
+
+  code {
+    background: var(--panel-2);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 14px;
+    word-break: break-all;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* CJK: иероглифы плотнее латиницы — увеличиваем кегль (как в игре). */
+html:lang(zh) #root {
+  zoom: 1.08;
+}
+
+html:lang(ja) #root {
+  zoom: 1.07;
+}
+
+html:lang(ko) #root {
+  zoom: 1.04;
+}
+
+html:lang(zh) p,
+html:lang(zh) li,
+html:lang(zh) figcaption {
+  line-height: 1.75 !important;
+}
+
+html:lang(ja) p,
+html:lang(ja) li,
+html:lang(ja) figcaption {
+  line-height: 1.7 !important;
+}
+
+html:lang(ko) p,
+html:lang(ko) li,
+html:lang(ko) figcaption {
+  line-height: 1.65 !important;
+}
+
+html:lang(zh) h1,
+html:lang(zh) h2,
+html:lang(ja) h1,
+html:lang(ja) h2,
+html:lang(ko) h1,
+html:lang(ko) h2 {
+  line-height: 1.4 !important;
+}
