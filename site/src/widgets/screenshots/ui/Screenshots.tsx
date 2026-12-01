@@ -9,7 +9,13 @@ export const ROOT = "Screenshots";
 const SHOTS = [
   ["menu-en.jpg", "Main menu: the English original"],
   ["menu-ru.jpg", "Main menu: Russian translation"],
+  ["language-en.jpg", "Language page: ten translations and English"],
+  ["language-zh.jpg", "Language page in Chinese"],
+  ["quest-ru.jpg", "Quest journal in Russian"],
+  ["inventory-ru.jpg", "Inventory and item descriptions in Russian"],
+  ["dialogue-ru.jpg", "Dialogue in Russian"],
   ["play-zh.jpg", "In-game dialogue in Chinese"],
+  ["settings-ru.jpg", "Settings in Russian"],
 ] as const;
 
 export const Screenshots = () => {
@@ -21,26 +27,35 @@ export const Screenshots = () => {
       <Section id="shots" title={t("Screenshots")} testId={`${ROOT}--section`}>
         <p className={cx(styles.lead)} data-testid={`${ROOT}--lead`}>
           {t(
-            "From the live game, not mock-ups: the English original next to the translated menu, and a Chinese dialogue with the proper CJK font.",
+            "Menus, quests, inventory and dialogue — the same game in English, Russian and Chinese.",
           )}
         </p>
-        <div className={cx(styles.grid)} data-testid={`${ROOT}--grid`}>
-          {SHOTS.map(([file, caption], i) => (
-            <figure className={cx(styles.shot)} key={file} data-testid={`${ROOT}--${i}`}>
-              <a href={`${base}shots/${file}`} target="_blank" rel="noreferrer">
-                <img
-                  className={cx(styles.img)}
-                  src={`${base}shots/${file}`}
-                  width={1440}
-                  height={810}
-                  loading="lazy"
-                  decoding="async"
-                  alt={t(caption)}
-                />
-              </a>
-              <figcaption className={cx(styles.caption)}>{t(caption)}</figcaption>
-            </figure>
-          ))}
+        <div className={cx(styles.viewport)} data-testid={`${ROOT}--grid`}>
+          <div className={cx(styles.track)}>
+            {[0, 1].map((copy) => (
+              <div className={cx(styles.group)} key={copy} aria-hidden={copy === 1}>
+                {SHOTS.map(([file, caption], i) => (
+                  <figure
+                    className={cx(styles.slide)}
+                    key={`${copy}-${file}`}
+                    data-testid={copy === 0 ? `${ROOT}--${i}` : undefined}
+                  >
+                    <a href={`${base}shots/${file}`} target="_blank" rel="noreferrer">
+                      <img
+                        className={cx(styles.img)}
+                        src={`${base}shots/${file}`}
+                        width={1440}
+                        height={810}
+                        decoding="async"
+                        alt={t(caption)}
+                      />
+                    </a>
+                    <figcaption className={cx(styles.caption)}>{t(caption)}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
     </div>

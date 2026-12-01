@@ -33,11 +33,15 @@ test.describe("лендинг", () => {
 
   test("картинки скриншотов грузятся", async ({ page }) => {
     await page.goto(BASE);
-    for (let i = 0; i < 3; i += 1) {
-      const img = page.getByTestId(`Screenshots--${i}`).locator("img");
-      await img.scrollIntoViewIfNeeded();
-      await expect(img).toHaveJSProperty("complete", true);
-      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-    }
+    await page.waitForFunction(
+      () => {
+        const imgs = Array.from(
+          document.querySelectorAll('[data-testid="Screenshots--grid"] img'),
+        ) as HTMLImageElement[];
+        return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+      },
+      null,
+      { timeout: 20_000 },
+    );
   });
 });
