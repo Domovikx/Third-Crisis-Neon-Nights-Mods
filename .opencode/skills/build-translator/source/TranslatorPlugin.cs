@@ -2705,35 +2705,6 @@ namespace NeonTranslatorDX
             catch { return false; }
         }
 
-        /// <summary>
-        /// Перезапуск игры по явной кнопке (язык применяется и без него).
-        /// </summary>
-        internal static void RestartGame()
-        {
-            try
-            {
-                string exe = null;
-                try { exe = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName; }
-                catch { }
-                if (string.IsNullOrEmpty(exe))
-                    exe = Path.Combine(Path.GetDirectoryName(Application.dataPath),
-                        "Third Crisis Neon Nights.exe");
-                Log("Restart: " + exe);
-                if (File.Exists(exe))
-                {
-                    var psi = new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = exe,
-                        WorkingDirectory = Path.GetDirectoryName(exe),
-                        UseShellExecute = true,
-                    };
-                    System.Diagnostics.Process.Start(psi);
-                }
-            }
-            catch (Exception ex) { Log("Restart error: " + ex.Message); }
-            Application.Quit();
-        }
-
         public static void SetLanguage(string lang)
         {
             try

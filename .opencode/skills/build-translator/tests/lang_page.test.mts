@@ -44,8 +44,6 @@ const STRING_KEYS = [
   "support",
   "qa",
   "qaOn",
-  "restart",
-  "applyHint",
 ] as const;
 
 const LANGS = P.languages.map((l) => l.code);
@@ -66,23 +64,18 @@ test("каждый язык страницы имеет все строки и �
   }
 });
 
-test("кнопка «применить» и подпись переведены на все языки по-разному", () => {
-  const hints = new Set<string>();
-  const restarts = new Set<string>();
+test("язык применяется без перезапуска: строк про ребут нет", () => {
   for (const code of LANGS) {
     const s = (P.strings as Record<string, Record<string, string>>)[code];
-    hints.add(s.applyHint);
-    restarts.add(s.restart);
-    assert.ok(!/[\u0400-\u04FF]/.test(s.applyHint) || code === "ru", `${code}.applyHint не переведена`);
+    assert.equal(s.restart, undefined, `${code}: осталась строка про перезапуск`);
+    assert.equal(s.applyHint, undefined, `${code}: осталась подпись у галочки`);
   }
-  assert.equal(hints.size, LANGS.length, "подпись у галочки должна отличаться по языкам");
-  assert.equal(restarts.size, LANGS.length, "подсказка галочки должна отличаться по языкам");
 });
 
-test("генератор C# отдаёт ApplyHint и по одной Str на язык", () => {
+test("генератор C# отдаёт по одной Str на язык и без строк ребута", () => {
   const cs = readFileSync(writeCs(), "utf8");
-  assert.match(cs, /internal readonly string [^;]*ApplyHint/);
-  assert.match(cs, /ApplyHint = applyHint;/);
+  assert.ok(!cs.includes("ApplyHint"), "в C# не должно быть ApplyHint");
+  assert.ok(!cs.includes("Restart"), "в C# не должно быть Restart");
   const strCount = (cs.match(/new Str\(/g) ?? []).length;
   assert.equal(strCount, LANGS.length, `ожидали ${LANGS.length} Str, нашли ${strCount}`);
   // у каждого языка все аргументы на месте: считаем запятые в одном вызове
@@ -92,13 +85,10 @@ test("генератор C# отдаёт ApplyHint и по одной Str на �
   assert.ok(args >= STRING_KEYS.length, `в Str меньше аргументов (${args})`);
 });
 
-test("HTML-макет содержит галочку «применить» и подпись", () => {
+test("HTML-макет без кнопки перезапуска и на наших шрифтах", () => {
   const html = readFileSync(writeHtml(), "utf8");
-  assert.match(html, /id="applyhint"/);
-  assert.match(html, /id="restart"/);
-  assert.match(html, /getElementById\("restart"\)\.textContent = "[✓\\u2713]"/);
-  assert.match(html, /S\.applyHint/);
-  // Шрифты превью — наши TTF из репозитория, без Google Fonts.
+  assert.ok(!html.includes('id="applyhint"'), "подпись ребута должна быть удалена");
+  assert.ok(!html.includes('id="restart"'), "кнопка ребута должна быть удалена");
   assert.match(html, /@font-face[^}]*fonts\/Rubik-Regular\.ttf/);
   assert.ok(!html.includes("fonts.googleapis.com"), "превью не должно тянуть Google Fonts");
 });
@@ -114,10 +104,10 @@ test("JSON-мост валиден и совпадает по языкам", () 
   }
 });
 
-test("подпись у галочки обновляется при смене языка (не локальная переменная)", () => {
+test("страница не содержит кнопки перезапуска", () => {
   const src = readFileSync(PAGE_CS, "utf8");
-  assert.match(src, /private Text [^;]*_applyHint/);
-  assert.match(src, /_applyHint\.text = _s\.ApplyHint/);
+  assert.ok(!src.includes("RestartGame"), "вызов перезапуска должен быть удалён");
+  assert.ok(!src.includes("ApplyHint"), "подпись ребута должна быть удалена");
 });
 
 test("крестик остаётся крестиком, «применить» — отдельная кнопка", () => {
@@ -126,13 +116,13 @@ test("крестик остаётся крестиком, «применить»
   const body = updateClose.slice(0, updateClose.indexOf("\n        }"));
   assert.match(body, /_closeLabel\.text = "[×\\u00d7]"/);
   assert.ok(!body.includes("\\u2713"), "крестик не должен превращаться в галочку");
-  assert.match(src, /RestartGame\(\)/, "галочка должна перезапускать игру");
+  assert.ok(!src.includes("RestartGame"), "перезапуск убран");
 });
 
-test("у обеих кнопок общая рамка-кольцо (один UI-ритм)", () => {
+test("у крестика рамка-кольцо (UI-ритм), кнопки «применить» больше нет", () => {
   const src = readFileSync(PAGE_CS, "utf8");
-  const ringCalls = (src.match(/NeonUiKit\.Ring\(/g) ?? []).length;
-  assert.equal(ringCalls, 2, "рамка должна ставиться и на «применить», и на крестик");
+  assert.ok(src.includes("NeonUiKit.Ring("), "рамка крестика");
+  assert.ok(!src.includes("ApplyRestart"), "кнопка «применить» должна быть удалена");
   const kit = readFileSync(PAGE_UI, "utf8");
   assert.match(kit, /internal static Image Ring\(/);
   assert.match(kit, /internal static Sprite RoundedRing\(/);

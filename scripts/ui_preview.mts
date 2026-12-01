@@ -122,20 +122,20 @@ export function writeCs(): string {
   L.push("        internal sealed class Str");
   L.push("        {");
   L.push(
-    "            internal readonly string Eyebrow, Title, Subtitle, Thanks, Hotkey, Done, Close, Bug, Support, Qa, QaOn, Restart, ApplyHint;",
+    "            internal readonly string Eyebrow, Title, Subtitle, Thanks, Hotkey, Done, Close, Bug, Support, Qa, QaOn;",
   );
   L.push(
     "            internal Str(string eyebrow, string title, string subtitle, string thanks, string hotkey,",
   );
   L.push(
-    "                string done, string close, string bug, string support, string qa, string qaOn, string restart, string applyHint)",
+    "                string done, string close, string bug, string support, string qa, string qaOn)",
   );
   L.push("            {");
   L.push(
     "                Eyebrow = eyebrow; Title = title; Subtitle = subtitle; Thanks = thanks; Hotkey = hotkey;",
   );
   L.push(
-    "                Done = done; Close = close; Bug = bug; Support = support; Qa = qa; QaOn = qaOn; Restart = restart; ApplyHint = applyHint;",
+    "                Done = done; Close = close; Bug = bug; Support = support; Qa = qa; QaOn = qaOn;",
   );
   L.push("            }");
   L.push("        }");
@@ -159,8 +159,6 @@ export function writeCs(): string {
           st.support,
           st.qa,
           st.qaOn,
-          st.restart,
-          st.applyHint,
         ]
           .map(csStr)
           .join(", ") +
@@ -301,9 +299,6 @@ export function writeHtml(): string {
   .footer { margin-top:clamp(18px, 2.6vh, 28px); padding-top:16px; border-top:1px solid var(--line);
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .actions { display:flex; align-items:center; gap:var(--action-gap); flex-wrap:wrap; }
-  .applyhint { color: var(--muted); font-size: 13px; letter-spacing: .01em; }
-  .applybtn { background: var(--pink); border-color: var(--line); color:#fff; font-weight:700; }
-  .applybtn:hover { background: var(--pink); filter: brightness(1.08); }
   .linkbtn { min-height:44px; padding:0 4px; background:none; border:0; color:#a6aec2; font:inherit;
     font-size:var(--action-size); font-weight:500; cursor:pointer; }
   .linkbtn:hover { color:var(--cyan); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
@@ -359,8 +354,6 @@ export function writeHtml(): string {
       <div class="eyebrow" id="eyebrow"></div>
     </div>
     <div class="topactions">
-      <span class="applyhint" id="applyhint"></span>
-      <button class="iconbtn applybtn" id="restart"></button>
       <button class="iconbtn" id="close" aria-label="Закрыть (Esc)">×</button>
     </div>
   </header>
@@ -393,10 +386,6 @@ document.getElementById("subtitle").textContent = S.subtitle;
 document.getElementById("thanks").textContent = S.thanks;
 document.getElementById("hotkey").textContent = S.hotkey;
 document.getElementById("qa").textContent = S.qa;
-document.getElementById("restart").textContent = "✓";
-document.getElementById("restart").title = S.restart;
-document.getElementById("restart").setAttribute("aria-label", S.restart);
-document.getElementById("applyhint").textContent = S.applyHint;
 
 const actions = document.getElementById("actions");
 for (const a of SPEC.actions) {
