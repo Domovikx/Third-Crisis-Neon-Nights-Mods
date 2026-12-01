@@ -197,6 +197,15 @@ export function writeCs(): string {
   }
   L.push("        };");
   L.push("");
+  L.push("        internal static readonly string[][] RuntimeTemplateRows = new[]");
+  L.push("        {");
+  const templates = (P as { runtimeTemplates?: Record<string, string>[] }).runtimeTemplates ?? [];
+  for (const row of templates) {
+    const vals = P.languages.map((l) => row[l.code] ?? row.en ?? "");
+    L.push(`            new[] { ${vals.map(csStr).join(", ")} },`);
+  }
+  L.push("        };");
+  L.push("");
   L.push("        /// <summary>Строки, которых нет в дампе (ставит игра в рантайме).</summary>");
   L.push("        internal static bool RuntimeLookup(string code, string key, out string value)");
   L.push("        {");

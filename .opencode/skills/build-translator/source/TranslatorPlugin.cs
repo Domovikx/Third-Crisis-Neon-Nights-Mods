@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -1449,7 +1450,226 @@ namespace NeonTranslatorDX
                     return true;
                 }
             }
+            // «Pants, Shirt, Bra, Underwear, Head»: игра склеивает enum-имена
+            // слотов через «, », цельной строки нет (2026-12-01).
+            if (TryCommaList(key, out value)) return true;
+            // «+Tipsy» / «-Tipsy» / «Tipsy x2»: уведомление эффекта — знак
+            // приклеивается к имени, цельной строки в словаре нет (2026-12-01).
+            if (TrySignedRuntime(key, out value)) return true;
+            // Шаблоны из спека: уведомления галереи и прочие фразы, которые
+            // игра собирает из литералов и имени/числа (2026-12-01).
+            if (TryKnownTemplate(key, out value)) return true;
             return false;
+        }
+
+        /// <summary>
+        /// Список слотов/тегов через запятую. Переводим только если КАЖДАЯ
+        /// часть — короткое слово из словаря; иначе не трогаем (чтобы не
+        /// «перевести» кусок обычного предложения).
+        /// </summary>
+        private static bool TryCommaList(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || key.Length < 3 || key.Length > 120) return false;
+            if (key.IndexOf(", ", StringComparison.Ordinal) < 0) return false;
+            string[] parts = key.Split(new string[] { ", " }, StringSplitOptions.None);
+            if (parts.Length < 2) return false;
+            var outParts = new string[parts.Length];
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string part = parts[i];
+                if (part.Length < 2 || part.Length > 24) return false;
+                for (int c = 0; c < part.Length; c++)
+                {
+                    char ch = part[c];
+                    if (!char.IsLetter(ch) && ch != '-' && ch != ' ') return false;
+                }
+                string tr;
+                if (!TryTranslateRuntimeName(part, out tr)) return false;
+                outParts[i] = tr;
+            }
+            value = string.Join(ListSeparator(), outParts);
+            return true;
+        }
+
+        /// <summary>Разделитель списка: CJK — «、», остальные — запятая.</summary>
+        private static string ListSeparator()
+        {
+            return _currentLang == "zh" || _currentLang == "ja" ? "、" : ", ";
+        }
+
+        /// <summary>
+        /// Уведомление эффекта: игра склеивает знак и имя (`+Tipsy`, `-Tipsy`),
+        /// иногда добавляет ` x2`. Переводим имя из словаря, знак сохраняем.
+        /// </summary>
+        private static bool TrySignedRuntime(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || key.Length < 3) return false;
+            char sign = key[0];
+            if (sign != '+' && sign != '-' && sign != '−') return false;
+            int at = key.Length > 1 && key[1] == ' ' ? 2 : 1;
+            if (at >= key.Length) return false;
+            string tr;
+            if (!TryTranslateRuntimeName(key.Substring(at), out tr)) return false;
+            value = key.Substring(0, at) + tr;
+            return true;
+        }
+
+        /// <summary>Имя эффекта, возможно с суффиксом-множителем « x2».</summary>
+        private static bool TryTranslateRuntimeName(string s, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(s)) return false;
+            int x = s.LastIndexOf(" x", StringComparison.Ordinal);
+            if (x > 0 && x + 2 < s.Length && IsDigits(s.Substring(x + 2)))
+            {
+                string headTr;
+                if (TryTranslateNameOnly(s.Substring(0, x), out headTr))
+                {
+                    value = headTr + s.Substring(x);
+                    return true;
+                }
+            }
+            return TryTranslateNameOnly(s, out value);
+        }
+
+        /// <summary>Только словарь и runtimeStrings — без рекурсии в шаблоны.</summary>
+        private static bool TryTranslateNameOnly(string s, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(s)) return false;
+            string tr;
+            if (_translations != null && _translations.TryGetValue(s, out tr) && tr != s)
+            {
+                value = tr;
+                return true;
+            }
+            string norm = NormalizeQuotes(s);
+            if (norm != s && _translations != null && _translations.TryGetValue(norm, out tr) && tr != s)
+            {
+                value = tr;
+                return true;
+            }
+            if (NeonPageData.RuntimeLookup(_currentLang, norm, out tr) && tr != norm)
+            {
+                value = tr;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Совпадение с шаблоном из `runtimeTemplates`: литералы — точные,
+        /// `{0}`,`{1}` — динамические части. Цельной строки в словаре нет.
+        /// </summary>
+        private static bool TryKnownTemplate(string key, out string value)
+        {
+            value = null;
+            if (string.IsNullOrEmpty(key) || NeonPageData.RuntimeTemplateRows == null) return false;
+            int col = Array.IndexOf(NeonPageData.RuntimeCodes, _currentLang);
+            if (col < 0) col = 0;
+            for (int i = 0; i < NeonPageData.RuntimeTemplateRows.Length; i++)
+            {
+                string[] row = NeonPageData.RuntimeTemplateRows[i];
+                if (row == null || row.Length == 0) continue;
+                string[] caps;
+                if (!MatchTemplate(row[0], key, out caps)) continue;
+                string tpl = col < row.Length ? row[col] : row[0];
+                value = FillTemplate(tpl, caps);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>Разобрать строку по шаблону; nullptr, если не совпало.</summary>
+        private static bool MatchTemplate(string pattern, string key, out string[] caps)
+        {
+            caps = null;
+            if (string.IsNullOrEmpty(pattern) || string.IsNullOrEmpty(key)) return false;
+            var lits = new List<string>();
+            int start = 0;
+            int count = 0;
+            for (int i = 0; i < pattern.Length; i++)
+            {
+                if (pattern[i] == '{' && i + 2 < pattern.Length
+                    && pattern[i + 1] >= '0' && pattern[i + 1] <= '9' && pattern[i + 2] == '}')
+                {
+                    if (pattern[i + 1] - '0' != count) return false; // только {0},{1},… по порядку
+                    lits.Add(pattern.Substring(start, i - start));
+                    count++;
+                    i += 2;
+                    start = i + 1;
+                }
+            }
+            lits.Add(pattern.Substring(start));
+            if (count == 0) return false;
+            int pos = 0;
+            string first = lits[0];
+            if (first.Length > 0)
+            {
+                if (!key.StartsWith(first, StringComparison.Ordinal)) return false;
+                pos = first.Length;
+            }
+            var found = new string[count];
+            for (int i = 0; i < count; i++)
+            {
+                string next = lits[i + 1];
+                int at;
+                if (next.Length == 0)
+                {
+                    if (i != count - 1) return false; // подряд два {n} не поддерживаем
+                    at = key.Length;
+                }
+                else if (i == count - 1)
+                {
+                    if (!key.EndsWith(next, StringComparison.Ordinal)) return false;
+                    at = key.Length - next.Length;
+                }
+                else
+                {
+                    at = key.IndexOf(next, pos, StringComparison.Ordinal);
+                    if (at < 0) return false;
+                }
+                if (at <= pos) return false; // пустой захват — это не наш случай
+                found[i] = key.Substring(pos, at - pos);
+                pos = at + next.Length;
+            }
+            caps = found;
+            return true;
+        }
+
+        /// <summary>Подставить захваченные части; имя переводим словарём.</summary>
+        private static string FillTemplate(string tpl, string[] caps)
+        {
+            if (string.IsNullOrEmpty(tpl) || caps == null || caps.Length == 0) return tpl;
+            var sb = new StringBuilder(tpl.Length + 32);
+            for (int i = 0; i < tpl.Length; i++)
+            {
+                if (tpl[i] == '{' && i + 2 < tpl.Length
+                    && tpl[i + 1] >= '0' && tpl[i + 1] <= '9' && tpl[i + 2] == '}')
+                {
+                    int n = tpl[i + 1] - '0';
+                    if (n < caps.Length)
+                    {
+                        sb.Append(TranslateName(caps[n]));
+                        i += 2;
+                        continue;
+                    }
+                }
+                sb.Append(tpl[i]);
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Динамическая часть (имя пикапа/сцены/персонажа): только словарь и
+        /// runtimeStrings, без рекурсии в шаблоны; не нашлось — оставляем как есть.
+        /// </summary>
+        private static string TranslateName(string name)
+        {
+            string tr;
+            return TryTranslateNameOnly(name, out tr) ? tr : name;
         }
 
         private static bool IsDigits(string s)
