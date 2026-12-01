@@ -1876,6 +1876,7 @@ namespace NeonTranslatorDX
                 if (lookup.Length < 2 || !HasLatinLetter(lookup)) return;
                 string translated;
                 if (!TryTranslate(lookup, out translated) || translated == lookup) return;
+                RememberOriginal(t, cur);
                 bool pause = PathOf(t).IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0;
                 t.text = (_testMark && pause) ? translated + "  -- TEST" : translated;
                 NeonFit.ApplyLegacy(t, _currentLang);
@@ -2081,6 +2082,7 @@ namespace NeonTranslatorDX
                     continue;
                 }
                 string path = PathOf(c);
+                RememberOriginal(c, cur);
                 if (_styleWatch && path.IndexOf("Pause", StringComparison.OrdinalIgnoreCase) >= 0)
                     Log("Sweep[f" + Time.frameCount + "]: '" + Truncate(lookup, 24) + "' -> '"
                         + Truncate(translated, 24) + "' on " + path);
@@ -2138,6 +2140,7 @@ namespace NeonTranslatorDX
                 string translated;
                 if (!TryTranslate(lookup, out translated) || translated == lookup) return;
                 string path = PathOf(text);
+                RememberOriginal(text, cur);
                 _inTextSet = true;
                 try { SetTextFieldDirect(text, translated); }
                 finally { _inTextSet = false; }
@@ -2150,6 +2153,18 @@ namespace NeonTranslatorDX
                         + Truncate(translated, 26) + "' on " + path);
             }
             catch (Exception ex) { Log("AfterUnhookedWrite error: " + ex.Message); }
+        }
+
+        /// <summary>
+        /// Запомнить оригинал текста ДО перевода: без этого смена языка не
+        /// может вернуть английский, и строка остаётся на прошлом языке
+        /// (в словаре нового языка её просто нет) — 2026-12-01.
+        /// </summary>
+        private static void RememberOriginal(Component c, string text)
+        {
+            if (c == null || string.IsNullOrEmpty(text)) return;
+            if (_originalTexts == null) _originalTexts = new Dictionary<Component, string>();
+            if (!_originalTexts.ContainsKey(c)) _originalTexts[c] = text;
         }
 
         /// <summary>Есть ли в строке латинская буква (быстрая проверка).</summary>
@@ -2703,6 +2718,35 @@ namespace NeonTranslatorDX
             if (_switcherRoot == null || c == null) return false;
             try { return c.transform.IsChildOf(_switcherRoot); }
             catch { return false; }
+        }
+
+        /// <summary>
+        /// Перезапуск игры по явной кнопке (язык применяется и без него).
+        /// </summary>
+        internal static void RestartGame()
+        {
+            try
+            {
+                string exe = null;
+                try { exe = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName; }
+                catch { }
+                if (string.IsNullOrEmpty(exe))
+                    exe = Path.Combine(Path.GetDirectoryName(Application.dataPath),
+                        "Third Crisis Neon Nights.exe");
+                Log("Restart: " + exe);
+                if (File.Exists(exe))
+                {
+                    var psi = new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = exe,
+                        WorkingDirectory = Path.GetDirectoryName(exe),
+                        UseShellExecute = true,
+                    };
+                    System.Diagnostics.Process.Start(psi);
+                }
+            }
+            catch (Exception ex) { Log("Restart error: " + ex.Message); }
+            Application.Quit();
         }
 
         public static void SetLanguage(string lang)

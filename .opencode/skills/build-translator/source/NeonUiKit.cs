@@ -100,65 +100,6 @@ namespace NeonTranslatorDX
             return sprite;
         }
 
-        /// <summary>Сердце (поддержка): неявная формула, белая заливка.</summary>
-        internal static Sprite HeartIcon(int size = 48)
-        {
-            string key = "heart:" + size;
-            Sprite cached;
-            if (Cache.TryGetValue(key, out cached) && cached != null) return cached;
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.name = key; tex.wrapMode = TextureWrapMode.Clamp; tex.filterMode = FilterMode.Bilinear;
-            var px = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + 0.5f) / size * 2.6f - 1.3f;
-                    float v = (y + 0.5f) / size * 2.6f - 1.3f;
-                    float t = u * u + v * v - 0.36f;
-                    float f = t * t * t - u * u * v * v * v * 1.6f;
-                    px[y * size + x] = new Color32(255, 255, 255,
-                        (byte)Mathf.RoundToInt((f <= 0f ? 1f : 0f) * 255f));
-                }
-            tex.SetPixels32(px); tex.Apply(false, false);
-            var sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
-            sp.name = key; Cache[key] = sp; return sp;
-        }
-
-        /// <summary>Предупреждение (сообщить об ошибке): треугольник с «!».</summary>
-        internal static Sprite WarningIcon(int size = 48)
-        {
-            string key = "warn:" + size;
-            Sprite cached;
-            if (Cache.TryGetValue(key, out cached) && cached != null) return cached;
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.name = key; tex.wrapMode = TextureWrapMode.Clamp; tex.filterMode = FilterMode.Bilinear;
-            var px = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + 0.5f) / size * 2f - 1f;
-                    float v = (y + 0.5f) / size * 2f - 1f;
-                    // полуплоскости треугольника: вершина (0,0.98), низ (±0.98,-0.86)
-                    float d1 = v - 0.98f;                       // верх
-                    float d2 = -0.5f * u - 0.866f * v - 0.851f; // левая
-                    float d3 = 0.5f * u - 0.866f * v - 0.851f;  // правая
-                    float inside = Mathf.Min(-d1, Mathf.Min(-d2, -d3));
-                    float a = Mathf.Clamp01(inside / 0.06f + 0.5f);
-                    // вырезаем «!»: вертикальная палочка + точка
-                    if (a > 0f)
-                    {
-                        if (Mathf.Abs(u) < 0.075f && v > -0.22f && v < 0.42f) a = 0f;
-                        float dx = u, dy = v + 0.45f;
-                        if (dx * dx + dy * dy < 0.0075f) a = 0f;
-                    }
-                    px[y * size + x] = new Color32(255, 255, 255,
-                        (byte)Mathf.RoundToInt(Mathf.Clamp01(a) * 255f));
-                }
-            tex.SetPixels32(px); tex.Apply(false, false);
-            var sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
-            sp.name = key; Cache[key] = sp; return sp;
-        }
-
         /// <summary>Повесить кольцо-рамку поверх/под элементом (одна толщина при любом размере).</summary>
         internal static Image Ring(RectTransform rt, Color color, int radius, float thickness)
         {

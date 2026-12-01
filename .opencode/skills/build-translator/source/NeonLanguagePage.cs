@@ -38,7 +38,7 @@ namespace NeonTranslatorDX
         private readonly List<Text> _chrome = new List<Text>();
         private readonly Dictionary<string, Font> _chromeFonts = new Dictionary<string, Font>(StringComparer.OrdinalIgnoreCase);
 
-        private Text _eyebrow, _title, _subtitle, _thanks, _logLabel, _closeLabel, _hint, _bugLabel, _supportLabel;
+        private Text _eyebrow, _title, _subtitle, _thanks, _logLabel, _closeLabel, _hint, _bugLabel, _supportLabel, _applyHint;
         private Image _closeBg;
         private NeonPageData.Str _s;
         private string _openLang;
@@ -126,7 +126,7 @@ namespace NeonTranslatorDX
                 _chrome.Clear();
                 _chromeFonts.Clear();
                 _eyebrow = null; _title = null; _subtitle = null; _thanks = null;
-                _logLabel = null; _closeLabel = null; _hint = null; _bugLabel = null;
+                _logLabel = null; _closeLabel = null; _hint = null; _bugLabel = null; _applyHint = null;
                 _supportLabel = null; _closeBg = null;
                 BuildGlow();
                 BuildPage();
@@ -151,7 +151,7 @@ namespace NeonTranslatorDX
             if (_subtitle != null) _subtitle.text = _s.Subtitle;
             if (_thanks != null) _thanks.text = _s.Thanks;
             if (_hint != null) _hint.text = _s.Hotkey;
-
+            if (_applyHint != null) _applyHint.text = _s.ApplyHint;
             ApplyChromeFont();
             // Подписи действий пересобираются вместе с языком страницы.
             if (_bugLabel != null) { _bugLabel.text = _s.Bug; FitAction(_bugLabel); }
@@ -260,30 +260,6 @@ namespace NeonTranslatorDX
             _eyebrow.fontStyle = FontStyle.Bold;
             NeonUiKit.Place(_eyebrow.rectTransform, 0f, 1f, contentX, -padTop, contentW - NeonPageData.S.CloseSize - 12f, NeonPageData.S.CloseSize);
 
-            // ✓ «применить и закрыть»: язык применяется кликом по плитке, эта
-            // кнопка фиксирует выбор и закрывает страницу. Ребута НЕТ.
-            float applySize = NeonPageData.S.CloseSize;
-            float applyX = contentX + contentW - NeonPageData.S.CloseSize - 12f - applySize;
-            var applyRt = NeonUiKit.Node("ApplyLang", _root.transform);
-            NeonUiKit.Place(applyRt, 0f, 1f, applyX, -padTop, applySize, applySize);
-            var applyBg = applyRt.gameObject.AddComponent<Image>();
-            applyBg.sprite = NeonUiKit.Rounded(6, 64);
-            applyBg.type = Image.Type.Sliced;
-            applyBg.color = NeonPageData.C.Pink;
-            NeonUiKit.Ring(applyRt, NeonPageData.C.Line, 6, 1f);
-            var applyBtn = applyRt.gameObject.AddComponent<Button>();
-            applyBtn.targetGraphic = applyBg;
-            applyBtn.onClick.AddListener(delegate
-            {
-                try { if (_select != null) _select(_current() ?? "en"); } catch { }
-                Close();
-            });
-            var applyLabel = Label(applyRt.transform, "✓", 24,
-                new Color(1f, 1f, 1f, 1f), TextAnchor.MiddleCenter, _fontBold);
-            applyLabel.fontStyle = FontStyle.Bold;
-            NeonUiKit.Fill(applyLabel.rectTransform);
-            applyLabel.raycastTarget = true;
-
             var closeRt = NeonUiKit.Node("Close", _root.transform);
             NeonUiKit.Place(closeRt, 0f, 1f, contentX + contentW - NeonPageData.S.CloseSize, -padTop,
                 NeonPageData.S.CloseSize, NeonPageData.S.CloseSize);
@@ -297,6 +273,32 @@ namespace NeonTranslatorDX
             closeBtn.onClick.AddListener(delegate { Close(); });
             _closeLabel = Label(closeRt.transform, "\u00d7", 22, NeonPageData.C.Text, TextAnchor.MiddleCenter, _font);
             NeonUiKit.Fill(_closeLabel.rectTransform);
+
+            // Применение = галочка в шапке (владелец 2026-11-30): слева от неё
+            // пояснение «игра перезапустится» на текущем языке, справа — ×.
+            float applySize = NeonPageData.S.CloseSize;
+            float applyX = contentX + contentW - NeonPageData.S.CloseSize - 12f - applySize;
+            var applyRt = NeonUiKit.Node("ApplyRestart", _root.transform);
+            NeonUiKit.Place(applyRt, 0f, 1f, applyX, -padTop, applySize, applySize);
+            var applyBg = applyRt.gameObject.AddComponent<Image>();
+            applyBg.sprite = NeonUiKit.Rounded(6, 64);
+            applyBg.type = Image.Type.Sliced;
+            applyBg.color = NeonPageData.C.Pink;
+            var applyBtn = applyRt.gameObject.AddComponent<Button>();
+            applyBtn.targetGraphic = applyBg;
+            applyBtn.onClick.AddListener(delegate { TranslatorPlugin.RestartGame(); });
+            NeonUiKit.Ring(applyRt, NeonPageData.C.Line, 6, 1f);
+            var applyLabel = Label(applyRt.transform, "✓", 24, new Color(1f, 1f, 1f, 1f),
+                TextAnchor.MiddleCenter, _fontBold);
+            applyLabel.fontStyle = FontStyle.Bold;
+            NeonUiKit.Fill(applyLabel.rectTransform);
+            applyLabel.raycastTarget = true;
+
+            _applyHint = Label(_root.transform, _s.ApplyHint, 16, NeonPageData.C.Muted,
+                TextAnchor.MiddleRight, _font);
+            float hintW = Mathf.Min(520f, contentW * 0.55f);
+            NeonUiKit.Place(_applyHint.rectTransform, 0f, 1f,
+                applyX - 12f - hintW, -padTop, hintW, NeonPageData.S.CloseSize);
 
             // Главный блок центрируется по вертикали между шапкой и низом.
             float areaTop = padTop + NeonPageData.S.CloseSize;
@@ -430,16 +432,13 @@ namespace NeonTranslatorDX
                 bool bug = a.LabelKey == "bug";
                 string label = bug ? _s.Bug : _s.Support;
                 string url = a.Url;
-                Sprite icon = bug ? NeonUiKit.WarningIcon() : NeonUiKit.HeartIcon();
-                Text t = Chrome(TextButton(rt.transform, label, Mathf.RoundToInt(actionSize),
-                    delegate { Application.OpenURL(url); }, icon));
+                Text t = Chrome(TextButton(rt.transform, label, Mathf.RoundToInt(actionSize), delegate { Application.OpenURL(url); }));
                 if (bug) _bugLabel = t; else _supportLabel = t;
             }
 
         }
 
-        private Text TextButton(Transform parent, string label, int size, UnityEngine.Events.UnityAction onClick,
-            Sprite icon = null)
+        private Text TextButton(Transform parent, string label, int size, UnityEngine.Events.UnityAction onClick)
         {
             var go = NeonUiKit.Node("Action", parent);
             var text = Label(go.transform, label, size, new Color(0.65f, 0.68f, 0.76f), TextAnchor.MiddleLeft, _font);
@@ -448,43 +447,15 @@ namespace NeonTranslatorDX
             // Label() по умолчанию raycastTarget = false.
             text.raycastTarget = true;
 
-            // Ховер ссылки: подчёркивание + циановый текст.
-            var lineRt = NeonUiKit.Node("Underline", go.transform);
-            lineRt.anchorMin = new Vector2(0f, 0f);
-            lineRt.anchorMax = new Vector2(1f, 0f);
-            lineRt.pivot = new Vector2(0.5f, 0f);
-            lineRt.offsetMin = new Vector2(0f, 10f);
-            lineRt.offsetMax = new Vector2(0f, 11f);
-            var lineImg = lineRt.gameObject.AddComponent<Image>();
-            lineImg.color = Clear();
-            lineImg.raycastTarget = false;
+            // Ховер: только цвет, без подчёркивания (владелец 2026-12-01).
             var hover = go.gameObject.AddComponent<NeonHover>();
-            hover.Underline = lineImg;
             hover.Label = text;
             hover.LabelHover = NeonPageData.C.Cyan;
             var btn = go.gameObject.AddComponent<Button>();
             btn.targetGraphic = text;
             btn.onClick.AddListener(onClick);
-            float iconW = 0f;
-            if (icon != null)
-            {
-                const float s = 20f;
-                var iconRt = NeonUiKit.Node("Icon", go.transform);
-                iconRt.anchorMin = new Vector2(0f, 0.5f);
-                iconRt.anchorMax = new Vector2(0f, 0.5f);
-                iconRt.pivot = new Vector2(0f, 0.5f);
-                iconRt.anchoredPosition = new Vector2(0f, 0f);
-                iconRt.sizeDelta = new Vector2(s, s);
-                var img = iconRt.gameObject.AddComponent<Image>();
-                img.sprite = icon;
-                img.raycastTarget = false;
-                img.color = NeonPageData.C.Muted;
-                iconW = s + 8f;
-                var off = text.rectTransform.offsetMin;
-                text.rectTransform.offsetMin = new Vector2(off.x + iconW, off.y);
-            }
             var le = go.gameObject.AddComponent<LayoutElement>();
-            le.preferredWidth = Mathf.Max(80f, text.preferredWidth + 8f + iconW);
+            le.preferredWidth = Mathf.Max(80f, text.preferredWidth + 8f);
             le.preferredHeight = 44f;
             return text;
         }
