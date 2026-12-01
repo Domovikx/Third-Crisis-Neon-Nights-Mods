@@ -122,3 +122,12 @@ html:lang(ko) h1,
 html:lang(ko) h2 {
   line-height: 1.4 !important;
 }
+
+/* Лайтбокс галереи: затемнение и блокировка прокрутки страницы. */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
