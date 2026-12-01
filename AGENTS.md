@@ -119,7 +119,9 @@ po/                        # template.pot + <lang>.po — ИСТОЧНИК ПР�
 fonts/                     # TTF для кириллицы/ CJK
 runtime/                   # артефакты сборки (DLL, patch_*.dat) — не трекаются
 scripts/                   # общие скрипты репо (поиск игры и пр.)
-docs/                      # архитектура, миграция
+installer-ui/              # менеджер установки (Tauri 2 + React + StyleX)
+site/                      # лендинг (Vite + React + StyleX, GitHub Pages)
+docs/                      # архитектура, миграция; дизайн менеджера — manager-ui-spec.md
 tasks/                     # очередь задач (протокол — tasks/README.md)
 tmp/                       # временное, в git не попадает
 ```
@@ -253,6 +255,11 @@ npm run typecheck      # tsc --noEmit
 npm run lint           # oxlint
 npm run format         # prettier --write
 npm run verify         # всё вместе
+
+# менеджер и лендинг
+npm --prefix installer-ui test          # vitest (экраны, reducer, язык перевода)
+npm --prefix installer-ui run tauri build   # exe + NSIS-установщик
+npm --prefix site run test:e2e          # playwright (лендинг)
 ```
 
 Путь к игре: `TCNN_GAME_DIR` (иначе — автопоиск по Steam-библиотекам, `scripts/game_dir.mts`).
