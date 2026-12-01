@@ -30,6 +30,27 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   it: "Italiano",
 };
 
+const LOCALE_KEY = "tcnn-manager-locale";
+
+/** Сохранённый выбор языка (localStorage); SSR/WebView без storage — null. */
+export function savedLocale(): Locale | null {
+  try {
+    const value = globalThis.localStorage?.getItem(LOCALE_KEY);
+    return value && (LOCALES as readonly string[]).includes(value) ? (value as Locale) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Запомнить выбор пользователя. */
+export function persistLocale(locale: Locale): void {
+  try {
+    globalThis.localStorage?.setItem(LOCALE_KEY, locale);
+  } catch {
+    /* приватный режим — просто не запоминаем */
+  }
+}
+
 export type Vars = Record<string, string | number>;
 
 /** Перевод строки с подстановкой `{name}`. */

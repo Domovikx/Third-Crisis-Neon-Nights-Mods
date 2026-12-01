@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 
 import { initialState, localeFromSystem, reduce } from "@/core/flow";
-import type { Locale } from "@/i18n";
+import { persistLocale, savedLocale, type Locale } from "@/i18n";
 import type { Screen } from "@/core/flow";
 import type { InstallerPlatform } from "@/core/types";
 
@@ -38,7 +38,7 @@ export function useManager(platform: InstallerPlatform) {
     void Promise.all([platform.systemLocale(), platform.payloadStatus()])
       .then(([system, payload]) => {
         if (!alive) return;
-        dispatch({ type: "setLocale", locale: localeFromSystem(system) });
+        dispatch({ type: "setLocale", locale: savedLocale() ?? localeFromSystem(system) });
         dispatch({ type: "payload", payload });
         setReady(true);
       })
@@ -134,6 +134,7 @@ export function useManager(platform: InstallerPlatform) {
   }, []);
 
   const setLocale = useCallback((locale: Locale) => {
+    persistLocale(locale);
     dispatch({ type: "setLocale", locale });
   }, []);
 
