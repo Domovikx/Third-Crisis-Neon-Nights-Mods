@@ -1,0 +1,43 @@
+import * as stylex from "@stylexjs/stylex";
+
+export const styles = stylex.create({
+  rows: { display: "flex", flexDirection: "column" },
+  banner: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    columnGap: 10,
+    rowGap: 4,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--accent)",
+    borderRadius: 8,
+    backgroundColor: "rgba(107, 116, 246, 0.1)",
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 12,
+    paddingRight: 12,
+    fontSize: 13,
+  },
+  bannerLink: {
+    appearance: "none",
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    color: "var(--accent)",
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+    textDecorationLine: "underline",
+    ":focus-visible": {
+      outlineWidth: 2,
+      outlineStyle: "solid",
+      outlineColor: "var(--accent)",
+      outlineOffset: 2,
+    },
+  },
+});

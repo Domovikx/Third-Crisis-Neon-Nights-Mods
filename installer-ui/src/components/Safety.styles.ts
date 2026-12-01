@@ -1,0 +1,45 @@
+import * as stylex from "@stylexjs/stylex";
+
+export const styles = stylex.create({
+  strip: {
+    display: "flex",
+    flexWrap: "wrap",
+    columnGap: 8,
+    rowGap: 8,
+  },
+  list: {
+    marginTop: 0,
+    marginRight: 0,
+    marginBottom: 0,
+    marginLeft: 0,
+    paddingLeft: 18,
+    display: "flex",
+    flexDirection: "column",
+    gap: 6,
+    color: "var(--muted)",
+    fontSize: 13,
+    lineHeight: 1.45,
+  },
+  support: {
+    appearance: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    paddingTop: 2,
+    paddingBottom: 2,
+    paddingLeft: 0,
+    paddingRight: 0,
+    color: "var(--muted)",
+    fontSize: 13,
+    cursor: "pointer",
+    ":hover": { color: "var(--text)" },
+    ":focus-visible": {
+      outlineWidth: 2,
+      outlineStyle: "solid",
+      outlineColor: "var(--accent)",
+      outlineOffset: 2,
+    },
+  },
+});

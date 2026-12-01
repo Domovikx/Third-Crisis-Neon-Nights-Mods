@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   canApply,
+  defaultTranslateLang,
   initialState,
   installPercent,
   isInstalled,
@@ -189,6 +190,40 @@ describe("языки", () => {
     expect(localeFromSystem("de-DE")).toBe("de");
     expect(localeFromSystem("fr-CA")).toBe("fr");
     expect(localeFromSystem("xx-YY")).toBe("en");
+  });
+
+  it("язык перевода: подставляется из интерфейса, если он есть в пакете", () => {
+    let state = reduce(initialState("de"), { type: "payload", payload });
+    expect(state.translateLang).toBe("de");
+
+    // Язык интерфейса меняется — предвыбор идёт следом, пока его не трогали.
+    state = reduce(state, { type: "setLocale", locale: "ru" });
+    expect(state.translateLang).toBe("ru");
+
+    // Ручной выбор не перебивается ни сменой языка, ни новым пакетом.
+    state = reduce(state, { type: "setTranslateLang", lang: "de" });
+    state = reduce(state, { type: "setLocale", locale: "ru" });
+    expect(state.translateLang).toBe("de");
+    state = reduce(state, {
+      type: "payload",
+      payload: { ...payload, langs: ["de", "ru", "es"] },
+    });
+    expect(state.translateLang).toBe("de");
+  });
+
+  it("en и чужой язык не дают предвыбора: человек выбирает сам", () => {
+    expect(reduce(initialState("en"), { type: "payload", payload }).translateLang).toBeNull();
+    expect(reduce(initialState("ko"), { type: "payload", payload }).translateLang).toBeNull();
+    expect(defaultTranslateLang("ru", ["de", "en"])).toBeNull();
+  });
+
+  it("первый кадр — «ищем», а не «не найдена»", () => {
+    const state = initialState();
+    expect(state.detecting).toBe(true);
+    expect(state.detectTried).toBe(false);
+    expect(reduce(state, { type: "refreshDone", game, status: notInstalled }).detectTried).toBe(
+      true,
+    );
   });
 
   it("без busy и при отсутствии данных применять нельзя", () => {

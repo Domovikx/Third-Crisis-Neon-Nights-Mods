@@ -1,19 +1,27 @@
 import type { VerifyResult } from "@/core/types";
 import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
-import { Button, Note, Panel, Row } from "@/ui/primitives";
+import { Button, Disclosure, Note, Panel, Row } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
-import { common } from "./common.styles";
+import { PlayIcon } from "@/ui/icons";
+import { styles } from "./status/cards.styles";
 
 export const ROOT = "Verify";
 
 const MAX_DETAILS = 30;
 
+/**
+ * Проверка — вердикт с действием: «всё на месте» ведёт в игру, «не хватает
+ * файлов» ведёт в обновление. Раньше это была страница-тупик со счётчиками.
+ */
 export function Verify(props: {
   locale: Locale;
   result: VerifyResult | null;
   busy: boolean;
   error: string | null;
+  canUpdate: boolean;
+  onUpdate: () => void;
+  onPlay: () => void;
   onBack: () => void;
 }) {
   const { locale, result, busy, error } = props;
@@ -23,10 +31,11 @@ export function Verify(props: {
   const details = result
     ? [...result.missing, ...result.modified.map((item) => item.path), ...result.unlisted]
     : [];
+  const ok = Boolean(result?.installed && result.ok);
 
   return (
-    <div className={cx(common.stack)} data-testid={ROOT}>
-      <h1 className={cx(common.title)}>{tr("verifyTitle")}</h1>
+    <div className={cx(styles.stack)} data-testid={ROOT}>
+      <h1 className={cx(styles.title)}>{tr("verifyTitle")}</h1>
 
       {error ? <Note tone="error">{errorText(locale, error)}</Note> : null}
       {busy ? <Note>{tr("verifyRunning")}</Note> : null}
@@ -46,22 +55,39 @@ export function Verify(props: {
               <Row label={tr("rowChecked")} value={result.checked} />
               <Row label={tr("rowModified")} value={result.modified.length} />
               <Row label={tr("rowUnlisted")} value={result.unlisted.length} />
-              {result.lang ? <Row label={tr("rowLang")} value={result.lang.toUpperCase()} /> : null}
             </Panel>
           ) : null}
 
           {details.length ? (
-            <ul className={cx(common.details)} data-testid={`${ROOT}--details`}>
-              {details.slice(0, MAX_DETAILS).map((path) => (
-                <li key={path}>{path}</li>
-              ))}
-            </ul>
+            <Disclosure summary={tr("verifyShowFiles")} testId={`${ROOT}--details`}>
+              <ul className={cx(styles.fileList)}>
+                {details.slice(0, MAX_DETAILS).map((path) => (
+                  <li key={path}>{path}</li>
+                ))}
+              </ul>
+            </Disclosure>
           ) : null}
         </>
       ) : null}
 
-      <div className={cx(common.field)}>
-        <Button variant="primary" onClick={props.onBack} testId={`${ROOT}--back`}>
+      <div className={cx(styles.actionsStart)}>
+        {!busy && result ? (
+          ok ? (
+            <Button
+              variant="primary"
+              onClick={props.onPlay}
+              icon={<PlayIcon size={15} />}
+              testId={`${ROOT}--play`}
+            >
+              {tr("actionPlay")}
+            </Button>
+          ) : result.installed && props.canUpdate ? (
+            <Button variant="primary" onClick={props.onUpdate} testId={`${ROOT}--update`}>
+              {tr("actionUpdate")}
+            </Button>
+          ) : null
+        ) : null}
+        <Button variant="ghost" onClick={props.onBack} testId={`${ROOT}--back`}>
           {tr("back")}
         </Button>
       </div>

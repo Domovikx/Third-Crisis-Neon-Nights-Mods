@@ -75,7 +75,9 @@ fn log(line: &str) {
     }
 }
 
-/// Язык интерфейса по системе: `ru` для русской Windows, иначе `en`.
+/// База системной локали («de-DE» → «de»), без выбора дефолта.
+/// Решает TS (`localeFromSystem`): он сверяется со списком LOCALES и падает
+/// в `en`; зашивать здесь «только ru/en» нельзя — менеджер говорит на 11 языках.
 #[tauri::command]
 fn system_locale() -> String {
     let raw = {
@@ -93,11 +95,12 @@ fn system_locale() -> String {
             std::env::var("LANG").unwrap_or_default()
         }
     };
-    if raw.to_lowercase().starts_with("ru") {
-        "ru".to_string()
-    } else {
-        "en".to_string()
-    }
+    let base = raw
+        .split(|c: char| c == '-' || c == '_' || c == '.')
+        .next()
+        .unwrap_or("")
+        .to_lowercase();
+    base
 }
 
 /// Найти игру: env `TCNN_GAME_DIR` → Steam-библиотеки.
@@ -261,13 +264,70 @@ fn verify_mod(game_dir: String) -> Result<VerifyResult, String> {
     Ok(result)
 }
 
+/// Запустить игру. Через Steam (`rungameid` — оверлей и DRM работают как
+/// обычно), а если протокол не поднялся — напрямую exe из папки игры.
+#[tauri::command]
+fn launch_game(game_dir: String) -> Result<(), String> {
+    let dir = PathBuf::from(&game_dir);
+    if !detect::check_game_dir(Some(&dir)).ok {
+        return Err("game-invalid".to_string());
+    }
+    log(&format!("launch game={game_dir}"));
+    #[cfg(target_os = "windows")]
+    {
+        use neon_manager_core::STEAM_APP_ID;
+        let uri = format!("steam://rungameid/{STEAM_APP_ID}");
+        if std::process::Command::new("cmd")
+            .args(["/C", "start", "", &uri])
+            .spawn()
+            .is_ok()
+        {
+            return Ok(());
+        }
+        let exe = dir.join(format!("{}.exe", neon_manager_core::GAME_FOLDER));
+        if !exe.is_file() {
+            return Err("game-invalid".to_string());
+        }
+        std::process::Command::new(exe)
+            .current_dir(&dir)
+            .spawn()
+            .map_err(|error| error.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("запуск игры поддерживается только на Windows".to_string())
+}
+
+/// Открыть папку игры в Проводнике (только сама папка установки).
+#[tauri::command]
+fn open_folder(path: String) -> Result<(), String> {
+    let dir = PathBuf::from(&path);
+    if !detect::check_game_dir(Some(&dir)).ok {
+        return Err("unsafe-path".to_string());
+    }
+    log(&format!("open-folder path={path}"));
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("explorer.exe")
+            .arg(&dir)
+            .spawn()
+            .map_err(|error| error.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("открытие папок поддерживается только на Windows".to_string())
+}
+
 /// Открыть внешнюю ссылку в браузере. Разрешены только адреса проекта:
 /// вебвью не должен уметь запускать произвольные URL из UI/логов.
 #[tauri::command]
 fn open_url(url: String) -> Result<(), String> {
-    const ALLOWED: [&str; 2] = [
+    const ALLOWED: [&str; 4] = [
         "https://github.com/Domovikx/",
         "https://domovikx.github.io/",
+        // Кнопки «Открыть страницу в Steam» и «Поддержать перевод» (S1/подвал).
+        "https://store.steampowered.com/app/3400350",
+        "https://boosty.to/domovikx",
     ];
     if !ALLOWED.iter().any(|prefix| url.starts_with(prefix)) {
         return Err(format!("ссылка не разрешена: {url}"));
@@ -298,6 +358,8 @@ pub fn run() {
             update_mod,
             uninstall_mod,
             verify_mod,
+            launch_game,
+            open_folder,
             open_url
         ])
         .run(tauri::generate_context!())

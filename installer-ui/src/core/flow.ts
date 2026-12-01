@@ -29,6 +29,12 @@ export interface ManagerState {
   status: StatusResult | null;
   payload: PayloadStatus | null;
   detecting: boolean;
+  /** Поиск хотя бы раз завершился: до этого «не найдена» не показываем. */
+  detectTried: boolean;
+  /** Язык перевода, который будет установлен (null — человек ещё не выбрал). */
+  translateLang: Locale | null;
+  /** Человек выбирал язык вручную: авто-подстановка его больше не перебивает. */
+  translateLangTouched: boolean;
   /** Ошибка проверки выбранной вручную папки (код). */
   folderError: string | null;
   /** Чего не хватает в выбранной папке (маркеры). */
@@ -47,6 +53,7 @@ export interface ManagerState {
 export type ManagerAction =
   | { type: "navigate"; screen: Screen }
   | { type: "setLocale"; locale: Locale }
+  | { type: "setTranslateLang"; lang: Locale | null }
   | { type: "payload"; payload: PayloadStatus }
   | { type: "refreshStart" }
   | { type: "refreshDone"; game: GameInfo | null; status: StatusResult | null }
@@ -62,14 +69,19 @@ export type ManagerAction =
   | { type: "fail"; code: string }
   | { type: "clearError" };
 
-export function initialState(locale: Locale = "ru"): ManagerState {
+export function initialState(locale: Locale = "en"): ManagerState {
   return {
     screen: "status",
     locale,
     game: null,
     status: null,
     payload: null,
-    detecting: false,
+    // Первый кадр — «ищем игру», а не «игра не найдена»: иначе окно мигает
+    // худшим сценарием на каждом запуске (рецензия первого запуска).
+    detecting: true,
+    detectTried: false,
+    translateLang: null,
+    translateLangTouched: false,
     folderError: null,
     folderMissing: [],
     busy: false,
@@ -80,6 +92,16 @@ export function initialState(locale: Locale = "ru"): ManagerState {
     uninstall: null,
     verify: null,
   };
+}
+
+/**
+ * Язык перевода по умолчанию: язык интерфейса, если пакет его содержит.
+ * `en` в пакете означает «без словаря» (оригинал), поэтому предвыбора нет —
+ * человек должен выбрать язык осознанно.
+ */
+export function defaultTranslateLang(locale: Locale, langs: readonly string[]): Locale | null {
+  if (locale === "en") return null;
+  return langs.includes(locale) ? locale : null;
 }
 
 /** Язык по умолчанию: первый поддерживаемый код из системы, иначе en. */
@@ -120,15 +142,30 @@ export function reduce(state: ManagerState, action: ManagerAction): ManagerState
         folderMissing: [],
       };
     case "setLocale":
-      return { ...state, locale: action.locale };
+      return {
+        ...state,
+        locale: action.locale,
+        translateLang: state.translateLangTouched
+          ? state.translateLang
+          : defaultTranslateLang(action.locale, state.payload?.langs ?? []),
+      };
+    case "setTranslateLang":
+      return { ...state, translateLang: action.lang, translateLangTouched: true };
     case "payload":
-      return { ...state, payload: action.payload };
+      return {
+        ...state,
+        payload: action.payload,
+        translateLang: state.translateLangTouched
+          ? state.translateLang
+          : defaultTranslateLang(state.locale, action.payload.langs),
+      };
     case "refreshStart":
       return { ...state, detecting: true, folderError: null, folderMissing: [] };
     case "refreshDone":
       return {
         ...state,
         detecting: false,
+        detectTried: true,
         game: action.game,
         status: action.status,
       };

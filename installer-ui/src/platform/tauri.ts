@@ -42,6 +42,8 @@ export const tauriPlatform: InstallerPlatform = {
   updateMod: (gameDir) => invoke<InstallResult>("update_mod", { gameDir }),
   uninstall: (gameDir) => invoke<UninstallResult>("uninstall_mod", { gameDir }),
   verify: (gameDir) => invoke<VerifyResult>("verify_mod", { gameDir }),
+  launchGame: (gameDir) => invoke<void>("launch_game", { gameDir }),
+  openFolder: (path) => invoke<void>("open_folder", { path }),
   openExternal: (url) => invoke<void>("open_url", { url }),
   onProgress: (callback) => {
     let unlisten: (() => void) | null = null;

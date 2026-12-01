@@ -3,10 +3,15 @@ import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
 import { Button, Note, Panel, Row } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
-import { common } from "./common.styles";
+import { PlayIcon } from "@/ui/icons";
+import { styles } from "./status/cards.styles";
 
 export const ROOT = "Uninstall";
 
+/**
+ * Удаление: подтверждение без чекбокса (операция обратима переустановкой) и
+ * финал с «Играть» — игра в оригинале тоже нормальный результат.
+ */
 export function Uninstall(props: {
   locale: Locale;
   game: GameInfo | null;
@@ -15,6 +20,7 @@ export function Uninstall(props: {
   error: string | null;
   onConfirm: () => void;
   onCancel: () => void;
+  onPlay: () => void;
   onBack: () => void;
 }) {
   const { locale, game, busy, result, error } = props;
@@ -22,13 +28,14 @@ export function Uninstall(props: {
     t(locale, key, vars);
 
   return (
-    <div className={cx(common.stack)} data-testid={ROOT}>
-      <h1 className={cx(common.title)}>{result ? tr("uninstallDone") : tr("uninstallTitle")}</h1>
+    <div className={cx(styles.stack)} data-testid={ROOT}>
+      <h1 className={cx(styles.title)}>{result ? tr("uninstallDone") : tr("uninstallTitle")}</h1>
 
       {error ? <Note tone="error">{errorText(locale, error)}</Note> : null}
 
       {result ? (
         <>
+          <p className={cx(styles.lead)}>{tr("uninstallDoneLine")}</p>
           <Note tone={result.kept.length ? "warn" : "ok"}>
             {tr("uninstallDeleted", { count: result.deleted.length })}
           </Note>
@@ -36,17 +43,25 @@ export function Uninstall(props: {
             <Row label={tr("rowKept")} value={result.kept.length} />
             <Row label={tr("rowDirs")} value={result.removedDirs.length} />
           </Panel>
-          <div className={cx(common.field)}>
-            <Button variant="primary" onClick={props.onBack} testId={`${ROOT}--back`}>
+          <div className={cx(styles.actionsStart)}>
+            <Button
+              variant="primary"
+              onClick={props.onPlay}
+              icon={<PlayIcon size={15} />}
+              testId={`${ROOT}--play`}
+            >
+              {tr("actionPlay")}
+            </Button>
+            <Button variant="ghost" onClick={props.onBack} testId={`${ROOT}--back`}>
               {tr("back")}
             </Button>
           </div>
         </>
       ) : (
         <>
-          <p className={cx(common.lead)}>{tr("uninstallBody")}</p>
-          {game ? <Row label={tr("gameFolder")} value={game.path} /> : null}
-          <div className={cx(common.field)}>
+          <p className={cx(styles.lead)}>{tr("uninstallBody")}</p>
+          {game ? <p className={cx(styles.path)}>{game.path}</p> : null}
+          <div className={cx(styles.actionsStart)}>
             <Button
               variant="danger"
               onClick={props.onConfirm}
@@ -61,7 +76,7 @@ export function Uninstall(props: {
               disabled={busy}
               testId={`${ROOT}--cancel`}
             >
-              {tr("cancel")}
+              {tr("uninstallCancel")}
             </Button>
           </div>
         </>

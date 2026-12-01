@@ -1,193 +1,172 @@
-import type { GameInfo, PayloadStatus, StatusResult } from "@/core/types";
 import type { Locale } from "@/i18n";
-import { errorText, t } from "@/i18n";
+import { translateLangs, t, type MessageKey } from "@/i18n";
+import type { GameInfo, PayloadStatus, StatusResult } from "@/core/types";
 import { updateAvailable } from "@/core/flow";
-import { Button, Note, Panel, Row } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
-import { common } from "./common.styles";
+import { Button, Note, Panel, Skeleton } from "@/ui/primitives";
+import { UpdateBanner } from "@/components/Info";
+import { ErrorCard } from "@/components/ErrorCard";
+
+import { InstallCard } from "./status/InstallCard";
+import { InstalledCard } from "./status/InstalledCard";
+import { NotFoundCard } from "./status/NotFoundCard";
+import { styles } from "./status/cards.styles";
 
 export const ROOT = "Status";
 
-const EXE = "Third Crisis Neon Nights.exe";
-
-function IntegrityNote(props: { locale: Locale; status: StatusResult }) {
-  const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
-    t(props.locale, key, vars);
-  const { state, missing, modified } = props.status.integrity;
-  const text =
-    state === "ok"
-      ? tr("integrityOk")
-      : state === "missing"
-        ? tr("integrityMissing", { count: missing })
-        : state === "modified"
-          ? tr("integrityModified", { count: modified })
-          : state === "broken"
-            ? tr("integrityBroken")
-            : tr("integrityUnknown");
-  const tone =
-    state === "ok" ? "ok" : state === "unknown" ? "info" : state === "broken" ? "error" : "warn";
-  return <Note tone={tone}>{`${tr("integrityLabel")}: ${text}`}</Note>;
-}
-
 export function Status(props: {
   locale: Locale;
+  appVersion: string;
   game: GameInfo | null;
   status: StatusResult | null;
   payload: PayloadStatus | null;
   detecting: boolean;
-  folderError: string | null;
-  folderMissing: string[];
+  translateLang: Locale | null;
   busy: boolean;
   error: string | null;
+  diagnostics: string;
+  folderError: string | null;
+  folderMissing: string[];
   onRefresh: () => void;
   onChooseFolder: () => void;
   onInstall: () => void;
   onUpdate: () => void;
   onVerify: () => void;
   onUninstall: () => void;
+  onPlay: () => void;
+  onOpenFolder: () => void;
+  onSelectLang: (lang: Locale) => void;
+  onOpenSource: () => void;
+  onOpenReleases: () => void;
+  onOpenSteam: () => void;
+  onReport: () => void;
 }) {
-  const { locale, game, status, payload, detecting, busy } = props;
-  const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
-    t(locale, key, vars);
+  const { locale, game, status, payload } = props;
+  const tr = (key: MessageKey, vars?: Record<string, string | number>) => t(locale, key, vars);
   const installed = Boolean(status?.installed);
   const hasUpdate = updateAvailable({ status, payload });
   const unknownVersion = Boolean(installed && payload?.exists && !status?.version);
-  const payloadReady = Boolean(payload?.exists);
+  const payloadMissing = Boolean(payload && !payload.exists);
+  const langs = translateLangs(payload?.langs ?? []);
+  // Сохранённый выбор мог остаться от прошлого пакета: чип не нажат — кнопки нет.
+  const selectedLang =
+    props.translateLang && langs.includes(props.translateLang) ? props.translateLang : null;
+  const showSkeleton = props.detecting && !game;
+
+  const title = showSkeleton
+    ? tr("statusSearching")
+    : !game
+      ? tr("gameNotFound")
+      : installed
+        ? tr("installedTitle")
+        : payloadMissing
+          ? tr("payloadMissingTitle")
+          : tr("installTitle");
 
   return (
-    <div className={cx(common.stack)} data-testid={ROOT}>
-      <div className={cx(common.headRow)}>
-        <h1 className={cx(common.title)}>{tr("statusTitle")}</h1>
+    <div className={cx(styles.stack)} data-testid={ROOT}>
+      <div className={cx(styles.headRow)}>
+        <h1 className={cx(styles.title)}>{title}</h1>
         <Button
           variant="ghost"
           onClick={props.onRefresh}
-          disabled={busy}
+          disabled={props.busy || props.detecting}
           testId={`${ROOT}--refresh`}
         >
           {tr("refresh")}
         </Button>
       </div>
 
-      {props.error ? <Note tone="error">{errorText(locale, props.error)}</Note> : null}
-      {detecting ? <Note>{tr("statusSearching")}</Note> : null}
+      {props.error ? (
+        <ErrorCard
+          locale={locale}
+          error={props.error}
+          title={tr("opFailedTitle")}
+          diagnostics={props.diagnostics}
+          onRetry={props.onRefresh}
+          onReport={props.onReport}
+        />
+      ) : null}
 
-      {!detecting && game ? (
-        <Panel testId={`${ROOT}--game`}>
-          <div className={cx(common.headRow)}>
-            <h2 className={cx(common.sectionTitle)}>{tr("gameFound")}</h2>
-            <span className={cx(common.badge, installed ? common.badgeOk : common.badgeWarn)}>
-              {installed ? tr("modInstalled") : tr("modNotInstalled")}
-            </span>
-          </div>
-          <Row label={tr("gameFolder")} value={game.path} />
-          <Row label={tr("steamBuild")} value={game.buildId ?? "—"} />
+      {showSkeleton ? (
+        <Panel testId={`${ROOT}--searching`}>
+          <Skeleton />
+        </Panel>
+      ) : null}
 
-          {installed && status ? (
-            <>
-              <Row label={tr("rowVersion")} value={status.version ?? tr("versionUnknown")} />
-              <Row label={tr("rowLang")} value={status.lang ? status.lang.toUpperCase() : "—"} />
-              <Row label={tr("rowFiles")} value={status.files} />
-              <IntegrityNote locale={locale} status={status} />
-            </>
-          ) : (
-            <>
-              <p className={cx(common.muted)}>{tr("modNotInstalled")}</p>
-              {status?.modDirExists ? <Note tone="warn">{tr("manifestPending")}</Note> : null}
-            </>
-          )}
+      {!props.detecting && !game ? (
+        <NotFoundCard
+          locale={locale}
+          busy={props.busy}
+          folderError={props.folderError}
+          folderMissing={props.folderMissing}
+          payloadMissing={payloadMissing}
+          onChooseFolder={props.onChooseFolder}
+          onOpenSteam={props.onOpenSteam}
+        />
+      ) : null}
 
-          {payloadReady ? (
-            <>
-              <p className={cx(common.muted)}>
-                {tr("payloadLine", {
-                  version: payload?.version ?? "—",
-                  count: payload?.langs.length ?? 0,
-                })}
-              </p>
-              {hasUpdate ? (
-                <Note tone="warn">
-                  {tr("updateAvailable", {
-                    from: status?.version ?? "—",
-                    to: payload?.version ?? "—",
-                  })}
-                </Note>
-              ) : unknownVersion ? (
-                <Note tone="warn">
-                  {tr("updateFromUnknown", { version: payload?.version ?? "—" })}
-                </Note>
-              ) : null}
-            </>
-          ) : (
-            <Note tone="warn">{tr("payloadMissing")}</Note>
-          )}
-
-          <div className={cx(common.headRow)}>
-            <div />
-            <div className={cx(common.field)}>
-              {!installed ? (
-                <Button
-                  variant="primary"
-                  onClick={props.onInstall}
-                  disabled={!payloadReady || busy}
-                  testId={`${ROOT}--install`}
-                >
-                  {tr("actionInstall")}
-                </Button>
-              ) : (
-                <Button
-                  variant={hasUpdate || unknownVersion ? "primary" : "default"}
-                  onClick={props.onUpdate}
-                  disabled={!payloadReady || busy}
-                  testId={`${ROOT}--update`}
-                >
-                  {tr("actionUpdate")}
-                </Button>
-              )}
-              <Button
-                onClick={props.onVerify}
-                disabled={busy || !installed}
-                testId={`${ROOT}--verify`}
-              >
-                {tr("actionVerify")}
-              </Button>
-              {installed ? (
-                <Button
-                  variant="danger"
-                  onClick={props.onUninstall}
-                  disabled={busy}
-                  testId={`${ROOT}--uninstall`}
-                >
-                  {tr("actionUninstall")}
-                </Button>
-              ) : null}
-            </div>
+      {payloadMissing && game && !installed ? (
+        <Panel testId={`${ROOT}--payload-missing`}>
+          <h2 className={cx(styles.langTitle)}>{tr("payloadMissingTitle")}</h2>
+          <p className={cx(styles.muted)}>{tr("payloadMissing")}</p>
+          <div className={cx(styles.actions)}>
+            <Button variant="primary" onClick={props.onOpenReleases} testId={`${ROOT}--downloads`}>
+              {tr("actionOpenDownloads")}
+            </Button>
           </div>
         </Panel>
       ) : null}
 
-      {!detecting && !game ? (
-        <Panel testId={`${ROOT}--not-found`}>
-          <h2 className={cx(common.sectionTitle)}>{tr("gameNotFound")}</h2>
-          <p className={cx(common.lead)}>{tr("gameNotFoundBody", { exe: EXE })}</p>
-          {props.folderError ? (
-            <Note tone="warn">
-              {props.folderMissing.length
-                ? tr("folderInvalid", { missing: props.folderMissing.join(", ") })
-                : errorText(locale, props.folderError)}
-            </Note>
+      {game && !showSkeleton && !installed && payload?.exists ? (
+        <InstallCard
+          locale={locale}
+          game={game}
+          payload={payload}
+          langs={langs}
+          selected={selectedLang}
+          busy={props.busy}
+          onSelect={props.onSelectLang}
+          onInstall={props.onInstall}
+          onOpenSource={props.onOpenSource}
+        />
+      ) : null}
+
+      {game && !showSkeleton && installed ? (
+        <>
+          {hasUpdate && payload ? (
+            <UpdateBanner
+              locale={locale}
+              from={status?.version ?? null}
+              to={payload.version}
+              onWhatsNew={props.onOpenReleases}
+            />
           ) : null}
-          <div>
-            <Button
-              variant="primary"
-              onClick={props.onChooseFolder}
-              disabled={busy}
-              testId={`${ROOT}--choose`}
-            >
-              {tr("chooseFolder")}
-            </Button>
-          </div>
-          {payload && !payload.exists ? <Note tone="warn">{tr("payloadMissing")}</Note> : null}
-        </Panel>
+          <InstalledCard
+            locale={locale}
+            game={game}
+            status={status as StatusResult}
+            payload={payload?.exists ? payload : null}
+            langs={langs.length ? langs : translateLangs([status?.lang ?? ""])}
+            selected={selectedLang}
+            busy={props.busy}
+            hasUpdate={hasUpdate}
+            unknownVersion={unknownVersion}
+            onSelectLang={props.onSelectLang}
+            onInstall={props.onInstall}
+            onUpdate={props.onUpdate}
+            onPlay={props.onPlay}
+            onOpenFolder={props.onOpenFolder}
+            onVerify={props.onVerify}
+            onChooseFolder={props.onChooseFolder}
+            onUninstall={props.onUninstall}
+            onOpenSource={props.onOpenSource}
+          />
+        </>
+      ) : null}
+
+      {!props.detecting && !game && payload?.exists === false ? (
+        <Note tone="warn">{tr("payloadMissing")}</Note>
       ) : null}
     </div>
   );

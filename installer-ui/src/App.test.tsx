@@ -4,25 +4,33 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 import { createMockPlatform } from "./platform/mock";
 
+/**
+ * SSR-смоук: проверяем структуру, а не текст, потому что язык интерфейса
+ * приходит из системы (`navigator.language`) и на разных машинах разный.
+ */
 describe("App (SSR-смоук)", () => {
-  it("открывается на статусе менеджера и показывает демо-баннер", () => {
+  it("первый кадр — поиск игры, а не «не найдена»", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
     expect(markup).toContain("NeonTranslatorDX Manager");
-    expect(markup).toContain("Состояние мода");
-    expect(markup).toContain("Демо-режим без Tauri");
+    expect(markup).toContain('data-testid="Status--searching"');
+    expect(markup).not.toContain('data-testid="NotFoundCard"');
     expect(markup).toContain('data-testid="LangSwitcher"');
-    expect(markup).toContain("/flags/ru.svg");
+    expect(markup).toContain("Демо-режим без Tauri");
   });
 
-  it("обратная связь: кнопка ведёт на форму бага в GitHub Issues", () => {
+  it("подвал: версия, правовая строка, поддержка, отчёт", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
     expect(markup).toContain('data-testid="App--feedback"');
-    expect(markup).toContain("GitHub Issues");
+    expect(markup).toContain('data-testid="App--legal"');
+    expect(markup).toContain("Anduo Games");
+    expect(markup).toContain("18+");
+    expect(markup).toContain('data-testid="SupportLink"');
   });
 
-  it("окно менеджера: подзаголовок и переключатель языка", () => {
+  it("шапка: подзаголовок-ценность и переключатель языка", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
-    expect(markup).toContain("Язык интерфейса");
-    expect(markup).toContain("Third Crisis: Neon Nights — перевод под управлением");
+    expect(markup).toContain("Third Crisis");
+    expect(markup).not.toContain("перевод под управлением");
+    expect(markup).toContain("flag");
   });
 });

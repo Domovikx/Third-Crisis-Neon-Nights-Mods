@@ -39,7 +39,9 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
   let installed = options.installed ?? false;
   let installedLang: string | null = installed ? "ru" : null;
   let installedVersion: string | null = installed
-    ? (options.installedVersion ?? MOCK_VERSION)
+    ? options.installedVersion === undefined
+      ? MOCK_VERSION
+      : options.installedVersion
     : null;
   let progressListeners: Array<(progress: InstallProgress) => void> = [];
 
@@ -103,7 +105,10 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
 
   return {
     kind: "mock",
-    systemLocale: async () => "ru-RU",
+    // Язык для проверки длинных строк: `?lang=de` (браузерная локаль тут не в счёт).
+    systemLocale: async () =>
+      (typeof location !== "undefined" && new URLSearchParams(location.search).get("lang")) ||
+      "ru-RU",
     detectGame: async () => (found ? game() : null),
     probeGame: async (path) => ({
       check: { dir: path, ok: true, missing: [] },
@@ -147,6 +152,12 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
     }),
     openExternal: async (url) => {
       console.info("[mock] open", url);
+    },
+    launchGame: async (gameDir) => {
+      console.info("[mock] launch", gameDir);
+    },
+    openFolder: async (path) => {
+      console.info("[mock] folder", path);
     },
     onProgress: (callback) => {
       progressListeners.push(callback);

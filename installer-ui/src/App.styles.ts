@@ -36,6 +36,7 @@ export const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: 10,
+    overflowY: "auto",
   },
   footer: {
     paddingTop: 10,
@@ -49,6 +50,12 @@ export const styles = stylex.create({
     fontSize: 11.5,
     display: "flex",
     justifyContent: "space-between",
-    gap: 12,
+    alignItems: "center",
+    flexWrap: "wrap",
+    columnGap: 12,
+    rowGap: 4,
   },
+  legal: { display: "flex", flexDirection: "column", gap: 2, minWidth: 0 },
+  legalLine: { fontSize: 11, overflowWrap: "break-word" },
+  footerRight: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" },
 });

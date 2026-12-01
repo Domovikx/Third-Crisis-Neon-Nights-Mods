@@ -51,6 +51,42 @@ export function persistLocale(locale: Locale): void {
   }
 }
 
+const TRANSLATE_KEY = "tcnn-manager-translate-lang";
+
+/** Сохранённый язык перевода (отдельно от языка интерфейса). */
+export function savedTranslateLang(): Locale | null {
+  try {
+    const value = globalThis.localStorage?.getItem(TRANSLATE_KEY);
+    return value && (LOCALES as readonly string[]).includes(value) ? (value as Locale) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Запомнить язык перевода. */
+export function persistTranslateLang(locale: Locale | null): void {
+  try {
+    if (locale) globalThis.localStorage?.setItem(TRANSLATE_KEY, locale);
+    else globalThis.localStorage?.removeItem(TRANSLATE_KEY);
+  } catch {
+    /* приватный режим — просто не запоминаем */
+  }
+}
+
+/** Название языка на нём самом (Deutsch, а не DE) — иначе путаница с UI. */
+export function localeLabel(code: string): string {
+  return (LOCALE_LABELS as Record<string, string>)[code] ?? code.toUpperCase();
+}
+
+/**
+ * Языки перевода из пакета: без `en` (оригинал, словаря нет) и в порядке
+ * приоритета из `config/language-priority.json` (= LOCALES).
+ */
+export function translateLangs(langs: readonly string[]): Locale[] {
+  const available = new Set(langs);
+  return LOCALES.filter((code) => code !== "en" && available.has(code));
+}
+
 export type Vars = Record<string, string | number>;
 
 /** Перевод строки с подстановкой `{name}`. */

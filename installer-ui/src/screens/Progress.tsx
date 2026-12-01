@@ -1,62 +1,81 @@
 import { installPercent } from "@/core/flow";
 import type { InstallProgress, ModOperation } from "@/core/types";
-import { shortPath } from "@/core/format";
 import type { Locale } from "@/i18n";
-import { errorText, t } from "@/i18n";
-import { Button, Note, Panel, ProgressBar } from "@/ui/primitives";
+import { LOCALE_LABELS, t } from "@/i18n";
+import { Button, Panel, ProgressBar } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
-import { common } from "./common.styles";
+import { ErrorCard } from "@/components/ErrorCard";
+import { styles } from "./status/cards.styles";
 
 export const ROOT = "Progress";
+
+/** Имя файла без пути: путь ничего не сообщает и занимает всю строку. */
+function fileName(path: string): string {
+  const parts = path.split(/[\\/]/);
+  return parts[parts.length - 1] || path;
+}
 
 export function Progress(props: {
   locale: Locale;
   op: ModOperation | null;
+  lang: Locale | null;
   progress: InstallProgress | null;
   error: string | null;
+  diagnostics: string;
   onRetry: () => void;
   onBack: () => void;
+  onReport: () => void;
 }) {
   const { locale, op, progress, error } = props;
   const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
     t(locale, key, vars);
   const percent = installPercent(progress);
-  const title = op === "update" ? tr("opUpdateTitle") : tr("opInstallTitle");
+  const langName = props.lang ? LOCALE_LABELS[props.lang] : "";
+  const title =
+    op === "update"
+      ? tr("opUpdateTitle")
+      : props.lang
+        ? tr("opInstallLangTitle", { lang: langName })
+        : tr("opInstallTitle");
 
   return (
-    <div className={cx(common.stack)} data-testid={ROOT}>
-      <h1 className={cx(common.title)}>{title}</h1>
-      <Panel>
-        <ProgressBar value={percent} />
-        <div className={cx(common.headRow)}>
-          <span className={cx(common.muted)}>
-            {progress
-              ? tr("progressFile", {
-                  done: progress.done,
-                  total: progress.total,
-                  path: shortPath(progress.path, 48),
-                })
-              : title}
-          </span>
-          <span className={cx(common.muted)}>{percent}%</span>
-        </div>
-        <p className={cx(common.muted)}>{tr("progressNote")}</p>
-      </Panel>
+    <div className={cx(styles.stack)} data-testid={ROOT}>
+      <h1 className={cx(styles.title)}>{title}</h1>
 
       {error ? (
-        <>
-          <Note tone="error">
-            {tr("opFailed")} — {errorText(locale, error)}
-          </Note>
-          <div className={cx(common.field)}>
-            <Button variant="primary" onClick={props.onRetry} testId={`${ROOT}--retry`}>
-              {tr("retry")}
-            </Button>
-            <Button variant="ghost" onClick={props.onBack} testId={`${ROOT}--back`}>
-              {tr("back")}
-            </Button>
+        <ErrorCard
+          locale={locale}
+          error={error}
+          title={tr("opFailedTitle")}
+          diagnostics={props.diagnostics}
+          onRetry={props.onRetry}
+          onReport={props.onReport}
+        />
+      ) : (
+        <Panel>
+          <ProgressBar value={percent} />
+          <div className={cx(styles.headRow)}>
+            <span className={cx(styles.muted)}>
+              {progress
+                ? tr("progressFile", {
+                    done: progress.done,
+                    total: progress.total,
+                    path: fileName(progress.path),
+                  })
+                : title}
+            </span>
+            <span className={cx(styles.muted)}>{percent}%</span>
           </div>
-        </>
+          <p className={cx(styles.muted)}>{tr("progressHint")}</p>
+        </Panel>
+      )}
+
+      {error ? (
+        <div className={cx(styles.actionsStart)}>
+          <Button variant="ghost" onClick={props.onBack} testId={`${ROOT}--back`}>
+            {tr("back")}
+          </Button>
+        </div>
       ) : null}
     </div>
   );

@@ -6,7 +6,13 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 
 import { initialState, localeFromSystem, reduce } from "@/core/flow";
-import { persistLocale, savedLocale, type Locale } from "@/i18n";
+import {
+  persistLocale,
+  persistTranslateLang,
+  savedLocale,
+  savedTranslateLang,
+  type Locale,
+} from "@/i18n";
 import type { Screen } from "@/core/flow";
 import type { InstallerPlatform } from "@/core/types";
 
@@ -17,15 +23,28 @@ function errorMessage(error: unknown): string {
   return String(error);
 }
 
+/** Язык интерфейса до ответа Rust: браузерная локаль уже известна сразу. */
+function initialLocale(): Locale {
+  return savedLocale() ?? localeFromSystem(globalThis.navigator?.language ?? "en");
+}
+
 export function useManager(platform: InstallerPlatform) {
-  const [state, dispatch] = useReducer(reduce, undefined, () => initialState("ru"));
+  const [state, dispatch] = useReducer(reduce, undefined, () => {
+    const saved = savedTranslateLang();
+    return {
+      ...initialState(initialLocale()),
+      translateLang: saved,
+      translateLangTouched: saved !== null,
+    };
+  });
   const [ready, setReady] = useState(false);
 
-  /** Опросить игру и статус мода; вызывается после каждой операции. */
+  /** Опросить игру, статус мода и пакет; вызывается после каждой операции. */
   const refresh = useCallback(async () => {
     dispatch({ type: "refreshStart" });
     try {
-      const game = await platform.detectGame();
+      const [game, payload] = await Promise.all([platform.detectGame(), platform.payloadStatus()]);
+      dispatch({ type: "payload", payload });
       const status = game ? await platform.statusMod(game.path) : null;
       dispatch({ type: "refreshDone", game, status });
     } catch (error) {
@@ -62,16 +81,19 @@ export function useManager(platform: InstallerPlatform) {
   );
 
   const install = useCallback(async () => {
-    if (!state.game?.path) return;
+    if (!state.game?.path || !state.translateLang) return;
     dispatch({ type: "opStart", op: "install" });
     try {
-      const result = await platform.install({ gameDir: state.game.path, lang: "ru" });
+      const result = await platform.install({
+        gameDir: state.game.path,
+        lang: state.translateLang,
+      });
       dispatch({ type: "opDone", op: "install", result });
       void refresh();
     } catch (error) {
       dispatch({ type: "fail", code: errorMessage(error) });
     }
-  }, [platform, refresh, state.game?.path]);
+  }, [platform, refresh, state.game?.path, state.translateLang]);
 
   const update = useCallback(async () => {
     if (!state.game?.path) return;
@@ -138,6 +160,29 @@ export function useManager(platform: InstallerPlatform) {
     dispatch({ type: "setLocale", locale });
   }, []);
 
+  const setTranslateLang = useCallback((lang: Locale | null) => {
+    persistTranslateLang(lang);
+    dispatch({ type: "setTranslateLang", lang });
+  }, []);
+
+  const launchGame = useCallback(async () => {
+    if (!state.game?.path) return;
+    try {
+      await platform.launchGame(state.game.path);
+    } catch (error) {
+      dispatch({ type: "fail", code: errorMessage(error) });
+    }
+  }, [platform, state.game?.path]);
+
+  const openFolder = useCallback(async () => {
+    if (!state.game?.path) return;
+    try {
+      await platform.openFolder(state.game.path);
+    } catch (error) {
+      dispatch({ type: "fail", code: errorMessage(error) });
+    }
+  }, [platform, state.game?.path]);
+
   const clearError = useCallback(() => {
     dispatch({ type: "clearError" });
   }, []);
@@ -154,6 +199,9 @@ export function useManager(platform: InstallerPlatform) {
     chooseFolder,
     navigate,
     setLocale,
+    setTranslateLang,
+    launchGame,
+    openFolder,
     clearError,
   };
 }

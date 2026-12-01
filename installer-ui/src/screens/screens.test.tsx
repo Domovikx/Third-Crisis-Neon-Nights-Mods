@@ -59,19 +59,29 @@ const notInstalled: StatusResult = {
 
 const statusBase = {
   locale: "ru" as const,
+  appVersion: "2026.12.1",
   game,
   payload,
   detecting: false,
+  translateLang: "ru" as const,
   folderError: null,
   folderMissing: [] as string[],
   busy: false,
   error: null,
+  diagnostics: "app 2026.12.1",
   onRefresh: noop,
   onChooseFolder: noop,
   onInstall: noop,
   onUpdate: noop,
   onVerify: noop,
   onUninstall: noop,
+  onPlay: noop,
+  onOpenFolder: noop,
+  onSelectLang: noop,
+  onOpenSource: noop,
+  onOpenReleases: noop,
+  onOpenSteam: noop,
+  onReport: noop,
 };
 
 const installResult: InstallResult = {
@@ -86,72 +96,64 @@ const installResult: InstallResult = {
 };
 
 describe("Status", () => {
-  it("мод не установлен: только «Установить», версия пакета", () => {
+  it("S2: мод не установлен — primary с языком, проверки и удаления нет", () => {
     const markup = html(<Status {...statusBase} status={notInstalled} />);
-    expect(markup).toContain("Состояние мода");
-    expect(markup).toContain("Игра найдена");
-    expect(markup).toContain("Не установлен");
-    expect(markup).toContain('data-testid="Status--install"');
-    expect(markup).not.toContain('data-testid="Status--update"');
-    expect(markup).not.toContain('data-testid="Status--uninstall"');
-    expect(markup).toContain("Пакет: 2026.12.01 · языков: 3");
+    expect(markup).toContain("Установить перевод");
+    expect(markup).toContain("Установить · Русский");
+    expect(markup).toContain("Язык перевода");
+    expect(markup).toContain('data-testid="InstallCard--install"');
+    expect(markup).not.toContain("Status--verify");
+    expect(markup).not.toContain("Status--uninstall");
   });
 
-  it("мод стоит: версия, язык, файлы, целостность и кнопки менеджера", () => {
-    const markup = html(<Status {...statusBase} status={installed} />);
-    expect(markup).toContain("Установлен");
-    expect(markup).toContain("2026.11.25");
-    expect(markup).toContain(">RU<");
-    expect(markup).toContain(">14<");
-    expect(markup).toContain("Целостность: ok");
-    expect(markup).toContain("Доступно обновление: 2026.11.25 → 2026.12.01");
-    expect(markup).toContain('data-testid="Status--update"');
-    expect(markup).toContain('data-testid="Status--verify"');
-    expect(markup).toContain('data-testid="Status--uninstall"');
-    expect(markup).not.toContain('data-testid="Status--install"');
+  it("S2: язык не выбран — кнопки нет, есть подсказка", () => {
+    const markup = html(<Status {...statusBase} status={notInstalled} translateLang={null} />);
+    expect(markup).toContain("Выберите язык выше, чтобы продолжить");
+    expect(markup).not.toContain('data-testid="InstallCard--install"');
   });
 
-  it("версии совпадают — обновление не предлагается", () => {
+  it("S3: установлено и актуально — primary «Играть», целостность не шумит", () => {
     const markup = html(
       <Status {...statusBase} status={{ ...installed, version: payload.version }} />,
     );
+    expect(markup).toContain("Перевод установлен");
+    expect(markup).toContain('data-testid="InstalledCard--play"');
+    expect(markup).toContain('data-testid="InstalledCard--folder"');
     expect(markup).not.toContain("Доступно обновление");
-    expect(markup).toContain('data-testid="Status--update"');
+    expect(markup).not.toContain("Целостность: ok");
+    expect(markup).toContain("F9");
   });
 
-  it("целостность: не хватает / изменены / манифест повреждён", () => {
-    const missing = html(
+  it("S4: есть обновление — primary «Обновить до», secondary «Играть»", () => {
+    const markup = html(<Status {...statusBase} status={installed} />);
+    expect(markup).toContain("Доступно обновление: 2026.11.25 → 2026.12.01");
+    expect(markup).toContain("Обновить до 2026.12.01");
+    expect(markup).toContain('data-testid="InstalledCard--play-secondary"');
+    expect(markup).toContain('data-testid="UpdateBanner--whats-new"');
+  });
+
+  it("S5: версия неизвестна — info, не warn; обновление как выход", () => {
+    const markup = html(<Status {...statusBase} status={{ ...installed, version: null }} />);
+    expect(markup).toContain("Версия неизвестна");
+    expect(markup).toContain("Обновите, чтобы менеджер взял установку под контроль");
+    expect(markup).toContain("Обновить до 2026.12.01");
+  });
+
+  it("целостность не ok — предупреждение по факту", () => {
+    const markup = html(
       <Status
         {...statusBase}
         status={{
           ...installed,
+          version: payload.version,
           integrity: { ...installed.integrity, state: "missing", missing: 2 },
         }}
       />,
     );
-    expect(missing).toContain("не хватает файлов: 2");
-
-    const modified = html(
-      <Status
-        {...statusBase}
-        status={{
-          ...installed,
-          integrity: { ...installed.integrity, state: "modified", modified: 1 },
-        }}
-      />,
-    );
-    expect(modified).toContain("изменены: 1");
-
-    const broken = html(
-      <Status
-        {...statusBase}
-        status={{ ...installed, integrity: { ...installed.integrity, state: "broken" } }}
-      />,
-    );
-    expect(broken).toContain("манифест повреждён");
+    expect(markup).toContain("не хватает файлов: 2");
   });
 
-  it("игра не найдена: выбор папки и подсказка", () => {
+  it("S1: игра не найдена — папка, Steam и инструкция", () => {
     const markup = html(
       <Status
         {...statusBase}
@@ -162,11 +164,20 @@ describe("Status", () => {
       />,
     );
     expect(markup).toContain("Игра не найдена");
-    expect(markup).toContain('data-testid="Status--choose"');
+    expect(markup).toContain('data-testid="NotFoundCard--choose"');
+    expect(markup).toContain('data-testid="NotFoundCard--steam"');
+    expect(markup).toContain("Как найти папку");
     expect(markup).toContain("не хватает Third Crisis Neon Nights.exe");
   });
 
-  it("нет payload: установка недоступна и есть предупреждение", () => {
+  it("S0: первый кадр — «ищем игру», а не «не найдена»", () => {
+    const markup = html(<Status {...statusBase} game={null} status={null} detecting={true} />);
+    expect(markup).toContain("Ищем игру");
+    expect(markup).not.toContain("Игра не найдена");
+    expect(markup).not.toContain("NotFoundCard");
+  });
+
+  it("S6: нет пакета — установки нет, есть страница загрузки", () => {
     const markup = html(
       <Status
         {...statusBase}
@@ -174,73 +185,108 @@ describe("Status", () => {
         payload={{ ...payload, exists: false, langs: [] }}
       />,
     );
-    expect(markup).toContain("нет payload");
-    expect(markup).toMatch(/disabled[^>]*data-testid="Status--install"/);
+    expect(markup).toContain("Пакет установки не найден");
+    expect(markup).toContain('data-testid="Status--downloads"');
+    expect(markup).not.toContain('data-testid="InstallCard--install"');
+  });
+
+  it("S7: ошибка — причина, лечение, диагностика", () => {
+    const markup = html(<Status {...statusBase} status={installed} error="io: отказ доступа" />);
+    expect(markup).toContain("Установка прервана");
+    expect(markup).toContain("Закройте Third Crisis");
+    expect(markup).toContain('data-testid="ErrorCard--copy"');
+    expect(markup).toContain('data-testid="ErrorCard--retry"');
   });
 
   it("en: локализует статус", () => {
-    const markup = html(<Status {...statusBase} locale="en" status={installed} />);
-    expect(markup).toContain("Mod status");
+    const markup = html(
+      <Status {...statusBase} locale="en" status={installed} translateLang={null} />,
+    );
+    expect(markup).toContain("Translation installed");
     expect(markup).toContain("Update available");
-    expect(markup).toContain(">Update<");
+    expect(markup).toContain("Update to 2026.12.01");
   });
 });
 
 describe("Progress", () => {
-  it("установка: заголовок, процент, файл", () => {
+  it("установка: заголовок с языком, процент, имя файла без пути", () => {
     const markup = html(
       <Progress
         locale="ru"
         op="install"
+        lang="de"
         progress={{ done: 3, total: 10, path: "mods/NeonTranslatorDX/patch_ru.dat" }}
         error={null}
+        diagnostics="x"
         onRetry={noop}
         onBack={noop}
+        onReport={noop}
       />,
     );
-    expect(markup).toContain("Установка");
+    expect(markup).toContain("Установка перевода: Deutsch");
     expect(markup).toContain("30%");
     expect(markup).toContain("3 из 10");
     expect(markup).toContain("patch_ru.dat");
+    expect(markup).not.toContain("mods/NeonTranslatorDX/patch_ru.dat");
+    expect(markup).toContain("Это займёт несколько секунд");
   });
 
-  it("обновление: свой заголовок и кнопки при ошибке", () => {
+  it("ошибка: карточка с лечением вместо полосы прогресса", () => {
     const markup = html(
       <Progress
         locale="ru"
         op="update"
+        lang={null}
         progress={null}
         error="manifest-missing: нет манифеста"
+        diagnostics="x"
         onRetry={noop}
         onBack={noop}
+        onReport={noop}
       />,
     );
-    expect(markup).toContain("Обновление");
-    expect(markup).toContain("сначала нажмите «Установить»");
-    expect(markup).toContain('data-testid="Progress--retry"');
+    expect(markup).toContain("Обновление перевода");
+    expect(markup).toContain("Установка прервана");
+    expect(markup).toContain('data-testid="ErrorCard--retry"');
     expect(markup).toContain('data-testid="Progress--back"');
   });
 });
 
 describe("Done", () => {
-  it("обновление: записано/пропущено/удалено", () => {
+  it("обновление: эстафета «Играть», язык и сводка", () => {
     const markup = html(
-      <Done locale="ru" op="update" result={installResult} onVerify={noop} onBack={noop} />,
+      <Done
+        locale="ru"
+        op="update"
+        result={installResult}
+        onPlay={noop}
+        onOpenFolder={noop}
+        onBack={noop}
+      />,
     );
-    expect(markup).toContain("Обновлено");
+    expect(markup).toContain("Перевод обновлён");
+    expect(markup).toContain("Игра теперь на языке: Русский");
+    expect(markup).toContain('data-testid="Done--play"');
+    expect(markup).toContain('data-testid="Done--folder"');
     expect(markup).toContain("Записано файлов");
-    expect(markup).toContain(">3<");
-    expect(markup).toContain("Пропущено (уже совпадали)");
-    expect(markup).toContain("Удалено из прошлой установки");
     expect(markup).toContain("2026.12.01");
   });
 
-  it("установка: заголовок «Установлено»", () => {
+  it("установка: скетч панели F9 на месте", () => {
     const markup = html(
-      <Done locale="en" op="install" result={installResult} onVerify={noop} onBack={noop} />,
+      <Done
+        locale="en"
+        op="install"
+        result={installResult}
+        onPlay={noop}
+        onOpenFolder={noop}
+        onBack={noop}
+      />,
     );
-    expect(markup).toContain("Installed");
+    expect(markup).toContain("Translation installed");
     expect(markup).toContain("Files written");
+    expect(markup).toContain('data-testid="GameTile"');
+    expect(markup).toContain("F9");
   });
 });
 
@@ -256,9 +302,21 @@ describe("Verify", () => {
     unlisted: [],
   };
 
-  it("целостность в порядке", () => {
-    const markup = html(<Verify locale="ru" result={ok} busy={false} error={null} onBack={noop} />);
+  it("целостность в порядке — ведёт в игру", () => {
+    const markup = html(
+      <Verify
+        locale="ru"
+        result={ok}
+        busy={false}
+        error={null}
+        canUpdate={true}
+        onUpdate={noop}
+        onPlay={noop}
+        onBack={noop}
+      />,
+    );
     expect(markup).toContain("Установка цела: все 14 файлов на месте.");
+    expect(markup).toContain('data-testid="Verify--play"');
   });
 
   it("не установлен", () => {
@@ -268,13 +326,16 @@ describe("Verify", () => {
         result={{ ...ok, installed: false, ok: false, checked: 0, lang: null }}
         busy={false}
         error={null}
+        canUpdate={true}
+        onUpdate={noop}
+        onPlay={noop}
         onBack={noop}
       />,
     );
     expect(markup).toContain("Мод не установлен.");
   });
 
-  it("список проблем", () => {
+  it("расхождение — предлагает обновление, файлы под раскрывашкой", () => {
     const markup = html(
       <Verify
         locale="en"
@@ -289,17 +350,20 @@ describe("Verify", () => {
         }}
         busy={false}
         error={null}
+        canUpdate={true}
+        onUpdate={noop}
+        onPlay={noop}
         onBack={noop}
       />,
     );
     expect(markup).toContain("Missing files: 1");
-    expect(markup).toContain("patch_ru.dat");
-    expect(markup).toContain("Extra files");
+    expect(markup).toContain('data-testid="Verify--update"');
+    expect(markup).toContain("Show files");
   });
 });
 
 describe("Uninstall", () => {
-  it("подтверждение", () => {
+  it("подтверждение без чекбокса, с «Оставить»", () => {
     const markup = html(
       <Uninstall
         locale="ru"
@@ -309,15 +373,18 @@ describe("Uninstall", () => {
         error={null}
         onConfirm={noop}
         onCancel={noop}
+        onPlay={noop}
         onBack={noop}
       />,
     );
-    expect(markup).toContain("Удаление");
-    expect(markup).toContain("Сохранения и файлы игры не трогаются");
+    expect(markup).toContain("Удалить перевод");
+    expect(markup).toContain("Игра вернётся к английскому");
+    expect(markup).toContain("Оставить");
     expect(markup).toContain('data-testid="Uninstall--confirm"');
+    expect(markup).not.toContain("манифест");
   });
 
-  it("результат", () => {
+  it("результат — «Играть» в оригинале", () => {
     const markup = html(
       <Uninstall
         locale="ru"
@@ -327,11 +394,13 @@ describe("Uninstall", () => {
         error={null}
         onConfirm={noop}
         onCancel={noop}
+        onPlay={noop}
         onBack={noop}
       />,
     );
-    expect(markup).toContain("Мод удалён");
+    expect(markup).toContain("Перевод удалён");
+    expect(markup).toContain("Игра снова на английском");
     expect(markup).toContain("Удалено файлов: 2");
-    expect(markup).toContain("Оставлено (изменены или чужие)");
+    expect(markup).toContain('data-testid="Uninstall--play"');
   });
 });
