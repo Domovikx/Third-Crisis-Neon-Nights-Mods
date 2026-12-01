@@ -32,7 +32,7 @@ msgstr "! Был ли ScriptableObject задачи удалён или изме
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "!AAn"
-msgstr ""
+msgstr "!AAn"
 
 #. src: us
 msgctxt "ui"

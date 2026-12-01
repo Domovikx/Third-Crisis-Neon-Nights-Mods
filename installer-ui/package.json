@@ -1,7 +1,7 @@
 {
   "name": "neontranslatordx-manager",
   "private": true,
-  "version": "2026.11.29",
+  "version": "2026.12.1",
   "type": "module",
   "description": "NeonTranslatorDX Manager — Tauri 2 + React 19 + StyleX",
   "scripts": {
