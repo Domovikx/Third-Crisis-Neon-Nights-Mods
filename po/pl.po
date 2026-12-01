@@ -30225,6 +30225,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "Punkty wyjścia"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "Wyjście."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36480,6 +36485,11 @@ msgstr "Cel IK głowy"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "Pogłaskanie po głowie"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "Loda?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57167,6 +57177,11 @@ msgstr "Hej, nie przez telefon. Nie wiesz, kto może podsłuchiwać."
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "Dobra, dobra, zapłacę. Nie ma potrzeby używać niepotrzebnej siły."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "Dobra, dobra."
 
 #. src: dialog
 msgctxt "speaker:Leona"

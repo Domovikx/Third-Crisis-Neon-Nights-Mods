@@ -30259,6 +30259,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "出口"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "退出。"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36515,6 +36520,11 @@ msgstr "头部IK目标"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "摸头"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "口活？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57207,6 +57217,11 @@ msgstr "喂，别在电话里说。你都不知道谁在偷听呢。"
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "好吧，我付钱就是了。没必要用不必要的暴力手段。"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "好，好。"
 
 #. src: dialog
 msgctxt "speaker:Leona"

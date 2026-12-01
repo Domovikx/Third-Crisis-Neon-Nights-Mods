@@ -52,12 +52,12 @@ test("языки идут в порядке приоритета, английс
 });
 
 test("цифры страницы совпадают с po/ и шаблоном", () => {
-  assert.equal(STATS.lines, 17_268);
+  assert.equal(STATS.lines, 17_271);
   assert.equal(STATS.rich, 2_725);
   assert.equal(STATS.langs, 10);
   assert.equal(STATS.missing, 0);
 
-  assert.ok(RU.includes("17 268"), "строк на язык");
+  assert.ok(RU.includes("17 271"), "строк на язык");
   assert.ok(RU.includes("2 725"), "строк с разметкой");
   assert.ok(RU.includes('stat-value">0<'), "непереведённых строк");
   assert.ok(RU.includes(`v${SITE_VERSION}`), "версия в бейджах");

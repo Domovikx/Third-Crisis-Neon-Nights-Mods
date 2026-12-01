@@ -30260,6 +30260,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "出口"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "退出。"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36515,6 +36520,11 @@ msgstr "ヘッドIKターゲット"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "頭を撫でる"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "フェラ？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57211,6 +57221,11 @@ msgstr "おい、電話越しじゃダメだ。誰が聞いているかなんて
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "わかったわかった、払うよ。無駄な力を使う必要はない。"
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "オッケー、オッケー。"
 
 #. src: dialog
 msgctxt "speaker:Leona"

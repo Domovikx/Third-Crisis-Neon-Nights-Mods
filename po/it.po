@@ -8,10 +8,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# Italian seed for NeonTranslator (menu/UI validation).
-msgid ""
-msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-29 14:03+0000\nLanguage: it\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
-
 #. src: bundle
 msgctxt "ui"
 msgid "! Rosie said it's okay"
@@ -30231,6 +30227,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "Punti di uscita"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "Esci."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36484,6 +36485,11 @@ msgstr "Obiettivo IK testa"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "Carezza sulla testa"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "Pompino?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57171,6 +57177,11 @@ msgstr "Ehi, non al telefono. Non sai chi potrebbe stare ascoltando."
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "Va bene, va bene, pago. Non c'è bisogno di usare una forza inutile."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "Ok, ok."
 
 #. src: dialog
 msgctxt "speaker:Leona"

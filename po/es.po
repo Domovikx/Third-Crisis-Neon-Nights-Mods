@@ -30230,6 +30230,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "Puntos de salida"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "Salir."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36482,6 +36487,11 @@ msgstr "Objetivo de la IK de la cabeza"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "Caricia en la cabeza"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "¿Mamada?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57171,6 +57181,11 @@ msgstr "Oye, no por teléfono. No sabes quién está escuchando."
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "Vale, vale, te pago. No hace falta tanta fuerza."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "Vale, vale."
 
 #. src: dialog
 msgctxt "speaker:Leona"

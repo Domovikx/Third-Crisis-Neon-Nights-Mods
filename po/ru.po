@@ -2,18 +2,6 @@
 msgid ""
 msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-# Russian translation for NeonTranslator (migrated from YAML corpus).
-msgid ""
-msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
-# Russian translation for NeonTranslator (migrated from YAML corpus).
-msgid ""
-msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
-# Russian translation for NeonTranslator (migrated from YAML corpus).
-msgid ""
-msgstr "Project-Id-Version: NeonTranslator 1.0\nPO-Revision-Date: 2026-09-28 00:14+0000\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
 #. src: bundle
 msgctxt "ui"
 msgid "! Rosie said it's okay"
@@ -30204,6 +30192,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "Точки выхода"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "Выход."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36450,6 +36443,11 @@ msgstr "Цель ИК-головы"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "Поглаживание по голове"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "Минет?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57127,6 +57125,11 @@ msgstr "Эй, не по телефону. Ты же не знаешь, кто м
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "Ладно-ладно, я заплачу. Не нужно применять излишнюю силу."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "Ок-ок."
 
 #. src: dialog
 msgctxt "speaker:Leona"

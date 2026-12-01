@@ -30257,6 +30257,11 @@ msgctxt "ui"
 msgid "Exit Points"
 msgstr "출구"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Exit."
+msgstr "나가기."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Exited"
@@ -36516,6 +36521,11 @@ msgstr "머리 IK 타겟"
 msgctxt "ui"
 msgid "Head Pat"
 msgstr "머리 쓰다듬기"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Head?"
+msgstr "펠라?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -57214,6 +57224,11 @@ msgstr "어이, 전화로 하지 마. 누가 듣고 있는지 알지도 못하�
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
 msgstr "알았어, 알았어. 내가 내겠어. 불필요한 힘은 필요 없어."
+
+#. src: bundle
+msgctxt "ui"
+msgid "Ok Ok."
+msgstr "알았어, 알았어."
 
 #. src: dialog
 msgctxt "speaker:Leona"
