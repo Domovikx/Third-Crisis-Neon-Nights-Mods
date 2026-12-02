@@ -1,7 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 
 export const styles = stylex.create({
-  stack: { display: "flex", flexDirection: "column", gap: 12 },
+  stack: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 12,
+    marginTop: "auto",
+    marginBottom: "auto",
+  },
   headRow: {
     display: "flex",
     alignItems: "center",
