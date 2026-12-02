@@ -4,13 +4,13 @@
  * с корпусом, иначе лендинг врёт.
  */
 export const SITE = {
-  version: "2026.12.01",
+  version: "2026.12.02",
   lines: 17271,
   rich: 2725,
   langs: 10,
   missing: 0,
   coverage: 100,
-  builtAt: "2026-12-01",
+  builtAt: "2026-12-02",
 } as const;
 
 export const LANGS = ["en","zh","ru","es","pt","de","ja","fr","pl","ko","it"] as const;
