@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { LOCALE_LABELS, LOCALES, t, type Locale } from "@/i18n";
 import { cx } from "@/ui/cx";
+import { CheckIcon, ChevronDownIcon } from "@/ui/icons";
 
 import { styles } from "./LangSwitcher.styles";
 
@@ -55,7 +56,7 @@ export const LangSwitcher = ({ lang, onChange }: Props) => {
           {LOCALE_LABELS[lang]}
         </span>
         <span className={cx(styles.chevron)} aria-hidden>
-          ▼
+          <ChevronDownIcon size={14} />
         </span>
       </button>
 
@@ -78,7 +79,7 @@ export const LangSwitcher = ({ lang, onChange }: Props) => {
                 </span>
                 {code === lang ? (
                   <span className={cx(styles.check)} aria-hidden>
-                    ✓
+                    <CheckIcon size={14} />
                   </span>
                 ) : null}
               </button>

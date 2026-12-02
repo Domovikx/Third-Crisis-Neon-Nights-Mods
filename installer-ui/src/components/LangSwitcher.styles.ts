@@ -30,7 +30,7 @@ export const styles = stylex.create({
       outlineOffset: 2,
     },
   },
-  chevron: { fontSize: 9, opacity: 0.75, transform: "translateY(1px)" },
+  chevron: { display: "inline-flex", opacity: 0.75 },
   menu: {
     position: "absolute",
     top: "calc(100% + 6px)",
@@ -85,5 +85,5 @@ export const styles = stylex.create({
   itemActive: { color: "var(--accent-fg)", fontWeight: 700 },
   flag: { width: 18, height: 18, borderRadius: "50%", flexShrink: 0, display: "block" },
   label: { display: "inline-flex", alignItems: "center", gap: 8 },
-  check: { fontSize: 12, color: "var(--accent-fg)" },
+  check: { display: "inline-flex", color: "var(--accent)" },
 });

@@ -71,7 +71,7 @@ export function GameCard(props: {
       ? tr("actionUpdating", { percent })
       : tr("actionInstalling", { percent })
     : !installed
-      ? tr("actionInstallWithLang", { lang: LOCALE_LABELS[props.installLang as Locale] })
+      ? tr("actionInstallAll", { count: props.langs.length })
       : needUpdate && updateVersion
         ? tr("actionUpdateTo", { version: updateVersion })
         : tr("actionPlay");
@@ -96,9 +96,6 @@ export function GameCard(props: {
   return (
     <Panel testId={ROOT}>
       <div className={cx(styles.summary)}>
-        {installed && lang ? (
-          <img className={cx(styles.flag)} src={`/flags/${lang}.svg`} alt="" aria-hidden />
-        ) : null}
         <h2 className={cx(styles.title)}>Third Crisis: Neon Nights</h2>
         {installed && langName ? (
           <span className={cx(styles.muted)}>
@@ -204,11 +201,7 @@ export function GameCard(props: {
 
       {!installed && props.payload?.exists ? (
         <>
-          <p className={cx(styles.lead)}>
-            {tr("installWhatHappens", {
-              lang: langName || tr("englishOriginal"),
-            })}
-          </p>
+          <p className={cx(styles.lead)}>{tr("installWhatHappens")}</p>
           <p className={cx(styles.muted)}>
             {tr("startLangAuto", { lang: langName || tr("englishOriginal") })}
           </p>

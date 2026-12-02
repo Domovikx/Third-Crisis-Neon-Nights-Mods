@@ -18,7 +18,6 @@ export const styles = stylex.create({
     marginBottom: 0,
     marginLeft: 0,
   },
-  flag: { width: 18, height: 18, borderRadius: 999, display: "block" },
   muted: {
     marginTop: 0,
     marginRight: 0,
