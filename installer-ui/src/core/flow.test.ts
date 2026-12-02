@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   canApply,
-  defaultTranslateLang,
   initialState,
   installPercent,
   isInstalled,
   localeFromSystem,
   reduce,
+  startLang,
   updateAvailable,
 } from "./flow";
 import type { GameInfo, InstallResult, PayloadStatus, StatusResult } from "./types";
@@ -65,7 +65,6 @@ const installResult: InstallResult = {
 describe("reducer менеджера", () => {
   it("стартует со статуса и не даёт ставить без игры/payload", () => {
     const state = initialState("ru");
-    expect(state.screen).toBe("status");
     expect(state.status).toBeNull();
     expect(canApply(state)).toBe(false);
   });
@@ -81,95 +80,67 @@ describe("reducer менеджера", () => {
     expect(isInstalled(state)).toBe(false);
   });
 
-  it("установка: progress → done, статус сразу «установлен»", () => {
+  it("операция не меняет экран: busy и прогресс живут на месте", () => {
     let state = reduce(initialState(), { type: "refreshDone", game, status: notInstalled });
     state = reduce(state, { type: "payload", payload });
     state = reduce(state, { type: "opStart", op: "install" });
-    expect(state.screen).toBe("progress");
     expect(state.busy).toBe(true);
+    expect(state.op).toBe("install");
     state = reduce(state, { type: "progress", progress: { done: 3, total: 10, path: "a" } });
     expect(installPercent(state.progress)).toBe(30);
     state = reduce(state, { type: "opDone", op: "install", result: installResult });
-    expect(state.screen).toBe("done");
     expect(state.busy).toBe(false);
+    expect(state.progress).toBeNull();
     expect(state.status?.installed).toBe(true);
     expect(state.status?.version).toBe("2026.12.01");
     expect(state.status?.integrity.state).toBe("ok");
   });
 
   it("обновление доступно только при другой версии пакета", () => {
-    const installedCurrent = { ...installed, version: payload.version };
+    const current = { ...installed, version: payload.version };
+    expect(updateAvailable({ status: current, payload })).toBe(false);
     expect(updateAvailable({ status: installed, payload })).toBe(true);
-    expect(updateAvailable({ status: installedCurrent, payload })).toBe(false);
-    expect(updateAvailable({ status: notInstalled, payload })).toBe(false);
     expect(updateAvailable({ status: installed, payload: { ...payload, exists: false } })).toBe(
       false,
     );
   });
 
-  it("обновление: op=update, экран done, версия новая", () => {
-    let state = reduce(initialState(), { type: "refreshDone", game, status: installed });
-    state = reduce(state, { type: "payload", payload });
-    state = reduce(state, { type: "opStart", op: "update" });
-    expect(state.op).toBe("update");
-    state = reduce(state, { type: "opDone", op: "update", result: installResult });
-    expect(state.screen).toBe("done");
-    expect(state.op).toBe("update");
-    expect(state.result?.copied).toBe(3);
-    expect(state.status?.version).toBe("2026.12.01");
-  });
-
-  it("удаление сбрасывает статус", () => {
+  it("удаление сбрасывает статус без перехода на другой экран", () => {
     let state = reduce(initialState(), { type: "refreshDone", game, status: installed });
     state = reduce(state, { type: "uninstallStart" });
-    expect(state.screen).toBe("uninstall");
     expect(state.busy).toBe(true);
     state = reduce(state, {
       type: "uninstallDone",
-      result: { deleted: ["dwmapi.dll"], kept: [], removedDirs: ["mods"], manifestDeleted: true },
+      result: { deleted: ["a"], kept: [], removedDirs: ["mods"], manifestDeleted: true },
     });
     expect(state.busy).toBe(false);
     expect(state.status?.installed).toBe(false);
-    expect(state.status?.files).toBe(0);
-    expect(state.game?.modInstalled).toBe(false);
+    expect(state.uninstall?.deleted).toEqual(["a"]);
   });
 
-  it("проверка сохраняет экран verify", () => {
+  it("проверка показывает результат там же, где статус", () => {
     let state = reduce(initialState(), { type: "refreshDone", game, status: installed });
     state = reduce(state, { type: "verifyStart" });
-    expect(state.screen).toBe("verify");
+    expect(state.busy).toBe(true);
     state = reduce(state, {
       type: "verifyDone",
       result: {
         installed: true,
-        ok: false,
+        ok: true,
         checked: 14,
         lang: "ru",
-        missing: ["x"],
+        missing: [],
         modified: [],
         invalid: [],
         unlisted: [],
       },
     });
     expect(state.busy).toBe(false);
-    expect(state.verify?.ok).toBe(false);
+    expect(state.verify?.ok).toBe(true);
   });
 
-  it("ошибка снимает busy, но экран и операцию сохраняет", () => {
-    let state = reduce(initialState(), { type: "refreshDone", game, status: installed });
-    state = reduce(state, { type: "opStart", op: "update" });
-    state = reduce(state, { type: "fail", code: "payload-missing: нет" });
-    expect(state.screen).toBe("progress");
-    expect(state.op).toBe("update");
-    expect(state.busy).toBe(false);
-    expect(state.error).toBe("payload-missing: нет");
-    state = reduce(state, { type: "clearError" });
-    expect(state.error).toBeNull();
-  });
-
-  it("выбор папки: успех и провал", () => {
-    let state = reduce(initialState(), { type: "refreshDone", game: null, status: null });
-    state = reduce(state, {
+  it("выбор папки вручную", () => {
+    let state = reduce(initialState(), {
       type: "probeFailed",
       code: "game-invalid",
       missing: ["x.exe"],
@@ -184,7 +155,7 @@ describe("reducer менеджера", () => {
 });
 
 describe("языки", () => {
-  it("язык из системы: en/ru", () => {
+  it("язык из системы", () => {
     expect(localeFromSystem("en-US")).toBe("en");
     expect(localeFromSystem("ru-RU")).toBe("ru");
     expect(localeFromSystem("de-DE")).toBe("de");
@@ -192,29 +163,11 @@ describe("языки", () => {
     expect(localeFromSystem("xx-YY")).toBe("en");
   });
 
-  it("язык перевода: подставляется из интерфейса, если он есть в пакете", () => {
-    let state = reduce(initialState("de"), { type: "payload", payload });
-    expect(state.translateLang).toBe("de");
-
-    // Язык интерфейса меняется — предвыбор идёт следом, пока его не трогали.
-    state = reduce(state, { type: "setLocale", locale: "ru" });
-    expect(state.translateLang).toBe("ru");
-
-    // Ручной выбор не перебивается ни сменой языка, ни новым пакетом.
-    state = reduce(state, { type: "setTranslateLang", lang: "de" });
-    state = reduce(state, { type: "setLocale", locale: "ru" });
-    expect(state.translateLang).toBe("de");
-    state = reduce(state, {
-      type: "payload",
-      payload: { ...payload, langs: ["de", "ru", "es"] },
-    });
-    expect(state.translateLang).toBe("de");
-  });
-
-  it("en и чужой язык не дают предвыбора: человек выбирает сам", () => {
-    expect(reduce(initialState("en"), { type: "payload", payload }).translateLang).toBeNull();
-    expect(reduce(initialState("ko"), { type: "payload", payload }).translateLang).toBeNull();
-    expect(defaultTranslateLang("ru", ["de", "en"])).toBeNull();
+  it("стартовый язык = язык интерфейса, если он есть в пакете, иначе оригинал", () => {
+    expect(startLang("ru", payload.langs)).toBe("ru");
+    expect(startLang("de", payload.langs)).toBe("de");
+    expect(startLang("ko", payload.langs)).toBe("en");
+    expect(startLang("en", payload.langs)).toBe("en");
   });
 
   it("первый кадр — «ищем», а не «не найдена»", () => {

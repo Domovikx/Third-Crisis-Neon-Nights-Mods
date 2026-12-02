@@ -5,15 +5,8 @@
  */
 import { useCallback, useEffect, useReducer, useState } from "react";
 
-import { initialState, localeFromSystem, reduce } from "@/core/flow";
-import {
-  persistLocale,
-  persistTranslateLang,
-  savedLocale,
-  savedTranslateLang,
-  type Locale,
-} from "@/i18n";
-import type { Screen } from "@/core/flow";
+import { initialState, localeFromSystem, reduce, startLang } from "@/core/flow";
+import { persistLocale, savedLocale, type Locale } from "@/i18n";
 import type { InstallerPlatform } from "@/core/types";
 
 /** Tauri отдаёт `Err(String)` строкой; на всякий случай разбираем и Error. */
@@ -29,14 +22,7 @@ function initialLocale(): Locale {
 }
 
 export function useManager(platform: InstallerPlatform) {
-  const [state, dispatch] = useReducer(reduce, undefined, () => {
-    const saved = savedTranslateLang();
-    return {
-      ...initialState(initialLocale()),
-      translateLang: saved,
-      translateLangTouched: saved !== null,
-    };
-  });
+  const [state, dispatch] = useReducer(reduce, undefined, () => initialState(initialLocale()));
   const [ready, setReady] = useState(false);
 
   /** Опросить игру, статус мода и пакет; вызывается после каждой операции. */
@@ -80,20 +66,23 @@ export function useManager(platform: InstallerPlatform) {
     [platform],
   );
 
+  /** Язык, на котором запустится игра: язык интерфейса, если он есть в пакете. */
+  const installLang = startLang(state.locale, state.payload?.langs ?? []);
+
   const install = useCallback(async () => {
-    if (!state.game?.path || !state.translateLang) return;
+    if (!state.game?.path) return;
     dispatch({ type: "opStart", op: "install" });
     try {
       const result = await platform.install({
         gameDir: state.game.path,
-        lang: state.translateLang,
+        lang: installLang,
       });
       dispatch({ type: "opDone", op: "install", result });
       void refresh();
     } catch (error) {
       dispatch({ type: "fail", code: errorMessage(error) });
     }
-  }, [platform, refresh, state.game?.path, state.translateLang]);
+  }, [platform, refresh, state.game?.path, installLang]);
 
   const update = useCallback(async () => {
     if (!state.game?.path) return;
@@ -151,18 +140,9 @@ export function useManager(platform: InstallerPlatform) {
     }
   }, [platform]);
 
-  const navigate = useCallback((screen: Screen) => {
-    dispatch({ type: "navigate", screen });
-  }, []);
-
   const setLocale = useCallback((locale: Locale) => {
     persistLocale(locale);
     dispatch({ type: "setLocale", locale });
-  }, []);
-
-  const setTranslateLang = useCallback((lang: Locale | null) => {
-    persistTranslateLang(lang);
-    dispatch({ type: "setTranslateLang", lang });
   }, []);
 
   const launchGame = useCallback(async () => {
@@ -190,6 +170,7 @@ export function useManager(platform: InstallerPlatform) {
   return {
     state,
     ready,
+    installLang,
     refresh,
     install,
     update,
@@ -197,9 +178,7 @@ export function useManager(platform: InstallerPlatform) {
     uninstall,
     verify,
     chooseFolder,
-    navigate,
     setLocale,
-    setTranslateLang,
     launchGame,
     openFolder,
     clearError,

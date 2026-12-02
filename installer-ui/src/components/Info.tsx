@@ -8,7 +8,6 @@ import { Disclosure, Row } from "@/ui/primitives";
 import { styles } from "./Info.styles";
 
 export const DETAILS_ROOT = "DetailsPanel";
-export const UPDATE_ROOT = "UpdateBanner";
 
 export type DetailRow = { label: string; value: ReactNode | null };
 
@@ -24,29 +23,5 @@ export function DetailsPanel(props: { locale: Locale; rows: DetailRow[] }) {
         ))}
       </div>
     </Disclosure>
-  );
-}
-
-/** Полоса «доступно обновление»: тон info, не warn — обновление не поломка. */
-export function UpdateBanner(props: {
-  locale: Locale;
-  from: string | null;
-  to: string | null;
-  onWhatsNew: () => void;
-}) {
-  const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
-    t(props.locale, key, vars);
-  return (
-    <div className={cx(styles.banner)} data-testid={UPDATE_ROOT}>
-      <span>{tr("updateAvailable", { from: props.from ?? "", to: props.to ?? "" })}</span>
-      <button
-        type="button"
-        className={cx(styles.bannerLink)}
-        onClick={props.onWhatsNew}
-        data-testid={`${UPDATE_ROOT}--whats-new`}
-      >
-        {tr("whatsNew")}
-      </button>
-    </div>
   );
 }

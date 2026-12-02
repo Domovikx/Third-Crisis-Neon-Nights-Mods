@@ -3,17 +3,13 @@ import { useEffect } from "react";
 import { t } from "@/i18n";
 import { diagnosticsText } from "@/core/diagnostics";
 import { LangSwitcher } from "@/components/LangSwitcher";
-import { SupportLink } from "@/components/Safety";
+import { Links } from "@/components/Links";
 import type { InstallerPlatform } from "@/core/types";
 import { createPlatform } from "@/platform";
 import { useManager } from "@/hooks/useManager";
 import { Button, Note } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
-import { Done } from "@/screens/Done";
-import { Progress } from "@/screens/Progress";
 import { Status } from "@/screens/Status";
-import { Uninstall } from "@/screens/Uninstall";
-import { Verify } from "@/screens/Verify";
 import pkg from "../package.json";
 import { styles } from "./App.styles";
 
@@ -32,6 +28,9 @@ export const SOURCE_URL = "https://github.com/Domovikx/Third-Crisis-Neon-Nights-
 
 export const STEAM_URL = "https://store.steampowered.com/app/3400350";
 export const BOOSTY_URL = "https://boosty.to/domovikx";
+export const PATREON_URL = "https://www.patreon.com/c/domovikx";
+/** Руководства в Steam ещё нет: кнопка в подвале disabled с «скоро». */
+export const STEAM_GUIDE_URL: string | null = null;
 
 const defaultPlatform = createPlatform();
 
@@ -62,104 +61,60 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
       <main className={cx(styles.main)}>
         {platform.kind === "mock" ? <Note tone="warn">{tr("mockBanner")}</Note> : null}
 
-        {state.screen === "status" ? (
-          <Status
-            locale={state.locale}
-            appVersion={APP_VERSION}
-            game={state.game}
-            status={state.status}
-            payload={state.payload}
-            detecting={state.detecting}
-            translateLang={state.translateLang}
-            busy={state.busy}
-            error={state.error}
-            diagnostics={diagnostics}
-            folderError={state.folderError}
-            folderMissing={state.folderMissing}
-            onRefresh={manager.refresh}
-            onChooseFolder={manager.chooseFolder}
-            onInstall={manager.install}
-            onUpdate={manager.update}
-            onVerify={manager.verify}
-            onUninstall={() => manager.navigate("uninstall")}
-            onPlay={manager.launchGame}
-            onOpenFolder={manager.openFolder}
-            onSelectLang={manager.setTranslateLang}
-            onOpenSource={open(SOURCE_URL)}
-            onOpenReleases={open(RELEASES_URL)}
-            onOpenSteam={open(STEAM_URL)}
-            onReport={open(FEEDBACK_URL)}
-          />
-        ) : null}
-
-        {state.screen === "progress" ? (
-          <Progress
-            locale={state.locale}
-            op={state.op}
-            lang={state.translateLang}
-            progress={state.progress}
-            error={state.error}
-            diagnostics={diagnostics}
-            onRetry={manager.retry}
-            onBack={() => manager.navigate("status")}
-            onReport={open(FEEDBACK_URL)}
-          />
-        ) : null}
-
-        {state.screen === "done" ? (
-          <Done
-            locale={state.locale}
-            op={state.op}
-            result={state.result}
-            onPlay={manager.launchGame}
-            onOpenFolder={manager.openFolder}
-            onBack={() => manager.navigate("status")}
-          />
-        ) : null}
-
-        {state.screen === "uninstall" ? (
-          <Uninstall
-            locale={state.locale}
-            game={state.game}
-            busy={state.busy}
-            result={state.uninstall}
-            error={state.error}
-            onConfirm={manager.uninstall}
-            onCancel={() => manager.navigate("status")}
-            onPlay={manager.launchGame}
-            onBack={() => manager.navigate("status")}
-          />
-        ) : null}
-
-        {state.screen === "verify" ? (
-          <Verify
-            locale={state.locale}
-            result={state.verify}
-            busy={state.busy}
-            error={state.error}
-            canUpdate={Boolean(state.payload?.exists)}
-            onUpdate={manager.update}
-            onPlay={manager.launchGame}
-            onBack={() => manager.navigate("status")}
-          />
-        ) : null}
+        <Status
+          locale={state.locale}
+          appVersion={APP_VERSION}
+          game={state.game}
+          status={state.status}
+          payload={state.payload}
+          detecting={state.detecting}
+          busy={state.busy}
+          op={state.op}
+          progress={state.progress}
+          result={state.result}
+          verify={state.verify}
+          installLang={manager.installLang}
+          error={state.error}
+          diagnostics={diagnostics}
+          folderError={state.folderError}
+          folderMissing={state.folderMissing}
+          onRefresh={manager.refresh}
+          onChooseFolder={manager.chooseFolder}
+          onInstall={manager.install}
+          onUpdate={manager.update}
+          onVerify={manager.verify}
+          onUninstall={manager.uninstall}
+          onPlay={manager.launchGame}
+          onOpenFolder={manager.openFolder}
+          onOpenSource={open(SOURCE_URL)}
+          onOpenReleases={open(RELEASES_URL)}
+          onOpenSteam={open(STEAM_URL)}
+          onReport={open(FEEDBACK_URL)}
+        />
       </main>
 
       <footer className={cx(styles.footer)}>
-        <div className={cx(styles.legal)}>
-          <span>
-            {tr("appTitle")} · v{APP_VERSION}
-          </span>
-          <span className={cx(styles.legalLine)} data-testid="App--legal">
-            {tr("footerShort")}
-          </span>
-        </div>
-        <div className={cx(styles.footerRight)}>
-          <SupportLink locale={state.locale} onOpen={open(BOOSTY_URL)} />
+        <div className={cx(styles.footerRow)}>
+          <div className={cx(styles.legal)}>
+            <span>
+              {tr("appTitle")} · v{APP_VERSION}
+            </span>
+            <span className={cx(styles.legalLine)} data-testid="App--legal">
+              {tr("footerShort")}
+            </span>
+          </div>
           <Button variant="ghost" onClick={open(FEEDBACK_URL)} testId="App--feedback">
             {tr("feedbackReport")}
           </Button>
         </div>
+        <Links
+          locale={state.locale}
+          onBoosty={open(BOOSTY_URL)}
+          onPatreon={open(PATREON_URL)}
+          onGithub={open(SOURCE_URL)}
+          steamGuideUrl={STEAM_GUIDE_URL}
+          onSteamGuide={STEAM_GUIDE_URL ? open(STEAM_GUIDE_URL) : undefined}
+        />
       </footer>
     </div>
   );

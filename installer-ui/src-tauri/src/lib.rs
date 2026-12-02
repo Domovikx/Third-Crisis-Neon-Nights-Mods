@@ -322,12 +322,15 @@ fn open_folder(path: String) -> Result<(), String> {
 /// вебвью не должен уметь запускать произвольные URL из UI/логов.
 #[tauri::command]
 fn open_url(url: String) -> Result<(), String> {
-    const ALLOWED: [&str; 4] = [
+    const ALLOWED: [&str; 6] = [
         "https://github.com/Domovikx/",
         "https://domovikx.github.io/",
-        // Кнопки «Открыть страницу в Steam» и «Поддержать перевод» (S1/подвал).
+        // Кнопки «Открыть страницу в Steam»/«Поддержать перевод» (S1/подвал).
         "https://store.steampowered.com/app/3400350",
         "https://boosty.to/domovikx",
+        "https://www.patreon.com/",
+        // Руководство в Steam (когда появится — кнопка в подвале включится).
+        "https://steamcommunity.com/",
     ];
     if !ALLOWED.iter().any(|prefix| url.starts_with(prefix)) {
         return Err(format!("ссылка не разрешена: {url}"));

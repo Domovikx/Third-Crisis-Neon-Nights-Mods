@@ -8,8 +8,6 @@ export function diagnosticsText(state: ManagerState, appVersion: string): string
   const lines = [
     `app ${appVersion}`,
     `locale ${state.locale}`,
-    `translate ${state.translateLang ?? "-"}`,
-    `screen ${state.screen}`,
     `game ${state.game?.path ?? "-"}`,
     `build ${state.game?.buildId ?? "-"}`,
     `installed ${state.status?.installed ? "yes" : "no"}`,

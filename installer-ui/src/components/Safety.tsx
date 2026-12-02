@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 import { t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { HeartIcon, ShieldIcon } from "@/ui/icons";
+import { ShieldIcon } from "@/ui/icons";
 import { Chip, Disclosure } from "@/ui/primitives";
 
 import { styles } from "./Safety.styles";
@@ -44,20 +44,5 @@ export function SecurityPanel(props: { locale: Locale }) {
         <li>{tr("securityAntivirus")}</li>
       </ul>
     </Disclosure>
-  );
-}
-
-/** Строка «Поддержать перевод» для подвала. */
-export function SupportLink(props: { locale: Locale; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      className={cx(styles.support)}
-      onClick={props.onOpen}
-      data-testid="SupportLink"
-    >
-      <HeartIcon size={14} />
-      <span>{t(props.locale, "supportAction")}</span>
-    </button>
   );
 }

@@ -49,6 +49,11 @@ export const styles = stylex.create({
     color: "var(--muted)",
     fontSize: 11.5,
     display: "flex",
+    flexDirection: "column",
+    rowGap: 6,
+  },
+  footerRow: {
+    display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     flexWrap: "wrap",
