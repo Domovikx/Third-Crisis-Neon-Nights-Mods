@@ -95,12 +95,12 @@ const installResult: InstallResult = {
 };
 
 describe("Status — одно окно", () => {
-  it("S2: одна главная кнопка «Установить N переводов» и «Удалить»", () => {
+  it("S2: одна главная кнопка «Установить» и «Удалить»", () => {
     const markup = html(<Status {...base} status={notInstalled} />);
     expect(markup).toContain("Установить перевод");
-    // Все переводы сразу: в кнопке количество, а не один язык.
-    expect(markup).toContain("Установить переводов: 2");
-    expect(markup).not.toContain("Установить · Русский");
+    expect(markup).toContain(">Установить<");
+    expect(markup).not.toContain("Установить ·");
+    expect(markup).toContain("Переводов внутри: 2");
     expect(markup).toContain('data-testid="GameCard--primary"');
     expect(markup).toContain('data-testid="GameCard--uninstall"');
     // «Проверить» и «Открыть папку» — ссылки, а не кнопки меню.

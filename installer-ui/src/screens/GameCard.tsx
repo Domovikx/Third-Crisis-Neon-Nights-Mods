@@ -71,7 +71,7 @@ export function GameCard(props: {
       ? tr("actionUpdating", { percent })
       : tr("actionInstalling", { percent })
     : !installed
-      ? tr("actionInstallAll", { count: props.langs.length })
+      ? tr("actionInstall")
       : needUpdate && updateVersion
         ? tr("actionUpdateTo", { version: updateVersion })
         : tr("actionPlay");
