@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 export const styles = stylex.create({
   title: {
-    fontSize: 14,
+    fontSize: "calc(14px * var(--cjk-scale))",
     fontWeight: 700,
     marginTop: 0,
     marginRight: 0,
@@ -19,7 +19,7 @@ export const styles = stylex.create({
     flexDirection: "column",
     gap: 5,
     color: "var(--muted)",
-    fontSize: 12.5,
+    fontSize: "calc(12.5px * var(--cjk-scale))",
     lineHeight: 1.45,
     overflowWrap: "break-word",
   },

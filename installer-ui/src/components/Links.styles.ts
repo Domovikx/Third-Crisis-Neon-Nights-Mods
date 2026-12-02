@@ -8,7 +8,7 @@ export const styles = stylex.create({
     columnGap: 12,
     rowGap: 4,
     color: "var(--muted-2)",
-    fontSize: 11,
+    fontSize: "calc(11px * var(--cjk-scale))",
   },
   group: { color: "var(--muted-2)" },
   sep: { color: "var(--line-strong)", paddingLeft: 2, paddingRight: 2 },
@@ -26,7 +26,7 @@ export const styles = stylex.create({
     paddingRight: 0,
     color: "var(--muted-2)",
     fontFamily: "var(--font-text)",
-    fontSize: 11,
+    fontSize: "calc(11px * var(--cjk-scale))",
     cursor: "pointer",
     ":hover": { color: "var(--accent)" },
     ":focus-visible": {
@@ -51,7 +51,7 @@ export const styles = stylex.create({
     paddingBottom: 0,
     paddingLeft: 5,
     paddingRight: 5,
-    fontSize: 10,
+    fontSize: "calc(10px * var(--cjk-scale))",
     color: "var(--muted-2)",
   },
 });

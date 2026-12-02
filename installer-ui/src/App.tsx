@@ -45,6 +45,22 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
     document.documentElement.lang = state.locale;
   }, [state.locale]);
 
+  // Тема окна Windows Follow the app: заголовок окна не должен быть светлым на
+  // тёмном интерфейсе. В браузере (мок) вызов просто не срабатывает.
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      void import("@tauri-apps/api/window")
+        .then(({ getCurrentWindow }) =>
+          getCurrentWindow().setTheme(query.matches ? "dark" : "light"),
+        )
+        .catch(() => undefined);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
   return (
     <div className={cx(styles.app)}>
       <header className={cx(styles.header)}>

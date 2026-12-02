@@ -30,6 +30,9 @@
 }
 
 :root {
+  color-scheme: dark;
+  --cjk-scale: 1;
+  --lh-body: 1.55;
   --font-text: "Rubik", "Segoe UI", system-ui, sans-serif;
   --font-display: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
@@ -79,16 +82,17 @@
 
 @media (prefers-color-scheme: light) {
   :root {
+    color-scheme: light;
     --bg: #f1f2f5;
     --bg-deep: #e6e8ee;
     --panel: #ffffff;
     --panel-2: #f4f5f8;
-    --line: #d9dde5;
+    --line: #cfd4de;
     --line-strong: #b3bac7;
     --text: #0e1016;
     --text-2: #333a47;
     --muted: #565e6d;
-    --muted-2: #6a7280;
+    --muted-2: #5e6674;
 
     --accent: #c71059;
     --accent-ink: #c71059;
@@ -110,7 +114,7 @@
     --wordmark-shadow: 3px 3px 0 rgba(255, 46, 136, 0.42);
     --border: var(--line);
     --border-strong: var(--line-strong);
-    --shadow: none;
+    --shadow: 0 10px 24px rgba(14, 16, 22, 0.12);
     --danger: var(--accent);
     --warn: var(--accent);
     --ok: var(--text-2);
@@ -121,16 +125,24 @@
    шрифт языка. Noto — страховка, если языкового пакета Windows нет. */
 :lang(zh) {
   --font-text: "Rubik", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --cjk-scale: 1.08;
+  --lh-body: 1.6;
 }
 :lang(ja) {
   --font-text: "Rubik", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  --cjk-scale: 1.07;
+  --lh-body: 1.5;
 }
 :lang(ko) {
   --font-text: "Rubik", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --cjk-scale: 1.04;
+  --lh-body: 1.5;
 }
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 html,
@@ -143,8 +155,8 @@ body,
 body {
   color: var(--text);
   font-family: var(--font-text);
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: calc(13px * var(--cjk-scale));
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   background:
     radial-gradient(820px 560px at 86% -12%, rgba(255, 46, 136, 0.26), transparent 64%),

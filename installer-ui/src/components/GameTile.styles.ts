@@ -4,9 +4,9 @@ export const styles = stylex.create({
   root: { display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" },
   shot: {
     width: "100%",
-    maxWidth: 460,
+    maxWidth: 420,
     height: "auto",
-    borderRadius: 6,
+    borderRadius: 2,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "var(--border)",
@@ -18,6 +18,6 @@ export const styles = stylex.create({
     marginBottom: 0,
     marginLeft: 0,
     color: "var(--muted)",
-    fontSize: 12.5,
+    fontSize: "calc(12.5px * var(--cjk-scale))",
   },
 });

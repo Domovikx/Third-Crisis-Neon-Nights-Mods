@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { Button, Note, Panel } from "@/ui/primitives";
+import { ExternalIcon } from "@/ui/icons";
 
 import { styles } from "./cards.styles";
 
@@ -42,9 +43,15 @@ export function NotFoundCard(props: {
         >
           {tr("chooseFolder")}
         </Button>
-        <Button onClick={props.onOpenSteam} testId={`${ROOT}--steam`}>
-          {tr("openSteamPage")}
-        </Button>
+        <button
+          type="button"
+          className={cx(styles.link)}
+          onClick={props.onOpenSteam}
+          data-testid={`${ROOT}--steam`}
+        >
+          <span>{tr("openSteamPage")}</span>
+          <ExternalIcon size={12} />
+        </button>
       </div>
 
       <div data-testid={`${ROOT}--how`}>

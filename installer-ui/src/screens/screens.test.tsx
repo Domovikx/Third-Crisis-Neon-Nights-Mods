@@ -203,13 +203,15 @@ describe("Status — одно окно", () => {
     expect(markup).not.toContain("NotFoundCard");
   });
 
-  it("S6: нет пакета — установки нет, есть страница загрузки", () => {
+  it("S6: нет пакета — плиты на месте и disabled, скачивание ссылкой", () => {
     const markup = html(
       <Status {...base} status={notInstalled} payload={{ ...payload, exists: false, langs: [] }} />,
     );
     expect(markup).toContain("Пакет установки не найден");
-    expect(markup).toContain('data-testid="Status--downloads"');
-    expect(markup).not.toContain('data-testid="GameCard--primary"');
+    // R-2.2/§4.11: главная плита на месте, но недоступна, причина в title.
+    expect(markup).toMatch(/disabled[^>]*data-testid="GameCard--primary"/);
+    expect(markup).toMatch(/disabled[^>]*data-testid="GameCard--uninstall"/);
+    expect(markup).toContain('data-testid="GameCard--downloads"');
   });
 
   it("S7: ошибка — причина, лечение, диагностика", () => {

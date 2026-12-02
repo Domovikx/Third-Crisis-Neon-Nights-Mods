@@ -117,19 +117,7 @@ export function Status(props: {
         />
       ) : null}
 
-      {game && !showSkeleton && payloadMissing && !installed ? (
-        <Panel testId={`${ROOT}--payload-missing`}>
-          <h2 className={cx(styles.langTitle)}>{tr("payloadMissingTitle")}</h2>
-          <p className={cx(styles.muted)}>{tr("payloadMissing")}</p>
-          <div className={cx(styles.actionsStart)}>
-            <Button variant="primary" onClick={props.onOpenReleases} testId={`${ROOT}--downloads`}>
-              {tr("actionOpenDownloads")}
-            </Button>
-          </div>
-        </Panel>
-      ) : null}
-
-      {game && !showSkeleton && (installed || payload?.exists) ? (
+      {game && !showSkeleton ? (
         <GameCard
           locale={locale}
           game={game}
@@ -152,6 +140,7 @@ export function Status(props: {
           onVerify={props.onVerify}
           onOpenFolder={props.onOpenFolder}
           onOpenSource={props.onOpenSource}
+          onOpenReleases={props.onOpenReleases}
           onReport={props.onReport}
         />
       ) : null}

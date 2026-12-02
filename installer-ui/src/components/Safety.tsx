@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 import { t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { FileCheckIcon, SaveIcon, WifiOffIcon } from "@/ui/icons";
+import { ExternalIcon, FileCheckIcon, SaveIcon, WifiOffIcon } from "@/ui/icons";
 import { Chip } from "@/ui/primitives";
 
 import { styles } from "./Safety.styles";
@@ -20,9 +20,15 @@ export function TrustStrip(props: { locale: Locale; onOpen: () => void }) {
       <Chip icon={<SaveIcon size={14} />}>{tr("trustSaves")}</Chip>
       <Chip icon={<FileCheckIcon size={14} />}>{tr("trustSteam")}</Chip>
       <Chip icon={<WifiOffIcon size={14} />}>{tr("trustOffline")}</Chip>
-      <Chip onClick={props.onOpen} testId={`${TRUST_ROOT}--source`}>
-        {tr("trustSource")}
-      </Chip>
+      <button
+        type="button"
+        className={cx(styles.link)}
+        onClick={props.onOpen}
+        data-testid={`${TRUST_ROOT}--source`}
+      >
+        <span>{tr("trustSource")}</span>
+        <ExternalIcon size={12} />
+      </button>
     </div>
   );
 }
@@ -39,8 +45,6 @@ export function SecurityPanel(props: { locale: Locale }) {
       <h3 className={cx(styles.title)}>{tr("securityTitle")}</h3>
       <ul className={cx(styles.list)}>
         <li>{tr("securityFiles")}</li>
-        <li>{tr("securitySaves")}</li>
-        <li>{tr("securityOffline")}</li>
         <li>{tr("securitySmartScreen")}</li>
         <li>{tr("securityAntivirus")}</li>
       </ul>

@@ -11,7 +11,7 @@ export const styles = stylex.create({
     paddingTop: 12,
   },
   title: {
-    fontSize: 13,
+    fontSize: "calc(13px * var(--cjk-scale))",
     fontWeight: 700,
     marginTop: 0,
     marginRight: 0,

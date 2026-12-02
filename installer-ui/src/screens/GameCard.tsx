@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { installPercent, updateAvailable } from "@/core/flow";
 import type {
@@ -13,7 +13,7 @@ import type { Locale } from "@/i18n";
 import { LOCALE_LABELS, t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { Button, Note, Panel, ProgressBar } from "@/ui/primitives";
-import { FolderIcon } from "@/ui/icons";
+import { ExternalIcon, FolderIcon } from "@/ui/icons";
 import { GameTile } from "@/components/GameTile";
 import { LanguageList } from "@/components/LanguageList";
 import { DetailsPanel, type DetailRow } from "@/components/Info";
@@ -50,6 +50,7 @@ export function GameCard(props: {
   onUninstall: () => void;
   onRetry: () => void;
   onVerify: () => void;
+  onOpenReleases: () => void;
   onOpenFolder: () => void;
   onOpenSource: () => void;
   onReport: () => void;
@@ -57,6 +58,9 @@ export function GameCard(props: {
   const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
     t(props.locale, key, vars);
   const [confirm, setConfirm] = useState(false);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const uninstallRef = useRef<HTMLButtonElement>(null);
+  const setFocusBack = () => uninstallRef.current?.focus();
   const installed = Boolean(props.status?.installed);
   const hasUpdate = updateAvailable({ status: props.status, payload: props.payload });
   const unknownVersion = Boolean(installed && props.payload?.exists && !props.status?.version);
@@ -93,12 +97,10 @@ export function GameCard(props: {
     props.status!.integrity.state !== "ok" &&
     props.status!.integrity.state !== "unknown";
 
-  const langsLine = props.langs.map((code) => LOCALE_LABELS[code]).join(" · ");
   const details: DetailRow[] = [
     { label: tr("gameFolder"), value: props.game.path },
-    { label: tr("detailsLanguages"), value: langsLine || null, mono: false },
     { label: tr("rowVersion"), value: version },
-    { label: tr("rowFiles"), value: props.status?.files ?? null },
+    { label: tr("rowFiles"), value: installed && props.status?.files ? props.status.files : null },
     { label: tr("steamBuild"), value: props.game.buildId },
     { label: tr("detailsPackage"), value: props.payload?.version ?? null },
   ];
@@ -109,7 +111,7 @@ export function GameCard(props: {
         <h2 className={cx(styles.title)}>Third Crisis: Neon Nights</h2>
         {installed && langName ? (
           <span className={cx(styles.muted)}>
-            {version ? tr("installedLine", { version }) : tr("unknownVersionLine")}
+            {langName} · {version ? tr("installedLine", { version }) : tr("unknownVersionLine")}
           </span>
         ) : null}
       </div>
@@ -141,6 +143,27 @@ export function GameCard(props: {
         />
       ) : null}
 
+      {!props.payload?.exists ? (
+        <button
+          type="button"
+          className={cx(styles.link)}
+          onClick={props.onOpenReleases}
+          data-testid={`${ROOT}--downloads`}
+        >
+          <span>{tr("actionOpenDownloads")}</span>
+          <ExternalIcon size={12} />
+        </button>
+      ) : null}
+
+      {!installed && props.payload?.exists ? (
+        <>
+          <p className={cx(styles.lead)}>{tr("installWhatHappens")}</p>
+          <p className={cx(styles.muted)}>
+            {tr("startLangAuto", { lang: langName || tr("englishOriginal") })}
+          </p>
+        </>
+      ) : null}
+
       {props.busy ? (
         <div className={cx(styles.progress)} data-testid={`${ROOT}--progress`}>
           <ProgressBar value={percent} />
@@ -164,11 +187,35 @@ export function GameCard(props: {
       ) : null}
 
       {confirm && !props.busy ? (
-        <div className={cx(styles.confirm)} data-testid={`${ROOT}--confirm`}>
-          <p className={cx(styles.lead)}>{tr("uninstallBody")}</p>
+        <div
+          className={cx(styles.confirm)}
+          data-testid={`${ROOT}--confirm`}
+          role="alertdialog"
+          aria-labelledby={`${ROOT}-confirm-title`}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setConfirm(false);
+              cancelRef.current?.focus();
+            }
+          }}
+        >
+          <p className={cx(styles.lead)} id={`${ROOT}-confirm-title`}>
+            {tr("uninstallBody")}
+          </p>
           <div className={cx(styles.actionsStart)}>
             <Button
-              variant="confirm"
+              variant="primary"
+              onClick={() => {
+                setConfirm(false);
+                setFocusBack();
+              }}
+              testId={`${ROOT}--confirm-no`}
+              buttonRef={cancelRef}
+            >
+              {tr("uninstallCancel")}
+            </Button>
+            <Button
+              variant="danger"
               onClick={() => {
                 setConfirm(false);
                 props.onUninstall();
@@ -177,13 +224,6 @@ export function GameCard(props: {
             >
               {tr("uninstallConfirm")}
             </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setConfirm(false)}
-              testId={`${ROOT}--confirm-no`}
-            >
-              {tr("uninstallCancel")}
-            </Button>
           </div>
         </div>
       ) : (
@@ -191,7 +231,7 @@ export function GameCard(props: {
           <Button
             variant="primary"
             disabled={primaryDisabled}
-            title={primaryDisabled ? tr("whyNoPackage") : undefined}
+            title={!props.payload?.exists ? tr("whyNoPackage") : undefined}
             onClick={primaryAction}
             testId={`${ROOT}--primary`}
           >
@@ -200,7 +240,11 @@ export function GameCard(props: {
           <Button
             variant="danger"
             disabled={!installed || props.busy}
-            onClick={() => setConfirm(true)}
+            onClick={() => {
+              setConfirm(true);
+              requestAnimationFrame(() => cancelRef.current?.focus());
+            }}
+            buttonRef={uninstallRef}
             testId={`${ROOT}--uninstall`}
           >
             {tr("actionUninstall")}
@@ -208,18 +252,15 @@ export function GameCard(props: {
         </div>
       )}
 
-      {!installed && props.payload?.exists ? (
+      <TrustStrip locale={props.locale} onOpen={props.onOpenSource} />
+
+      {props.payload?.exists ? (
         <>
-          <p className={cx(styles.lead)}>{tr("installWhatHappens")}</p>
-          <p className={cx(styles.muted)}>
-            {tr("startLangAuto", { lang: langName || tr("englishOriginal") })}
-          </p>
+          <h3 className={cx(styles.section)}>{tr("langPickLabel")}</h3>
+          <LanguageList codes={props.langs} />
+          <p className={cx(styles.muted)}>{tr("langsIncluded", { count: props.langs.length })}</p>
         </>
       ) : null}
-
-      <h3 className={cx(styles.section)}>{tr("langPickLabel")}</h3>
-      <LanguageList codes={props.langs} />
-      <p className={cx(styles.muted)}>{tr("langsIncluded", { count: props.langs.length })}</p>
 
       {installed ? (
         <>
@@ -261,7 +302,6 @@ export function GameCard(props: {
         </>
       ) : null}
 
-      <TrustStrip locale={props.locale} onOpen={props.onOpenSource} />
       <SecurityPanel locale={props.locale} />
       <DetailsPanel locale={props.locale} rows={details} />
     </Panel>

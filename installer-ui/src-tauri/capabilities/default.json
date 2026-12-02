@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Главное окно установщика: команды + выбор папки игры",
   "windows": ["main"],
-  "permissions": ["core:default", "dialog:default"]
+  "permissions": ["core:default", "dialog:default", "core:window:allow-set-theme"]
 }

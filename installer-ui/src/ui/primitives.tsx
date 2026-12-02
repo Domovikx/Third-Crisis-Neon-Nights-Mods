@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
 import { cx } from "./cx";
 import { styles } from "./primitives.styles";
@@ -13,8 +13,18 @@ export function Button(props: {
   testId?: string;
   icon?: ReactNode;
   title?: string;
+  buttonRef?: RefObject<HTMLButtonElement | null>;
 }) {
-  const { children, onClick, variant = "primary", disabled = false, testId, icon, title } = props;
+  const {
+    children,
+    onClick,
+    variant = "primary",
+    disabled = false,
+    testId,
+    icon,
+    title,
+    buttonRef,
+  } = props;
   return (
     <button
       type="button"
@@ -24,6 +34,7 @@ export function Button(props: {
         variant === "confirm" && styles.confirm,
         variant === "default" && styles.ghost,
       )}
+      ref={buttonRef}
       onClick={onClick}
       disabled={disabled}
       title={title}

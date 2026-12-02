@@ -13,17 +13,17 @@ export const ROOT = "GameTile";
 export function GameTile(props: { locale: Locale; lang?: string | null }) {
   return (
     <div className={cx(styles.root)} data-testid={ROOT}>
+      <p className={cx(styles.note)} data-testid={`${ROOT}--caption`}>
+        {t(props.locale, "inGameTileCaption")}
+      </p>
       <img
         className={cx(styles.shot)}
         src="/game-language-panel.jpg"
         alt=""
-        width={900}
-        height={339}
+        width={420}
+        height={122}
         loading="lazy"
       />
-      <p className={cx(styles.note)} data-testid={`${ROOT}--caption`}>
-        {t(props.locale, "inGameTileCaption")}
-      </p>
     </div>
   );
 }
