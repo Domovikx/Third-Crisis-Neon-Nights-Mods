@@ -22,8 +22,8 @@ describe("App (SSR-смоук)", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
     expect(markup).toContain('data-testid="App--feedback"');
     expect(markup).toContain('data-testid="App--legal"');
-    expect(markup).toContain("Anduo Games");
     expect(markup).toContain("18+");
+    expect(markup).toContain("MIT");
     expect(markup).toContain('data-testid="SupportLink"');
   });
 

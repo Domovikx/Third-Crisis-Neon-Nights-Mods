@@ -122,7 +122,9 @@ npm run verify         # typecheck + lint + format + langs + tests + e2e
   поэтому удаление одинаковое. Payload
   (`payload/`) собирается `npm run payload` и **вшивается в бандл** как ресурс
   (`bundle.resources`): NSIS кладёт его в папку установки, fallback — папка
-  `payload/` рядом с exe. Иконки — `npm run icons` из исходного арта. Ручной
+  `payload/` рядом с exe. Иконка — родная из игры (`assets/icon-game.png` +
+  отдельные 16/24/32 в `assets/icon-small/`), `npm run icons -- --small-dir`.
+  Требования к окну — `docs/manager-requirements.md`. Ручной
   архив (`npm run manual`) — без `.exe/.cmd/.ps1`, манифест создаёт рантайм при
   первом запуске, FOMOD для Vortex. См. `installer-ui/README.md`.
 - **CLI-план.** `installer/install.mts`: находит игру, сверяет язык с

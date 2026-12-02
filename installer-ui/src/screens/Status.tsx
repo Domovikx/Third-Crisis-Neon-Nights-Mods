@@ -3,9 +3,10 @@ import { translateLangs, t, type MessageKey } from "@/i18n";
 import type { GameInfo, PayloadStatus, StatusResult } from "@/core/types";
 import { updateAvailable } from "@/core/flow";
 import { cx } from "@/ui/cx";
-import { Button, Note, Panel, Skeleton } from "@/ui/primitives";
+import { Button, Panel, Skeleton } from "@/ui/primitives";
 import { UpdateBanner } from "@/components/Info";
 import { ErrorCard } from "@/components/ErrorCard";
+import { LicensePanel } from "@/components/License";
 
 import { InstallCard } from "./status/InstallCard";
 import { InstalledCard } from "./status/InstalledCard";
@@ -103,6 +104,11 @@ export function Status(props: {
           payloadMissing={payloadMissing}
           onChooseFolder={props.onChooseFolder}
           onOpenSteam={props.onOpenSteam}
+          onInstall={props.onInstall}
+          onVerify={props.onVerify}
+          onUninstall={props.onUninstall}
+          onPlay={props.onPlay}
+          onOpenFolder={props.onOpenFolder}
         />
       ) : null}
 
@@ -128,6 +134,10 @@ export function Status(props: {
           busy={props.busy}
           onSelect={props.onSelectLang}
           onInstall={props.onInstall}
+          onPlay={props.onPlay}
+          onOpenFolder={props.onOpenFolder}
+          onVerify={props.onVerify}
+          onUninstall={props.onUninstall}
           onOpenSource={props.onOpenSource}
         />
       ) : null}
@@ -148,26 +158,20 @@ export function Status(props: {
             status={status as StatusResult}
             payload={payload?.exists ? payload : null}
             langs={langs.length ? langs : translateLangs([status?.lang ?? ""])}
-            selected={selectedLang}
             busy={props.busy}
             hasUpdate={hasUpdate}
             unknownVersion={unknownVersion}
-            onSelectLang={props.onSelectLang}
-            onInstall={props.onInstall}
             onUpdate={props.onUpdate}
             onPlay={props.onPlay}
             onOpenFolder={props.onOpenFolder}
             onVerify={props.onVerify}
-            onChooseFolder={props.onChooseFolder}
             onUninstall={props.onUninstall}
             onOpenSource={props.onOpenSource}
           />
         </>
       ) : null}
 
-      {!props.detecting && !game && payload?.exists === false ? (
-        <Note tone="warn">{tr("payloadMissing")}</Note>
-      ) : null}
+      {!showSkeleton ? <LicensePanel locale={locale} /> : null}
     </div>
   );
 }

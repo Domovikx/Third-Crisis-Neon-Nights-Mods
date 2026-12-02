@@ -96,14 +96,20 @@ const installResult: InstallResult = {
 };
 
 describe("Status", () => {
-  it("S2: мод не установлен — primary с языком, проверки и удаления нет", () => {
+  it("S2: все действия видны, недоступные disabled с причиной", () => {
     const markup = html(<Status {...statusBase} status={notInstalled} />);
     expect(markup).toContain("Установить перевод");
     expect(markup).toContain("Установить · Русский");
-    expect(markup).toContain("Язык перевода");
-    expect(markup).toContain('data-testid="InstallCard--install"');
-    expect(markup).not.toContain("Status--verify");
-    expect(markup).not.toContain("Status--uninstall");
+    expect(markup).toContain("Игра начнётся на языке");
+    expect(markup).toContain("Переводов внутри: 2");
+    expect(markup).toContain('data-testid="Actions--install"');
+    // Ничего не спрятано: проверка, удаление, игра и папка на месте.
+    expect(markup).toContain('data-testid="Actions--verify"');
+    expect(markup).toContain('data-testid="Actions--uninstall"');
+    expect(markup).toContain('data-testid="Actions--play"');
+    expect(markup).toContain('data-testid="Actions--folder"');
+    expect(markup).toMatch(/disabled[^>]*data-testid="Actions--verify"/);
+    expect(markup).toContain("Недоступно: перевод ещё не установлен");
   });
 
   it("S2: язык не выбран — кнопки нет, есть подсказка", () => {
@@ -117,18 +123,21 @@ describe("Status", () => {
       <Status {...statusBase} status={{ ...installed, version: payload.version }} />,
     );
     expect(markup).toContain("Перевод установлен");
-    expect(markup).toContain('data-testid="InstalledCard--play"');
-    expect(markup).toContain('data-testid="InstalledCard--folder"');
+    expect(markup).toContain('data-testid="Actions--play"');
+    expect(markup).toContain('data-testid="Actions--folder"');
+    expect(markup).toContain('data-testid="Actions--update"');
+    expect(markup).toContain('data-testid="Actions--uninstall"');
     expect(markup).not.toContain("Доступно обновление");
     expect(markup).not.toContain("Целостность: ok");
     expect(markup).toContain("F9");
+    expect(markup).not.toContain("Сменить язык");
   });
 
   it("S4: есть обновление — primary «Обновить до», secondary «Играть»", () => {
     const markup = html(<Status {...statusBase} status={installed} />);
     expect(markup).toContain("Доступно обновление: 2026.11.25 → 2026.12.01");
     expect(markup).toContain("Обновить до 2026.12.01");
-    expect(markup).toContain('data-testid="InstalledCard--play-secondary"');
+    expect(markup).toContain('data-testid="Actions--play"');
     expect(markup).toContain('data-testid="UpdateBanner--whats-new"');
   });
 

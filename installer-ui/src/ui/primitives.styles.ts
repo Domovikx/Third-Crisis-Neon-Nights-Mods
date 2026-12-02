@@ -68,6 +68,7 @@ export const styles = stylex.create({
     borderColor: "var(--danger)",
     color: "var(--danger)",
     ":hover": { borderColor: "var(--danger)", backgroundColor: "rgba(224, 115, 115, 0.08)" },
+    ":disabled": { borderColor: "var(--border)", color: "var(--muted)" },
   },
   ghost: {
     backgroundColor: "transparent",

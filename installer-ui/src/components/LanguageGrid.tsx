@@ -12,18 +12,54 @@ type Props = {
   value: Locale | null;
   onChange: (code: Locale) => void;
   disabled?: boolean;
+  /** Только показать список (перевод уже установлен): не выбор, а состав. */
+  readOnly?: boolean;
 };
 
 /**
- * Выбор языка ПЕРЕВОДА (не интерфейса): сетка чипов с флагами и родными
- * названиями. Стрелки/Home/End двигают выбор, пробел и Enter выбирают —
- * обычная семантика радиогруппы без библиотек.
+ * Список языков перевода: чипы с флагами и родными названиями. В режиме
+ * выбора — радиогруппа со стрелками/Home/End; в режиме `readOnly` — просто
+ * состав установки.
  */
-export function LanguageGrid({ codes, value, onChange, disabled = false }: Props) {
+export function LanguageGrid({
+  codes,
+  value,
+  onChange,
+  disabled = false,
+  readOnly = false,
+}: Props) {
   const move = (delta: number, from: number) => {
     const next = (from + delta + codes.length) % codes.length;
     onChange(codes[next]);
   };
+
+  if (readOnly) {
+    return (
+      <div className={cx(styles.grid)} data-testid={`${ROOT}--list`}>
+        {codes.map((code) => (
+          <span
+            key={code}
+            className={cx(styles.chip, code === value && styles.chipSelected)}
+            data-testid={`${ROOT}--${code}`}
+          >
+            <img
+              className={cx(styles.flag)}
+              src={`/flags/${code}.svg`}
+              alt=""
+              aria-hidden
+              loading="lazy"
+            />
+            <span>{LOCALE_LABELS[code]}</span>
+            {code === value ? (
+              <span className={cx(styles.check)} aria-hidden>
+                <CheckIcon size={13} />
+              </span>
+            ) : null}
+          </span>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -180,12 +180,27 @@ export interface IconReport {
   icoBytes: number;
 }
 
-export function makeIcons(src: string, out: string, smallSrc?: string): IconReport {
+export function makeIcons(
+  src: string,
+  out: string,
+  smallSrc?: string,
+  smallDir?: string,
+): IconReport {
   if (!existsSync(src)) throw new Error(`нет исходника: ${src}`);
   if (smallSrc && !existsSync(smallSrc)) throw new Error(`нет мелкого исходника: ${smallSrc}`);
+  if (smallDir && !existsSync(smallDir)) throw new Error(`нет папки мелких иконок: ${smallDir}`);
   mkdirSync(out, { recursive: true });
-  const sourceFor = (size: number): [string, boolean] =>
-    size === 16 && smallSrc ? [smallSrc, true] : [src, false];
+  // Мелкие размеры (<48) рисуются отдельно: resize мастера даёт кашу.
+  // `--small-dir` — по файлу на размер (16.png/24.png/32.png), `--small` — только 16.
+  const sourceFor = (size: number): [string, boolean] => {
+    if (smallDir && size < SMALL_CROP_UNTIL) {
+      const file = join(smallDir, `${size}.png`);
+      if (!existsSync(file)) throw new Error(`нет мелкого рисунка ${size}: ${file}`);
+      return [file, true];
+    }
+    if (size === 16 && smallSrc) return [smallSrc, true];
+    return [src, false];
+  };
 
   const pngs: string[] = [];
   for (const size of PNG_SIZES) {
@@ -210,16 +225,18 @@ export function makeIcons(src: string, out: string, smallSrc?: string): IconRepo
 
 const USAGE = `Иконки менеджера из одного исходника
 
-  node installer-ui/scripts/make_icons.mts --src <png|jpg> [--small <png>] [--out <папка>]
+  node installer-ui/scripts/make_icons.mts --src <png|jpg> [--small <png>] [--small-dir <папка>] [--out <папка>]
 
-  --src    исходный арт (квадрат, лучше ≥1024×1024)
-  --small  отдельный рисунок ровно 16×16 (без кропа и unsharp)
-  --out    куда писать (по умолчанию installer-ui/src-tauri/icons)
+  --src        исходный арт (квадрат, лучше ≥512)
+  --small      отдельный рисунок ровно 16×16 (без кропа и unsharp)
+  --small-dir  папка с отдельными рисунками 16.png, 24.png, 32.png (приоритетнее --small)
+  --out        куда писать (по умолчанию installer-ui/src-tauri/icons)
 `;
 
 function main(argv: string[]): number {
   let src = "";
   let small = "";
+  let smallDir = "";
   let out = DEFAULT_OUT;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -231,6 +248,8 @@ function main(argv: string[]): number {
     else if (arg.startsWith("--src=")) src = arg.slice("--src=".length);
     else if (arg === "--small") small = argv[++i] ?? "";
     else if (arg.startsWith("--small=")) small = arg.slice("--small=".length);
+    else if (arg === "--small-dir") smallDir = argv[++i] ?? "";
+    else if (arg.startsWith("--small-dir=")) smallDir = arg.slice("--small-dir=".length);
     else if (arg === "--out") out = resolve(argv[++i] ?? "");
     else if (arg.startsWith("--out=")) out = resolve(arg.slice("--out=".length));
     else throw new Error(`неизвестная опция: ${arg}`);
@@ -239,7 +258,12 @@ function main(argv: string[]): number {
     console.error(USAGE);
     return 1;
   }
-  const report = makeIcons(resolve(src), out, small ? resolve(small) : undefined);
+  const report = makeIcons(
+    resolve(src),
+    out,
+    small ? resolve(small) : undefined,
+    smallDir ? resolve(smallDir) : undefined,
+  );
   console.log(`==> иконки: ${report.out}`);
   console.log(`    .ico ${report.icoBytes} байт (${ICO_SIZES.join("/")})`);
   console.log(`    png: ${PNG_SIZES.join("/")}`);
