@@ -5,7 +5,7 @@ export const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: "1fr",
     gap: 12,
-    alignItems: "start",
+    alignItems: "stretch",
     "@media (min-width: 1280px)": {
       gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 0.9fr)",
     },

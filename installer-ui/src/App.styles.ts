@@ -12,7 +12,6 @@ export const styles = stylex.create({
    *  элементы не разлетаются по углам. */
   inner: {
     width: "100%",
-    maxWidth: 1400,
     marginTop: 0,
     marginBottom: 0,
     marginLeft: "auto",
@@ -51,7 +50,6 @@ export const styles = stylex.create({
   main: {
     flex: 1,
     width: "100%",
-    maxWidth: 1448,
     marginTop: 0,
     marginBottom: 0,
     marginLeft: "auto",
@@ -78,7 +76,6 @@ export const styles = stylex.create({
   },
   footerInner: {
     width: "100%",
-    maxWidth: 1400,
     marginTop: 0,
     marginBottom: 0,
     marginLeft: "auto",
