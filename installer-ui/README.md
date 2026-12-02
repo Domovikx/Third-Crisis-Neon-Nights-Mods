@@ -156,17 +156,19 @@ Payload — **ресурс бандла**, а не папка «принеси �
 
 ### Иконки
 
-Один исходный арт → `installer-ui/src-tauri/icons/`:
+Иконка — **родная иконка игры** (вынута из ресурсов
+`Third Crisis Neon Nights.exe`, `tmp/game-icons/extract.py`), чтобы её узнавали
+в панели задач. Для 16/24/32 нужен отдельный рисунок: resize мастера даёт кашу.
 
 ```bash
-npm run icons -- --src ../tmp/icon-dx.jpg
+npm run icons -- --src assets/icon-game.png --small-dir assets/icon-small
 ```
 
-`icon.ico` несёт 16/24/32/48/64/128/256 (все записи BMP 32 bpp: PNG внутри
-`.ico` не читает, например, `System.Drawing.Icon`), плюс PNG 16…512 для
-окна/сайта. Мелкие размеры (16/24) генерируются из центрального кадра без
-внешней рамки — иначе рамка съедает глиф. Иконка окна на Windows берётся из
-ресурса exe (`tauri-build` берёт `icons/icon.ico` из `bundle.icon`).
+`assets/icon-small/{16,24,32}.png` — отдельные пиксельные рисунки (буква N на
+фирменном #B560F4), 48+ — из оригинала. `icon.ico` несёт
+16/24/32/48/64/128/256 (все записи BMP 32 bpp: PNG внутри `.ico` не читает,
+например, `System.Drawing.Icon`), плюс PNG 16…512. Иконка окна на Windows
+берётся из ресурса exe (`tauri-build` берёт `icons/icon.ico` из `bundle.icon`).
 
 ### Payload из архива
 
