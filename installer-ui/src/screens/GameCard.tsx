@@ -88,7 +88,6 @@ export function GameCard(props: {
   const details: DetailRow[] = [
     { label: tr("gameFolder"), value: props.game.path },
     { label: tr("detailsLanguages"), value: langsLine || null, mono: false },
-    { label: tr("startLangLabel"), value: langName || null, mono: false },
     { label: tr("rowVersion"), value: version },
     { label: tr("rowFiles"), value: props.status?.files ?? null },
     { label: tr("steamBuild"), value: props.game.buildId },

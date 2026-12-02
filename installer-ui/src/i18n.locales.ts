@@ -1253,17 +1253,4 @@ export const TRANSLATIONS = {
     ko: "번역 언어",
     it: "Lingue della traduzione",
   },
-  startLangLabel: {
-    en: "Game starts in",
-    ru: "Игра начинается на",
-    zh: "游戏启动语言",
-    es: "El juego inicia en",
-    pt: "O jogo inicia em",
-    de: "Spielstart auf",
-    ja: "ゲームの開始言語",
-    fr: "Démarrage en",
-    pl: "Start gry w języku",
-    ko: "게임 시작 언어",
-    it: "Avvio in",
-  },
 } satisfies Record<string, Record<UiLocale, string>>;
