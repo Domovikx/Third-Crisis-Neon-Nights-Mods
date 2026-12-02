@@ -29,6 +29,14 @@ export const styles = stylex.create({
     maxWidth: 720,
     overflowWrap: "break-word",
   },
+  subhead: {
+    fontSize: 13,
+    fontWeight: 700,
+    marginTop: 0,
+    marginRight: 0,
+    marginBottom: 4,
+    marginLeft: 0,
+  },
   muted: {
     marginTop: 0,
     marginRight: 0,

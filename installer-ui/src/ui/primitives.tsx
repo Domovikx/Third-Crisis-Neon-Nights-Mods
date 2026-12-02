@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { useId, useState } from "react";
 
-import { ChevronDownIcon } from "./icons";
 import { cx } from "./cx";
 import { styles } from "./primitives.styles";
 
@@ -103,44 +101,6 @@ export function Badge(props: {
     >
       {props.children}
     </span>
-  );
-}
-
-/** Раскрывашка: кнопка с `aria-expanded`, содержимое монтируется по клику. */
-export function Disclosure(props: {
-  summary: ReactNode;
-  children: ReactNode;
-  testId?: string;
-  defaultOpen?: boolean;
-}) {
-  const [open, setOpen] = useState(props.defaultOpen ?? false);
-  const id = useId();
-  return (
-    <div className={cx(styles.disclosure)} data-testid={props.testId}>
-      <button
-        type="button"
-        className={cx(styles.disclosureButton)}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && open) setOpen(false);
-        }}
-      >
-        <span
-          className={cx(styles.disclosureChevron)}
-          style={{ transform: open ? "rotate(0deg)" : "rotate(-90deg)" }}
-        >
-          <ChevronDownIcon size={14} />
-        </span>
-        <span>{props.summary}</span>
-      </button>
-      {open ? (
-        <div id={id} className={cx(styles.disclosureBody)}>
-          {props.children}
-        </div>
-      ) : null}
-    </div>
   );
 }
 

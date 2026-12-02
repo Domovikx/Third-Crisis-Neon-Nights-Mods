@@ -160,35 +160,6 @@ export const styles = stylex.create({
 
   /* --- Раскрывашка ------------------------------------------------------- */
   disclosure: { display: "flex", flexDirection: "column", gap: 8 },
-  disclosureButton: {
-    appearance: "none",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 6,
-    alignSelf: "flex-start",
-    backgroundColor: "transparent",
-    borderWidth: 0,
-    paddingTop: 2,
-    paddingBottom: 2,
-    paddingLeft: 0,
-    paddingRight: 0,
-    color: "var(--muted)",
-    fontSize: 13,
-    fontWeight: 600,
-    cursor: "pointer",
-    ":hover": { color: "var(--text)" },
-    ":focus-visible": {
-      outlineWidth: 2,
-      outlineStyle: "solid",
-      outlineColor: "var(--accent)",
-      outlineOffset: 2,
-    },
-  },
-  disclosureChevron: {
-    display: "inline-flex",
-    transitionProperty: "transform",
-    transitionDuration: "120ms",
-  },
   disclosureBody: { display: "flex", flexDirection: "column", gap: 6 },
 
   /* --- Чипы -------------------------------------------------------------- */

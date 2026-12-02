@@ -7,6 +7,23 @@ export const styles = stylex.create({
     columnGap: 8,
     rowGap: 8,
   },
+  block: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 6,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: "var(--border)",
+    paddingTop: 12,
+  },
+  title: {
+    fontSize: 13,
+    fontWeight: 700,
+    marginTop: 0,
+    marginRight: 0,
+    marginBottom: 0,
+    marginLeft: 0,
+  },
   list: {
     marginTop: 0,
     marginRight: 0,

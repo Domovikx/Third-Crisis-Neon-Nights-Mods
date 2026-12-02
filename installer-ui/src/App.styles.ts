@@ -3,10 +3,6 @@ import * as stylex from "@stylexjs/stylex";
 export const styles = stylex.create({
   app: { minHeight: "100%", display: "flex", flexDirection: "column" },
   header: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 16,
     paddingTop: 8,
     paddingBottom: 8,
     paddingLeft: 24,
@@ -15,6 +11,22 @@ export const styles = stylex.create({
     borderBottomStyle: "solid",
     borderBottomColor: "var(--border)",
     backgroundColor: "var(--panel)",
+  },
+  /** Шапка и подвал живут в той же ширине, что и контент: на 3440 px
+   *  элементы не разлетаются по углам. */
+  inner: {
+    width: "100%",
+    maxWidth: 880,
+    marginTop: 0,
+    marginBottom: 0,
+    marginLeft: "auto",
+    marginRight: "auto",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    columnGap: 16,
+    rowGap: 8,
   },
   brand: { display: "flex", flexDirection: "column", gap: 2 },
   brandTitle: { fontSize: 16, fontWeight: 800, letterSpacing: "0.01em" },
@@ -48,6 +60,14 @@ export const styles = stylex.create({
     borderTopColor: "var(--border)",
     color: "var(--muted)",
     fontSize: 11.5,
+  },
+  footerInner: {
+    width: "100%",
+    maxWidth: 880,
+    marginTop: 0,
+    marginBottom: 0,
+    marginLeft: "auto",
+    marginRight: "auto",
     display: "flex",
     flexDirection: "column",
     rowGap: 6,

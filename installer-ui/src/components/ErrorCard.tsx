@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { CopyIcon } from "@/ui/icons";
-import { Button, Disclosure, Panel } from "@/ui/primitives";
+import { Button, Panel } from "@/ui/primitives";
 
 import { styles } from "./ErrorCard.styles";
 
@@ -56,9 +56,9 @@ export function ErrorCard(props: {
           {tr("feedbackReport")}
         </Button>
       </div>
-      <Disclosure summary={t(props.locale, "detailsTitle")} testId={`${ROOT}--details`}>
-        <pre className={cx(styles.code)}>{`${props.error}\n${props.diagnostics}`}</pre>
-      </Disclosure>
+      <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
+        {props.error}
+      </pre>
     </Panel>
   );
 }

@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 import { t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { GithubIcon, HeartIcon, SteamIcon } from "@/ui/icons";
+import { BoostyIcon, GithubIcon, PatreonIcon, SteamIcon } from "@/ui/icons";
 
 import { styles } from "./Links.styles";
 
@@ -32,7 +32,7 @@ export function Links(props: {
         onClick={props.onBoosty}
         data-testid={`${ROOT}--boosty`}
       >
-        <HeartIcon size={14} />
+        <BoostyIcon size={14} />
         <span>Boosty</span>
       </button>
       <button
@@ -41,7 +41,7 @@ export function Links(props: {
         onClick={props.onPatreon}
         data-testid={`${ROOT}--patreon`}
       >
-        <HeartIcon size={14} />
+        <PatreonIcon size={14} />
         <span>Patreon</span>
       </button>
       <span className={cx(styles.sep)} aria-hidden>

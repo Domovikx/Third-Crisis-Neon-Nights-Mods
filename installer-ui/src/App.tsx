@@ -48,13 +48,15 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
   return (
     <div className={cx(styles.app)}>
       <header className={cx(styles.header)}>
-        <div className={cx(styles.brand)}>
-          <span className={cx(styles.brandTitle)}>{tr("appTitle")}</span>
-          <span className={cx(styles.brandSub)}>{tr("appSubtitle")}</span>
-        </div>
-        <div className={cx(styles.headerRight)}>
-          <span className={cx(styles.langLabel)}>{tr("langLabel")}</span>
-          <LangSwitcher lang={state.locale} onChange={manager.setLocale} />
+        <div className={cx(styles.inner)}>
+          <div className={cx(styles.brand)}>
+            <span className={cx(styles.brandTitle)}>{tr("appTitle")}</span>
+            <span className={cx(styles.brandSub)}>{tr("appSubtitle")}</span>
+          </div>
+          <div className={cx(styles.headerRight)}>
+            <span className={cx(styles.langLabel)}>{tr("langLabel")}</span>
+            <LangSwitcher lang={state.locale} onChange={manager.setLocale} />
+          </div>
         </div>
       </header>
 
@@ -94,27 +96,29 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
       </main>
 
       <footer className={cx(styles.footer)}>
-        <div className={cx(styles.footerRow)}>
-          <div className={cx(styles.legal)}>
-            <span>
-              {tr("appTitle")} · v{APP_VERSION}
-            </span>
-            <span className={cx(styles.legalLine)} data-testid="App--legal">
-              {tr("footerShort")}
-            </span>
+        <div className={cx(styles.footerInner)}>
+          <div className={cx(styles.footerRow)}>
+            <div className={cx(styles.legal)}>
+              <span>
+                {tr("appTitle")} · v{APP_VERSION}
+              </span>
+              <span className={cx(styles.legalLine)} data-testid="App--legal">
+                {tr("footerShort")}
+              </span>
+            </div>
+            <Button variant="ghost" onClick={open(FEEDBACK_URL)} testId="App--feedback">
+              {tr("feedbackReport")}
+            </Button>
           </div>
-          <Button variant="ghost" onClick={open(FEEDBACK_URL)} testId="App--feedback">
-            {tr("feedbackReport")}
-          </Button>
+          <Links
+            locale={state.locale}
+            onBoosty={open(BOOSTY_URL)}
+            onPatreon={open(PATREON_URL)}
+            onGithub={open(SOURCE_URL)}
+            steamGuideUrl={STEAM_GUIDE_URL}
+            onSteamGuide={STEAM_GUIDE_URL ? open(STEAM_GUIDE_URL) : undefined}
+          />
         </div>
-        <Links
-          locale={state.locale}
-          onBoosty={open(BOOSTY_URL)}
-          onPatreon={open(PATREON_URL)}
-          onGithub={open(SOURCE_URL)}
-          steamGuideUrl={STEAM_GUIDE_URL}
-          onSteamGuide={STEAM_GUIDE_URL ? open(STEAM_GUIDE_URL) : undefined}
-        />
       </footer>
     </div>
   );

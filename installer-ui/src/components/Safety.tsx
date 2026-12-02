@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n";
 import { t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { ShieldIcon } from "@/ui/icons";
-import { Chip, Disclosure } from "@/ui/primitives";
+import { Chip } from "@/ui/primitives";
 
 import { styles } from "./Safety.styles";
 
@@ -35,7 +35,8 @@ export function TrustStrip(props: { locale: Locale; onOpen: () => void }) {
 export function SecurityPanel(props: { locale: Locale }) {
   const tr = (key: Parameters<typeof t>[1]) => t(props.locale, key);
   return (
-    <Disclosure summary={tr("securityTitle")} testId={SECURITY_ROOT}>
+    <div className={cx(styles.block)} data-testid={SECURITY_ROOT}>
+      <h3 className={cx(styles.title)}>{tr("securityTitle")}</h3>
       <ul className={cx(styles.list)}>
         <li>{tr("securityFiles")}</li>
         <li>{tr("securitySaves")}</li>
@@ -43,6 +44,6 @@ export function SecurityPanel(props: { locale: Locale }) {
         <li>{tr("securitySmartScreen")}</li>
         <li>{tr("securityAntivirus")}</li>
       </ul>
-    </Disclosure>
+    </div>
   );
 }

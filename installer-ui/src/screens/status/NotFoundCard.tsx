@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { Button, Disclosure, Note, Panel } from "@/ui/primitives";
+import { Button, Note, Panel } from "@/ui/primitives";
 
 import { styles } from "./cards.styles";
 
@@ -47,9 +47,10 @@ export function NotFoundCard(props: {
         </Button>
       </div>
 
-      <Disclosure summary={tr("findFolderAction")} testId={`${ROOT}--how`}>
+      <div data-testid={`${ROOT}--how`}>
+        <h3 className={cx(styles.subhead)}>{tr("findFolderAction")}</h3>
         <p className={cx(styles.muted)}>{tr("findFolderBody")}</p>
-      </Disclosure>
+      </div>
 
       <p className={cx(styles.muted)}>{tr("winNote")}</p>
       {props.payloadMissing ? <Note tone="warn">{tr("payloadMissing")}</Note> : null}

@@ -12,7 +12,7 @@ import type {
 import type { Locale } from "@/i18n";
 import { LOCALE_LABELS, t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { Button, Disclosure, Note, Panel, ProgressBar } from "@/ui/primitives";
+import { Button, Note, Panel, ProgressBar } from "@/ui/primitives";
 import { FolderIcon } from "@/ui/icons";
 import { GameTile } from "@/components/GameTile";
 import { LanguageList } from "@/components/LanguageList";
@@ -84,10 +84,12 @@ export function GameCard(props: {
     props.status!.integrity.state !== "ok" &&
     props.status!.integrity.state !== "unknown";
 
+  const langsLine = props.langs.map((code) => LOCALE_LABELS[code]).join(" · ");
   const details: DetailRow[] = [
     { label: tr("gameFolder"), value: props.game.path },
+    { label: tr("detailsLanguages"), value: langsLine || null, mono: false },
+    { label: tr("startLangLabel"), value: langName || null, mono: false },
     { label: tr("rowVersion"), value: version },
-    { label: tr("rowLang"), value: langName || null },
     { label: tr("rowFiles"), value: props.status?.files ?? null },
     { label: tr("steamBuild"), value: props.game.buildId },
     { label: tr("detailsPackage"), value: props.payload?.version ?? null },
@@ -245,9 +247,9 @@ export function GameCard(props: {
               {tr("actionVerify")}
             </button>
           </div>
-          <Disclosure summary={tr("inGameHintShow")} testId={`${ROOT}--tile`}>
+          <div data-testid={`${ROOT}--tile`}>
             <GameTile locale={props.locale} />
-          </Disclosure>
+          </div>
         </>
       ) : null}
 
