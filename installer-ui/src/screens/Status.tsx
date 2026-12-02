@@ -11,6 +11,7 @@ import type { GameInfo } from "@/core/types";
 import type { Locale } from "@/i18n";
 import { translateLangs, t, type MessageKey } from "@/i18n";
 import { Button, Panel, Skeleton } from "@/ui/primitives";
+import { RefreshIcon } from "@/ui/icons";
 import { ErrorCard } from "@/components/ErrorCard";
 import { LicensePanel } from "@/components/License";
 
@@ -47,6 +48,7 @@ export function Status(props: {
   onUpdate: () => void;
   onVerify: () => void;
   onUninstall: () => void;
+  onRetry: () => void;
   onPlay: () => void;
   onOpenFolder: () => void;
   onOpenSource: () => void;
@@ -74,9 +76,10 @@ export function Status(props: {
   return (
     <div className={cx(styles.stack)} data-testid={ROOT}>
       <div className={cx(styles.headRow)}>
-        <h1 className={cx(styles.title)}>{title}</h1>
+        <h1 className={cx(styles.title, styles.titleMark)}>{title}</h1>
         <Button
           variant="ghost"
+          icon={<RefreshIcon size={12} />}
           onClick={props.onRefresh}
           disabled={props.busy || props.detecting}
           testId={`${ROOT}--refresh`}
@@ -145,6 +148,7 @@ export function Status(props: {
           onUpdate={props.onUpdate}
           onPlay={props.onPlay}
           onUninstall={props.onUninstall}
+          onRetry={props.onRetry}
           onVerify={props.onVerify}
           onOpenFolder={props.onOpenFolder}
           onOpenSource={props.onOpenSource}

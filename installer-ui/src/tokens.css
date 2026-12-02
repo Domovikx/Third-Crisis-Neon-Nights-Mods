@@ -1,39 +1,132 @@
 /*
- * Токены интерфейса: тёмная тема — основная (как остальные инструменты
- * проекта), светлая включается системной настройкой.
+ * Токены интерфейса по игре Third Crisis: Neon Nights.
+ * Дизайн и обоснование — docs/manager-ui-game-style.md.
+ *
+ * Тёмная — основная, светлая — полноценная вторая: меняются ТОЛЬКО токены,
+ * поэтому ни один *.styles.ts про тему не знает.
  */
+
+/* Rubik — текст (латиница + кириллица + типографика). CJK идёт системным стеком. */
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/rubik-400.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0100-017F, U+0400-045F, U+0490-0491, U+2010-2027, U+2030-203A, U+20AC, U+20BD,
+    U+2116, U+2190-2193;
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("/fonts/rubik-600.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0100-017F, U+0400-045F, U+0490-0491, U+2010-2027, U+2030-203A, U+20AC, U+20BD,
+    U+2116, U+2190-2193;
+}
+
 :root {
-  --bg: #141824;
-  --panel: #1d2333;
-  --panel-2: #232b3f;
-  --border: #2d3550;
-  --text: #e8ebf2;
-  --muted: #9aa4bc;
-  --accent: #5563d8;
-  --accent-hover: #4653c4;
-  --accent-fg: #ffffff;
-  --ok: #4ec98a;
-  --warn: #e0b35c;
-  --danger: #e07373;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --font-text: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --font-display: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  /* Тёмная тема (основная) */
+  --bg: #0a0b11;
+  --bg-deep: #06070c;
+  --panel: #14161f;
+  --panel-2: #1a1d28;
+  --line: #262a36;
+  --line-strong: #3a3f4f;
+  --text: #eef0f6;
+  --text-2: #b6bccb;
+  --muted: #a0a7b8;
+  --muted-2: #8c93a6;
+
+  --accent: #ff2e88;
+  --accent-ink: #c71059;
+  --accent-soft: rgba(255, 46, 136, 0.12);
+  --accent-fg: #000000;
+  --confirm-bg: #ff2e88;
+  --danger-line: rgba(255, 46, 136, 0.7);
+
+  --paper: #ffffff;
+  --paper-hover: #f5f5f5;
+  --paper-press: #c8c8c8;
+  --ink: #000000;
+  --plate-shadow: 0 3px 0 rgba(0, 0, 0, 0.85);
+
+  --disabled-bg: rgba(255, 255, 255, 0.04);
+  --disabled-line: rgba(255, 255, 255, 0.22);
+  --track: rgba(255, 255, 255, 0.14);
+
+  /* Совместимость: старые имена, чтобы правка шла по компонентам, а не разом */
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --danger: var(--accent);
+  --warn: var(--accent);
+  --ok: var(--text-2);
+
+  --wordmark-shadow: 2px 2px 0 #000, 3px 3px 0 rgba(199, 16, 89, 0.55);
+
+  --violet: #5a46b2;
+  --magenta: #fe4ffe;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f4f6fb;
+    --bg: #f1f2f5;
+    --bg-deep: #e6e8ee;
     --panel: #ffffff;
-    --panel-2: #eef1f8;
-    --border: #d7dcea;
-    --text: #1a1f2b;
-    --muted: #5c6678;
-    --accent: #3f4dbf;
-    --accent-hover: #33409b;
-    --accent-fg: #ffffff;
-    --ok: #1f8a55;
-    --warn: #9a6b12;
-    --danger: #b03a3a;
-    --shadow: 0 10px 30px rgba(24, 32, 56, 0.12);
+    --panel-2: #f4f5f8;
+    --line: #d9dde5;
+    --line-strong: #b3bac7;
+    --text: #0e1016;
+    --text-2: #333a47;
+    --muted: #565e6d;
+    --muted-2: #6a7280;
+
+    --accent: #c71059;
+    --accent-ink: #c71059;
+    --accent-soft: rgba(199, 16, 89, 0.09);
+    --accent-fg: #000000;
+    --confirm-bg: #ff2e88;
+    --danger-line: rgba(199, 16, 89, 0.7);
+
+    --paper: #ffffff;
+    --paper-hover: #ebedf1;
+    --paper-press: #c8c8c8;
+    --ink: #000000;
+    --plate-shadow: 0 3px 0 #000;
+
+    --disabled-bg: rgba(14, 16, 22, 0.04);
+    --disabled-line: rgba(14, 16, 22, 0.3);
+    --track: rgba(14, 16, 22, 0.12);
+
+    --wordmark-shadow: 3px 3px 0 rgba(255, 46, 136, 0.42);
+    --border: var(--line);
+    --border-strong: var(--line-strong);
+    --shadow: none;
+    --danger: var(--accent);
+    --warn: var(--accent);
+    --ok: var(--text-2);
   }
+}
+
+/* CJK: сначала Rubik (латиница и цифры внутри китайской строки), потом системный
+   шрифт языка. Noto — страховка, если языкового пакета Windows нет. */
+:lang(zh) {
+  --font-text: "Rubik", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+:lang(ja) {
+  --font-text: "Rubik", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+}
+:lang(ko) {
+  --font-text: "Rubik", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 
 * {
@@ -48,23 +141,47 @@ body,
 }
 
 body {
-  background: var(--bg);
   color: var(--text);
-  font-family:
-    "Segoe UI",
-    system-ui,
-    -apple-system,
-    "Noto Sans",
-    sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(820px 560px at 86% -12%, rgba(255, 46, 136, 0.26), transparent 64%),
+    radial-gradient(660px 500px at -10% 108%, rgba(90, 70, 178, 0.34), transparent 66%),
+    radial-gradient(460px 360px at 106% 96%, rgba(254, 79, 254, 0.11), transparent 62%),
+    linear-gradient(180deg, #0a0b11 0%, #06070c 100%);
+  background-attachment: fixed;
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background:
+      radial-gradient(760px 420px at 50% 0%, rgba(199, 16, 89, 0.06), transparent 70%),
+      linear-gradient(180deg, #f1f2f5, #e6e8ee);
+    background-attachment: fixed;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.flag-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  display: block;
+  flex-shrink: 0;
 }
 
 code {
-  font-family: "Cascadia Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.92em;
   background: var(--panel-2);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 1px 5px;
 }

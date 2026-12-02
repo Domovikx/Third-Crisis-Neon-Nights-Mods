@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 import { t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { ShieldIcon } from "@/ui/icons";
+import { FileCheckIcon, SaveIcon, WifiOffIcon } from "@/ui/icons";
 import { Chip } from "@/ui/primitives";
 
 import { styles } from "./Safety.styles";
@@ -17,9 +17,9 @@ export function TrustStrip(props: { locale: Locale; onOpen: () => void }) {
   const tr = (key: Parameters<typeof t>[1]) => t(props.locale, key);
   return (
     <div className={cx(styles.strip)} data-testid={TRUST_ROOT}>
-      <Chip icon={<ShieldIcon size={14} />}>{tr("trustSaves")}</Chip>
-      <Chip icon={<ShieldIcon size={14} />}>{tr("trustSteam")}</Chip>
-      <Chip icon={<ShieldIcon size={14} />}>{tr("trustOffline")}</Chip>
+      <Chip icon={<SaveIcon size={14} />}>{tr("trustSaves")}</Chip>
+      <Chip icon={<FileCheckIcon size={14} />}>{tr("trustSteam")}</Chip>
+      <Chip icon={<WifiOffIcon size={14} />}>{tr("trustOffline")}</Chip>
       <Chip onClick={props.onOpen} testId={`${TRUST_ROOT}--source`}>
         {tr("trustSource")}
       </Chip>

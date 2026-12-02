@@ -48,6 +48,7 @@ export function GameCard(props: {
   onUpdate: () => void;
   onPlay: () => void;
   onUninstall: () => void;
+  onRetry: () => void;
   onVerify: () => void;
   onOpenFolder: () => void;
   onOpenSource: () => void;
@@ -66,18 +67,26 @@ export function GameCard(props: {
   const needUpdate = installed && (hasUpdate || unknownVersion);
   const updateVersion = props.payload?.version ?? null;
 
-  const primaryLabel = props.busy
-    ? props.op === "update"
-      ? tr("actionUpdating", { percent })
-      : tr("actionInstalling", { percent })
-    : !installed
-      ? tr("actionInstall")
-      : needUpdate && updateVersion
-        ? tr("actionUpdateTo", { version: updateVersion })
-        : tr("actionPlay");
+  const primaryLabel = props.error
+    ? tr("retry")
+    : props.busy
+      ? props.op === "update"
+        ? tr("actionUpdating", { percent })
+        : tr("actionInstalling", { percent })
+      : !installed
+        ? tr("actionInstall")
+        : needUpdate && updateVersion
+          ? tr("actionUpdateTo", { version: updateVersion })
+          : tr("actionPlay");
 
   const primaryDisabled = props.busy || (!installed && !props.payload?.exists);
-  const primaryAction = !installed ? props.onInstall : needUpdate ? props.onUpdate : props.onPlay;
+  const primaryAction = props.error
+    ? props.onRetry
+    : !installed
+      ? props.onInstall
+      : needUpdate
+        ? props.onUpdate
+        : props.onPlay;
 
   const integrityBad =
     Boolean(props.status) &&
@@ -159,7 +168,7 @@ export function GameCard(props: {
           <p className={cx(styles.lead)}>{tr("uninstallBody")}</p>
           <div className={cx(styles.actionsStart)}>
             <Button
-              variant="danger"
+              variant="confirm"
               onClick={() => {
                 setConfirm(false);
                 props.onUninstall();

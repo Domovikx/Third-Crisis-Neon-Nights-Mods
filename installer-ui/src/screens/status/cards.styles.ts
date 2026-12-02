@@ -10,9 +10,15 @@ export const styles = stylex.create({
     rowGap: 8,
     flexWrap: "wrap",
   },
+  titleMark: {
+    borderLeftWidth: 3,
+    borderLeftStyle: "solid",
+    borderLeftColor: "var(--accent)",
+    paddingLeft: 12,
+  },
   title: {
-    fontSize: 21,
-    fontWeight: 700,
+    fontSize: 26,
+    fontWeight: 500,
     marginTop: 0,
     marginRight: 0,
     marginBottom: 0,

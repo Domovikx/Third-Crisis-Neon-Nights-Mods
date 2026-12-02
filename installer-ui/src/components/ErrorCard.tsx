@@ -3,8 +3,7 @@ import { useState } from "react";
 import type { Locale } from "@/i18n";
 import { errorText, t } from "@/i18n";
 import { cx } from "@/ui/cx";
-import { CopyIcon } from "@/ui/icons";
-import { Button, Panel } from "@/ui/primitives";
+import { CopyIcon, ExternalIcon, WarningIcon } from "@/ui/icons";
 
 import { styles } from "./ErrorCard.styles";
 
@@ -20,8 +19,9 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /**
- * Единая карточка ошибки: причина, лечение и выход (повтор, диагностика,
- * отчёт). Заменяет «Ошибка файловой системы» без продолжения.
+ * Ошибка — блок внутри карточки, не отдельная панель: левая полоса, иконка,
+ * слово. Без цветного фона (R-9.4). Действия — ссылками, главная плита
+ * состояния называется «Повторить».
  */
 export function ErrorCard(props: {
   locale: Locale;
@@ -35,30 +35,40 @@ export function ErrorCard(props: {
   const [copied, setCopied] = useState(false);
   const io = props.error.startsWith("io");
   return (
-    <Panel tone="danger" testId={ROOT}>
-      <h2 className={cx(styles.title)}>{props.title}</h2>
+    <div className={cx(styles.root)} data-testid={ROOT} role="alert">
+      <div className={cx(styles.head)}>
+        <span className={cx(styles.icon)} aria-hidden>
+          <WarningIcon size={16} />
+        </span>
+        <h2 className={cx(styles.title)}>{props.title}</h2>
+      </div>
       <p className={cx(styles.message)}>{errorText(props.locale, props.error)}</p>
       {io ? <p className={cx(styles.hint)}>{tr("errIoHint")}</p> : null}
       <div className={cx(styles.actions)}>
-        <Button variant="primary" onClick={props.onRetry} testId={`${ROOT}--retry`}>
-          {tr("retry")}
-        </Button>
-        <Button
+        <button
+          type="button"
+          className={cx(styles.link)}
           onClick={() => {
             void copyText(props.diagnostics).then(setCopied);
           }}
-          icon={<CopyIcon size={14} />}
-          testId={`${ROOT}--copy`}
+          data-testid={`${ROOT}--copy`}
         >
-          {copied ? tr("diagnosticsCopied") : tr("actionCopyDiagnostics")}
-        </Button>
-        <Button variant="ghost" onClick={props.onReport} testId={`${ROOT}--report`}>
-          {tr("feedbackReport")}
-        </Button>
+          <CopyIcon size={12} />
+          <span>{copied ? tr("diagnosticsCopied") : tr("actionCopyDiagnostics")}</span>
+        </button>
+        <button
+          type="button"
+          className={cx(styles.link)}
+          onClick={props.onReport}
+          data-testid={`${ROOT}--report`}
+        >
+          <span>{tr("feedbackReport")}</span>
+          <ExternalIcon size={12} />
+        </button>
+        <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
+          {props.error}
+        </pre>
       </div>
-      <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
-        {props.error}
-      </pre>
-    </Panel>
+    </div>
   );
 }

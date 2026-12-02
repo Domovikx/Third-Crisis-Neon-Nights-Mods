@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 import { styles } from "./primitives.styles";
 
-type ButtonVariant = "primary" | "default" | "danger" | "ghost";
+type ButtonVariant = "primary" | "danger" | "confirm" | "ghost" | "default";
 
 export function Button(props: {
   children: ReactNode;
@@ -14,15 +14,15 @@ export function Button(props: {
   icon?: ReactNode;
   title?: string;
 }) {
-  const { children, onClick, variant = "default", disabled = false, testId, icon, title } = props;
+  const { children, onClick, variant = "primary", disabled = false, testId, icon, title } = props;
   return (
     <button
       type="button"
       className={cx(
-        styles.button,
-        variant === "primary" && styles.primary,
+        variant === "ghost" ? styles.ghost : styles.button,
         variant === "danger" && styles.danger,
-        variant === "ghost" && styles.ghost,
+        variant === "confirm" && styles.confirm,
+        variant === "default" && styles.ghost,
       )}
       onClick={onClick}
       disabled={disabled}
@@ -46,8 +46,7 @@ export function Panel(props: {
       className={cx(
         styles.panel,
         tone === "ok" && styles.panelOk,
-        tone === "warn" && styles.panelWarn,
-        tone === "danger" && styles.panelDanger,
+        (tone === "warn" || tone === "danger") && styles.panelWarn,
       )}
       data-testid={props.testId}
     >
@@ -71,13 +70,14 @@ export function Note(props: {
         tone === "warn" && styles.noteWarn,
         tone === "error" && styles.noteError,
       )}
+      role={tone === "error" ? "alert" : undefined}
     >
       <div className={cx(styles.noteBody, action ? styles.noteWithAction : null)}>
         <div>
           {title ? <div className={cx(styles.noteTitle)}>{title}</div> : null}
           {children}
         </div>
-        {action ? <div className={cx(styles.noteAction)}>{action}</div> : null}
+        {action ? <div>{action}</div> : null}
       </div>
     </div>
   );
@@ -104,21 +104,22 @@ export function Badge(props: {
   );
 }
 
-/** Чип: статический (доверие) или интерактивный (выбор языка). */
+/** Чип: статический (языки, доверие) или кнопка — только если это правда действие. */
 export function Chip(props: {
   children: ReactNode;
   icon?: ReactNode;
-  selected?: boolean;
+  language?: boolean;
   onClick?: () => void;
   disabled?: boolean;
   testId?: string;
-  role?: "radio";
-  checked?: boolean;
-  tabIndex?: number;
   title?: string;
 }) {
-  const { selected, onClick, disabled, testId, icon, title } = props;
-  const className = cx(styles.chip, selected && styles.chipSelected, onClick && styles.chipButton);
+  const { onClick, disabled, testId, icon, title } = props;
+  const className = cx(
+    styles.chip,
+    props.language && styles.chipLanguage,
+    onClick && styles.chipButton,
+  );
   if (!onClick) {
     return (
       <span className={className} data-testid={testId} title={title}>
@@ -134,9 +135,6 @@ export function Chip(props: {
       onClick={onClick}
       disabled={disabled}
       title={title}
-      role={props.role}
-      aria-checked={props.role === "radio" ? Boolean(selected) : undefined}
-      tabIndex={props.tabIndex}
       data-testid={testId}
     >
       {icon}

@@ -75,6 +75,7 @@ const base = {
   onUpdate: noop,
   onVerify: noop,
   onUninstall: noop,
+  onRetry: noop,
   onPlay: noop,
   onOpenFolder: noop,
   onOpenSource: noop,
@@ -216,7 +217,7 @@ describe("Status — одно окно", () => {
     expect(markup).toContain("Установка прервана");
     expect(markup).toContain("Закройте Third Crisis");
     expect(markup).toContain('data-testid="ErrorCard--copy"');
-    expect(markup).toContain('data-testid="ErrorCard--retry"');
+    expect(markup).toContain(">Повторить<");
   });
 
   it("en: локализует окно", () => {

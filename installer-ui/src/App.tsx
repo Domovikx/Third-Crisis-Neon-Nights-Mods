@@ -50,7 +50,9 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
       <header className={cx(styles.header)}>
         <div className={cx(styles.inner)}>
           <div className={cx(styles.brand)}>
-            <span className={cx(styles.brandTitle)}>{tr("appTitle")}</span>
+            <span className={cx(styles.wordmark)}>
+              NeonTranslator<span className={cx(styles.wordmarkAccent)}>DX</span>
+            </span>
             <span className={cx(styles.brandSub)}>{tr("appSubtitle")}</span>
           </div>
           <div className={cx(styles.headerRight)}>
@@ -86,6 +88,7 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           onUpdate={manager.update}
           onVerify={manager.verify}
           onUninstall={manager.uninstall}
+          onRetry={manager.retry}
           onPlay={manager.launchGame}
           onOpenFolder={manager.openFolder}
           onOpenSource={open(SOURCE_URL)}

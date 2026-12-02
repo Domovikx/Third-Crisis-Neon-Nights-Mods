@@ -108,22 +108,6 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-export function HeartIcon(props: IconProps) {
-  return (
-    <Icon size={props.size}>
-      <path d="M12 19s-7-4.2-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 4.8-7 9-7 9Z" />
-    </Icon>
-  );
-}
-
-export function ChevronLeftIcon(props: IconProps) {
-  return (
-    <Icon size={props.size}>
-      <path d="m14 6-6 6 6 6" />
-    </Icon>
-  );
-}
-
 export function GithubIcon(props: IconProps) {
   const { size = 16 } = props;
   return (
@@ -185,5 +169,48 @@ export function BoostyIcon(props: IconProps) {
     >
       <path d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z" />
     </svg>
+  );
+}
+
+export function SaveIcon(props: IconProps) {
+  return (
+    <Icon size={props.size}>
+      <path d="M5 3.5h11l3 3v14H5v-17Z" />
+      <path d="M8 3.5v5h7v-5" />
+      <path d="M8 15h8" />
+    </Icon>
+  );
+}
+
+export function FileCheckIcon(props: IconProps) {
+  return (
+    <Icon size={props.size}>
+      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z" />
+      <path d="M14 3.5v5h5" />
+      <path d="m9.5 14.5 2 2 3.5-3.5" />
+    </Icon>
+  );
+}
+
+export function WifiOffIcon(props: IconProps) {
+  return (
+    <Icon size={props.size}>
+      <path d="M3 3.5l18 17" />
+      <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <path d="M5 12.5a10 10 0 0 1 4-2.4" />
+      <path d="M15 10.1a10 10 0 0 1 4 2.4" />
+      <path d="M2.5 8.5a15 15 0 0 1 6-3.2" />
+      <path d="M15.5 5.3a15 15 0 0 1 6 3.2" />
+      <path d="M12 20v.1" />
+    </Icon>
+  );
+}
+
+export function RefreshIcon(props: IconProps) {
+  return (
+    <Icon size={props.size}>
+      <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+      <path d="M20 4v4.5h-4.5" />
+    </Icon>
   );
 }

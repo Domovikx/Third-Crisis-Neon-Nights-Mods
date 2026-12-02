@@ -1,5 +1,7 @@
 import type { Locale } from "@/i18n";
 import { LOCALE_LABELS } from "@/i18n";
+
+import { Chip } from "@/ui/primitives";
 import { cx } from "@/ui/cx";
 
 import { styles } from "./LanguageList.styles";
@@ -15,16 +17,22 @@ export function LanguageList(props: { codes: Locale[] }) {
   return (
     <div className={cx(styles.grid)} data-testid={ROOT}>
       {props.codes.map((code) => (
-        <span key={code} className={cx(styles.chip)} data-testid={`${ROOT}--${code}`}>
-          <img
-            className={cx(styles.flag)}
-            src={`/flags/${code}.svg`}
-            alt=""
-            aria-hidden
-            loading="lazy"
-          />
-          <span>{LOCALE_LABELS[code]}</span>
-        </span>
+        <Chip
+          key={code}
+          language
+          testId={`${ROOT}--${code}`}
+          icon={
+            <img
+              className="flag-dot"
+              src={`/flags/${code}.svg`}
+              alt=""
+              aria-hidden
+              loading="lazy"
+            />
+          }
+        >
+          {LOCALE_LABELS[code]}
+        </Chip>
       ))}
     </div>
   );
