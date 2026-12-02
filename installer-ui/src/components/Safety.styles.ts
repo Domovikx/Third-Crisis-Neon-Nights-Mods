@@ -11,10 +11,6 @@ export const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: 6,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: "var(--border)",
-    paddingTop: 12,
   },
   title: {
     fontSize: "calc(13px * var(--cjk-scale))",
