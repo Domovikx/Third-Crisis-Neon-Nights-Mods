@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
 export const styles = stylex.create({
-  summary: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" },
+  summary: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
   title: {
     fontSize: "calc(17px * var(--cjk-scale))",
     fontWeight: 600,
@@ -40,12 +40,12 @@ export const styles = stylex.create({
   pathRow: {
     display: "flex",
     alignItems: "baseline",
-    columnGap: 10,
+    columnGap: 12,
     rowGap: 4,
     flexWrap: "wrap",
   },
   path: {
-    fontFamily: '"Cascadia Mono", Consolas, monospace',
+    fontFamily: "var(--font-mono)",
     fontSize: "calc(12px * var(--cjk-scale))",
     color: "var(--muted)",
     overflowWrap: "anywhere",
@@ -55,6 +55,7 @@ export const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     gap: 6,
+    minHeight: 24,
     backgroundColor: "transparent",
     borderWidth: 0,
     paddingTop: 0,
@@ -63,7 +64,7 @@ export const styles = stylex.create({
     paddingRight: 0,
     color: "var(--accent)",
     fontSize: "calc(12.5px * var(--cjk-scale))",
-    fontWeight: 600,
+    fontWeight: 400,
     cursor: "pointer",
     ":hover": { textDecorationLine: "underline" },
     ":focus-visible": {
@@ -80,14 +81,14 @@ export const styles = stylex.create({
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    columnGap: 10,
+    columnGap: 12,
     rowGap: 8,
   },
   actionsStart: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    columnGap: 10,
+    columnGap: 12,
     rowGap: 8,
   },
   confirm: { display: "flex", flexDirection: "column", gap: 8 },

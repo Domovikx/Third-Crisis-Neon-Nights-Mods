@@ -239,6 +239,7 @@ export function GameCard(props: {
           </Button>
           <Button
             variant="danger"
+            title={!installed ? tr("unavailableNotInstalled") : undefined}
             disabled={!installed || props.busy}
             onClick={() => {
               setConfirm(true);
@@ -251,6 +252,12 @@ export function GameCard(props: {
           </Button>
         </div>
       )}
+
+      {!installed ? (
+        <p className={cx(styles.muted)} data-testid={`${ROOT}--uninstall-reason`}>
+          {tr("unavailableNotInstalled")}
+        </p>
+      ) : null}
 
       <TrustStrip locale={props.locale} onOpen={props.onOpenSource} />
 
@@ -273,19 +280,21 @@ export function GameCard(props: {
                   : tr("integrityBroken")}
             </p>
           ) : null}
-          {props.verify ? (
-            <Note tone={props.verify.ok ? "ok" : "warn"}>
-              {props.verify.ok
-                ? tr("verifyOk", { count: props.verify.checked })
-                : tr("verifyMissing", {
-                    count: props.verify.missing.length + props.verify.modified.length,
-                  })}
-            </Note>
-          ) : null}
-          <div className={cx(styles.verifyRow)}>
-            <p className={cx(styles.muted)} data-testid={`${ROOT}--hint`}>
-              {tr("inGameHint")}
-            </p>
+          <p className={cx(styles.muted)} data-testid={`${ROOT}--hint`}>
+            {tr("inGameHint")}
+          </p>
+          <div data-testid={`${ROOT}--tile`}>
+            <GameTile locale={props.locale} />
+          </div>
+        </>
+      ) : null}
+
+      <SecurityPanel locale={props.locale} />
+      <DetailsPanel
+        locale={props.locale}
+        rows={details}
+        action={
+          installed ? (
             <button
               type="button"
               className={cx(styles.link)}
@@ -295,15 +304,20 @@ export function GameCard(props: {
             >
               {tr("actionVerify")}
             </button>
-          </div>
-          <div data-testid={`${ROOT}--tile`}>
-            <GameTile locale={props.locale} />
-          </div>
-        </>
-      ) : null}
-
-      <SecurityPanel locale={props.locale} />
-      <DetailsPanel locale={props.locale} rows={details} />
+          ) : null
+        }
+        result={
+          props.verify ? (
+            <Note tone={props.verify.ok ? "ok" : "warn"}>
+              {props.verify.ok
+                ? tr("verifyOk", { count: props.verify.checked })
+                : tr("verifyMissing", {
+                    count: props.verify.missing.length + props.verify.modified.length,
+                  })}
+            </Note>
+          ) : null
+        }
+      />
     </Panel>
   );
 }

@@ -11,7 +11,6 @@ export const styles = stylex.create({
     fontSize: "calc(11px * var(--cjk-scale))",
   },
   group: { color: "var(--muted-2)" },
-  sep: { color: "var(--line-strong)", paddingLeft: 2, paddingRight: 2 },
   link: {
     appearance: "none",
     display: "inline-flex",

@@ -57,7 +57,7 @@
   --danger-line: rgba(255, 46, 136, 0.7);
 
   --paper: #ffffff;
-  --paper-hover: #f5f5f5;
+  --paper-hover: #ededed;
   --paper-press: #c8c8c8;
   --ink: #000000;
   --plate-shadow: 0 3px 0 rgba(0, 0, 0, 0.85);
@@ -102,7 +102,7 @@
     --danger-line: rgba(199, 16, 89, 0.7);
 
     --paper: #ffffff;
-    --paper-hover: #ebedf1;
+    --paper-hover: #e4e7ec;
     --paper-press: #c8c8c8;
     --ink: #000000;
     --plate-shadow: 0 3px 0 #000;
@@ -137,6 +137,12 @@
   --font-text: "Rubik", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --cjk-scale: 1.04;
   --lh-body: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 * {

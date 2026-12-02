@@ -118,9 +118,7 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
         <div className={cx(styles.footerInner)}>
           <div className={cx(styles.footerRow)}>
             <div className={cx(styles.legal)}>
-              <span>
-                {tr("appTitle")} · v{APP_VERSION}
-              </span>
+              <span>v{APP_VERSION}</span>
               <span className={cx(styles.legalLine)} data-testid="App--legal">
                 {tr("footerShort")}
               </span>

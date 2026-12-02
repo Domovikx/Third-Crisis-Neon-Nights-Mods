@@ -18,5 +18,13 @@ export const styles = stylex.create({
     marginBottom: 0,
     marginLeft: 0,
   },
+  head: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    columnGap: 12,
+    flexWrap: "wrap",
+  },
+  action: { display: "inline-flex" },
   rows: { display: "flex", flexDirection: "column" },
 });

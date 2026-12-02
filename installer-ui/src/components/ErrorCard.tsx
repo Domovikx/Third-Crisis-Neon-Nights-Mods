@@ -65,10 +65,10 @@ export function ErrorCard(props: {
           <span>{tr("feedbackReport")}</span>
           <ExternalIcon size={12} />
         </button>
-        <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
-          {props.error}
-        </pre>
       </div>
+      <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
+        {props.error}
+      </pre>
     </div>
   );
 }

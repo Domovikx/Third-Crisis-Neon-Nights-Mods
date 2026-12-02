@@ -44,9 +44,6 @@ export function Links(props: {
         <PatreonIcon size={14} />
         <span>Patreon</span>
       </button>
-      <span className={cx(styles.sep)} aria-hidden>
-        ·
-      </span>
       <button
         type="button"
         className={cx(styles.link)}

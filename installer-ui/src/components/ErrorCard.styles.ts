@@ -77,7 +77,7 @@ export const styles = stylex.create({
     marginTop: 0,
     marginRight: 0,
     marginBottom: 0,
-    marginLeft: "auto",
+    marginLeft: 0,
     fontFamily: "var(--font-mono)",
     fontSize: "calc(11.5px * var(--cjk-scale))",
     color: "var(--muted-2)",

@@ -41,7 +41,9 @@ export function Button(props: {
       data-testid={testId}
     >
       {icon}
-      <span className={cx(styles.buttonLabel)}>{children}</span>
+      <span className={cx(variant === "ghost" ? styles.ghostLabel : styles.buttonLabel)}>
+        {children}
+      </span>
     </button>
   );
 }

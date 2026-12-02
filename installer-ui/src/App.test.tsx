@@ -11,7 +11,8 @@ import { createMockPlatform } from "./platform/mock";
 describe("App (SSR-смоук)", () => {
   it("первый кадр — поиск игры, а не «не найдена»", () => {
     const markup = renderToStaticMarkup(<App platform={createMockPlatform()} />);
-    expect(markup).toContain("NeonTranslatorDX Manager");
+    expect(markup).toContain("NeonTranslator");
+    expect(markup).toContain("DX");
     expect(markup).toContain('data-testid="Status--searching"');
     expect(markup).not.toContain('data-testid="NotFoundCard"');
     expect(markup).toContain('data-testid="LangSwitcher"');

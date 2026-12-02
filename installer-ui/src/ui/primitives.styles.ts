@@ -33,6 +33,7 @@ export const styles = stylex.create({
     justifyContent: "center",
     gap: 8,
     minHeight: 48,
+    minWidth: 132,
     marginLeft: 4,
     marginRight: 4,
     borderWidth: 2,
@@ -76,7 +77,7 @@ export const styles = stylex.create({
   primary: {},
   danger: {
     backgroundColor: "transparent",
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: "var(--danger-line)",
     color: "var(--accent)",
     boxShadow: "none",
@@ -118,6 +119,7 @@ export const styles = stylex.create({
     ":disabled": { color: "var(--muted-2)", cursor: "not-allowed" },
   },
   buttonLabel: { display: "inline-block", transform: "skewX(8.1deg)", whiteSpace: "normal" },
+  ghostLabel: { display: "inline-block", whiteSpace: "normal" },
 
   /* --- Заметка: левая полоса вместо «светофора» --------------------------- */
   note: {
@@ -229,6 +231,8 @@ export const styles = stylex.create({
   },
   chipLanguage: {
     minHeight: 32,
+    minWidth: 104,
+    justifyContent: "center",
     paddingLeft: 12,
     paddingRight: 12,
     borderColor: "var(--line-strong)",
