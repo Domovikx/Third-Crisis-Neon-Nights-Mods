@@ -13,7 +13,7 @@ import type { Locale } from "@/i18n";
 import { LOCALE_LABELS, t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { Button, Disclosure, Note, Panel, ProgressBar } from "@/ui/primitives";
-import { FolderIcon, PlayIcon } from "@/ui/icons";
+import { FolderIcon } from "@/ui/icons";
 import { GameTile } from "@/components/GameTile";
 import { LanguageList } from "@/components/LanguageList";
 import { DetailsPanel, type DetailRow } from "@/components/Info";
@@ -180,7 +180,6 @@ export function GameCard(props: {
         <div className={cx(styles.actions)}>
           <Button
             variant="primary"
-            icon={!installed || needUpdate ? undefined : <PlayIcon size={15} />}
             disabled={primaryDisabled}
             title={primaryDisabled ? tr("whyNoPackage") : undefined}
             onClick={primaryAction}
