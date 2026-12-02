@@ -2,57 +2,70 @@
 
 Один exe для Windows 10/11 (Tauri 2: Rust-бэкенд + React 19 + StyleX) — это
 **менеджер мода**, а не «инсталлятор + удалятор». Он находит игру в Steam,
-показывает состояние мода и из одного окна ставит, обновляет, проверяет и
-удаляет перевод. Ручной путь — `.7z` с той же раскладкой, **без exe и скриптов**;
-манифест создаёт сам рантайм при первом запуске игры, поэтому оба способа
-удаляются одинаково.
+показывает состояние мода и работает в **одном окне**: главная кнопка меняет
+смысл («Установить» → «Обновить до X» → «Играть»), рядом «Удалить». Ручной путь —
+`.7z` с той же раскладкой, **без exe и скриптов**; манифест создаёт сам рантайм
+при первом запуске игры, поэтому оба способа удаляются одинаково.
+
+Требования владельца к окну — `docs/manager-requirements.md`; метрики игрового
+UI, к которым приводим менеджер, — `docs/ui-kit.md`; дизайн-спека (часть
+отменена R-2/R-3) — `docs/manager-ui-spec.md`.
 
 ## Поток
 
 ```text
-Статус (игра найдена/нет, мод стоит/нет, версия, активный язык, целостность)
-  ├─ Установить      (если не установлен)
-  ├─ Обновить        (если установлен; показывается «доступно обновление»)
-  ├─ Проверить       (sha256 каждого файла манифеста)
-  └─ Удалить         (только своё, при совпадении sha256, + пустые папки)
+Статус: игра найдена/нет, мод стоит/нет, версия, язык, целостность
+  ├─ Главная кнопка   Установить → Обновить до X → Играть
+  ├─ Удалить          только своё, при совпадении sha256, + пустые папки
+  └─ Ссылки           Проверить файлы, Открыть папку игры
 ```
 
-Выбора языков нет (решение протокола): payload несёт словари всех 10 языков,
-`active_lang.txt` пишется как `ru`, язык переключается в меню мода. При
-обновлении активный язык сохраняется, если его словарь остался в пакете.
+Установка, прогресс, результат, проверка и удаление происходят **на том же
+экране**: прогресс — полосой под кнопкой (кнопка показывает проценты), результат —
+строкой «Готово: записано N файлов», проверка — строкой вердикта, удаление —
+подтверждением на месте. Никаких переходов между экранами.
+
+Языков выбора нет: payload несёт словари всех 10 переводов плюс английский
+оригинал. Список языков показан статично (флаги + родные названия), игра
+запустится на языке интерфейса, если его словарь есть в пакете, иначе на
+оригинале; смена языка — в игре по F9. При обновлении активный язык сохраняется,
+если его словарь остался в пакете.
 
 ## Раскладка
 
 ```text
-<игра>/dwmapi.dll                    лоадер, единственный файл вне папки
+<игра>/dwmapi.dll                    лоадер, единственный файл вне папки мода
 <игра>/mods/NeonTranslatorDX/
-  NeonTranslatorDX.dll
+  NeonTranslatorDX.dll               рантайм (scan-and-replace)
+  0Harmony.dll                       вендоренный Harmony (MIT), хуки на текст
+  dwmapi_real.dll                    цель форвардов прокси-лоадера
   fonts/*.ttf + typography.json
-  patch_<lang>.dat                   все языки сразу (10)
-  active_lang.txt
+  patch_<lang>.dat                   все 10 переводов сразу
+  active_lang.txt                    стартовый язык
   install-manifest.json              файл, размер, sha256, версия пакета
 ```
 
 Файлы игры не изменяются и не удаляются: `uninstall` трогает только пути из
-манифеста (`dwmapi.dll`, `mods/NeonTranslatorDX/**`, `install.ps1`,
-`README-INSTALL.md` из ручного архива) и только при совпадении sha256, плюс
-собственные файлы рантайма в папке мода (`NeonTranslatorDX.log`,
-`dump_GUIDictionary.json`, `nolog.txt`, `dwmapi_real.dll`).
+манифеста (`dwmapi.dll`, `mods/NeonTranslatorDX/**`) и только при совпадении
+sha256, плюс собственные файлы рантайма в папке мода (`NeonTranslatorDX.log`,
+`dump_GUIDictionary.json`, `nolog.txt`, `dwmapi_real.dll`). `README-INSTALL.md` и
+`fomod/` из ручного архива в корне игры менеджер не удаляет — это файлы архива,
+не установки.
 
 Манифест (контракт v1, общий для менеджера и рантайма):
 
 ```json
 {
   "version": 1,
-  "payloadVersion": "2026.11.26-1",
+  "payloadVersion": "2026.12.01",
   "lang": "ru",
-  "installedAt": "2026-11-26T10:00:00.000Z",
+  "installedAt": "2026-12-01T05:44:41.980Z",
   "files": [{ "path": "dwmapi.dll", "size": 13824, "sha256": "…" }]
 }
 ```
 
 Rust-парсер принимает и массив, и одиночный объект (PowerShell схлопывает
-`@(x)`) и снимает UTF-8 BOM — иначе установка из старого `install.ps1` не
+`@(x)`) и снимает UTF-8 BOM — иначе установка из старых ручных архивов не
 удалялась бы.
 
 ## Команды (Rust)
@@ -62,8 +75,8 @@ Rust-парсер принимает и массив, и одиночный об
   Битый манифест не роняет статус: возвращается `broken` + `problem`.
   Каждый вызов пишет строку в `NeonTranslatorDXManager.log` (рядом с exe, иначе
   в `%TEMP%`).
-- `install_mod` — свежая установка: копирует payload, пишет `active_lang.txt` и
-  манифест (атомарно).
+- `install_mod` — свежая установка: копирует payload, пишет `active_lang.txt`
+  (стартовый язык) и манифест (атомарно).
 - `update_mod` — установка поверх: файлы заменяются только если sha256
   отличается (`copied`/`skipped`), исчезнувшие из пакета свои файлы удаляются
   (sha256 сверяется с прошлым манифестом), манифест перезаписывается атомарно.
@@ -95,24 +108,26 @@ installer-ui/
   package.json, vite.config.ts, vitest.config.ts, tsconfig.json, index.html
   src/
     main.tsx, App.tsx, App.styles.ts, tokens.css
-    i18n.ts                       ru/en, все строки; `en` типизирован ключами ru
+    i18n.ts, i18n.locales.ts       11 языков; en — эталон, остальные ключи типизированы
     core/
-      types.ts                    контракт с Rust (camelCase)
-      flow.ts                     reducer экранов (чистый, тестируется)
-      format.ts                   байты/путь/код языка
-    hooks/useManager.ts           связка reducer ↔ платформа (только эффекты)
-    platform/                     tauri.ts / mock.ts / index.ts
-    screens/                      Status, Progress, Done, Verify, Uninstall
-    ui/                           Button/Panel/Note/ProgressBar/Row + StyleX
+      types.ts                     контракт с Rust (camelCase)
+      flow.ts                      reducer одного окна (чистый, тестируется)
+      format.ts                    байты/путь/код языка
+      diagnostics.ts               текст для «Скопировать диагностику»
+    hooks/useManager.ts            связка reducer ↔ платформа (только эффекты)
+    platform/                      tauri.ts / mock.ts / index.ts
+    screens/Status.tsx             единственный экран (+ GameCard, status/NotFoundCard)
+    components/                    GameTile, LanguageList, LangSwitcher, Links, License, Safety…
+    ui/                            primitives (Button, Panel, Note, Badge, Chip, Skeleton, Row), icons, cx
   scripts/
-    build_payload.mts             payload/ из артефактов репозитория или из архива
-    build_manual_archive.mts      ручной .7z + README-INSTALL.md + fomod/ (без скриптов)
-    make_icons.mts                исходный арт → icons/{icon.ico, *.png}
-    manual_e2e.mts                E2E: распаковка → манифест рантайма → verify/uninstall
-    manifest_harness.cs           консольный harness для реального ModManifest.cs
-  core/                           Rust-ядро БЕЗ Tauri: detect/status/install/
-                                  update/uninstall/verify
-  src-tauri/                      тонкий слой: #[tauri::command] + прогресс + лог
+    build_payload.mts              payload/ из артефактов репозитория или из архива
+    build_manual_archive.mts       ручной .7z + README-INSTALL.md + fomod/ (без скриптов)
+    make_icons.mts                 исходный арт → icons/{icon.ico, *.png} + мелкие 16/24/32
+    manual_e2e.mts                 E2E: распаковка → манифест рантайма → verify/uninstall
+    manifest_harness.cs            консольный harness для реального ModManifest.cs
+  core/                            Rust-ядро БЕЗ Tauri: detect/status/install/
+                                   update/uninstall/verify
+  src-tauri/                       тонкий слой: #[tauri::command] + прогресс + лог
 ```
 
 ## Сборка
@@ -143,37 +158,34 @@ Payload — **ресурс бандла**, а не папка «принеси �
 ```
 
 - `tauri build` копирует `installer-ui/payload/` в `target/release/payload/`, а
-  NSIS-инсталлятор кладёт `payload\…` в папку установки (проверено `7z l` по
-  готовому setup.exe: 27 файлов, из них 20 — payload вместе с `payload.json`).
-  Пользователь получает exe и пакет одним установщиком.
+  NSIS-инсталлятор кладёт `payload\…` в папку установки. Пользователь получает exe
+  и пакет одним установщиком.
 - Рантайм ищет payload в порядке: `<resource_dir>/payload` → `<exe_dir>/payload`
   → `resources/payload` → до 4 уровней вверх → `./payload`. Поэтому `cargo run`
-  и `tauri dev` находят пакет без ручных копирований: tauri-build кладёт
-  ресурсы в `target/<profile>/`, а в dev дополнительно работает путь
-  `installer-ui/payload` из дерева репозитория.
+  и `tauri dev` находят пакет без ручных копирований.
 - Для переносимой раздачи без инсталлятора: положить `payload/` рядом с exe
-  (fallback, как раньше). Если payload не найден, UI честно пишет, что его нет.
+  (fallback). Если payload не найден, UI честно пишет, что его нет.
 
 ### Иконки
 
-Иконка — **родная иконка игры** (вынута из ресурсов
-`Third Crisis Neon Nights.exe`, `tmp/game-icons/extract.py`), чтобы её узнавали
-в панели задач. Для 16/24/32 нужен отдельный рисунок: resize мастера даёт кашу.
+Иконка — **гибрид `game-hybrid`**: родная иконка игры (вынута из ресурсов
+`Third Crisis Neon Nights.exe`) для 48+, отдельные пиксельные рисунки для
+16/24/32 на фирменном фиолетовом. Resize мастера для мелких размеров даёт кашу.
 
 ```bash
 npm run icons -- --src assets/icon-game.png --small-dir assets/icon-small
 ```
 
-`assets/icon-small/{16,24,32}.png` — отдельные пиксельные рисунки (буква N на
-фирменном #B560F4), 48+ — из оригинала. `icon.ico` несёт
-16/24/32/48/64/128/256 (все записи BMP 32 bpp: PNG внутри `.ico` не читает,
-например, `System.Drawing.Icon`), плюс PNG 16…512. Иконка окна на Windows
-берётся из ресурса exe (`tauri-build` берёт `icons/icon.ico` из `bundle.icon`).
+`assets/icon-small/{16,24,32}.png` — отдельные рисунки (буква N на #B560F4),
+48+ — из оригинала. `icon.ico` несёт 16/24/32/48/64/128/256 (все записи BMP
+32 bpp: PNG внутри `.ico` не читает, например, `System.Drawing.Icon`), плюс PNG
+16…512. Иконка окна на Windows берётся из ресурса exe (`tauri-build` берёт
+`icons/icon.ico` из `bundle.icon`).
 
 ### Payload из архива
 
 ```bash
-npm run payload -- --from ../dist/NeonTranslatorDX-v2026.11.26-manual.7z --version 2026.11.26-1
+npm run payload -- --from ../dist/NeonTranslatorDX-v2026.12.01-manual.7z --version 2026.12.01
 ```
 
 Из архива берутся только `dwmapi.dll` и `mods/NeonTranslatorDX/`; README и
@@ -182,14 +194,14 @@ npm run payload -- --from ../dist/NeonTranslatorDX-v2026.11.26-manual.7z --versi
 ### Ручной архив (Nexus-clean, без скриптов)
 
 ```bash
-npm run manual -- --version 2026.11.26 --reuse
-# → dist/NeonTranslatorDX-v2026.11.26-manual.7z
+npm run manual -- --version 2026.12.01 --reuse
+# → dist/NeonTranslatorDX-v2026.12.01-manual.7z
 ```
 
 `--reuse` берёт уже собранный `installer-ui/payload` (важно, когда exe уже
-вшил пакет версии `2026.11.26-1`: без `--reuse` payload перезапишется версией
-архива). Внутри архива версия — дата релиза (`2026.11.26`), версия пакета
-менеджера — `2026.11.26-1`.
+вшил пакет той же версии: без `--reuse` payload перезапишется версией архива).
+Внутри архива версия — дата релиза (`2026.12.01`), версия менеджера —
+`2026.12.1`.
 
 Состав: `dwmapi.dll` + `mods/NeonTranslatorDX/…` (включая `active_lang.txt=ru`)
 
@@ -214,9 +226,10 @@ sha256 самой DLL в манифесте устарел, и пересобе�
 
 1. Пересобрать артефакты: `npm run build` (C# DLL) и `npm run po2dat -- <lang>`,
    при необходимости `npm run l10n:build`.
-2. `cd installer-ui && npm run payload -- --version <YYYY.MM.DD-N>` — папка
-   `payload/` перезаписывается целиком (версия = версия менеджера, напр.
-   `2026.11.26-1`).
+2. `cd installer-ui && npm run payload -- --version <YYYY.MM.DD>` — папка
+   `payload/` перезаписывается целиком (версия пакета — дата релиза, напр.
+   `2026.12.01`; версия менеджера в `package.json`/`tauri.conf.json` —
+   `2026.12.1`).
 3. Проверить отчёт: число файлов, список языков (все 10), размер.
 4. `npm run tauri build` — payload уедет в exe-бандл как ресурс. Для ручной
    раздачи без инсталлятора дополнительно положить `payload/` рядом с exe.
@@ -233,7 +246,7 @@ sha256 самой DLL в манифесте устарел, и пересобе�
 cd installer-ui
 cargo test                       # Rust: detect/status/install/update/uninstall/verify
 cargo clippy --all-targets       # линт Rust (0 предупреждений)
-npm test                         # vitest: reducer, локали, экраны статуса/обновления, App
+npm test                         # vitest: reducer, локали, экран статуса, App
 npm run build                    # tsc + vite (типы и StyleX)
 node --test scripts/build_manual_archive.test.mts   # состав архива, запрещённые типы, FOMOD
 node --test scripts/make_icons.test.mts             # контейнер .ico, BMP-запись
@@ -253,36 +266,19 @@ Rust-команду `open_url`, которая разрешает только `
 и `https://domovikx.github.io/` — вебвью не может запустить произвольный URL.
 Форма спрашивает язык, версию, где проблема, шаги и лог.
 
-### E2E на живой игре (приёмка MVP)
+### E2E на живой игре
+
+Безопасный автоматический прогон — `--selftest`: он работает во временной
+«игре» и реальную установку не трогает.
 
 ```powershell
-$GAME = "C:\Program Files (x86)\Steam\steamapps\common\Third Crisis Neon Nights"
-$MGR  = "installer-ui\target\release\NeonTranslatorDXManager.exe"
-
-& $MGR --selftest                                   # временная «игра», реальную не трогает
-node tmp/clean_room.mts snapshot "$GAME" tmp/e2e/clean.json
-& $MGR --install "$GAME" ru                         # поставить менеджером
-& $MGR --status "$GAME"                             # installed, version 2026.11.26-1, integrity ok
-& $MGR --verify "$GAME"                             # 20/20, 0 нет, 0 изменено
-& $MGR --uninstall "$GAME"                          # удалить только своё
-node tmp/clean_room.mts snapshot "$GAME" tmp/e2e/after.json
-node tmp/clean_room.mts diff tmp/e2e/clean.json tmp/e2e/after.json   # 0/0/0
+$MGR = "installer-ui\target\release\NeonTranslatorDXManager.exe"
+& $MGR --selftest
 ```
 
-`tmp/clean_room.mts` и `tmp/e2e_game.ps1` — вспомогательные скрипты приёмки
-(временные, не часть продукта).
-
-## Артефакты MVP (2026.11.26)
-
-| Файл                                                       | Размер   | Что это                                                |
-| ---------------------------------------------------------- | -------- | ------------------------------------------------------ |
-| `dist/NeonTranslatorDXManager.exe`                         | 4.84 MiB | менеджер (release, иконка, payload в ресурсах)         |
-| `dist/NeonTranslatorDX Manager_2026.11.26-1_x64-setup.exe` | 5.38 MiB | NSIS-инсталлятор (опционально)                         |
-| `dist/NeonTranslatorDX-v2026.11.26-manual.7z`              | 3.78 MiB | ручной архив, 23 файла, без `.exe/.cmd/.ps1`           |
-| `dist/payload/`                                            | 20.3 MiB | пакет рядом с exe: `dist/*.exe` работает без установки |
-
-Сборка артефактов повторяется командами из «Сборка» + `npm run manual --reuse`;
-`dist/` — расходник, в git не идёт.
+Приёмка на живой игре выполняется вручную: `--install "<игра>"`, `--status`,
+`--verify`, `--uninstall` и повторный `--status` (мод не установлен). Файлы игры
+не должны измениться.
 
 ## Что подписывать
 
@@ -302,25 +298,12 @@ signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 `
   ругаться на DLL-hijack — ожидаемо, лечится README и отправкой false positive.
 - Архив `.7z` не подписывается; публикуйте SHA-256 рядом с релизом.
 
-## Скрипты корневого `package.json`
-
-```json
-"payload": "node installer-ui/scripts/build_payload.mts",
-"manual": "node installer-ui/scripts/build_manual_archive.mts",
-"manual:archive": "node installer-ui/scripts/build_manual_archive.mts",
-"test:installer": "cd installer-ui && cargo test && npm test"
-```
-
 ## Что осталось
 
 - **Подпись exe/инсталлятора** (сертификат OV/EV) и проверка антивирусами —
   см. «Что подписывать». Без подписи SmartScreen предупреждает о новом издателе.
-- **Иконка 16×16.** Арт «DX в неоновой рамке» читается с 24–32 px, а в 16×16
-  (заголовок окна/список файлов) превращается в неоновое пятно: тонкие тёмные
-  штрихи глифа съедаются при уменьшении. Нужен упрощённый знак для мелких
-  размеров (толстые штрихи, без свечения/рамки) — или принять как есть.
 - Обновление «по кнопке» из сети (сейчас — новый установщик/пакет).
 - `--migrate` со старых раскладок (`Managed/`, `NeonTranslator/`).
 - Портативный режим (папка мода вне игры) — по отзывам.
-- `scripts/package_release.mts` — тонкая обёртка над `npm run manual` (все
-  языки, 7z, без скриптов); старый single-lang zip с `install.ps1` удалён.
+
+Код менеджера — MIT, как и остальные инструменты репозитория (см. `LICENSE`).
