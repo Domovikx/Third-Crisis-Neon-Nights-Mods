@@ -29,8 +29,8 @@ export const SOURCE_URL = "https://github.com/Domovikx/Third-Crisis-Neon-Nights-
 export const STEAM_URL = "https://store.steampowered.com/app/3400350";
 export const BOOSTY_URL = "https://boosty.to/domovikx";
 export const PATREON_URL = "https://www.patreon.com/c/domovikx";
-/** Руководства в Steam ещё нет: кнопка в подвале disabled с «скоро». */
-export const STEAM_GUIDE_URL: string | null = null;
+/** Руководство в Steam: вход в воронку (гайд → лендинг → скачивание). */
+export const STEAM_GUIDE_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849962976";
 
 const defaultPlatform = createPlatform();
 

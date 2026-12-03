@@ -28,7 +28,8 @@ describe("App (SSR-смоук)", () => {
     expect(markup).toContain('data-testid="Links--boosty"');
     expect(markup).toContain('data-testid="Links--patreon"');
     expect(markup).toContain('data-testid="Links--github"');
-    expect(markup).toMatch(/disabled[^>]*data-testid="Links--steam-guide"/);
+    expect(markup).toContain('data-testid="Links--steam-guide"');
+    expect(markup).not.toMatch(/disabled[^>]*data-testid="Links--steam-guide"/);
   });
 
   it("шапка: подзаголовок-ценность и переключатель языка", () => {
