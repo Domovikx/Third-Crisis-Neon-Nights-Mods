@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import {
   DumpScanner,
   bundleShortName,
+  isStageDirection,
   isUiString,
   isValidSrc,
   pyStrip,
@@ -923,4 +924,30 @@ test("BUG-0014: скобки не режут сбор (мысли и техни�
   ]) {
     assert.equal(isUiString(text), true, text);
   }
+});
+
+test("BUG-0039: метка «(Optional)» — задача, а не ремарка", () => {
+  for (const task of [
+    "(Optional) Ask a friend for a picture of their boobs.",
+    "(Optional) Show the dealer your boobs.",
+    "(Optional) Take a picture of the andro woman's boobs.",
+    "(Optional) Use a Slutbox to distract the Enforcers",
+    "(Optional) Wait for the Enforcers to leave",
+  ]) {
+    assert.equal(isStageDirection(task), false, task);
+    assert.equal(skipConditionMatches("stageDirection", { msgid: task, rich: "" }), false, task);
+  }
+  // Настоящие ремарки и мусор группы — по-прежнему skip.
+  for (const note of [
+    "(cut) fade to black",
+    "note: cut the reaction, it reads long",
+    "TODO: DO SOMETHING SMARTER HERE",
+    'as in acknowleging its about sex. Like "right..."',
+  ]) {
+    assert.equal(isStageDirection(note), true, note);
+    assert.equal(skipConditionMatches("stageDirection", { msgid: note, rich: "" }), true, note);
+  }
+  // Голый маркер — ремарка; скобки сами по себе (мысль/наррация) — текст игрока.
+  assert.equal(isStageDirection("(optional)"), true);
+  assert.equal(isStageDirection("(She sighs.)"), false);
 });

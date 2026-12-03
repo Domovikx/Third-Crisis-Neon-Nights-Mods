@@ -298,12 +298,17 @@ export function resolveNamedColors(s: string, colors: ReadonlyMap<string, string
 
 /**
  * Ремарка/пояснение автора, а НЕ реплика: `as in …`, `e.g. …`, `note: …`,
- * `n.b.`, `todo`, `fixme`, `(cut)`, `(optional)`.
+ * `n.b.`, `todo`, `fixme`, `(cut)`, голое `(optional)`.
  *
  * В PlayMaker-клипе такая строка стоит ПЕРЕД настоящей репликой и описывает,
  * как её играть (BUG-0014: `as in acknowleging its about sex…` съедала место
  * реплики `<i>(Ah... )</i>`). Из сбора не выкидывается — skip-политика
  * помечает её правилом `stageDirection`.
+ *
+ * `(Optional) <текст>` — НЕ ремарка, а метка необязательной задачи в панели
+ * целей (BUG-0039: пять таких задач уходили в skip и оставались английскими),
+ * поэтому `(optional)` отличается от прочих префиксов: ремаркой считается
+ * только сам маркер, без содержательного хвоста.
  */
 const STAGE_DIRECTION_PREFIXES = [
   "as in ",
@@ -314,12 +319,15 @@ const STAGE_DIRECTION_PREFIXES = [
   "todo",
   "fixme",
   "(cut)",
-  "(optional)",
 ] as const;
 
 export function isStageDirection(s: string): boolean {
   // TMP-теги снимаем до проверки: `<i>(cut)</i>` — тоже ремарка.
   const t = stripRich(s).trim().toLowerCase();
+  if (t.startsWith("(optional)")) {
+    // Хвост с буквами — текст задачи, а не пояснение автора (BUG-0039).
+    return !/\p{L}/u.test(t.slice("(optional)".length));
+  }
   return STAGE_DIRECTION_PREFIXES.some((p) => t.startsWith(p));
 }
 

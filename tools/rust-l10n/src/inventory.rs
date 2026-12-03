@@ -417,27 +417,28 @@ pub fn is_ui_string(s: &str) -> bool {
 }
 
 /// Ремарка/пояснение автора, а НЕ реплика: `as in …`, `e.g. …`, `note: …`,
-/// `n.b.`, `todo`, `fixme`, `(cut)`, `(optional)`.
+/// `n.b.`, `todo`, `fixme`, `(cut)`, голое `(optional)`.
 ///
 /// В PlayMaker-клипе такая строка стоит ПЕРЕД настоящей репликой и описывает,
 /// как её играть (BUG-0014: `as in acknowleging its about sex…` съедала место
 /// реплики `<i>(Ah... )</i>`). В сборке диалогов ремарка не занимает место
 /// реплики, а в инвентаре остаётся — её помечает skip-политика.
+///
+/// `(Optional) <текст>` — НЕ ремарка, а метка необязательной задачи в панели
+/// целей (BUG-0039: пять таких задач уходили в skip и оставались английскими).
+/// Поэтому `(optional)` отличается от прочих префиксов: ремаркой считается
+/// только сам маркер, без содержательного хвоста.
 pub fn is_stage_direction(s: &str) -> bool {
-    const PREFIXES: [&str; 9] = [
-        "as in ",
-        "e.g.",
-        "eg.",
-        "note:",
-        "n.b.",
-        "todo",
-        "fixme",
-        "(cut)",
-        "(optional)",
+    const PREFIXES: [&str; 8] = [
+        "as in ", "e.g.", "eg.", "note:", "n.b.", "todo", "fixme", "(cut)",
     ];
     // TMP-теги снимаем до проверки: `<i>(cut)</i>` — тоже ремарка.
     let cleaned = strip_rich(s);
     let t = cleaned.trim().to_lowercase();
+    if let Some(rest) = t.strip_prefix("(optional)") {
+        // Хвост с буквами — текст задачи, а не пояснение автора (BUG-0039).
+        return !crate::pot_skip::has_letters(rest);
+    }
     PREFIXES.iter().any(|p| t.starts_with(p))
 }
 

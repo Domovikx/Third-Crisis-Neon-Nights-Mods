@@ -7736,6 +7736,31 @@ msgctxt "ui"
 msgid "(Oozing... It's oozing with-... fghhh... I-... N-nhh... I-... )"
 msgstr "（溢れ出てる…溢れ出てるのよ…ふっ…わ…ん…わ…）"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "(Optional) Ask a friend for a picture of their boobs."
+msgstr "（任意）友達に胸の写真を頼む。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "(Optional) Show the dealer your boobs."
+msgstr "（任意）ディーラーに胸を見せる。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "(Optional) Take a picture of the andro woman's boobs."
+msgstr "（任意）アンドロの女の胸を写真に撮る。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "(Optional) Use a Slutbox to distract the Enforcers"
+msgstr "（任意）Slutboxを使って執行官の気を逸らす。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "(Optional) Wait for the Enforcers to leave"
+msgstr "（任意）執行官が去るのを待つ。"
+
 #. src: dialog
 #. rich_text: <i>(Or rather... just the waist...?)</i>
 #. rich_translation: <i>（というか……腰だけ……？）</i>

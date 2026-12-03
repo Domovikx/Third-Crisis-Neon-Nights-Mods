@@ -266,6 +266,44 @@ fn условия_правил() {
     ));
 }
 
+/// BUG-0039: `(Optional) …` — метка необязательной задачи в панели целей,
+/// а не ремарка. До исправления префикс `(optional)` в списке ремарок
+/// отправлял пять настоящих задач в `#, skip`, и они оставались английскими.
+#[test]
+fn задача_optional_не_считается_ремаркой() {
+    for task in [
+        "(Optional) Ask a friend for a picture of their boobs.",
+        "(Optional) Show the dealer your boobs.",
+        "(Optional) Take a picture of the andro woman's boobs.",
+        "(Optional) Use a Slutbox to distract the Enforcers",
+        "(Optional) Wait for the Enforcers to leave",
+    ] {
+        assert!(
+            !skip_condition_matches(SkipCondition::StageDirection, task, ""),
+            "задача не должна скипаться: {task:?}"
+        );
+    }
+    // Настоящие ремарки и мусор группы — по-прежнему skip.
+    for note in [
+        "(cut) fade to black",
+        "note: cut the reaction, it reads long",
+        "TODO: DO SOMETHING SMARTER HERE",
+        "as in acknowleging its about sex. Like \"right...\"",
+        "(optional)",
+    ] {
+        assert!(
+            skip_condition_matches(SkipCondition::StageDirection, note, ""),
+            "ремарка обязана скипаться: {note:?}"
+        );
+    }
+    // Скобки сами по себе — не признак ремарки: `(She sighs.)` видит игрок.
+    assert!(!skip_condition_matches(
+        SkipCondition::StageDirection,
+        "(She sighs.)",
+        ""
+    ));
+}
+
 /// BUG-0033: ключ может начинаться с `…` (реплики с типографским апострофом
 /// теперь сохраняют эллипсис). `isFsmLabel` резал `t[..3]` по байтам и падал
 /// посреди символа — теперь срез безопасный.
