@@ -14,11 +14,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;
 "
 
-#. src: bundle
-msgctxt "ui"
-msgid "! Rosie said it's okay"
-msgstr "！ロージーは大丈夫って言ってた"
-
 #. src: us
 msgctxt "ui"
 msgid "! Was the mission ScriptableObject removed or the ID changed?"
@@ -48,6 +43,11 @@ msgstr "“「チンポ」、ふむ。そうだな。"
 msgctxt "speaker:Zoey"
 msgid "\"COCK\"...? Really...?"
 msgstr "“「チンポ」…？本気…？"
+
+#. src: dialog
+msgctxt "ui"
+msgid "\"Fuuuck, man... *hic* not enough. Those glory holes? Not even close... *hic* not enough.\""
+msgstr "“「ちくしょう、なあ……（ヒク）これじゃ足りない。あのグラリーホール？全然足りねえよ……（ヒク）足りないって。」”"
 
 #. src: dialog
 #. rich_text: <i>"However, the Blocker can deliver an infinite number of injections. Just needs a day to recharge between each dose."
@@ -291,6 +291,13 @@ msgstr "（205？待って…それ、俺が入るはずの部屋じゃないか
 msgctxt "speaker:Zoey"
 msgid "(\"Klaudia's bunny bitch\"...?! Wh-)"
 msgstr "（「クラウディアのバニービッチ」……？！えっ…？）"
+
+#. src: dialog
+#. rich_text: <i>("No questions, no improvising. Just do the job, Zoey.")</i>
+#. rich_translation: <i>（「質問も即興もない。ただ仕事をしろ、ゾーイ。」）</i>
+msgctxt "speaker:Zoey"
+msgid "(\"No questions, no improvising. Just do the job, Zoey.\")"
+msgstr "（「質問も即興もない。ただ仕事をしろ、ゾーイ。」）"
 
 #. src: bundle
 #. rich_text: <i>(- a fucking...)</i>
@@ -1320,6 +1327,13 @@ msgctxt "ui"
 msgid "(C'mon Zoey. This is not the time to get turned on.)"
 msgstr "（おい、ゾーイ。今興奮してる場合じゃないだろ。）"
 
+#. src: dialog
+#. rich_text: (C'mon Zoey. You don't need a picture of <color=#EB83FF>that</color>… )
+#. rich_translation: （ほら、ゾーイ。<color=#EB83FF>そんなもの</color>の写真なんて必要ないでしょ……）
+msgctxt "speaker:Zoey"
+msgid "(C'mon Zoey. You don't need a picture of that… )"
+msgstr "（ほら、ゾーイ。そんなものの写真なんて必要ないでしょ……）"
+
 #. src: bundle
 #. rich_text: <i>(<color=#EB83FF>C-Clo</color>ser? If I get any closer I'<color=#EB83FF>ll have to-</color>)</i>
 #. rich_translation: <i>（もっと近づいたら…）</i>
@@ -1959,11 +1973,11 @@ msgid "(Finally he's done...)"
 msgstr "（やっと終わったのね…）"
 
 #. src: dialog
-#. rich_text: <i>(Finally, they
-#. rich_translation: <i>（ついに、彼らは
-msgctxt "ui"
-msgid "(Finally, they"
-msgstr "（ついに、彼らは"
+#. rich_text: <i>(Finally, they're done. Gametime.)</i>
+#. rich_translation: <i>（やっと終わった。ゲームタイムだ。）</i>
+msgctxt "speaker:Zoey"
+msgid "(Finally, they're done. Gametime.)"
+msgstr "（やっと終わった。ゲームタイムだ。）"
 
 #. src: dialog
 #. rich_text: <i>(First time an enforcer has actually been helpful.)</i>
@@ -3509,11 +3523,11 @@ msgid "(I can feel his-)"
 msgstr "（彼の…）"
 
 #. src: dialog
-#. rich_text: <i>(I can hear someone in there
-#. rich_translation: <i>（中に誰かの声が聞こえる
+#. rich_text: <i>(I can hear someone in there…)</i>
+#. rich_translation: <i>（中に誰かの声が聞こえる…）</i>
 msgctxt "speaker:Zoey"
-msgid "(I can hear someone in there"
-msgstr "（中に誰かの声が聞こえる"
+msgid "(I can hear someone in there…)"
+msgstr "（中に誰かの声が聞こえる…）"
 
 #. src: dialog
 #. rich_text: <i>(I can see a storage room on the other side... Maybe I can pry this open. )</i>
@@ -4614,6 +4628,11 @@ msgid "(I'm just... Making ends meet... I need money... right?)"
 msgstr "（ただ…生活していくために…お金が必要なの…でしょ？）"
 
 #. src: dialog
+msgctxt "speaker:Zoey"
+msgid "(I'm just… Researching her dance moves. )"
+msgstr "（ただ…彼女のダンスの動きを研究してるだけ。）"
+
+#. src: dialog
 #. rich_text: <color=#EB83FF><i>(I'm making a mess... Hhh...)</i></color>
 #. rich_translation: <color=#EB83FF><i>（めちゃくちゃにしてる…はぁ…）</i></color>
 msgctxt "ui"
@@ -5210,6 +5229,13 @@ msgctxt "ui"
 msgid "(I-if that makes it go.. Faster.. S-sure.. )"
 msgstr "（そ、それなら…もっと速くなるなら…う、うん…）"
 
+#. src: dialog
+#. rich_text: <color=#EB83FF><i>(I-… I guess it fits okay… )</i></color>
+#. rich_translation: <color=#EB83FF><i>（うーん……まあ、それなりに合うかな……）</i></color>
+msgctxt "speaker:Zoey"
+msgid "(I-… I guess it fits okay… )"
+msgstr "（うーん……まあ、それなりに合うかな……）"
+
 #. src: bundle
 #. rich_text: <color=#EB83FF><i>(I... Bl- Block... Nghh... Hhh...)</i></color>
 #. rich_translation: <color=#EB83FF><i>（私… ブッ… ブロック… うっ… はぁ…）</i></color>
@@ -5405,11 +5431,6 @@ msgid "(Is he-.. drunk?)"
 msgstr "（彼…酔ってるの？）"
 
 #. src: dialog
-msgctxt "ui"
-msgid "(Is it"
-msgstr "（それって…"
-
-#. src: dialog
 #. rich_text: <color=#EB83FF><i>(Is it really working...?)</i></color>
 #. rich_translation: <color=#EB83FF><i>（本当に効いてるの…？）</i></color>
 msgctxt "speaker:Zoey"
@@ -5417,11 +5438,9 @@ msgid "(Is it really working...?)"
 msgstr "（本当に効いてるの…？）"
 
 #. src: dialog
-#. rich_text: <i>(Is that
-#. rich_translation: <i>（それって…
-msgctxt "ui"
-msgid "(Is that"
-msgstr "（それって…"
+msgctxt "speaker:Zoey"
+msgid "(Is it… really that simple...?)"
+msgstr "（本当に……そんなに簡単なの……？）"
 
 #. src: dialog
 #. rich_text: <i>(Is that an andro leg poking out of his pants?)</i>
@@ -5506,6 +5525,13 @@ msgstr "（それって…財布に50枚も入ってるの…？）"
 msgctxt "ui"
 msgid "(Is that... Strawberry...? Mhh...)"
 msgstr "（あれは…ストロベリー…？ふぅん…）"
+
+#. src: dialog
+#. rich_text: <i>(Is that… milk?)</i>
+#. rich_translation: <i>（あれは……ミルク？）</i>
+msgctxt "speaker:Zoey"
+msgid "(Is that… milk?)"
+msgstr "（あれは……ミルク？）"
 
 #. src: dialog
 #. rich_text: <i>(Is this all I am now?! Just some... sex fiend?! I can't... I can't fucking think anymore... It's ju<color=#EB83FF>st... getting so warm... )</i></color>
@@ -6199,6 +6225,13 @@ msgid "(Just... squishing my chest... It's not that... weird... right...?)"
 msgstr "（ただ…胸を押し潰すような…そんな…変な感じじゃない…よね…？）"
 
 #. src: dialog
+#. rich_text: <color=#EB83FF>(Just… Think of the money…! Rosie said it's okay… )</color>
+#. rich_translation: <color=#EB83FF>（ただ…金儲けのことを考えればいいのよ…！ロージーも大丈夫だって言ったんだから…）</color>
+msgctxt "ui"
+msgid "(Just… Think of the money…! Rosie said it's okay… )"
+msgstr "（ただ…金儲けのことを考えればいいのよ…！ロージーも大丈夫だって言ったんだから…）"
+
+#. src: dialog
 #. rich_text: <color=#EB83FF><i>(Kh-! Did that guy just-... glance at me...?!)</i></color>
 #. rich_translation: <color=#EB83FF><i>（はっ！あの男、今……私に視線を……？！）</i></color>
 msgctxt "ui"
@@ -6521,6 +6554,13 @@ msgstr "（見せておけば…ただ彼女が欲しいだけなのに。）"
 msgctxt "ui"
 msgid "(Let there be light. )"
 msgstr "（光あれ。）"
+
+#. src: dialog
+#. rich_text: <i>(Let's see what he's up to.)</i>
+#. rich_translation: <i>（彼が何をしているのか見てみよう。）</i>
+msgctxt "speaker:Zoey"
+msgid "(Let's see what he's up to.)"
+msgstr "（彼が何をしているのか見てみよう。）"
 
 #. src: dialog
 #. rich_text: <i>(Letting a customer in a nightclub grope you for money... Really...?)</i>
@@ -7816,9 +7856,9 @@ msgid "(Phew... That was all of them. )"
 msgstr "（ふぅ…これで全部だ。）"
 
 #. src: dialog
-msgctxt "ui"
-msgid "(Pictures don't capture how"
-msgstr "（絵では伝わらないけど"
+msgctxt "speaker:Zoey"
+msgid "(Pictures don't capture how… Rhythmic these are. )"
+msgstr "（写真では伝わらないけど……これらはなんてリズミカルなんだろう。）"
 
 #. src: dialog
 #. rich_text: <i>(Pierced nipples... I guess that suits his aesthetics. )</i>
@@ -11278,6 +11318,18 @@ msgid "(You're not even making any sense!)"
 msgstr "（全然意味が通ってないじゃないか！）"
 
 #. src: dialog
+#. rich_text: <i>(… Then again this blocker could be huge. I wonder how much the Cartel knows about this. )</i>
+#. rich_translation: <i>（……でも、この障害物はかなり大きいかもしれない。カルテルがこれについてどれだけ知っているのか、気になるわ。）</i>
+msgctxt "speaker:Zoey"
+msgid "(… Then again this blocker could be huge. I wonder how much the Cartel knows about this. )"
+msgstr "（……でも、この障害物はかなり大きいかもしれない。カルテルがこれについてどれだけ知っているのか、気になるわ。）"
+
+#. src: dialog
+msgctxt "speaker:Zoey"
+msgid "(…That dream must be messing with my head. )"
+msgstr "（……あの夢は、私の頭を混乱させているに違いない。）"
+
+#. src: dialog
 #. rich_text: <i>**Click!**
 #. rich_translation: <i>**クリック！**
 msgctxt "ui"
@@ -11316,8 +11368,8 @@ msgstr "*ぐっ*…考えを… *ぐっ* 変えたの？"
 
 #. src: dialog
 msgctxt "ui"
-msgid "*hic*... Sooo I was wonderin"
-msgstr "*ヒック*……で、あのさ、気になってたんだけど"
+msgid "*hic*... Sooo I was wonderin'… you think you could, uh… help a homie out... *hic*?"
+msgstr "*ぐいっ*……えっと、あのさ……ちょっと、手伝ってくれないかな……？ *ぐいっ*……。"
 
 #. src: raw:MonoBehaviour
 #. rich_text: <b>+1 Drink carry slot.</b>
@@ -12500,7 +12552,7 @@ msgstr "割り当てられたコンポーネントは SkeletonRenderer または
 #. src: dialog
 msgctxt "ui"
 msgid ":: EZMail v1.1.3 :: Retrieving mail for 'Zoey Madison'..."
-msgstr ":: EZMail v1.1.3 :: 「Zoey Madison」のメールを取得中……"
+msgstr ":: EZMail v1.1.3 :: 「ゾーイ・マディソン」のメールを取得中……"
 
 #. src: dialog
 #. rich_text: <i>:: Error... Stay on the designated route... Recalculating... Error... Too many clothes detected... ::</i>
@@ -13878,8 +13930,8 @@ msgstr "洗濯室の鍵？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "A lifeline lost and a tether"
-msgstr "命綱が一本失われ、繋がりも断たれた"
+msgid "A lifeline lost and a tether's frayed"
+msgstr "命綱が途切れ、繋ぎ止める紐もほつれてきた"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -15343,8 +15395,8 @@ msgstr "ニオン・ライズで警備員と出会った後、住宅街の北東
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "After some changes in pressure, I got one of the pipes to burst. It"
-msgstr "圧力に変化が起きて、配管の1本を破裂させることに成功した。それは"
+msgid "After some changes in pressure, I got one of the pipes to burst. It's Haze. That damn purple mist you can see down in the slums."
+msgstr "圧力に変化が生じた後、配管の一本が破裂した。それはヘイズだ。スラム街で見られるあの忌々しい紫色の霧のことだ。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -16897,8 +16949,8 @@ msgstr "焦り始めてるとも言っただろ。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "And I won"
-msgstr "そして私は勝った"
+msgid "And I won't leave anything behind"
+msgstr "そして、何も残したりしない"
 
 #. src: dialog
 msgctxt "speaker:Leona"
@@ -17153,9 +17205,12 @@ msgid "And yet, here you are. Posing for me like a good little bunny."
 msgstr "それでも、ここにいるのね。いい子ちゃんみたいに、私のためにポーズして。"
 
 #. src: dialog
+#. rich_text: And yet, you can still see it in her eyes.. The unease. The taboo she was all so scared of. She's not gone.. <i>yet</i>.
+#. rich_translation: それでも、彼女の瞳にはまだそれが見て取れる……不安と、彼女があれほど恐れていたタブー。彼女は消えていない……まだ。
+#, rt-review
 msgctxt "ui"
-msgid "And yet, you can still see it in her eyes.. The unease. The taboo she was all so scared of. She"
-msgstr "それでもなお、彼女の瞳にはそれが見て取れる……不安。彼女があれほど恐れていたタブーが。"
+msgid "And yet, you can still see it in her eyes.. The unease. The taboo she was all so scared of. She's not gone.. yet."
+msgstr "それでも、彼女の瞳にはまだそれが見て取れる……不安と、彼女があれほど恐れていたタブー。彼女は消えていない……まだ。"
 
 #. src: dialog
 msgctxt "speaker:Varen"
@@ -18950,11 +19005,6 @@ msgctxt "speaker:Enforcer"
 msgid "At least you-... You are better than them. One of those fanatics wouldn't offer themselves to the cities protectors so willingly."
 msgstr "少なくともお前…お前なら奴らよりマシだ。あの狂信者たちの一人が、これほど進んで街の守護者に身を捧げるなんてことはあり得ない。"
 
-#. src: dialog
-msgctxt "speaker-name"
-msgid "Athletic"
-msgstr "運動神経がいい"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Atta boy. Come here."
@@ -19116,11 +19166,6 @@ msgstr "飛行士ジャケットのグローブ"
 msgctxt "ui"
 msgid "Aviator Jacket Pendant"
 msgstr "飛行士ジャケットのペンダント"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Avoiding them now."
-msgstr "今は彼らを避けてる。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -21932,10 +21977,10 @@ msgctxt "speaker:Customer"
 msgid "Can't wait to show my friends."
 msgstr "友達に見せるのが待ちきれないよ。"
 
-#. src: bundle
-msgctxt "ui"
-msgid "Can't you see I'm getting a"
-msgstr "見えないの？私、もう……"
+#. src: dialog
+msgctxt "speaker:Bunnygirl"
+msgid "Can't you see I'm getting a… tip?"
+msgstr "私が今…チップをもらってるのが見えないの？"
 
 #. src: dialog
 msgctxt "speaker:Man"
@@ -27937,8 +27982,8 @@ msgctxt "ui"
 msgid "Don't do it."
 msgstr "やめて。"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Klaudia"
 msgid "Don't even start. You can't even speak straight. Clients aren't paying for a sloshed mess who can't even have a decent conversation."
 msgstr "始めることすらない。まともに話すことすらできないじゃないか。クライアントは、まともな会話もできない酔っ払いの雑魚に金を払う気はないんだ。"
 
@@ -27952,8 +27997,8 @@ msgctxt "ui"
 msgid "Don't forget what you're in here for. Get your hot little face back between my pussy lips."
 msgstr "ここで何のために来たか忘れるなよ。その可愛い顔、俺のマンコの間に戻せ。"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Man"
 msgid "Don't fuck it up. Remember, gray case with a purple display. I've received a picture of it, sending it now."
 msgstr "台無しにしないでくれ。灰色のケースで、紫色のディスプレイだってことを忘れるな。写真を受け取ったから、今送るよ。"
 
@@ -27999,10 +28044,10 @@ msgctxt "ui"
 msgid "Don't mention it."
 msgstr "気にしないで。"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Don't mention it. It's just a flat, after all."
-msgstr "気にしないで。どうせただの平らなだけなんだから。"
+msgstr "気にしないで。どうせただのアパートなんだから。"
 
 #. src: dialog
 msgctxt "ui"
@@ -28157,11 +28202,6 @@ msgstr "ドアからのぞき込む"
 msgctxt "ui"
 msgid "Door Peeking UI and Post Processing"
 msgstr "ドアからのぞき UI とポストプロセシング"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Door locked"
-msgstr "ドアはロックされている"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -32790,8 +32830,8 @@ msgstr "クソっ、目の前にあるこのビッチのケツほどセクシー
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Fuck, this place is warm. Has it always been this warm? I miss my ex, man.... I wonder if she"
-msgstr "クソッ、ここは暖かいな。ずっとこんなに暖かかったのか？元カノが恋しいよ……彼女もどうしてるんだろうな……。"
+msgid "Fuck, this place is warm. Has it always been this warm? I miss my ex, man.... I wonder if she'd strip down from the heat if we were stuck down here together."
+msgstr "クソッ、ここは暖かいな。ずっとこんなに暖かかったのか？元カノが恋しいよ……。もし俺たちが一緒にここに閉じ込められてたら、彼女もこの暑さで服を脱いじゃっただろうか？"
 
 #. src: dialog
 msgctxt "ui"
@@ -33040,11 +33080,6 @@ msgstr "ちくしょう……そう……んんん……"
 msgctxt "ui"
 msgid "Fuuck~ You're right, babe~"
 msgstr "クソっ〜その通りだ、ベイビー〜"
-
-#. src: dialog
-msgctxt "ui"
-msgid "Fuuuck, man... *hic* not enough. Those glory holes? Not even close... *hic* not enough."
-msgstr "クソっ、マジで… *ヒック* 全然足りない。あのグラティホール？全然足りねえ… *ヒック* 足りない。"
 
 #. src: dialog
 msgctxt "ui"
@@ -33893,11 +33928,6 @@ msgctxt "ui"
 msgid "Gib show photo task"
 msgstr "写真を表示するタスクを表示してください"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Giggling"
-msgstr "笑い声"
-
 #. src: dialog
 msgctxt "ui"
 msgid "Giggling while calling her a goofball."
@@ -34276,11 +34306,12 @@ msgid "Glowing Hole Tile SpriteShapeProfile"
 msgstr "発光する穴のタイルのスプライト形状プロファイル"
 
 #. src: dialog
-#. rich_text: Glowing Hole? Who cares about that old used hole, <b>Euphora </b>is where the money
-#. rich_translation: グローイング・ホール？そんな古くて使い古された穴なんて知ったこっちゃないわ。<b>ユーフォラこそが金のなる木よ！</b>
-msgctxt "ui"
-msgid "Glowing Hole? Who cares about that old used hole, Euphora is where the money"
-msgstr "グローイング・ホール？そんな古くて使い古された穴なんて知ったこっちゃないわ。ユーフォラこそが金のなる木よ！"
+#. rich_text: Glowing Hole? Who cares about that old used hole, <b>Euphora </b>is where the money's at nowadays!
+#. rich_translation: 光る穴？そんな古くて使い古された穴なんて誰が気にするのよ。今やユーフォラこそがお金の源なんだから！
+#, rt-review
+msgctxt "speaker:Woman"
+msgid "Glowing Hole? Who cares about that old used hole, Euphora is where the money's at nowadays!"
+msgstr "光る穴？そんな古くて使い古された穴なんて誰が気にするのよ。今やユーフォラこそがお金の源なんだから！"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -35504,9 +35535,9 @@ msgid "HEY! Littering is forbidden."
 msgstr "おい！ポイ捨ては禁止だ。"
 
 #. src: dialog
-msgctxt "ui"
-msgid "HEY! Upstairs is for fuckin"
-msgstr "おい！上の階はクソったれな…"
+msgctxt "speaker:Klaudia"
+msgid "HEY! Upstairs is for fuckin' only and you haven't paid yet!"
+msgstr "おい！上の階はセックス専用エリアだぞ、まだ金も払ってないのに！"
 
 #. src: dialog
 #. rich_text: <color=#EB83FF>HHhhhh... hhh... hhh...</color>
@@ -36404,8 +36435,8 @@ msgstr "バーで働いたことあるの、マディソン？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Haven't... Felt like this since the Crisis. I need someone to fuck"
-msgstr "クライシス以来、こんな気分になったことがなかった。誰かとヤる必要があるんだ。"
+msgid "Haven't... Felt like this since the Crisis. I need someone to fuck…"
+msgstr "クライシス以来、こんな感覚はなかった……。誰かとヤらなきゃ……"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -38193,11 +38224,12 @@ msgid "Hi! You with Calliach? I was told you were gonna carve some-"
 msgstr "やあ！君はカリアッハと一緒にいるの？君が何かを彫るって聞いてたんだけど——"
 
 #. src: dialog
-#. rich_text: Hi, Zoey, I'm Ashley! You look trustworthy, would you mind taking a-... <b>picture </b>of me and my friend? It
-#. rich_translation: こんにちは、ゾーイ。アシュリーっていうの！信頼できそうだけど、私と友達の…<b>写真を一枚</b>撮ってもらえないかな？
-msgctxt "ui"
-msgid "Hi, Zoey, I'm Ashley! You look trustworthy, would you mind taking a-... picture of me and my friend? It"
-msgstr "こんにちは、ゾーイ。アシュリーっていうの！信頼できそうだけど、私と友達の…写真を一枚撮ってもらえないかな？"
+#. rich_text: Hi, Zoey, I'm Ashley! You look trustworthy, would you mind taking a-... <b>picture </b>of me and my friend? It'll be quick, I swear! Just make sure we're looking cute and sexy.
+#. rich_translation: こんにちは、ゾーイ。アシュリーよ！あなた、信頼できそうだけど……私と友達の写真を撮ってくれない？すぐ終わるから、約束するわ！ただ、私たちを可愛くセクシーに見せてね。
+#, rt-review
+msgctxt "speaker:Woman"
+msgid "Hi, Zoey, I'm Ashley! You look trustworthy, would you mind taking a-... picture of me and my friend? It'll be quick, I swear! Just make sure we're looking cute and sexy."
+msgstr "こんにちは、ゾーイ。アシュリーよ！あなた、信頼できそうだけど……私と友達の写真を撮ってくれない？すぐ終わるから、約束するわ！ただ、私たちを可愛くセクシーに見せてね。"
 
 #. src: field:ItemName
 msgctxt "ui"
@@ -38974,11 +39006,6 @@ msgctxt "ui"
 msgid "HornyAchievement completed!"
 msgstr "エロい実績を達成！"
 
-#. src: bundle
-msgctxt "ui"
-msgid "Horse dildo?"
-msgstr "馬のディルド？"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Hose C."
@@ -39519,11 +39546,6 @@ msgctxt "ui"
 msgid "I can give ya some tips next time if ya want!"
 msgstr "次回はアドバイスしてあげてもいいよ！"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "I can hear them moaning"
-msgstr "彼らが喘いでいるのが聞こえる"
-
 #. src: dialog
 msgctxt "ui"
 msgid "I can recharge here, now can you pleas-"
@@ -39603,8 +39625,8 @@ msgstr "それを着る前に、まずこれを着ないと。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "I changed the locks on the hatch to the tunnel. No one"
-msgstr "トンネルへのハッチの鍵を交換した。誰も"
+msgid "I changed the locks on the hatch to the tunnel. No one's following me now."
+msgstr "トンネルへのハッチの鍵を交換した。もう誰も俺を追ってこない。"
 
 #. src: dialog
 msgctxt "speaker:Klaudia"
@@ -39835,11 +39857,6 @@ msgstr "まあ、まあ合うみたいだけど…"
 
 #. src: dialog
 msgctxt "ui"
-msgid "I guess it fits okay"
-msgstr "まあ、それなりに似合ってるんじゃないかな"
-
-#. src: dialog
-msgctxt "ui"
 msgid "I guess so. She didn't show me the video. I don't know how that could have happened. I'm always watching out for everyone's privacy."
 msgstr "そうだろうね。彼女はビデオを見せてくれなかったから、どうしてそんなことになったのか分からない。私はいつもみんなのプライバシーに気をつけてるんだ。"
 
@@ -40043,8 +40060,8 @@ msgstr "あなたが儲かる相手だって分かってたわ、えへへ。"
 
 #. src: dialog
 msgctxt "ui"
-msgid "I knocked when I got here, but you didn't answer, so I thought"
-msgstr "ここに着いた時ノックはしたけど、返事がないから…と思ってたの。"
+msgid "I knocked when I got here, but you didn't answer, so I thought…"
+msgstr "ここに着いた時、ノックはしたんだけど、返事がないから、もしかしてって…"
 
 #. src: dialog
 msgctxt "ui"
@@ -40389,11 +40406,6 @@ msgstr "話したくないって言ったでしょ。頼むから。"
 msgctxt "speaker:Zoey"
 msgid "I saw a bunny wear writing and I-... I wanted to try it..."
 msgstr "うさぎが字を書いているのを見て、私…試してみたくなったの…"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "I saw a chick in the fog"
-msgstr "霧の中に女の子を見たんだ"
 
 #. src: dialog
 msgctxt "speaker:Varen"
@@ -40938,6 +40950,11 @@ msgctxt "speaker:Sarah"
 msgid "I'll keep that in mind."
 msgstr "心に留めておきます。"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I'll live through this pain all alone"
+msgstr "この痛みを、私一人だけで乗り越えていくわ。"
+
 #. src: dialog
 msgctxt "ui"
 msgid "I'll never stop sitting on tables! You can't stop me! Haven't sat on a chair in ages. Not since the incident..."
@@ -41048,6 +41065,11 @@ msgctxt "speaker:Zoey"
 msgid "I'm coming, just give me a sec. I'm a little cum drunk right now."
 msgstr "今行くから、ちょっとだけ待ってて。今、ちょっと精液で酔ってるの。"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I'm currently keeping an eye on him to ensure he stays in the front area and does not attempt to re-enter the bar. I'll continue to monitor the situation closely and take further action if necessary."
+msgstr "彼が正面エリアにとどまり、バーに再入ろうとしないよう、現在監視しています。状況は引き続き注意深く観察し、必要があれば追加の措置を取ります。"
+
 #. src: dialog
 msgctxt "ui"
 msgid "I'm dazzling!"
@@ -41072,6 +41094,11 @@ msgstr "聞いて嬉しいよ！"
 msgctxt "ui"
 msgid "I'm glad you think so, cutie!"
 msgstr "そう思ってくれて嬉しいわ、キュートちゃん！"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I'm going to check out what's going on, but I need to make sure they don't catch me down there. I think I have a plan."
+msgstr "何が起こっているのか確認しに行くけど、あそこで捕まらないようにしないと。計画はできてるはずだ。"
 
 #. src: dialog
 msgctxt "ui"
@@ -41134,8 +41161,8 @@ msgstr "探してるの、えっと…皮膚の、みたいな印を…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "I'm lost in the silence that"
-msgstr "静寂の中で、私は途方に暮れている"
+msgid "I'm lost in the silence that's swallowing me."
+msgstr "私を飲み込んでいく静寂の中で、途方に暮れている。"
 
 #. src: bundle
 #. rich_text: <size=22>I'm <b>not</b> a slut...!
@@ -41156,6 +41183,16 @@ msgstr "私は売女なんかじゃない、このクソ野郎！"
 msgctxt "ui"
 msgid "I'm not eager to... show off!"
 msgstr "別に、見せびらかしたいわけじゃないんだけど！"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I'm not even here for myself"
+msgstr "自分のためですらここにいるわけじゃない"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I'm not getting anywhere, but I hope someday I'll see the light"
+msgstr "行き詰まってるけど、いつか光が見えるといいな。"
 
 #. src: dialog
 msgctxt "ui"
@@ -41403,6 +41440,16 @@ msgstr "本当に…本当にごめんなさい、あなた。大丈夫なの？
 msgctxt "speaker:Zoey"
 msgid "I'm... Looking for someone."
 msgstr "誰かを探して…いるの。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I've been stuck here for days… The Haze has concentrated in some parts of the tunnel, and I'm… Avoiding them now."
+msgstr "ここで何日も立ち往生してるの……ヘイズがトンネルの一部に集中してて、今は……それを避けてるんだ。"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "I've had an incredible week and raked in some impressive earnings from my clients. I'm thrilled with how things are going."
+msgstr "信じられないほど素晴らしい一週間を過ごして、クライアントたちからかなりの収入を得ることができたの。今の状況には本当に満足しているわ。"
 
 #. src: dialog
 msgctxt "ui"
@@ -42438,9 +42485,12 @@ msgid "If it helps, maybe talk to a service bunny. I'll be around too but I've g
 msgstr "もしよかったら、サービスバニーに話してみるといいかも。私もいるけど、他の客に飲み物を配らないといけないんだ。"
 
 #. src: dialog
-msgctxt "ui"
-msgid "If it is not, you"
-msgstr "そうでなければ、あなたは"
+#. rich_text: If it is not, you're <b>out</b>, Cal. I can find a <b>dozen</b> guys to take your spot right now. Do you understand me?
+#. rich_translation: そうでなければ、お前は終わりだ、カル。今すぐお前の代わりになる男を十数人見つけられるわ。分かった？
+#, rt-review
+msgctxt "speaker:Klaudia"
+msgid "If it is not, you're out, Cal. I can find a dozen guys to take your spot right now. Do you understand me?"
+msgstr "そうでなければ、お前は終わりだ、カル。今すぐお前の代わりになる男を十数人見つけられるわ。分かった？"
 
 #. src: dialog
 #. rich_text: <color=#EB83FF>If it isn't my most annoying customer...</color>
@@ -43716,14 +43766,14 @@ msgid "Is task in progress?"
 msgstr "タスクは進行中ですか？"
 
 #. src: dialog
-msgctxt "ui"
-msgid "Is that a"
-msgstr "それって…"
-
-#. src: dialog
 msgctxt "speaker:Klaudia"
 msgid "Is that an issue? I need to know the outfit goes on well."
 msgstr "それって問題なの？服がちゃんと着られるか知りたいんだけど。"
+
+#. src: dialog
+msgctxt "ui"
+msgid "Is that a… Horse dildo?"
+msgstr "それって…馬のディルド？"
 
 #. src: dialog
 #. rich_text: <color=#EB83FF>Is that better... sir...?</color>
@@ -44260,6 +44310,11 @@ msgstr "順調になってきてるよ。ちょっと…回り道はあったけ
 
 #. src: dialog
 msgctxt "ui"
+msgid "It's got to do with something called Peitho. Does that name ring any bells?"
+msgstr "それはペイソというものと関係があるんだ。その名前、聞き覚えはない？"
+
+#. src: dialog
+msgctxt "ui"
 msgid "It's hot. Bit of a show really. Thought you were all tame and shit. Guess there's a bit more to you than that."
 msgstr "暑いね。ちょっとしたショーって感じか。てっきりお前ら、みんな大人しいタイプだと思ってたけどな。どうやら、それだけじゃなかったみたいだ。"
 
@@ -44537,8 +44592,8 @@ msgstr "痒い……あそこが痒くて……うっ……掻きたい……で
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Itchy... Dick hard"
-msgstr "きゅるきゅる…ちんぽが硬くなった"
+msgid "Itchy... Dick hard… Door locked… No fog girls… Me alone… Need pussy… Need fuck…"
+msgstr "かゆい……チンポが硬くなる……ドアはロックされてる……霧の娘たちはいない……俺一人……マンコが必要だ……ヤル必要がある……"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -45443,8 +45498,8 @@ msgstr "ちょっと近況を報告したかっただけなんだ"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Just wanted to let you know that I 've got a scheduling conflict with my latest show. Unfortunately, something urgent has come up, and I won"
-msgstr "最新のショーのスケジュールに都合がつかなくなってしまったことをお伝えしたかったんです。残念ながら、急用ができてしまって、私は…"
+msgid "Just wanted to let you know that I 've got a scheduling conflict with my latest show. Unfortunately, something urgent has come up, and I won't be able to perform at the scheduled time."
+msgstr "最新の公演のスケジュールに問題が生じたことをお伝えしたくて。残念ながら、急用ができてしまい、予定されていた時間には出演できなくなってしまいました。"
 
 #. src: dialog
 msgctxt "speaker:Enforcer"
@@ -50142,20 +50197,10 @@ msgctxt "speaker:Leona"
 msgid "Maybe it's time for you to... leave the nest, huh, baby? Time for you to go make new memories, my darling."
 msgstr "もう巣から飛び立つ時じゃないかしら、ねえ、ベイビー？新しい思い出を作りに行く時よ、ダーリン。"
 
-#. src: dialog
-msgctxt "ui"
-msgid "Maybe later though?"
-msgstr "後で、かな？"
-
 #. src: bundle
 msgctxt "ui"
 msgid "Maybe later."
 msgstr "また今度。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "Maybe later?"
-msgstr "後で？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -50269,11 +50314,6 @@ msgstr "多分？彼らから逃れるために嘘をつく必要があるの。
 msgctxt "ui"
 msgid "McKen Lertpocasombat"
 msgstr "マッケン・レルトポカソムバット"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Me alone"
-msgstr "俺だけ"
 
 #. src: dialog
 msgctxt "ui"
@@ -52704,8 +52744,8 @@ msgstr "私の借金…そ、そう…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "My dick is out all the time. I"
-msgstr "俺のチンポはいつも出てるんだ。俺は…"
+msgid "My dick is out all the time. I've been hard for days… My whole fucking body is itching!"
+msgstr "俺のチンポは常に外に出てる。何日も硬くなってるんだ……体中がクソ痒い！"
 
 #. src: dialog
 msgctxt "ui"
@@ -52802,11 +52842,6 @@ msgstr "今日のスケジュールには、6時間の自己非難的な鬱状�
 msgctxt "speaker:Man"
 msgid "My turn."
 msgstr "私の番だ。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "My whole fucking body is itching!"
-msgstr "全身がクソ痒くてたまらない！"
 
 #. src: dialog
 msgctxt "ui"
@@ -53357,11 +53392,6 @@ msgstr "何か手伝おうか？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Need fuck"
-msgstr "犯して"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "Need help with the Itch? This compact yet girthy pocket cock from FeelDoe can hit those hard to reach places in a pinch!"
 msgstr "イッチの助けが必要？FeelDoe製のこのコンパクトで太めのポケットコックなら、困った時に届きにくい場所も楽々攻められる！"
 
@@ -53369,11 +53399,6 @@ msgstr "イッチの助けが必要？FeelDoe製のこのコンパクトで太�
 msgctxt "ui"
 msgid "Need more rooms... Generating a new one."
 msgstr "もっと部屋が必要だ…新しい部屋を生成中。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Need pussy"
-msgstr "女体が欲しい"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -54116,11 +54141,6 @@ msgctxt "ui"
 msgid "No existing Entries!"
 msgstr "既存のエントリはありません！"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "No fog girls"
-msgstr "霧の少女はいない"
-
 #. src: dialog
 msgctxt "ui"
 msgid "No fun! We should party!"
@@ -54195,11 +54215,6 @@ msgstr "絵はなしだ、市民！"
 msgctxt "ui"
 msgid "No problem! Sounds good. I'm sure she'll come running. So, this was your first place, huh?"
 msgstr "問題ない！いいね。きっと駆けつけてくるはず。で、ここが最初の場所だったんだ、ね？"
-
-#. src: dialog
-msgctxt "speaker:Zoey"
-msgid "No questions, no improvising. Just do the job, Zoey."
-msgstr "質問も即興もなし。ただ仕事しろ、ゾーイ。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -56169,7 +56184,7 @@ msgstr "お、どうも…！うわ、すごいイケメンじゃん、えへへ
 #. src: dialog
 msgctxt "ui"
 msgid "Oh hey, Zoey! Small world- or small city, I guess."
-msgstr "お、Zoey！狭い世界——いや、狭い街だな。"
+msgstr "お、ゾーイ！狭い世界——いや、狭い街だな。"
 
 #. src: dialog
 msgctxt "ui"
@@ -58098,11 +58113,6 @@ msgstr "それとも、私がただ彼らを欲しがっているだけなのか
 msgctxt "ui"
 msgid "Or maybe we shouldn't..."
 msgstr "あるいは、そうしない方がいいのかもしれない……"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Or was it black hair and perky tits"
-msgstr "それとも黒髪で、ぷりっぷりの巨乳だったか？"
 
 #. src: dialog
 msgctxt "ui"
@@ -61217,8 +61227,8 @@ msgstr "精液の入った保存剤を挿入してください。（機械）"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Please let me know if you have any specific instructions or if there"
-msgstr "特に指示があれば、ぜひお知らせください。"
+msgid "Please let me know if you have any specific instructions or if there's anything else you'd like me to handle."
+msgstr "特に指示があれば、または他に何か対応してほしいことがあれば、ぜひお知らせください。"
 
 #. src: dialog
 #. rich_text: <color=#EB83FF>Please put your- um- cock between Rosies- boobs, s-sir...</color>
@@ -63608,11 +63618,6 @@ msgstr "電力を転送しろ。"
 
 #. src: bundle
 msgctxt "ui"
-msgid "Researching her dance moves. )"
-msgstr "彼女のダンスの動きを研究している。）"
-
-#. src: bundle
-msgctxt "ui"
 msgid "Reset"
 msgstr "リセット"
 
@@ -64020,11 +64025,6 @@ msgstr "レックス・D。"
 msgctxt "ui"
 msgid "Reya W."
 msgstr "レイア・W。"
-
-#. src: bundle
-msgctxt "ui"
-msgid "Rhythmic these are. )"
-msgstr "リズミカルだ、これらは。）"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -64970,8 +64970,8 @@ msgstr "逃げろ"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Run from them, I"
-msgstr "奴らから逃げろ、俺は"
+msgid "Run from them, I'll escape"
+msgstr "彼らから逃げろ、俺は逃げる"
 
 #. src: dialog
 msgctxt "ui"
@@ -67401,11 +67401,6 @@ msgctxt "speaker:Leona"
 msgid "She had a similar little vantage point back at my old office..."
 msgstr "私の前のオフィスにも、似たような小さな見晴らし台があったの…"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "She had blonde hair and a big ass"
-msgstr "彼女は金髪で、大きな尻をしていた。"
-
 #. src: bundle
 msgctxt "ui"
 msgid "She hasn't... Oh- darling... What if something-?"
@@ -67464,9 +67459,9 @@ msgid "She said she was sent a recording of her in one of my massage rooms!"
 msgstr "彼女がマッサージルームの一つで自分の録画を送られたって言ってたの！"
 
 #. src: dialog
-msgctxt "speaker:Athletic"
-msgid "She seems very"
-msgstr "彼女はすごく"
+msgctxt "ui"
+msgid "She seems very… Athletic"
+msgstr "彼女はすごく…運動神経が良さそう。"
 
 #. src: dialog
 msgctxt "ui"
@@ -67482,11 +67477,6 @@ msgstr "彼女がお前に割り当てられたのか？運のいい女だな。
 msgctxt "speaker:Woman"
 msgid "She was just a bit unsure! What do you think? Maybe you could help us afterall?"
 msgstr "ちょっと自信がなかっただけよ！どう思う？もしかしたら、結局は私たちを助けてくれるんじゃない？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "She was really hot"
-msgstr "彼女は本当にセクシーだった"
 
 #. src: dialog
 #. rich_text: She would be... <b>disgusted</b>... at you, ahaha!
@@ -67535,7 +67525,7 @@ msgctxt "ui"
 msgid "She's not here either, darling..."
 msgstr "彼女もここにいないのよ、ダーリン……"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "She's not here to fight anymore. She's here to feel. Watch closely."
 msgstr "もう彼女は戦いに来たわけじゃない。感じてくるために来たんだ。よく見ておけ。"
@@ -69332,8 +69322,8 @@ msgstr "じゃあ、前回みたいに？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "So, now I know I"
-msgstr "なるほど、これで分かったわ"
+msgid "So, now I know I'm lost in the dark, oh how will I survive?"
+msgstr "で、今や暗闇の中で迷子になったって分かったけど……どうやって生き延びればいいの？"
 
 #. src: dialog
 msgctxt "ui"
@@ -73522,8 +73512,8 @@ msgstr "お知らせいただきありがとうございます。予期せぬ対
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Thank you for playing the Third Crisis: Neon Nights Demo! There"
-msgstr "『サード・クライシス：ネオン・ナイツ』デモ版をプレイしていただき、ありがとうございます！"
+msgid "Thank you for playing the Third Crisis: Neon Nights Demo! There's even more content to enjoy in our ongoing early access releases on Steam!"
+msgstr "『Third Crisis: Neon Nights』デモ版をプレイしていただき、ありがとうございます！Steamでの継続的なアーリーアクセスリリースでは、さらに多くのコンテンツをお楽しみいただけます！"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -73798,11 +73788,6 @@ msgstr "それはまずい。ドアを再び開ける方法を見つけなきゃ
 msgctxt "ui"
 msgid "That doesn't sound healthy."
 msgstr "それは健康に良く聞こえないね。"
-
-#. src: dialog
-msgctxt "speaker:Zoey"
-msgid "That dream must be messing with my head. )"
-msgstr "あの夢のせいで、頭が混乱してるに違いない。）"
 
 #. src: bundle
 msgctxt "ui"
@@ -74381,11 +74366,6 @@ msgctxt "ui"
 msgid "The Glowing Hole"
 msgstr "光り輝く穴"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "The Haze has concentrated in some parts of the tunnel, and I"
-msgstr "霧がトンネルのいくつかの部分に集中しており、私は"
-
 #. src: dialog
 msgctxt "speaker:Varen"
 msgid "The Hole does have it's very real charm. I'd know, heh."
@@ -74538,8 +74518,8 @@ msgstr "最初の衝撃が一番強烈よ。めちゃくちゃイかせてあげ
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "The fog"
-msgstr "霧"
+msgid "The fog… I saw a chick in the fog… She was really hot… She had blonde hair and a big ass… Or was it black hair and perky tits…?"
+msgstr "霧……霧の中に女の子を見たんだ……すごくセクシーで……金髪にデカいケツだったような……？それとも黒髪でぷりっぷりの巨乳だったか……？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -74822,14 +74802,6 @@ msgctxt "speaker:Zoey"
 msgid "Theee... Cartel?"
 msgstr "ちっ…カルテル？"
 
-#. src: dialog
-#. rich_text: Then again this blocker could be huge. I wonder how much the Cartel knows about this. )</i>
-#. rich_translation: でも、この障害物は相当大きいかもしれないわね。カルテルがこれについてどれくらい知っているのかしら。）
-#, rt-review
-msgctxt "speaker:Zoey"
-msgid "Then again this blocker could be huge. I wonder how much the Cartel knows about this. )"
-msgstr "でも、この障害物は相当大きいかもしれないわね。カルテルがこれについてどれくらい知っているのかしら。）"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Then fill out a riot affiliation form."
@@ -74881,9 +74853,12 @@ msgid "Then why do it?"
 msgstr "じゃあ、なんでやるの？"
 
 #. src: dialog
-msgctxt "ui"
-msgid "Then why the fuck would you risk it? Huh?! I don't care if your life's falling apart outside these walls. Everyone's is! When you"
-msgstr "じゃあ、なんでそんなリスクを冒すんだよ？はぁ？！この壁の外で君の人生が崩壊しようが知ったこっちゃない。誰だってそうなんだよ！君が…"
+#. rich_text: Then why the fuck would you risk it? Huh?! I don't care if your life's falling apart outside these walls. Everyone's is! When you're in <b>my</b> club, your behavior will be as <b>I</b> say.
+#. rich_translation: じゃあ、なんでそんなリスクを冒すんだ？はぁ？！この壁の外で君の人生が崩壊しようが知ったこっちゃない。誰だってそうなんだよ！俺のクラブにいる間は、俺の言う通りに振る舞うんだ。
+#, rt-review
+msgctxt "speaker:Klaudia"
+msgid "Then why the fuck would you risk it? Huh?! I don't care if your life's falling apart outside these walls. Everyone's is! When you're in my club, your behavior will be as I say."
+msgstr "じゃあ、なんでそんなリスクを冒すんだ？はぁ？！この壁の外で君の人生が崩壊しようが知ったこっちゃない。誰だってそうなんだよ！俺のクラブにいる間は、俺の言う通りに振る舞うんだ。"
 
 #. src: dialog
 msgctxt "ui"
@@ -74900,15 +74875,10 @@ msgctxt "ui"
 msgid "Then you've been wasting your hot body until now."
 msgstr "じゃあ、今までその魅力的な体を無駄にしてたわけね。"
 
-#. src: bundle
-msgctxt "ui"
-msgid "There"
-msgstr "そこに"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "There are girls in the walls"
-msgstr "壁の中に女の子がいる"
+msgid "There are girls in the walls… They watch me jerk off… I can hear them moaning… Giggling… Why won't they come out…?"
+msgstr "壁の中に女の子たちがいる……私がオナニーするのを観察してる……彼女たちの喘ぎ声が聞こえる……クスクス笑って……どうして出てこないの……？"
 
 #. src: dialog
 msgctxt "ui"
@@ -75115,6 +75085,14 @@ msgid "There's something down there... Didn't Brad say he would handle it...?"
 msgstr "下になんかある……ブラッドが対処するって言ってなかった……？"
 
 #. src: dialog
+#. rich_text: There's still pieces of her in there. Shaky little thoughts, clinging to who she used to be. And for the right price-.. <b>You</b> get to break them.
+#. rich_translation: まだ彼女の断片が残っている。揺れ動く小さな思考が、かつての自分にしがみついてる。そして、適切な代償を払えば……それらを打ち砕くことができるんだ。
+#, rt-review
+msgctxt "ui"
+msgid "There's still pieces of her in there. Shaky little thoughts, clinging to who she used to be. And for the right price-.. You get to break them."
+msgstr "まだ彼女の断片が残っている。揺れ動く小さな思考が、かつての自分にしがみついてる。そして、適切な代償を払えば……それらを打ち砕くことができるんだ。"
+
+#. src: dialog
 msgctxt "ui"
 msgid "There, ehehe. Isn't it great?"
 msgstr "ほら、えへへ。最高でしょ？"
@@ -75160,8 +75138,8 @@ msgstr "この貝殻、絶対偽物だよね？"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "These tunnels are full of pipes pumping"
-msgstr "このトンネルはパイプで満ちていて、そこから液体が送り出されている。"
+msgid "These tunnels are full of pipes pumping… something."
+msgstr "このトンネルは、何かをポンプで送り出すパイプだらけだ。"
 
 #. src: dialog
 msgctxt "ui"
@@ -75242,11 +75220,6 @@ msgstr "よく似合ってるよ！"
 msgctxt "ui"
 msgid "They sure are, hehehe."
 msgstr "まったくその通りね、へへへ。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "They watch me jerk off"
-msgstr "俺がオナニーするのを見てる"
 
 #. src: dialog
 msgctxt "ui"
@@ -75338,11 +75311,6 @@ msgstr "それをホログラムの網だと思えばいい。それで彼女の
 msgctxt "ui"
 msgid "Think of it as a hologram net you can use to fish the chip out of this one."
 msgstr "これはホログラムの網みたいなものだと考えな。これで彼女の中からチップを釣り上げられる。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "Think of the money"
-msgstr "お金のことだけ考えてるの？"
 
 #. src: dialog
 msgctxt "ui"
@@ -75855,8 +75823,8 @@ msgstr "あのToy-Boy Productionのフィッシュライトはまあまあだな
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Those shady guys came to the alleyway again. They"
-msgstr "あの怪しい男たちがまた路地裏にやって来た。彼らは…"
+msgid "Those shady guys came to the alleyway again. They're always lurking around the maintenance tunnels lately, and refuse to tell me what they're doing down there."
+msgstr "あの怪しい奴らがまた路地裏に現れた。最近、メンテナンス用のトンネルの周りをいつもうろついていて、そこで何をやってるのか教えてくれないんだ。"
 
 #. src: dialog
 msgctxt "ui"
@@ -77735,8 +77703,8 @@ msgstr "うん。そうね。電話が鳴ったら、普通はそうするもの
 
 #. src: dialog
 msgctxt "ui"
-msgid "Uh... *hic* sorry"
-msgstr "うぅ… *ヒク* ごめん"
+msgid "Uh... *hic* sorry 'bout just… standin' here without my pants. I swear I had 'em earlier. Musta… musta lost 'em while I was, y'know... *hic* fuckin' one of those holes."
+msgstr "うっ…… *ヒック* 今さっき、ズボンもなしで突っ立ってたこと、ごめん。最初には履いてたはずなのに。きっと……きっと、あの穴のどれかとヤってる最中に失くしちゃったんだ。"
 
 #. src: dialog
 msgctxt "speaker:Bunnyboy"
@@ -83828,8 +83796,8 @@ msgstr "細いストラップの白いトップ"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Who am I? Can"
-msgstr "私は誰？できる"
+msgid "Who am I? Can't seem to find who I am"
+msgstr "私は誰？自分自身が誰なのか、見つけられないみたい。"
 
 #. src: dialog
 msgctxt "ui"
@@ -84078,11 +84046,6 @@ msgctxt "speaker:Enforcer"
 msgid "Why the fuck do you care so much about that terrorist bitch? You're not one of them, are you?!"
 msgstr "なんでそんなにそのテロリストの女のこと気にかけてんだよ？お前も奴らの仲間じゃないんだろ？！"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Why won"
-msgstr "なぜ拒むの"
-
 #. src: dialog
 msgctxt "ui"
 msgid "Why would a meal be required before disrobing?"
@@ -84269,8 +84232,8 @@ msgstr "うわっ！"
 
 #. src: dialog
 msgctxt "speaker:Woman"
-msgid "Woah! We look hot! Maybe we'll be hired into the Glowing Hole! Imagine starting a career as a bunny girl'd never have to search for Andro scraps to pay rent again."
-msgstr "うわっ！私たち、超セクシーだよね！もしかしたら「光る穴」に採用されるかも！バニーガールとしてキャリアをスタートさせたら、家賃を払うためにアンドロのスクラップを探し回る必要もなくなるんだから。"
+msgid "Woah! We look hot! Maybe we'll be hired into the Glowing Hole! Imagine starting a career as a bunny girl… I'd never have to search for Andro scraps to pay rent again."
+msgstr "うわ！私たち、すごくセクシーに見えるわね！もしかしたら「グロウイング・ホール」に採用されるかも！バニーガールとしてキャリアをスタートさせるなんて…そうすればもう家賃を払うためにアンドロのスクラップを探し回る必要もなくなるのに。"
 
 #. src: dialog
 msgctxt "ui"
@@ -85372,8 +85335,8 @@ msgstr "うん。演技みたいなもの、だと思う。"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Yeah. Just a flat"
-msgstr "うん。ただのフラットな…"
+msgid "Yeah. Just a flat…"
+msgstr "うん。ただの平らな……"
 
 #. src: dialog
 msgctxt "speaker:Zoey"
@@ -86070,11 +86033,6 @@ msgstr "うん…はい…お嬢様…"
 msgctxt "ui"
 msgid "York"
 msgstr "ヨーク"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "You"
-msgstr "あなた"
 
 #. src: dialog
 msgctxt "ui"
@@ -86990,7 +86948,7 @@ msgctxt "ui"
 msgid "You'll be able to come here using any of my vending machines you find."
 msgstr "私の自動販売機なら、どこでもここに来られるようになるわ。"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "You'll cook for me someday."
 msgstr "いつか私のために料理してくれるのね。"
@@ -87115,7 +87073,7 @@ msgctxt "ui"
 msgid "You're brave to be walking around in a thong like that."
 msgstr "そんなソング姿で歩き回るとは、ずいぶん度胸があるんだな。"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "You're cute, but I'm busy right now."
 msgstr "可愛いけど、今は忙しいの。"
@@ -87242,10 +87200,10 @@ msgctxt "ui"
 msgid "You're not here for drinks.. Yet..~"
 msgstr "ドリンク目的じゃないの..？でも..~"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
-msgid "You're not just buying a whore. You're buying a process. A project. A pleasure toy with memories of pride still flickering under her skin"
-msgstr "お前が買っているのはただの売春婦じゃない。それは一つのプロセス、プロジェクトであり、彼女の皮膚の下でまだ誇りの記憶が揺らめいている快楽玩具なんだ。"
+msgid "You're not just buying a whore. You're buying a process. A project. A pleasure toy with memories of pride still flickering under her skin… until you burn them out."
+msgstr "君が買っているのは、単なる売春婦じゃない。一つのプロセスだ。プロジェクトであり、彼女の皮膚の下でまだ誇りの記憶が揺らめいている快楽の玩具……だが、それは君がそれを焼き尽くすまでだけの話だ。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -87263,6 +87221,11 @@ msgstr "そうじゃないの？それなら修正すべきだね、へへ。君
 msgctxt "ui"
 msgid "You're now the proud owner of a Toy-Boy BB Dildo! Your package passcode is 0173!"
 msgstr "あなたは今やトイボーイBBディルドの誇り高きオーナーです！パッケージのパスワードは0173です！"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "You're out of reach, I'm on my own"
+msgstr "手の届かないところにいるから、私は一人よ。"
 
 #. src: dialog
 msgctxt "speaker:Klaudia"
@@ -87415,6 +87378,11 @@ msgstr "ゾーイからの電話に出たあなたは、仕事中に気分が落
 msgctxt "ui"
 msgid "You've been practicing for me, huh?"
 msgstr "私のために練習してたんだ、ね？"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "You've drifted far, I stand alone"
+msgstr "遠くまで流されて、私は一人になった"
 
 #. src: dialog
 msgctxt "speaker:Varen"
@@ -88683,11 +88651,6 @@ msgctxt "ui"
 msgid "bobby l."
 msgstr "ボビー・エル。"
 
-#. src: bundle
-msgctxt "ui"
-msgid "bout just"
-msgstr "ちょうど"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "box"
@@ -88910,16 +88873,6 @@ msgstr "d Med Fl"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "d like me to handle."
-msgstr "処理してほしいの？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "d strip down from the heat if we were stuck down here together."
-msgstr "もしここで一緒に立ち往生していたら、その熱から身を清めるために脱ぐだろう。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "dan"
 msgstr "dan"
 
@@ -89042,16 +88995,6 @@ msgstr "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
 msgctxt "ui"
 msgid "egv"
 msgstr "egv"
-
-#. src: bundle
-msgctxt "ui"
-msgid "em earlier. Musta"
-msgstr "さっきも。きっと"
-
-#. src: bundle
-msgctxt "ui"
-msgid "em while I was, y"
-msgstr "あの…私が、ええと…"
 
 #. src: bundle
 msgctxt "ui"
@@ -89473,20 +89416,10 @@ msgctxt "ui"
 msgid "hello gorgeous!"
 msgstr "こんにちは、お美しい人！"
 
-#. src: bundle
-msgctxt "ui"
-msgid "help a homie out... *hic*?"
-msgstr "仲間を助けてやれよ… *ヒク*？"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "hendrik"
 msgstr "ヘンドリック"
-
-#. src: bundle
-msgctxt "ui"
-msgid "here without my pants. I swear I had"
-msgstr "ここでズボンもなしに。誓って、持ってたのに…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89767,11 +89700,6 @@ msgctxt "ui"
 msgid "knicknack"
 msgstr "小物"
 
-#. src: bundle
-msgctxt "ui"
-msgid "know... *hic* fuckin"
-msgstr "知ってる… *ヒク* ちくしょう"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "kuromitu"
@@ -89904,36 +89832,6 @@ msgstr "まるでグループに自己紹介してるみたいだね"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "ll be quick, I swear! Just make sure we"
-msgstr "すぐに終わらせるって、約束する！ただ、ちゃんと…"
-
-#. src: bundle
-msgctxt "ui"
-msgid "ll be quick, I swear! Just make sure we're looking cute and sexy."
-msgstr "すぐ終わるって、誓うから！ただ、私たちを可愛くセクシーに見せてね。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "ll cook for me someday."
-msgstr "いつか私のために作ってくれるの？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ll escape"
-msgstr "逃げろ"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ll live through this pain all alone"
-msgstr "この痛みを、私一人が耐え抜くことになるの。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ll see the light"
-msgstr "光が見える"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "llen mich, es gibt keine R"
 msgstr "聞こえるか、もう戻りはないんだ"
 
@@ -89996,46 +89894,6 @@ msgstr "lww"
 msgctxt "ui"
 msgid "lxa"
 msgstr "lxa"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m currently keeping an eye on him to ensure he stays in the front area and does not attempt to re-enter the bar. I'll continue to monitor the situation closely and take further action if necessary."
-msgstr "現在、彼が正面エリアにとどまり、バーに再入ろうとしないよう監視しています。引き続き状況を注意深く見守り、必要であれば追加の措置を取ります。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m going to check out what"
-msgstr "何を確認しに行くつもりなんだ？"
-
-#. src: dialog
-msgctxt "ui"
-msgid "m just"
-msgstr "m だけ"
-
-#. src: dialog
-msgctxt "speaker:Bunnyboy"
-msgid "m keeping the tip, right?"
-msgstr "mの先端はそのままにしてるんだろ？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m lost in the dark, oh how will I survive?"
-msgstr "暗闇の中で道を見失って、どうやって生き延びればいいんだろう？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m not even here for myself"
-msgstr "俺自身のためですらここにいるわけじゃない"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m not getting anywhere, but I hope someday I"
-msgstr "行き詰まってるけど、いつか…"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "m thrilled with how things are going."
-msgstr "今の状況に興奮している。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -90110,14 +89968,6 @@ msgctxt "ui"
 msgid "michi s."
 msgstr "道よ。"
 
-#. src: bundle
-#. rich_text: milk?)</i>
-#. rich_translation: ミルク？）
-#, rt-review
-msgctxt "ui"
-msgid "milk?)"
-msgstr "ミルク？）"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "min"
@@ -90137,14 +89987,6 @@ msgstr "うん…って、ノーってことよ。"
 msgctxt "ui"
 msgid "momdadno"
 msgstr "マムダッドノー"
-
-#. src: dialog
-#. rich_text: mon Zoey. You don't need a picture of <color=#EB83FF>that</color>
-#. rich_translation: 私のゾーイ。そんな写真はいらないのよ。
-#, rt-review
-msgctxt "speaker:Zoey"
-msgid "mon Zoey. You don't need a picture of that"
-msgstr "私のゾーイ。そんな写真はいらないのよ。"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -90190,11 +90032,6 @@ msgstr "mrUmbra - @UmbraMr"
 msgctxt "ui"
 msgid "mrjetblack"
 msgstr "mrjetblack"
-
-#. src: bundle
-msgctxt "ui"
-msgid "musta lost"
-msgstr "迷子になっちゃった"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -90390,16 +90227,6 @@ msgstr "選択された選択肢"
 msgctxt "ui"
 msgid "ondialoguestartedevent"
 msgstr "ダイアログ開始イベント"
-
-#. src: bundle
-msgctxt "ui"
-msgid "one of those holes."
-msgstr "あの穴の一つ。"
-
-#. src: bundle
-msgctxt "ui"
-msgid "only and you haven't paid yet!"
-msgstr "お前だけだ、まだ払ってないだろう！"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -90693,60 +90520,6 @@ msgstr "ピッチをランダム化する"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "re always lurking around the maintenance tunnels lately, and refuse to tell me what they"
-msgstr "最近、メンテナンストンネルのあたりをうろついている連中がいて、何を企んでいるのか教えてくれないんだ。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "re cute, but I'm busy right now."
-msgstr "可愛いけど、今ちょっと忙しいの。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "re doing down there."
-msgstr "下でまたやってる。"
-
-#. src: bundle
-#. rich_text: re done. Gametime.)</i>
-#. rich_translation: リセット完了。ゲームタイムです。）
-#, rt-review
-msgctxt "ui"
-msgid "re done. Gametime.)"
-msgstr "リセット完了。ゲームタイムです。）"
-
-#. src: bundle
-#. rich_text: re in <b>my</b> club, your behavior will be as <b>I</b> say.
-#. rich_translation: 私のクラブにいるなら、あなたの振る舞いは私の言う通りにするの。
-#, rt-review
-msgctxt "ui"
-msgid "re in my club, your behavior will be as I say."
-msgstr "私のクラブにいるなら、あなたの振る舞いは私の言う通りにするの。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "re looking cute and sexy."
-msgstr "可愛くてセクシーに見えるね。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "re not just buying a whore. You're buying a process. A project. A pleasure toy with memories of pride still flickering under her skin"
-msgstr "これはただ売春婦を買うことじゃない。プロセスを買っているんだ。プロジェクトをね。彼女の皮膚の下にまだ誇りの記憶が揺らめいている、快楽のための玩具を。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "re out of reach, I'm on my own"
-msgstr "手が届かない…自分一人だけだ。"
-
-#. src: bundle
-#. rich_text: re <b>out</b>, Cal. I can find a <b>dozen</b> guys to take your spot right now. Do you understand me?
-#. rich_translation: 出て行け、カル。今すぐお前の代わりになる男を十数人見つけられるぞ。わかったか？
-#, rt-review
-msgctxt "ui"
-msgid "re out, Cal. I can find a dozen guys to take your spot right now. Do you understand me?"
-msgstr "出て行け、カル。今すぐお前の代わりになる男を十数人見つけられるぞ。わかったか？"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "ready"
 msgstr "準備完了。"
 
@@ -90754,11 +90527,6 @@ msgstr "準備完了。"
 msgctxt "ui"
 msgid "ready to fix"
 msgstr "修理の準備ができた"
-
-#. src: bundle
-msgctxt "ui"
-msgid "really that simple...?)"
-msgstr "本当にそんなに簡単なの…？）"
 
 #. src: bundle
 msgctxt "ui"
@@ -90875,77 +90643,6 @@ msgctxt "ui"
 msgid "rwwwww"
 msgstr "らららららら"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s Haze. That damn purple mist you can see down in the slums."
-msgstr "あのヘイズだ。スラム街で見える、あの忌々しい紫色の霧のことだよ。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s anything else you"
-msgstr "他のことは何でもいい"
-
-#. src: bundle
-msgctxt "ui"
-msgid "s at nowadays!"
-msgstr "最近、sだ！"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s even more content to enjoy in our ongoing early access releases on Steam!"
-msgstr "スチームでの早期アクセス版の継続的なリリースで、さらに多くのコンテンツをお楽しみいただけます！"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s following me now."
-msgstr "今、私についてきて。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s frayed"
-msgstr "毛羽立っている"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s going on, but I need to make sure they don"
-msgstr "何かが起きているみたいだけど、彼らがそうならないようにしないと。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "s got to do with something called Peitho. Does that name ring any bells?"
-msgstr "それはペイソっていうものに関係してるんだ。その名前、聞き覚えない？"
-
-#. src: bundle
-#. rich_text: s not gone.. <i>yet</i>.
-#. rich_translation: まだ…消えてない。
-#, rt-review
-msgctxt "ui"
-msgid "s not gone.. yet."
-msgstr "まだ…消えてない。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "s not here to fight anymore. She's here to feel. Watch closely."
-msgstr "彼女はもう戦いに来たんじゃない。感じるためにここにいるのよ。よく見てなさい。"
-
-#. src: dialog
-msgctxt "ui"
-msgid "s see what he"
-msgstr "s 彼が何をするか見てみよう"
-
-#. src: dialog
-#. rich_text: s still pieces of her in there. Shaky little thoughts, clinging to who she used to be. And for the right price-.. <b>You</b> get to break them.
-#. rich_translation: まだ彼女の断片がそこにある。震えるような思考が、かつての自分にしがみついてる。そして、適切な代償を払えば…それらを打ち砕くことができる。
-#, rt-review
-msgctxt "ui"
-msgid "s still pieces of her in there. Shaky little thoughts, clinging to who she used to be. And for the right price-.. You get to break them."
-msgstr "まだ彼女の断片がそこにある。震えるような思考が、かつての自分にしがみついてる。そして、適切な代償を払えば…それらを打ち砕くことができる。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "s swallowing me."
-msgstr "飲み込まれていく。"
-
 #. src: bundle
 msgctxt "ui"
 msgid "sad"
@@ -91060,11 +90757,6 @@ msgstr "眠い…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "something."
-msgstr "何か。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "soundscrate-camera-sounds-various-1"
 msgstr "サウンドスクレイト・カメラ音・各種音-1"
 
@@ -91138,11 +90830,6 @@ msgctxt "ui"
 msgid "speed"
 msgstr "スピード"
 
-#. src: bundle
-msgctxt "ui"
-msgid "standin"
-msgstr "立っている"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "start cutscene"
@@ -91212,51 +90899,6 @@ msgstr "確かにね"
 msgctxt "ui"
 msgid "sweat"
 msgstr "汗"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "t be able to perform at the scheduled time."
-msgstr "予定時刻に実行できるようにするためです。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "t catch me down there. I think I have a plan."
-msgstr "下で捕まえて。計画があると思う。"
-
-#. src: dialog
-msgctxt "speaker:Klaudia"
-msgid "t even start. You can't even speak straight. Clients aren't paying for a sloshed mess who can't even have a decent conversation."
-msgstr "始まることすらできない。まともに話すこともできないじゃないか。酔っ払ってろくでもない会話もできないような役立たずのために、クライアントが金を払うわけないだろう。"
-
-#. src: dialog
-msgctxt "speaker:Man"
-msgid "t fuck it up. Remember, gray case with a purple display. I've received a picture of it, sending it now."
-msgstr "ちくしょう、台無しにしちゃえ。覚えておけ、グレーのケースで紫色のディスプレイだ。写真も受け取ったから、今送る。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "t leave anything behind"
-msgstr "何も残さないで"
-
-#. src: dialog
-msgctxt "ui"
-msgid "t mention it. It's just a flat, after all."
-msgstr "それはただのフラットなやつなんだから、気にするな。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "t seem to find who I am"
-msgstr "自分が何者なのか、見つけられないようだ"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "t they come out"
-msgstr "t 出てくる"
-
-#. src: dialog
-msgctxt "ui"
-msgid "t you see I'm getting a"
-msgstr "ほら、ほら、私、えっと…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -91533,11 +91175,6 @@ msgctxt "ui"
 msgid "unsichtbarer H"
 msgstr "見えないH"
 
-#. src: bundle
-msgctxt "ui"
-msgid "until you burn them out."
-msgstr "燃え尽きるまで。"
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "untriggered"
@@ -91587,26 +91224,6 @@ msgstr "変数"
 msgctxt "ui"
 msgid "variables"
 msgstr "変数"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ve been hard for days"
-msgstr "何日もキツかったんだ。"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ve been stuck here for days"
-msgstr "何日もここに閉じ込められてる"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ve drifted far, I stand alone"
-msgstr "遥か遠くまで流され、私は一人立ち尽くしている"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "ve had an incredible week and raked in some impressive earnings from my clients. I"
-msgstr "信じられないような一週間を過ごして、クライアントたちからかなりの収益を得たわ。私…"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -91931,11 +91548,6 @@ msgctxt "ui"
 msgid "you realized you accidentally made a pun like how i just realized it while writing this"
 msgstr "自分がうっかりダジャレを言ってたことに気づいたんだ、ちょうどこれを書いてる時に気づいたみたいに。"
 
-#. src: bundle
-msgctxt "ui"
-msgid "you think you could, uh"
-msgstr "できると思ってるの、えっと"
-
 #. src: dialog
 msgctxt "ui"
 msgid "you're watching someone die :)"
@@ -91980,3 +91592,18 @@ msgstr "| GetDataFromItem: アイテムが存在しません！空のDynamicTabl
 msgctxt "ui"
 msgid "~AutoName"
 msgstr "〜オートネーム"
+
+#. src: dialog
+msgctxt "speaker:Bunnyboy"
+msgid "…I'm keeping the tip, right?"
+msgstr "…チップは俺のもんだよな？"
+
+#. src: dialog
+msgctxt "ui"
+msgid "…Maybe later though?"
+msgstr "…まあ、後で？"
+
+#. src: dialog
+msgctxt "ui"
+msgid "…Maybe later?"
+msgstr "…後で？"
