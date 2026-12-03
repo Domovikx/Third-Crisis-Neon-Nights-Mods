@@ -114,7 +114,12 @@ public static class NeonCoreHarness
                   "ascii punct preloaded U+" + code.ToString("X4"));
         Check(!NeonFontCore.NeedsPreloadAlways('a'), "ascii letter is not force-preloaded");
         Check(!NeonFontCore.NeedsPreloadAlways('7'), "digit is not force-preloaded");
-        Check(!NeonFontCore.NeedsPreloadAlways((char)0xAB), "non-ASCII handled by primary check");
+        // типографская пунктуация тоже форсируется: иначе TMP берёт мелкий глиф из CJK
+        int[] typoCodes = { 0x00AB, 0x00BB, 0x2013, 0x2014, 0x201C, 0x201D, 0x201E, 0x2026, 0x2019, 0x2116 };
+        foreach (int code in typoCodes)
+            Check(NeonFontCore.NeedsPreloadAlways((char)code),
+                  "typographic punct preloaded U+" + code.ToString("X4"));
+        Check(!NeonFontCore.NeedsPreloadAlways((char)0x0436), "cyrillic letter is not force-preloaded");
         Check(!NeonFontCore.NeedsPreloadAlways(' '), "space is not punctuation");
 
         return _fails == 0 ? 0 : 1;

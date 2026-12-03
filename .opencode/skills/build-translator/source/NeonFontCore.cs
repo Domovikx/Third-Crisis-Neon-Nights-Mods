@@ -58,12 +58,24 @@ namespace NeonTranslatorDX
         }
 
         /// Нужно ли гарантированно положить символ в НАШЕ лицо при прелоаде.
-        /// ASCII-пунктуация — да: у игровых baked-атласов `HasCharacter` врёт,
-        /// и кавычки/тире/многоточие молча не рисуются (BUG-0036, 2026-12-03).
-        /// Не-ASCII решается отдельно, по реальному наличию в primary.
+        ///
+        /// ASCII-пунктуация — да: у игровых baked-атласов `HasCharacter` врёт, и
+        /// кавычки/тире/многоточие молча не рисуются (BUG-0036, 2026-12-03).
+        ///
+        /// Типографская пунктуация (`«»`, `„“”`, `–—`, `…`, `‹›`, `№`) — тоже
+        /// всегда: без неё TMP берёт глиф из CJK-фолбэка, и кавычки выглядят
+        /// мелкими «запятыми» вместо нормальных ёлочек.
         internal static bool NeedsPreloadAlways(char c)
         {
-            return c < 128 && IsAsciiPunct(c);
+            if (c < 128) return IsAsciiPunct(c);
+            int v = c;
+            if (v == 0x00A0) return true;                       // NBSP
+            if (v >= 0x2010 && v <= 0x2015) return true;        // тире
+            if (v >= 0x2018 && v <= 0x201F) return true;        // кавычки ‘ ’ „ “ ” ‟
+            if (v >= 0x2039 && v <= 0x203A) return true;        // ‹ ›
+            return v == 0x00AB || v == 0x00BB                   // « »
+                || v == 0x2022 || v == 0x2026                    // • …
+                || v == 0x2116;                                  // №
         }
 
         internal static string FaceKeyForLang(string lang)

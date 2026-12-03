@@ -496,7 +496,13 @@ namespace NeonTranslatorDX
                 // 2026-11-29).
                 var tmpComp = c as TMP_Text;
                 if (tmpComp != null)
+                {
+                    // BUG-0036: переведённые строки раньше не проходили EnsureText —
+                    // редкие глифы («ёлочки», тире) не доливались в лицо и рисовались
+                    // чужим атласом. Добираем символы перевода здесь же.
+                    NeonFonts.EnsureText(tmpComp, _currentLang, translated);
                     NeonFonts.AssignFace(tmpComp, _currentLang, translated, popPath);
+                }
                 ApplyTypography(c, popPath, lookup);
                 if (_lastSeen != null) _lastSeen[c] = translated;
                 if (popPath.IndexOf("SaveList", StringComparison.OrdinalIgnoreCase) >= 0)
