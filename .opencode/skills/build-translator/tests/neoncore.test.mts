@@ -106,6 +106,17 @@ public static class NeonCoreHarness
         }
 
         Console.WriteLine(_fails == 0 ? "OK" : "FAILED " + _fails);
+        // --- NeedsPreloadAlways (BUG-0036): ASCII-пунктуацию кладём всегда ---
+        int[] punctCodes = { 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+            58, 59, 60, 61, 62, 63, 64, 91, 92, 93, 94, 95, 96, 123, 124, 125, 126 };
+        foreach (int code in punctCodes)
+            Check(NeonFontCore.NeedsPreloadAlways((char)code),
+                  "ascii punct preloaded U+" + code.ToString("X4"));
+        Check(!NeonFontCore.NeedsPreloadAlways('a'), "ascii letter is not force-preloaded");
+        Check(!NeonFontCore.NeedsPreloadAlways('7'), "digit is not force-preloaded");
+        Check(!NeonFontCore.NeedsPreloadAlways((char)0xAB), "non-ASCII handled by primary check");
+        Check(!NeonFontCore.NeedsPreloadAlways(' '), "space is not punctuation");
+
         return _fails == 0 ? 0 : 1;
     }
 }

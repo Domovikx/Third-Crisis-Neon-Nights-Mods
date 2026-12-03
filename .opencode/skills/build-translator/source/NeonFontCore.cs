@@ -50,6 +50,22 @@ namespace NeonTranslatorDX
         }
 
         /// Which bundled face serves a UI language.
+        /// ASCII-пунктуация (33..47, 58..64, 91..96, 123..126).
+        internal static bool IsAsciiPunct(char c)
+        {
+            return (c >= 33 && c <= 47) || (c >= 58 && c <= 64)
+                || (c >= 91 && c <= 96) || (c >= 123 && c <= 126);
+        }
+
+        /// Нужно ли гарантированно положить символ в НАШЕ лицо при прелоаде.
+        /// ASCII-пунктуация — да: у игровых baked-атласов `HasCharacter` врёт,
+        /// и кавычки/тире/многоточие молча не рисуются (BUG-0036, 2026-12-03).
+        /// Не-ASCII решается отдельно, по реальному наличию в primary.
+        internal static bool NeedsPreloadAlways(char c)
+        {
+            return c < 128 && IsAsciiPunct(c);
+        }
+
         internal static string FaceKeyForLang(string lang)
         {
             if (lang == "marks") return "marks";

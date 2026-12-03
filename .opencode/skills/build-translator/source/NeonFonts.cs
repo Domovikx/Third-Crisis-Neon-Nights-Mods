@@ -328,7 +328,19 @@ namespace NeonTranslatorDX
                         if (SafeHas(primary, ch) || !seen.Add(ch)) continue;
                         needed.Add(ch);
                     }
-                    if (needed.Count > 0) CoverChain(lang, primary, needed);
+                    if (needed.Count > 0)
+                    {
+                        CoverChain(lang, primary, needed);
+                        var miss = new List<string>();
+                        foreach (uint u in needed)
+                            if (!SafeHas(primary, (char)u) && !ChainHas(lang, (char)u)) miss.Add("U+" + u.ToString("X4"));
+                        if (miss.Count > 0)
+                        {
+                            string sample = value.Length > 42 ? value.Substring(0, 42) + "…" : value;
+                            Log("Fonts: unrenderable " + string.Join(",", miss.ToArray())
+                                + " in «" + sample + "»");
+                        }
+                    }
                     EnsuredTexts.Add(cacheKey);
                     if (EnsuredTexts.Count > 4000) EnsuredTexts.Clear();
                 }
@@ -557,6 +569,7 @@ namespace NeonTranslatorDX
             return "[" + string.Join(",", parts.ToArray()) + "]";
         }
 
+
         /// Dictionary charset warm-up over the WHOLE chain. `preload = True`
         /// means every non-ASCII character of the language is renderable by at
         /// least one face of the chain — one face alone can never cover the
@@ -574,7 +587,16 @@ namespace NeonTranslatorDX
                     for (int i = 0; i < s.Length; i++)
                     {
                         char ch = s[i];
-                        if (ch < 128) continue;
+                        // 2026-12-03 (BUG-0036): ASCII-пунктуация бывает не
+                        // испечена в атласе игрового шрифта (компоненты «Black
+                        // Outline» теряют кавычки). `HasCharacter` у такого
+                        // атласа врёт, поэтому пунктуацию кладём в НАШИ лица
+                        // всегда, не глядя на primary.
+                        if (ch < 128)
+                        {
+                            if (NeonFontCore.NeedsPreloadAlways(ch)) needed.Add(ch);
+                            continue;
+                        }
                         if (ch >= 0xD800 && ch <= 0xDBFF) { i++; continue; }
                         corpus.Add(ch);
                         if (SafeHas(primary, ch)) continue;
@@ -588,6 +610,11 @@ namespace NeonTranslatorDX
                 return true;
             }
             var list = new List<uint>(needed);
+            var asciiMiss = new List<string>();
+            foreach (uint u in needed)
+                if (u < 128 && NeonFontCore.NeedsPreloadAlways((char)u)) asciiMiss.Add(((char)u).ToString() + " (U+" + u.ToString("X4") + ")");
+            if (asciiMiss.Count > 0)
+                Log("Font: ASCII punctuation preloaded into our faces: " + string.Join(" ", asciiMiss.ToArray()));
             DateTime started = DateTime.UtcNow;
             int covered = CoverChain(lang, primary, list);
             double seconds = (DateTime.UtcNow - started).TotalSeconds;
