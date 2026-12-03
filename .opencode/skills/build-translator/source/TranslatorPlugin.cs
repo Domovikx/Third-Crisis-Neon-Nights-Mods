@@ -6,7 +6,6 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -1582,84 +1581,19 @@ namespace NeonTranslatorDX
             return false;
         }
 
-        /// <summary>Разобрать строку по шаблону; nullptr, если не совпало.</summary>
+        /// <summary>Разобрать строку по шаблону; false, если не совпало.</summary>
         private static bool MatchTemplate(string pattern, string key, out string[] caps)
         {
-            caps = null;
-            if (string.IsNullOrEmpty(pattern) || string.IsNullOrEmpty(key)) return false;
-            var lits = new List<string>();
-            int start = 0;
-            int count = 0;
-            for (int i = 0; i < pattern.Length; i++)
-            {
-                if (pattern[i] == '{' && i + 2 < pattern.Length
-                    && pattern[i + 1] >= '0' && pattern[i + 1] <= '9' && pattern[i + 2] == '}')
-                {
-                    if (pattern[i + 1] - '0' != count) return false; // только {0},{1},… по порядку
-                    lits.Add(pattern.Substring(start, i - start));
-                    count++;
-                    i += 2;
-                    start = i + 1;
-                }
-            }
-            lits.Add(pattern.Substring(start));
-            if (count == 0) return false;
-            int pos = 0;
-            string first = lits[0];
-            if (first.Length > 0)
-            {
-                if (!key.StartsWith(first, StringComparison.Ordinal)) return false;
-                pos = first.Length;
-            }
-            var found = new string[count];
-            for (int i = 0; i < count; i++)
-            {
-                string next = lits[i + 1];
-                int at;
-                if (next.Length == 0)
-                {
-                    if (i != count - 1) return false; // подряд два {n} не поддерживаем
-                    at = key.Length;
-                }
-                else if (i == count - 1)
-                {
-                    if (!key.EndsWith(next, StringComparison.Ordinal)) return false;
-                    at = key.Length - next.Length;
-                }
-                else
-                {
-                    at = key.IndexOf(next, pos, StringComparison.Ordinal);
-                    if (at < 0) return false;
-                }
-                if (at <= pos) return false; // пустой захват — это не наш случай
-                found[i] = key.Substring(pos, at - pos);
-                pos = at + next.Length;
-            }
-            caps = found;
-            return true;
+            // Шаблон и ключ сравниваются с точностью до rich-text разметки:
+            // игра отдаёт `<b>[Имя]</b> …`, а UI-пути плагина ищут ключ без
+            // тегов (BUG-0032). Точное совпадение пробуется первым.
+            return NeonTemplateCore.Match(pattern, key, out caps);
         }
 
         /// <summary>Подставить захваченные части; имя переводим словарём.</summary>
         private static string FillTemplate(string tpl, string[] caps)
         {
-            if (string.IsNullOrEmpty(tpl) || caps == null || caps.Length == 0) return tpl;
-            var sb = new StringBuilder(tpl.Length + 32);
-            for (int i = 0; i < tpl.Length; i++)
-            {
-                if (tpl[i] == '{' && i + 2 < tpl.Length
-                    && tpl[i + 1] >= '0' && tpl[i + 1] <= '9' && tpl[i + 2] == '}')
-                {
-                    int n = tpl[i + 1] - '0';
-                    if (n < caps.Length)
-                    {
-                        sb.Append(TranslateName(caps[n]));
-                        i += 2;
-                        continue;
-                    }
-                }
-                sb.Append(tpl[i]);
-            }
-            return sb.ToString();
+            return NeonTemplateCore.Fill(tpl, caps, TranslateName);
         }
 
         /// <summary>
@@ -2188,12 +2122,9 @@ namespace NeonTranslatorDX
                 || s.IndexOf('?') >= 0 || s.IndexOf(',') >= 0 || s.IndexOf('-') >= 0;
         }
 
-        private static Regex _richTagRx = new Regex("<[^>]+>", RegexOptions.Compiled);
-
         private static string StripRichTags(string s)
         {
-            if (string.IsNullOrEmpty(s)) return s;
-            return _richTagRx.Replace(s, "");
+            return NeonTemplateCore.StripRichTags(s);
         }
 
         private static int _logDetailCount = 0;

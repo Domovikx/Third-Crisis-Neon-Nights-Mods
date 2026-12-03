@@ -55,6 +55,12 @@ function assertSameTags(en: string, text: string, where: string): void {
 test("каждый шаблон переведён на все языки и не пуст", () => {
   assert.ok(TEMPLATES.length >= 1, "должен быть хотя бы один рантайм-шаблон");
   for (const [i, row] of TEMPLATES.entries()) {
+    // Ровно все языки спека: пропущенная колонка = английский текст в игре.
+    assert.deepEqual(
+      Object.keys(row).sort(),
+      [...CODES].sort(),
+      `шаблон ${i}: неполный набор языков`,
+    );
     for (const code of CODES) {
       const text = row[code];
       assert.ok(typeof text === "string" && text.trim() !== "", `шаблон ${i}: пусто для ${code}`);

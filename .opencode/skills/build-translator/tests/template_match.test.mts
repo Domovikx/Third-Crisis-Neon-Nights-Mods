@@ -1,0 +1,186 @@
+/**
+ * Поведенческие тесты сопоставления рантайм-шаблонов (`NeonTemplateCore.cs`).
+ *
+ * Причина: игра отдаёт TMP-текст с rich-text разметкой (`<b>[Nova]</b> has been
+ * unlocked…`), а UI-пути плагина срезают теги перед поиском перевода — шаблон
+ * с тегами не совпадал с ключом без них (BUG-0032). Здесь проверяется тот же
+ * код, который уходит в DLL: файл без Unity-зависимостей компилируется
+ * настоящим `csc.exe` вместе с харнессом.
+ *
+ * Кейсы генерируются из `UI_LANGUAGE_PAGE.runtimeTemplates`, поэтому правило
+ * общее для ВСЕХ шаблонов, а не подобрано под одну строку.
+ */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+
+import { UI_LANGUAGE_PAGE as P } from "../../../../config/ui-language-page.mts";
+import { cscCandidates, chooseCsc } from "../scripts/build.mts";
+
+const REPO = resolve(import.meta.dirname, "../../../..");
+const CORE = resolve(import.meta.dirname, "..", "source", "NeonTemplateCore.cs");
+
+const TEMPLATES = P.runtimeTemplates as readonly Record<string, string>[];
+const PLACEHOLDER = ["Nova", "Zoey"];
+
+/** C#-литерал: JSON-строка совместима с csc для наших ASCII/UTF-8 строк. */
+function cs(text: string): string {
+  return JSON.stringify(text);
+}
+
+function stripTags(text: string): string {
+  return text.replace(/<[^>]+>/g, "");
+}
+
+function fill(text: string, values: string[]): string {
+  return text.replace(/\{(\d)\}/g, (_, n) => values[Number(n)]);
+}
+
+function countPlaceholders(text: string): number {
+  return [...text.matchAll(/\{(\d)\}/g)].length;
+}
+
+const PINUP_PATTERN =
+  "<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?";
+const PINUP_NAME = "Bunny Bouncer - Nova";
+const PINUP_NAME_LOCAL = "ЛОКАЛЬНОЕ ИМЯ";
+const CODES = P.languages.map((l) => l.code);
+
+function harness(): string {
+  const cases: string[] = [];
+  for (const [i, row] of TEMPLATES.entries()) {
+    const n = countPlaceholders(row.en);
+    const values = PLACEHOLDER.slice(0, n);
+    const tagged = fill(row.en, values);
+    const plain = fill(stripTags(row.en), values);
+    const plainPattern = stripTags(row.en);
+    const capture = values.map((v) => JSON.stringify(v)).join(", ");
+
+    cases.push(`
+        // шаблон ${i}: ${cs(row.en)}
+        Check(Match(${cs(row.en)}, ${cs(plain)}, out caps) && Caps(caps, ${capture}),
+            "шаблон ${i}: теги в шаблоне, ключ без тегов");
+        Check(Match(${cs(plainPattern)}, ${cs(tagged)}, out caps) && Caps(caps, ${capture}),
+            "шаблон ${i}: шаблон без тегов, ключ с тегами");
+        Check(Match(${cs(row.en)}, ${cs(tagged)}, out caps) && Caps(caps, ${capture}),
+            "шаблон ${i}: точное совпадение с тегами");`);
+  }
+
+  // Подстановка имени — в ПЕРЕВОД шаблона, по всем 10 языкам.
+  const fillCases: string[] = [];
+  for (const code of CODES.filter((c) => c !== "en")) {
+    const row = TEMPLATES[0];
+    const expected = fill(row[code], [PINUP_NAME_LOCAL]);
+    fillCases.push(`
+        Check(Filled(${cs(row[code])}, ${cs(PINUP_NAME)}, ${cs(PINUP_NAME_LOCAL)}) == ${cs(expected)},
+            "подстановка в перевод: ${code}");`);
+  }
+
+  return `using System;
+using NeonTranslatorDX;
+
+public static class NeonTemplateHarness
+{
+    private static int _fails;
+
+    private static void Check(bool ok, string what)
+    {
+        if (ok) return;
+        _fails++;
+        Console.WriteLine("FAIL: " + what);
+    }
+
+    private static bool Match(string pattern, string key, out string[] caps)
+    {
+        return NeonTemplateCore.Match(pattern, key, out caps);
+    }
+
+    private static bool Caps(string[] caps, params string[] expected)
+    {
+        if (caps == null || caps.Length != expected.Length) return false;
+        for (int i = 0; i < expected.Length; i++)
+            if (caps[i] != expected[i]) return false;
+        return true;
+    }
+
+    /// Ключ С rich-тегами -> захват имени -> подстановка в шаблон перевода.
+    private static string Filled(string translatedTemplate, string name, string translatedName)
+    {
+        string[] caps;
+        string key = "<b>[" + name + "]</b> has been unlocked in your Gallery! Do you want to view the pinup?";
+        if (!Match(${cs(PINUP_PATTERN)}, key, out caps)) return "<no match>";
+        return NeonTemplateCore.Fill(translatedTemplate, caps, s => s == name ? translatedName : s);
+    }
+
+    public static int Main()
+    {
+        string[] caps;
+${cases.join("\n")}
+
+        // <color=…> в шаблоне, теги в ключе: захваты — ровно имена, без разметки.
+        Check(Match(
+            "<color=green>Unlocked</color> <b><color=yellow>{0}</color></b> for <b>{1}</color></b> in the Character Gallery!",
+            "Unlocked Keychain for Zoey in the Character Gallery!", out caps)
+            && Caps(caps, "Keychain", "Zoey"),
+            "color-шаблон: захваты не съедают rich-теги");
+        Check(Match(
+            "<color=green>Unlocked</color> <b><color=yellow>{0}</color></b> for <b>{1}</color></b> in the Character Gallery!",
+            "<color=green>Unlocked</color> <b><color=yellow>Keychain</color></b> for <b>Zoey</color></b> in the Character Gallery!",
+            out caps) && Caps(caps, "Keychain", "Zoey"),
+            "color-шаблон: теги в ключе не ломают захват");
+
+        // Имя подставляется в шаблон ПЕРЕВОДА (все 10 языков).
+${fillCases.join("\n")}
+
+        // Не наш случай: литерал не тот — совпадения нет.
+        Check(!Match("<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?",
+            "[Nova] has been unlocked somewhere else", out caps),
+            "чужой литерал не матчится");
+
+        // Пустой захват не считается совпадением (и в точном, и в нормализованном проходе).
+        Check(!Match("<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?",
+            "[]</b> has been unlocked in your Gallery! Do you want to view the pinup?", out caps),
+            "пустой захват отклонён");
+        Check(!Match("<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?",
+            "[] has been unlocked in your Gallery! Do you want to view the pinup?", out caps),
+            "пустой захват отклонён без тегов");
+
+        // Захват не съедает разметку шаблона: имя — ровно имя, без тегов.
+        Check(Match("<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?",
+            "[Bunny Bouncer - Nova] has been unlocked in your Gallery! Do you want to view the pinup?",
+            out caps) && Caps(caps, "Bunny Bouncer - Nova"),
+            "захват без rich-тегов (строка из попапа пикапа)");
+
+        Console.WriteLine(_fails == 0 ? "OK" : "FAILED " + _fails);
+        return _fails == 0 ? 0 : 1;
+    }
+}
+`;
+}
+
+test("NeonTemplateCore: шаблоны с rich-text тегами матчатся в обе стороны (compiled C#)", (t) => {
+  const csc = chooseCsc(cscCandidates());
+  if (!csc || !existsSync(CORE)) {
+    t.skip("csc.exe недоступен (CI без Windows/.NET Framework)");
+    return;
+  }
+  const dir = mkdtempSync(join(REPO, "tmp", "template-match-"));
+  try {
+    const source = join(dir, "Harness.cs");
+    const exe = join(dir, "template-match.exe");
+    // BOM: в харнессе есть ru/zh/ja/ko-литералы, без BOM csc может взять ANSI.
+    writeFileSync(source, `\uFEFF${harness()}`, "utf8");
+    const compile = spawnSync(csc, ["/nologo", "/target:exe", `/out:${exe}`, CORE, source], {
+      encoding: "utf8",
+      timeout: 60_000,
+    });
+    assert.equal(compile.status, 0, `csc: ${compile.stdout ?? ""}${compile.stderr ?? ""}`);
+    const run = spawnSync(exe, [], { encoding: "utf8", timeout: 60_000 });
+    assert.equal(run.status, 0, `harness: ${run.stdout ?? ""}${run.stderr ?? ""}`);
+    assert.match(run.stdout ?? "", /OK/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
