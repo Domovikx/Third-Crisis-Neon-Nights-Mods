@@ -213,6 +213,10 @@ namespace NeonTranslatorDX
             if (TryPrefixPunctuation(norm, out value)) return true;
             // Кнопки паузы приходят КАПСОМ («RESUME»), а в словаре «Resume».
             if (TryTranslateIgnoreCase(norm, out value)) return true;
+            // К переводу приклеен счётчик: «Tidy your apartment up (0 / 5)».
+            // В словаре есть только ядро — отделяем декорацию и переводим ядро
+            // (BUG-0037, 2026-12-03).
+            if (TryDecorated(norm, out value)) return true;
             // Строки, которые игра собирает в рантайме из слова + номера/имени:
             // «Autosave-1344…», «Save-1344…», «CH.1», «by RatedEhcs».
             if (TryRuntimeTemplate(norm, out value)) return true;
@@ -1537,6 +1541,22 @@ namespace NeonTranslatorDX
                 }
             }
             return TryTranslateNameOnly(s, out value);
+        }
+
+        /// <summary>
+        /// «Ядро + декорация»: `Tidy your apartment up (0 / 5)`, `[Perversion
+        /// 0/200] Accept`, `Foo x3`. Переводим ядро, декорацию возвращаем как была.
+        /// </summary>
+        private static bool TryDecorated(string s, out string value)
+        {
+            value = null;
+            string core, prefix, suffix;
+            if (!NeonTemplateCore.TrySplitDecoration(s, out core, out prefix, out suffix)) return false;
+            if (core.Length == 0 || core == s) return false;
+            string tr;
+            if (!TryTranslate(core, out tr) || string.IsNullOrEmpty(tr)) return false;
+            value = prefix + tr + suffix;
+            return true;
         }
 
         /// <summary>Только словарь и runtimeStrings — без рекурсии в шаблоны.</summary>

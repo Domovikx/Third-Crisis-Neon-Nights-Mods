@@ -68,6 +68,32 @@ function harness(): string {
             "шаблон ${i}: точное совпадение с тегами");`);
   }
 
+  // Декорации (BUG-0037): счётчик/метка приклеены к переводимому ядру.
+  const decoCases = [
+    ["Tidy your apartment up (0 / 5)", "Tidy your apartment up", "", " (0 / 5)"],
+    ["Tidy your apartment up (3/3)", "Tidy your apartment up", "", " (3/3)"],
+    ["Tidy your apartment up (75%)", "Tidy your apartment up", "", " (75%)"],
+    ["[Perversion 0/200] Accept", "Accept", "[Perversion 0/200] ", ""],
+    ["Foo x3", "Foo", "", " x3"],
+    ["Glowing Hole Robbery (1998)", "Glowing Hole Robbery", "", " (1998)"],
+  ];
+  const decoChecks = decoCases
+    .map(
+      ([src, core, prefix, suffix]) => `
+        Check(Split(${cs(src)}, ${cs(core)}, ${cs(prefix)}, ${cs(suffix)}),
+            "декорация: " + ${cs(src)});`,
+    )
+    .join("");
+  const decoNegatives = [
+    "Just a normal sentence",
+    "Some (text) here",
+  ]
+    .map(
+      (src) => `
+        Check(NotDecorated(${cs(src)}), "не декорация: " + ${cs(src)});`,
+    )
+    .join("");
+
   // Подстановка имени — в ПЕРЕВОД шаблона, по всем 10 языкам.
   const fillCases: string[] = [];
   for (const code of CODES.filter((c) => c !== "en")) {
@@ -95,6 +121,19 @@ public static class NeonTemplateHarness
     private static bool Match(string pattern, string key, out string[] caps)
     {
         return NeonTemplateCore.Match(pattern, key, out caps);
+    }
+
+    private static bool NotDecorated(string src)
+    {
+        string c, p, s;
+        return !NeonTemplateCore.TrySplitDecoration(src, out c, out p, out s);
+    }
+
+    private static bool Split(string src, string core, string prefix, string suffix)
+    {
+        string c, p, s;
+        if (!NeonTemplateCore.TrySplitDecoration(src, out c, out p, out s)) return false;
+        return c == core && p == prefix && s == suffix;
     }
 
     private static bool Caps(string[] caps, params string[] expected)
@@ -154,6 +193,9 @@ ${fillCases.join("\n")}
             "захват без rich-тегов (строка из попапа пикапа)");
 
         Console.WriteLine(_fails == 0 ? "OK" : "FAILED " + _fails);
+${decoChecks}
+${decoNegatives}
+
         return _fails == 0 ? 0 : 1;
     }
 }

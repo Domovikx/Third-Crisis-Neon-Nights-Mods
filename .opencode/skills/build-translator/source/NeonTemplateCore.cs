@@ -30,6 +30,109 @@ namespace NeonTranslatorDX
         /// разметки с ОБЕИХ сторон; захваты второго прохода всегда без тегов,
         /// чтобы `{0}` не «съел» разметку шаблона.
         /// </summary>
+        /// <summary>
+        /// Отделить «декорацию» от переводимого ядра: игра приклеивает к тексту
+        /// счётчики и метки — `Tidy your apartment up (0 / 5)`, `[Perversion 0/200]
+        /// Accept`, `Foo x3`. В словаре есть только ядро, поэтому цельная строка
+        /// не находится (BUG-0037, 2026-12-03).
+        /// </summary>
+        public static bool TrySplitDecoration(string s, out string core, out string prefix, out string suffix)
+        {
+            core = s;
+            prefix = "";
+            suffix = "";
+            if (string.IsNullOrEmpty(s)) return false;
+
+            // Хвост в скобках: "(0 / 5)", "(3/3)", "(75%)", "(200)".
+            int end = s.Length;
+            while (end > 0 && char.IsWhiteSpace(s[end - 1])) end--;
+            if (end > 2 && s[end - 1] == ')')
+            {
+                int open = s.LastIndexOf('(', end - 1);
+                if (open > 0)
+                {
+                    string inner = s.Substring(open + 1, end - open - 2);
+                    if (IsDecorationBody(inner))
+                    {
+                        string head = s.Substring(0, open).TrimEnd();
+                        if (head.Length > 0)
+                        {
+                            core = head;
+                            suffix = s.Substring(head.Length);   // с пробелом перед «(»
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            // Префикс в квадратных скобках: "[Perversion 0/200] Accept".
+            int start = 0;
+            while (start < s.Length && char.IsWhiteSpace(s[start])) start++;
+            if (start < s.Length && s[start] == '[')
+            {
+                int close = s.IndexOf(']', start + 1);
+                if (close > start + 1)
+                {
+                    string inner = s.Substring(start + 1, close - start - 1);
+                    string tail = s.Substring(close + 1).TrimStart();
+                    // В скобках может быть подпись с буквами: «[Perversion 0/200]».
+                    if (HasDigit(inner) && tail.Length > 0)
+                    {
+                        core = tail;
+                        prefix = s.Substring(0, s.Length - tail.Length);
+                        return true;
+                    }
+                }
+            }
+
+            // Хвост «x3» / «× 3» без скобок.
+            int cut = s.Length;
+            while (cut > 0 && char.IsWhiteSpace(s[cut - 1])) cut--;
+            int digitsEnd = cut;
+            while (cut > 0 && char.IsDigit(s[cut - 1])) cut--;
+            if (cut < digitsEnd && cut > 1)
+            {
+                char marker = s[cut - 1];
+                if (marker == 'x' || marker == 'X' || marker == '×')
+                {
+                    int head = cut - 1;
+                    while (head > 0 && char.IsWhiteSpace(s[head - 1])) head--;
+                    string coreText = s.Substring(0, head).TrimEnd();
+                    if (coreText.Length > 0)
+                    {
+                        core = coreText;
+                        suffix = s.Substring(head);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Есть ли в строке хоть одна цифра.</summary>
+        private static bool HasDigit(string text)
+        {
+            for (int i = 0; i < text.Length; i++)
+                if (text[i] >= '0' && text[i] <= '9') return true;
+            return false;
+        }
+
+        /// <summary>Тело декорации: только цифры и разделители счётчиков.</summary>
+        private static bool IsDecorationBody(string inner)
+        {
+            bool digit = false;
+            for (int i = 0; i < inner.Length; i++)
+            {
+                char c = inner[i];
+                if (c >= '0' && c <= '9') { digit = true; continue; }
+                if (c == ' ' || c == '/' || c == '%' || c == 'x' || c == 'X'
+                    || c == '×' || c == '+' || c == '-' || c == '.' || c == ',')
+                    continue;
+                return false;
+            }
+            return digit;
+        }
+
         public static bool Match(string pattern, string key, out string[] caps)
         {
             if (MatchExact(pattern, key, out caps))
