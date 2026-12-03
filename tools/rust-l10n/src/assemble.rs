@@ -1212,6 +1212,54 @@ mod tests {
     }
 
     #[test]
+    fn playmaker_short_interjections_are_dialogues() {
+        // BUG-0040: в игре это полноценные реплики (скрин «Heh-»), но
+        // `is_speech_without_space` считал их мусором — POT получал их
+        // «сырой строкой бандла», скип `reviewed` и без перевода.
+        let raw: Vec<String> = vec![
+            "line_4".into(),
+            "line_4".into(),
+            "<color=perversion>Kch...</color>".into(),
+            "Zoey".into(),
+            "expressions/uneasy".into(),
+            "line_7".into(),
+            "line_7".into(),
+            "Heh-".into(),
+            "expressions/embarrassed_laugh".into(),
+            "Zoey Dialogue Presets".into(),
+            "line_3".into(),
+            "line_3".into(),
+            "Mmmhm~".into(),
+            "Femboy".into(),
+            "GlowingHole".into(),
+            "line_2".into(),
+            "<b>AGHH!</b>".into(),
+            "line_1".into(),
+            "W-".into(),
+            "expressions/shocked".into(),
+            // Идентификатор — по-прежнему не реплика.
+            "line_0".into(),
+            "Animator".into(),
+            "line_9".into(),
+            "Mmmh~!".into(),
+            "Leona".into(),
+        ];
+        let out = parse_playmaker_dialogues(&raw);
+        let rendered: Vec<String> = out.iter().map(render).collect();
+        assert_eq!(
+            rendered,
+            vec![
+                r#"{"speaker": "Zoey", "text": "Kch...", "rich_text": "<color=perversion>Kch...</color>"}"#,
+                r#"{"speaker": "", "text": "Heh-", "rich_text": ""}"#,
+                r#"{"speaker": "Femboy", "text": "Mmmhm~", "rich_text": ""}"#,
+                r#"{"speaker": "", "text": "AGHH!", "rich_text": "<b>AGHH!</b>"}"#,
+                r#"{"speaker": "", "text": "W-", "rich_text": ""}"#,
+                r#"{"speaker": "Leona", "text": "Mmmh~!", "rich_text": ""}"#,
+            ]
+        );
+    }
+
+    #[test]
     fn playmaker_stage_direction_does_not_take_the_line() {
         // BUG-0014: в `line_3` два элемента — ремарка автора и настоящая
         // реплика. Ремарка не занимает место реплики (сборка берёт следующую).

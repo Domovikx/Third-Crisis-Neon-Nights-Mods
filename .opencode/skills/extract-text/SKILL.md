@@ -44,6 +44,10 @@ description: PO-пайплайн текста игры (inventory, pot_rules, po
 - `pot_voice_stats.mts` — счёт POT для озвучки: классы записей, `#, skip`, стоны
   M0/M1/M2, `rich_text`, строки по спикерам и итоговый набор озвучки (7 199 uid);
   только чтение POT, CPU (план — `tasks/2026-11-26-pot-voicing-plan.md`).
+- `names_audit.mts` — НЕблокирующий аудит имён: латинские имена персонажей в
+  переводах `ru/ja/ko/zh` вне технических подписей (FSM/ассеты скрыты,
+  `--include-technical`). Всегда exit 0 — отчёт для человека перед релизом;
+  канон запрещённых форм — `scripts/name_canon.mts` (это другой слой).
 
 Удалены после миграции на Rust (брать из `rust-l10n`): `prefill_po.mts`,
 `po2dat.mts`, `find_source.mts`, `potgen.mts`, `po_update.mts` (2026-11-24).
@@ -90,6 +94,10 @@ npm run po2dat -- ru
 # Аудит TMP-разметки в POT (классы: unclosed/crossed/unknown/named-color/…)
 npm run rich:audit
 npm run rich:audit -- --examples 20 --out tmp/rich-audit.md
+
+# Аудит имён: латиница в переводах ru/ja/ko/zh (отчёт, exit 0)
+node .opencode/skills/extract-text/scripts/names_audit.mts
+node .opencode/skills/extract-text/scripts/names_audit.mts --include-technical
 ```
 
 Запись `template.pot`, `po/<lang>.po` и `.dat` атомарная (`.part` → rename):

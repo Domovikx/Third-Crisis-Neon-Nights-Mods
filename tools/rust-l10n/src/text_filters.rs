@@ -137,9 +137,17 @@ pub fn strip_rich(s: &str) -> String {
 /// Реплика БЕЗ пробела, которая всё равно речь: `Yeah!`, `Cute.`, `W-What?`,
 /// `Yesss...!~`. Буквы + речевая пунктуация, есть гласная и строчная; цифры,
 /// пути, `_`, `<>{}`, dotted-CamelCase отсекаются.
+///
+/// С 2026-12-03 (BUG-0040) к «слову с восклицанием» добавлены ХВОСТОВЫЕ
+/// междометия — короткая реплика, где речь держится на пунктуации, а не на
+/// полноценном слове: `Heh-`, `Hot.`, `AGHH!`, `Mmmh~`, `Kch...`, `W-`
+/// (обрезанное `What-`). Игра показывает их как обычную строку диалога, так
+/// что в дампе они обязаны быть `dialogues`, а не «сырой строкой бандла».
+/// Внутренняя пунктуация (`T?A`, `Sx?D`) остаётся мусором: у настоящего
+/// междометия знак стоит только в хвосте.
 pub fn is_speech_without_space(s: &str) -> bool {
     let len = s.chars().count();
-    if !(3..=60).contains(&len) {
+    if !(1..=60).contains(&len) {
         return false;
     }
     let mut letters = 0usize;
@@ -169,10 +177,47 @@ pub fn is_speech_without_space(s: &str) -> bool {
         }
         prev = c;
     }
-    if letters < 2 || !has_vowel || !has_lower || dot_upper {
+    if letters < 1 || dot_upper {
         return false;
     }
-    has_reaction || (s.ends_with('.') && letters >= 4)
+    let cutoff = s.ends_with('-');
+    let reacted = has_reaction || cutoff;
+    if has_vowel && has_lower && (reacted || (s.ends_with('.') && letters >= 4)) {
+        return true;
+    }
+    // Хвостовое междометие: буквы, затем только пунктуация до конца строки.
+    if !is_trailing_interjection(s) {
+        return false;
+    }
+    if has_vowel && has_lower {
+        return true;
+    }
+    // Крик капсом: `AGHH!`, `RAAA-`.
+    if has_vowel && letters >= 2 && reacted {
+        return true;
+    }
+    // Стон без гласной: `Mmmh~`, `Hrm.`, `Kch...`; односложный обрыв `W-`.
+    !has_vowel && ((2..=8).contains(&letters) || (cutoff && letters == 1))
+}
+
+/// Буквы, затем ТОЛЬКО пунктуация (`Heh-`, `Mmmh~!`, `Kch...`). Знак внутри
+/// (`T?A`, `Sp?...`) — не междометие: так выглядят идентификаторы/битый текст.
+fn is_trailing_interjection(s: &str) -> bool {
+    let mut letters = 0usize;
+    let mut punct = false;
+    for c in s.chars() {
+        if c.is_alphabetic() {
+            if punct {
+                return false;
+            }
+            letters += 1;
+        } else if ".,!?~'-‑\u{2019}\u{2014}\u{2026}\"".contains(c) {
+            punct = true;
+        } else {
+            return false;
+        }
+    }
+    letters > 0 && punct
 }
 
 /// JSON-объект/массив в raw-строках (`{"..":..}`, `[".."]`, `[]`).
@@ -242,6 +287,33 @@ mod speech_tests {
             "Ow?",
         ] {
             assert!(is_speech_without_space(s), "реплика потеряна: {s}");
+        }
+    }
+
+    #[test]
+    fn междометия_из_бага_0040_остаются_речью() {
+        // BUG-0040: это полноценные реплики в игре, а не сырые строки бандла.
+        for s in [
+            "AGHH!", "Ghh-!", "Heh-", "Hmm~?", "Hmpf.", "Hng-!!", "Hot.", "Hrm.", "Kch...",
+            "Khchh...", "Mffh!", "Mmfhh!", "Mmmhm~", "Mmmh~", "Mmmh~!", "Mmmmhm~", "RAAA-", "Sur-",
+            "There.", "W-",
+        ] {
+            assert!(is_speech_without_space(s), "междометие потеряно: {s}");
+        }
+    }
+
+    #[test]
+    fn внутренняя_пунктуация_и_идентификаторы_не_речь() {
+        // Хвостовая пунктуация включает междометие; знак ВНУТРИ — нет.
+        for s in [
+            "T?A",
+            "Sx?D",
+            "SxH",
+            "Animator",
+            "@CUU",
+            "Asuna.Dialogues.Dialogue",
+        ] {
+            assert!(!is_speech_without_space(s), "мусор прошёл: {s}");
         }
     }
 

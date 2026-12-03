@@ -387,10 +387,8 @@ export const SPEAKER_TO_CHARACTER = {
   Angry: null,
   Cancel: null,
   Cocky: null,
-  Confused: null,
   Decline: null,
   FINISHED: null,
-  Horny: null,
   Idle: null,
   Leave: null,
   Lewd: null,
@@ -398,7 +396,6 @@ export const SPEAKER_TO_CHARACTER = {
   Mewing: null,
   Pouting: null,
   Remove: null,
-  Sad: null,
   Scheming: null,
   Yes: null,
 

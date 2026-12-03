@@ -22,3 +22,37 @@ test("config/pot-skip-ids.json = экспорт config/pot-skip-ids.mts", () => 
     `config/pot-skip-ids.json разошёлся с модулем — перегенерируй: ${REGEN}`,
   );
 });
+
+test("междометия BUG-0040 не скипаются, идентификаторы остаются в скипе", () => {
+  // BUG-0040: это полноценные реплики в игре (Heh-, Mmmh~), их переводят.
+  const interjections = [
+    "AGHH!",
+    "Ghh-!",
+    "Heh-",
+    "Hmm~?",
+    "Hmpf.",
+    "Hng-!!",
+    "Hot.",
+    "Hrm.",
+    "Kch...",
+    "Khchh...",
+    "Mffh!",
+    "Mmfhh!",
+    "Mmmhm~",
+    "Mmmh~",
+    "Mmmh~!",
+    "Mmmmhm~",
+    "RAAA-",
+    "Sur-",
+    "There.",
+    "W-",
+  ];
+  const skip = new Set<string>(POT_SKIP_IDS.skip);
+  for (const text of interjections) {
+    assert.ok(!skip.has(text), `междометие осталось в skip: ${text}`);
+  }
+  // Идентификаторы по-прежнему не переводим (регресс на «снять правило целиком»).
+  for (const id of ["Animator", "@CUU"]) {
+    assert.ok(skip.has(id), `идентификатор потерял skip: ${id}`);
+  }
+});

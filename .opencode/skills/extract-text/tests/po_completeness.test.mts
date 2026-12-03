@@ -52,6 +52,30 @@ const BUG0033_KEYS = [
   "…I'm keeping the tip, right?",
 ];
 
+/** Ключи из BUG-0040: короткие междометия были скипом `reviewed`. */
+const BUG0040_KEYS = [
+  "AGHH!",
+  "Ghh-!",
+  "Heh-",
+  "Hmm~?",
+  "Hmpf.",
+  "Hng-!!",
+  "Hot.",
+  "Hrm.",
+  "Kch...",
+  "Khchh...",
+  "Mffh!",
+  "Mmfhh!",
+  "Mmmhm~",
+  "Mmmh~",
+  "Mmmh~!",
+  "Mmmmhm~",
+  "RAAA-",
+  "Sur-",
+  "There.",
+  "W-",
+];
+
 test("каждая не-skip строка POT (dialog/ui/raw) переведена во всех 10 языках", (t) => {
   if (!existsSync(POT)) {
     t.skip("нет po/template.pot");
@@ -91,7 +115,9 @@ test("ключи BUG-0039 (Optional-задачи) в POT и переведены
   const pot = new Set(parsePo(readFileSync(POT, "utf8")).map((e) => e.msgid));
   for (const key of BUG0039_KEYS) assert.ok(pot.has(key), `нет в POT: ${key}`);
   for (const lang of LANGS) {
-    const po = new Map(parsePo(readFileSync(join(REPO, "po", `${lang}.po`), "utf8")).map((e) => [e.msgid, e.msgstr]));
+    const po = new Map(
+      parsePo(readFileSync(join(REPO, "po", `${lang}.po`), "utf8")).map((e) => [e.msgid, e.msgstr]),
+    );
     for (const key of BUG0039_KEYS) {
       const tr = po.get(key);
       assert.ok(tr && tr.trim(), `${lang}: пустой перевод для ${key}`);
@@ -117,4 +143,28 @@ test("ключи BUG-0033 есть в POT и переведены во всех 
     }
   }
   t.diagnostic(`языков: ${LANGS.length}, ключей: ${BUG0033_KEYS.length}`);
+});
+
+test("ключи BUG-0040 (междометия) в POT без skip и переведены во всех языках", (t) => {
+  if (!existsSync(POT)) {
+    t.skip("нет po/template.pot");
+    return;
+  }
+  const pot = parsePo(readFileSync(POT, "utf8"));
+  for (const key of BUG0040_KEYS) {
+    const entries = pot.filter((e) => e.msgid === key);
+    assert.ok(entries.length > 0, `в POT нет междометия ${JSON.stringify(key)}`);
+    assert.ok(
+      entries.every((e) => !e.flags.includes("skip")),
+      `${JSON.stringify(key)} снова в skip: междометие — полноценная реплика`,
+    );
+  }
+  for (const lang of LANGS) {
+    const po = parsePo(readFileSync(join(REPO, "po", `${lang}.po`), "utf8"));
+    for (const key of BUG0040_KEYS) {
+      const entry = po.find((e) => e.msgid === key && e.msgstr);
+      assert.ok(entry?.msgstr, `${lang}: пустой перевод для ${JSON.stringify(key)}`);
+    }
+  }
+  t.diagnostic(`языков: ${LANGS.length}, междометий: ${BUG0040_KEYS.length}`);
 });
