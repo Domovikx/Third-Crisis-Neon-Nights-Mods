@@ -95,30 +95,69 @@ fn ascii_letters(text: &str) -> usize {
     text.bytes().filter(|b| b.is_ascii_alphabetic()).count()
 }
 
-/// Найти печатные ASCII-строки: ≥3 символа и ≥2 буквы.
+/// Типографская пунктуация в тексте игры (UTF-8) и её вид в дампе.
+///
+/// 2026-12-03 (BUG-0033): автор набирал часть реплик «умными» кавычками:
+/// `(C’mon Zoey…)`, `…I’m keeping the tip`, `Don’t fuck it up`. Раньше скан
+/// рвал печатный run на не-ASCII байте, и голова фразы (`(C`, `I`, `…`) терялась
+/// (или уезжала в отдельный фрагмент) — в POT попадал обрезанный ключ, а
+/// рантайм искал полный. Поэтому такие знаки считаем ЧАСТЬЮ текста:
+///
+/// - `’‘‚‛` → `'` (рантайм делает то же в `NormalizeQuotes`, ключи POT — прямые);
+/// - `“”` → `"`;
+/// - `…` остаётся `…`: рантайм его НЕ нормализует, а ищет точную строку игры,
+///   поэтому ключ обязан содержать этот же символ (иначе промах).
+fn text_punctuation(bytes: &[u8], at: usize) -> Option<(char, usize)> {
+    if at + 2 < bytes.len() && bytes[at] == 0xe2 && bytes[at + 1] == 0x80 {
+        match bytes[at + 2] {
+            0x98 | 0x99 | 0x9a | 0x9b => return Some(('\'', 3)),
+            0x9c | 0x9d => return Some(('"', 3)),
+            0xa6 => return Some(('…', 3)),
+            _ => return None,
+        }
+    }
+    None
+}
+
+/// Найти печатные строки: ≥3 символа и ≥2 буквы.
+///
+/// Печатное — ASCII 32..=126 плюс типографская пунктуация (`text_punctuation`);
+/// она не рвёт run, иначе терялись головы реплик (BUG-0033).
 pub fn scan_raw_strings(raw: &[u8], base_offset: usize) -> Vec<RawString> {
     let mut results = Vec::new();
     let mut i = 0usize;
     while i < raw.len() {
-        if (32..=126).contains(&raw[i]) {
-            let start = i;
-            while i < raw.len() && (32..=126).contains(&raw[i]) {
+        let start = i;
+        let mut buf: Vec<u8> = Vec::new();
+        while i < raw.len() {
+            if (32..=126).contains(&raw[i]) {
+                buf.push(raw[i]);
                 i += 1;
+                continue;
             }
-            let run = decode_ascii_replace(&raw[start..i]);
-            let stripped = py_strip(&run);
-            if stripped.len() >= MIN_RAW_LEN {
-                let letters = ascii_letters(stripped);
-                if letters >= 2 {
-                    results.push(RawString {
-                        offset: base_offset + start,
-                        text: py_slice(stripped, MAX_STRING_LEN).to_string(),
-                        letters,
-                    });
-                }
+            if let Some((ch, len)) = text_punctuation(raw, i) {
+                let mut utf8 = [0u8; 4];
+                buf.extend_from_slice(ch.encode_utf8(&mut utf8).as_bytes());
+                i += len;
+                continue;
             }
-        } else {
+            break;
+        }
+        if buf.is_empty() {
             i += 1;
+            continue;
+        }
+        let run = String::from_utf8_lossy(&buf);
+        let stripped = py_strip(&run);
+        if stripped.len() >= MIN_RAW_LEN {
+            let letters = ascii_letters(stripped);
+            if letters >= 2 {
+                results.push(RawString {
+                    offset: base_offset + start,
+                    text: py_slice(stripped, MAX_STRING_LEN).to_string(),
+                    letters,
+                });
+            }
         }
     }
     results
@@ -486,6 +525,33 @@ mod tests {
         assert_eq!(texts, vec!["abcdef", "a b", "x".repeat(500).as_str()]);
         assert_eq!(found[0].offset, 14);
         assert_eq!(found[0].letters, 6);
+    }
+
+    #[test]
+    fn типографский_апостроф_не_рвёт_реплику() {
+        // BUG-0033: в игре `(C’mon …` и `…I’m keeping …` набраны «умными»
+        // кавычками. Скан обязан отдать одну строку с прямым апострофом (как
+        // нормализует рантайм), иначе голова реплики теряется.
+        let mut raw =
+            b"\x00(C\xe2\x80\x99mon Zoey. You don't need a picture of that\xe2\x80\xa6 )\x00"
+                .to_vec();
+        raw.extend_from_slice(b"\xe2\x80\xa6I\xe2\x80\x99m keeping the tip, right?\x00");
+        let found = scan_raw_strings(&raw, 0);
+        let texts: Vec<&str> = found.iter().map(|s| s.text.as_str()).collect();
+        assert_eq!(
+            texts,
+            vec![
+                "(C'mon Zoey. You don't need a picture of that… )",
+                "…I'm keeping the tip, right?",
+            ]
+        );
+    }
+
+    #[test]
+    fn типографские_кавычки_как_прямые() {
+        let raw = b"\x00\xe2\x80\x9cGo\xe2\x80\x9d he said\x00";
+        let found = scan_raw_strings(raw, 0);
+        assert_eq!(found[0].text, "\"Go\" he said");
     }
 
     #[test]

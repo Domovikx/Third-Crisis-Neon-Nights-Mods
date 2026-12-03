@@ -265,3 +265,28 @@ fn условия_правил() {
         "<< Declination processed. Proceeding relocation. >>"
     ));
 }
+
+/// BUG-0033: ключ может начинаться с `…` (реплики с типографским апострофом
+/// теперь сохраняют эллипсис). `isFsmLabel` резал `t[..3]` по байтам и падал
+/// посреди символа — теперь срез безопасный.
+#[test]
+fn метка_fsm_не_падает_на_многоточии() {
+    for text in [
+        "…I'm keeping the tip, right?",
+        "…",
+        "…FSM Lio",
+        "FSM Lio Printer",
+    ] {
+        let _ = skip_condition_matches(SkipCondition::FsmLabel, text, "");
+    }
+    assert!(skip_condition_matches(
+        SkipCondition::FsmLabel,
+        "FSM Lio Printer",
+        ""
+    ));
+    assert!(!skip_condition_matches(
+        SkipCondition::FsmLabel,
+        "…I'm keeping the tip, right?",
+        ""
+    ));
+}

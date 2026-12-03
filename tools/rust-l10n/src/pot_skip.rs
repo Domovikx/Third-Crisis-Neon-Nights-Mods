@@ -499,7 +499,15 @@ pub fn is_state_name(s: &str) -> bool {
 /// игрок их не видит. Замер 2026-11-23: 12 живых записей.
 pub fn is_fsm_label(s: &str) -> bool {
     let t = s.trim();
-    if t.len() < 4 || !t[..3].eq_ignore_ascii_case("fsm") {
+    if t.len() < 4 {
+        return false;
+    }
+    // Срез по БАЙТАМ: ключ может начинаться с `…` (BUG-0033), и `t[..3]`
+    // паниковал на середине символа. `get` вернёт None — значит не `FSM`.
+    let Some(head) = t.get(..3) else {
+        return false;
+    };
+    if !head.eq_ignore_ascii_case("fsm") {
         return false;
     }
     let mut rest = t[3..].chars();

@@ -369,7 +369,6 @@ export const SPEAKER_TO_CHARACTER = {
 
   // Служебные спикеры ассетов/UI (не реплики персонажей).
   Anne: null,
-  Athletic: null,
   Dialogue: null,
   Guy: null,
   MusicToPlay: null,
