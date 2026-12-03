@@ -14268,7 +14268,7 @@ msgctxt "ui"
 msgid "AAAAAAAAAAAAAA"
 msgstr "AAAAAAAAAAAAAA"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "AAAAAWOOOOOGAA!"
 msgstr "AAAAAWOOOOOGAA!"
@@ -14299,6 +14299,13 @@ msgstr "ERZIEHLUNGEN"
 msgctxt "ui"
 msgid "AFTER:"
 msgstr "AFTER:"
+
+#. src: dialog
+#. rich_text: <b>AGHH!</b>
+#. rich_translation: <b>Ahh!</b>
+msgctxt "ui"
+msgid "AGHH!"
+msgstr "Ahh!"
 
 #. src: dialog
 #. rich_text: <b>AIRSHIP Research Division</b>
@@ -21221,7 +21228,7 @@ msgctxt "ui"
 msgid "But youhh... Khhh... I'm so hard... Your ass... Nghhh... So fucking hot..."
 msgstr "Aber duhh... Khhh... Ich bin so hart... Dein Arsch... Nghhh... So verdammt heiß..."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "But-"
 msgstr "Aber—"
@@ -23711,8 +23718,8 @@ msgctxt "ui"
 msgid "Confrontation Cutscene"
 msgstr "Konfrontations-Zwischensequenz"
 
-#. src: dialog
-msgctxt "speaker-name"
+#. src: bundle
+msgctxt "ui"
 msgid "Confused"
 msgstr "Verwirrt"
 
@@ -28959,7 +28966,7 @@ msgctxt "ui"
 msgid "Ehh?!"
 msgstr "Ähh?!"
 
-#. src: dialog
+#. src: bundle
 msgctxt "ui"
 msgid "Ehh?! U-Uhm... heh... n-no comment..."
 msgstr "Ähh?! Ä-ähm... heh... k-kein Kommentar..."
@@ -31280,7 +31287,7 @@ msgctxt "ui"
 msgid "Ffffhaaah~! Oooh~! MMMmm..."
 msgstr "Ffffhaaah~! Oooh~! MMMmm..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ffffhh...</color>
 #. rich_translation: <color=#EB83FF>Hhhh...</color>
 msgctxt "ui"
@@ -31306,7 +31313,7 @@ msgctxt "ui"
 msgid "Fffghhh... Hahhh..."
 msgstr "Fffghhh... Hahhh..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Fffh...</color>
 #. rich_translation: <color=#EB83FF>Fffh...</color>
 msgctxt "ui"
@@ -31359,7 +31366,7 @@ msgctxt "speaker:Zoey"
 msgid "Fghh-... it's not- khh..."
 msgstr "Fghh-... das ist nicht- khh..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Fghh...</color>
 #. rich_translation: <color=#EB83FF>Fghh...</color>
 msgctxt "ui"
@@ -31438,8 +31445,8 @@ msgctxt "ui"
 msgid "Fhghhh- I'm- ngh! I'm- c-"
 msgstr "Fhghhh— Ich— ngh! Ich— c—"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Fhh-...!"
 msgstr "Häh—...!"
 
@@ -31498,7 +31505,7 @@ msgctxt "ui"
 msgid "Fhhhuckkhhh... Nghhh... Hahhh..."
 msgstr "Fhhhuckkhhh... Nghhh... Hahhh..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Fhhh~</color>
 #. rich_translation: <color=#EB83FF>Hmmm~</color>
 msgctxt "ui"
@@ -32651,7 +32658,7 @@ msgctxt "ui"
 msgid "Friend located!"
 msgstr "Freund gefunden!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <b><size=45><color=#EB83FF>Frmhghhh!!</color>
 #. rich_translation: <b><size=45><color=#EB83FF>Frmhghhh!!</color>
 msgctxt "ui"
@@ -33797,7 +33804,7 @@ msgctxt "speaker:Zoey"
 msgid "Getting them... drunk... R-right..."
 msgstr "Sie... betrunken... machen... R-richtig..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <b><size=45><color=#EB83FF>Gh-!!</color>
 #. rich_translation: <b><size=45><color=#EB83FF>Gh—!!</color>
 msgctxt "ui"
@@ -33833,6 +33840,11 @@ msgid "Ghh! Wh-... B-But..."
 msgstr "Ghh! W-w... A-aber..."
 
 #. src: dialog
+msgctxt "ui"
+msgid "Ghh-!"
+msgstr "Uff-!"
+
+#. src: dialog
 #. rich_text: Gh<color=#EB83FF>h... Hh... I... A-</color>Are yo<color=#EB83FF>u... su</color>re?
 #. rich_translation: Ghh... Hh... Ich... B-Bist du... sicher?
 #, rt-review
@@ -33847,10 +33859,10 @@ msgctxt "ui"
 msgid "Ghhaaahhhhh!!"
 msgstr "Ghaaaahhhhh!!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ghhh...</color>
 #. rich_translation: <color=#EB83FF>Ghhh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Ghhh..."
 msgstr "Ghhh..."
 
@@ -34497,7 +34509,7 @@ msgctxt "ui"
 msgid "Go upstairs."
 msgstr "Geh nach oben."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Go..."
 msgstr "Geh..."
@@ -35514,8 +35526,8 @@ msgctxt "ui"
 msgid "HALLO2"
 msgstr "HALLO2"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Klaudia"
 msgid "HEY!"
 msgstr "HEY!"
 
@@ -36696,6 +36708,11 @@ msgstr "Heh, ja. Ich hab kein Sperma geschmeckt."
 
 #. src: dialog
 msgctxt "ui"
+msgid "Heh-"
+msgstr "He-"
+
+#. src: dialog
+msgctxt "ui"
 msgid "Heh- As long as you visit often, that's fine by me. At least then it's not just money down the drain."
 msgstr "Heh – Solange du oft vorbeischaust, ist das für mich in Ordnung. Wenigstens geht das Geld dann nicht einfach ins Wasser."
 
@@ -36756,7 +36773,7 @@ msgctxt "ui"
 msgid "Heh-.. S-sorry.. That's really uh.. Nice of you, but I-.. I'm really in a hurry, you know?"
 msgstr "Heh-.. E-entschuldigung.. Das ist wirklich äh.. Nett von dir, aber i-.. Ich bin wirklich in Eile, weißt du?"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Heh."
 msgstr "Hehe."
@@ -37928,10 +37945,10 @@ msgctxt "ui"
 msgid "Hh-... h-huh...?"
 msgstr "Hh-... h-hä...?"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Hh...</color>
 #. rich_translation: <color=#EB83FF>Hm...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Hh..."
 msgstr "Hm..."
 
@@ -38019,10 +38036,15 @@ msgctxt "ui"
 msgid "Hhh.. The dreams are getting worse... I need to focus..!"
 msgstr "Hhh.. Die Träume werden schlimmer... Ich muss mich konzentrieren..!"
 
-#. src: bundle
+#. src: dialog
+msgctxt "speaker:Woman"
+msgid "Hhh..."
+msgstr "Hhh..."
+
+#. src: dialog
 #. rich_text: <color=#EB83FF>Hhh...</color>
 #. rich_translation: <color=#EB83FF>Hhh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Hhh..."
 msgstr "Hhh..."
 
@@ -38144,8 +38166,8 @@ msgctxt "speaker:Zoey"
 msgid "Hhh... let's pretend, I'd help you save her. What would you even want me to do?"
 msgstr "Hhh... angenommen, ich würde dir helfen, sie zu retten. Was sollte ich dann überhaupt tun?"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Mira"
 msgid "Hhh...!"
 msgstr "Hhh...!"
 
@@ -38550,8 +38572,8 @@ msgctxt "ui"
 msgid "Hm... Yeah, give me a second. Maybe I can..."
 msgstr "Hm... Ja, gib mir eine Sekunde. Vielleicht kann ich..."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Hm?"
 msgstr "Hm?"
 
@@ -38632,8 +38654,13 @@ msgctxt "speaker:Leona"
 msgid "Hmm. No, no time for that, dear. You don't mind, right, Zoey?"
 msgstr "Hm. Nein, dafür ist keine Zeit, Liebling. Das macht dir doch nichts aus, oder, Zoey?"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Enforcer"
+msgid "Hmm..."
+msgstr "Hm..."
+
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Hmm..."
 msgstr "Hm..."
 
@@ -38667,7 +38694,7 @@ msgctxt "ui"
 msgid "Hmm... but how to proposition my fair maiden?"
 msgstr "Hmm... aber wie mache ich meiner holden Maid einen Antrag?"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Hmm?"
 msgstr "Hm?"
@@ -38743,6 +38770,16 @@ msgid "Hmm~ Well~ It's still under some renovations... but come on in."
 msgstr "Hmm~ Nun~ Es wird noch etwas renoviert... aber komm rein."
 
 #. src: dialog
+msgctxt "speaker:Leona"
+msgid "Hmm~?"
+msgstr "Hm~?"
+
+#. src: dialog
+msgctxt "speaker:Rugnar"
+msgid "Hmpf."
+msgstr "Hmpf."
+
+#. src: dialog
 msgctxt "speaker:Klaudia"
 msgid "Hmpf. Well then you better learn fast. Put on this bunnysuit and talk to Rosie. You will help her out at the bar."
 msgstr "Hmpf. Dann lern besser schnell. Zieh diesen Bunny-Anzug an und rede mit Rosie. Du hilfst ihr an der Bar aus."
@@ -38756,6 +38793,11 @@ msgstr "Hmpf... Ich finde, das wäre cool..."
 msgctxt "ui"
 msgid "Hmph. Why do you ask?"
 msgstr "Hmpf. Warum fragst du das?"
+
+#. src: dialog
+msgctxt "speaker:Zoey"
+msgid "Hng-!!"
+msgstr "Ah-!!"
 
 #. src: dialog
 #. rich_text: <size=30><color=#EB83FF>Hnnghhhahhh...</color>
@@ -38979,8 +39021,8 @@ msgctxt "ui"
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#. src: dialog
-msgctxt "speaker-name"
+#. src: bundle
+msgctxt "ui"
 msgid "Horny"
 msgstr "Geil"
 
@@ -39003,6 +39045,11 @@ msgstr "Hose C."
 msgctxt "ui"
 msgid "Hot pants"
 msgstr "Hotpants"
+
+#. src: dialog
+msgctxt "speaker:Rugnar"
+msgid "Hot."
+msgstr "Heiß."
 
 #. src: dialog
 #. rich_text: <color=#EB83FF>Hot...?</color>
@@ -39294,6 +39341,11 @@ msgstr "Wie... hast du das alles in diesen Kiosk bekommen?"
 msgctxt "ui"
 msgid "However, it appears your chip removal attempt was similarly unsuccessful."
 msgstr "Es scheint jedoch, dass auch Ihr Versuch, den Chip zu entfernen, ebenso gescheitert ist."
+
+#. src: dialog
+msgctxt "speaker:Rugnar"
+msgid "Hrm."
+msgstr "Hm."
 
 #. src: dialog
 msgctxt "speaker:Rugnar"
@@ -45644,6 +45696,13 @@ msgctxt "ui"
 msgid "Kara Arts - @KaraArts_"
 msgstr "Kara Arts – @KaraArts_"
 
+#. src: dialog
+#. rich_text: <color=#EB83FF>Kch...</color>
+#. rich_translation: <color=#EB83FF>Igitt...</color>
+msgctxt "speaker:Zoey"
+msgid "Kch..."
+msgstr "Igitt..."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Keanu fries3n"
@@ -45892,10 +45951,10 @@ msgctxt "ui"
 msgid "Kh-..! S-sorry, Ma'am! I-.. I didn't mean to-"
 msgstr "Kh-..! E-entschuldigung, Ma'am! I-.. Ich wollte nicht-"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Kh-...</color>
 #. rich_translation: <color=#EB83FF>Kh-...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Kh-..."
 msgstr "Kh-..."
 
@@ -45913,7 +45972,7 @@ msgctxt "speaker:Zoey"
 msgid "Kh-... m-mhm..."
 msgstr "Kh-... m-mhm..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Kh-...!</color>
 #. rich_translation: <color=#EB83FF>Kh-...!</color>
 msgctxt "ui"
@@ -45925,10 +45984,10 @@ msgctxt "ui"
 msgid "Kh. It was... weird..."
 msgstr "Kh. Es war... seltsam..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Kh...</color>
 #. rich_translation: <color=#EB83FF>Kh…</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Kh..."
 msgstr "Kh…"
 
@@ -45949,6 +46008,13 @@ msgctxt "ui"
 msgid "Khaos Guardian"
 msgstr "Khaos-Wächter"
 
+#. src: bundle
+#. rich_text: <color=#EB83FF>Khchh...</color>
+#. rich_translation: <color=#EB83FF>Urgh...</color>
+msgctxt "ui"
+msgid "Khchh..."
+msgstr "Urgh..."
+
 #. src: dialog
 msgctxt "ui"
 msgid "Khehehe. Now, ever worn a condom belt, slut?"
@@ -45959,15 +46025,15 @@ msgctxt "ui"
 msgid "Khehehe... Look at this mercenary girl kneeling in front of a nice big cock. Suits you right for fucking up such a simple task!"
 msgstr "Khehehe... Schau dir diese Söldnergöre an, die vor einem schönen großen Schwanz kniet. Geschieht dir recht, so eine simple Aufgabe zu versauen!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Khh-!</color>
 #. rich_translation: <color=#EB83FF>Khh—!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Khh-!"
 msgstr "Khh—!"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Femboy"
 msgid "Khh-.."
 msgstr "Khh..."
 
@@ -45998,12 +46064,12 @@ msgctxt "ui"
 msgid "Khh-..! I-.. I wasn't-.."
 msgstr "Khh-..! I-.. Ich hab nicht-.."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Khh-..."
 msgstr "Khh-..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Khh-...!</color>
 #. rich_translation: <color=#EB83FF>Khh-...!</color>
 msgctxt "ui"
@@ -46027,15 +46093,15 @@ msgctxt "ui"
 msgid "Khh.. You-.. Sure Klaudia doesn't mind this..?"
 msgstr "Khh.. D-.. Sicher, dass Klaudia das nichts ausmacht..?"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Khh..!"
 msgstr "Khh...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Khh...</color>
 #. rich_translation: <color=#EB83FF>Khh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Khh..."
 msgstr "Khh..."
 
@@ -46058,10 +46124,15 @@ msgctxt "speaker:Zoey"
 msgid "Khh... hhh..."
 msgstr "Khh... hhh..."
 
-#. src: bundle
+#. src: dialog
+msgctxt "speaker:Mira"
+msgid "Khh...!"
+msgstr "Khh...!"
+
+#. src: dialog
 #. rich_text: <color=#EB83FF>Khh...!</color>
 #. rich_translation: <color=#EB83FF>Khh...!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Khh...!"
 msgstr "Khh...!"
 
@@ -46096,7 +46167,7 @@ msgctxt "speaker:Zoey"
 msgid "Khhh-...! Mnghh...!"
 msgstr "Khhh-...! Mnghh...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <size=27><color=#EB83FF>Khhh...</color>
 #. rich_translation: <size=27><color=#EB83FF>Khhh...</color>
 msgctxt "ui"
@@ -46355,7 +46426,7 @@ msgctxt "ui"
 msgid "Klaudia Default"
 msgstr "Klaudia Standard"
 
-#. src: dialog
+#. src: bundle
 msgctxt "ui"
 msgid "Klaudia Dialogue Preset"
 msgstr "Klaudia-Dialog-Preset"
@@ -47099,7 +47170,7 @@ msgctxt "speaker-name"
 msgid "Leona"
 msgstr "Leona"
 
-#. src: dialog
+#. src: bundle
 msgctxt "ui"
 msgid "Leona Dialogue Preset"
 msgstr "Leona-Dialog-Preset"
@@ -48045,7 +48116,7 @@ msgctxt "ui"
 msgid "Lio Default Bottom"
 msgstr "Lio – Standard-Unterlage"
 
-#. src: dialog
+#. src: bundle
 msgctxt "ui"
 msgid "Lio Dialogue Preset"
 msgstr "Lio-Dialog-Preset"
@@ -50551,6 +50622,11 @@ msgctxt "speaker:Lio"
 msgid "Mfffh! Mmmf!"
 msgstr "Mfffh! Mmmf!"
 
+#. src: bundle
+msgctxt "ui"
+msgid "Mffh!"
+msgstr "Mmmf!"
+
 #. src: dialog
 #. rich_text: <color=#EB83FF>Mgh-! Mpghhh...!</color>
 #. rich_translation: <color=#EB83FF>Mgh-! Mpghhh...!</color>
@@ -50674,7 +50750,7 @@ msgctxt "speaker:Customer"
 msgid "Mhhh... these heels look so hot on youhh..."
 msgstr "Mhhh... diese High Heels sehen so heiß an dir aaushh..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mhm!</color>
 #. rich_translation: <color=#EB83FF>Mhm!</color>
 msgctxt "ui"
@@ -50741,8 +50817,8 @@ msgctxt "ui"
 msgid "Mhm- Just like that. Hold still."
 msgstr "Mhm- Genau so. Halt still."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Rugnar"
 msgid "Mhm."
 msgstr "Mhm."
 
@@ -50756,7 +50832,7 @@ msgctxt "speaker:Leona"
 msgid "Mhm. Take your time, dear. Get comfortable. I've seen it all already."
 msgstr "Mhm. Lass dir Zeit, Liebling. Mach es dir bequem. Ich hab das schon alles gesehen."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Mhm..."
 msgstr "Mhm..."
@@ -51270,6 +51346,11 @@ msgid "Mm? Oh, wow, I love your hair! Are you here for an Xhibition Run?"
 msgstr "Hm? Oh, wow, ich liebe deine Haare! Bist du hier für einen Xhibition-Run?"
 
 #. src: dialog
+msgctxt "speaker:Zoey"
+msgid "Mmfhh!"
+msgstr "Mmmff!"
+
+#. src: dialog
 msgctxt "speaker:Sarah"
 msgid "Mmh... Gosh that's so good.. Doesn't this feel great, Z?"
 msgstr "Mmh... Gott, ist das gut.. Fühlt sich das nicht großartig an, Z?"
@@ -51414,8 +51495,8 @@ msgctxt "speaker:Varen"
 msgid "Mmhhh... You're nearly irresistable. Making me desire more of you..."
 msgstr "Mmhhh... Du bist fast unwiderstehlich. Lässt mich mehr von dir begehren..."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Mmhm."
 msgstr "Mmhmm."
 
@@ -51534,10 +51615,10 @@ msgctxt "speaker:Zoey"
 msgid "Mmm? What setting...?"
 msgstr "Mmm? Welche Einstellung...?"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mmmfhh~</color>
 #. rich_translation: <color=#EB83FF>Mmmh~</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mmmfhh~"
 msgstr "Mmmh~"
 
@@ -51608,8 +51689,13 @@ msgctxt "ui"
 msgid "Mmmhhh that's right, Zoey. Be a good girl and stroke mr Rungar's cock between my tits faster!"
 msgstr "Mmmhhh, genau so, Zoey. Sei ein braves Mädchen und streichle Herrn Rungars Schwanz zwischen meinen Brüsten schneller!"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Rugnar"
+msgid "Mmmhhh..."
+msgstr "Mmmhhh..."
+
+#. src: dialog
+msgctxt "speaker:Varen"
 msgid "Mmmhhh..."
 msgstr "Mmmhhh..."
 
@@ -51638,10 +51724,10 @@ msgctxt "speaker:Enforcer"
 msgid "Mmmhhhh... That's a good girl..."
 msgstr "Mmmhhhh... Das ist ein braves Mädchen..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mmmhh~</color>
 #. rich_translation: <color=#EB83FF>Mmmh~</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mmmhh~"
 msgstr "Mmmh~"
 
@@ -51657,12 +51743,29 @@ msgctxt "ui"
 msgid "Mmmhm. We've seen it. Bad news for you, Leona. Your debt's gonna get even worse from here."
 msgstr "Mhm. Wir haben es gesehen. Schlechte Nachrichten für dich, Leona. Deine Schulden werden von hier an nur noch schlimmer."
 
-#. src: bundle
+#. src: dialog
+msgctxt "speaker:Femboy"
+msgid "Mmmhm~"
+msgstr "Mhm~"
+
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mmmhm~!</color>
 #. rich_translation: <color=#EB83FF>Mmmhm~!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mmmhm~!"
 msgstr "Mmmhm~!"
+
+#. src: dialog
+msgctxt "speaker:Leona"
+msgid "Mmmh~"
+msgstr "Mmmh~"
+
+#. src: dialog
+#. rich_text: Mm<color=#EB83FF>mh~</color>
+#. rich_translation: Mm<color=#EB83FF>mh~</color>
+msgctxt "speaker:Zoey"
+msgid "Mmmh~"
+msgstr "Mmmh~"
 
 #. src: bundle
 #. rich_text: Mmmh~ You're so much fun to play with when you're <b>this</b> soaked~ Listen to your wet little pussy go~
@@ -51671,6 +51774,11 @@ msgstr "Mmmhm~!"
 msgctxt "ui"
 msgid "Mmmh~ You're so much fun to play with when you're this soaked~ Listen to your wet little pussy go~"
 msgstr "Mmmh~ Du machst so viel Spaß beim Spielen, wenn du ganz durchnässt bist~ Hör doch mal zu, wie deine kleine, nasse Fotze quietscht~"
+
+#. src: dialog
+msgctxt "speaker:Leona"
+msgid "Mmmh~!"
+msgstr "Mmmh~!"
 
 #. src: bundle
 msgctxt "ui"
@@ -51682,8 +51790,8 @@ msgctxt "speaker:Leona"
 msgid "Mmmm, what a treat. Nice and... Fresh. Eheh."
 msgstr "Mmmm, was für 'n Leckerbissen. Schön und... frisch. Eheh."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Leona"
 msgid "Mmmm..."
 msgstr "Mmmm..."
 
@@ -51697,10 +51805,15 @@ msgctxt "ui"
 msgid "Mmmmhhh... yessss. God that was funnnnn... You're amazing, Zoey."
 msgstr "Mmmmhhh... ja ja ja. Gott, das war so geil... Du bist unglaublich, Zoey."
 
-#. src: bundle
+#. src: dialog
+msgctxt "ui"
+msgid "Mmmmhm~"
+msgstr "Mmmhm~"
+
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mmmmh~!</color>
 #. rich_translation: <color=#EB83FF>Mmmmh~!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mmmmh~!"
 msgstr "Mmmmh~!"
 
@@ -51709,12 +51822,12 @@ msgctxt "ui"
 msgid "Mmmmm, mhehehehehhh...! Yyhhhh...!"
 msgstr "Mmmmm, mhehehehehhh...! Yyhhhh...!"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Mmmmm..."
 msgstr "Mmmmm..."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Mmmmnhhh....."
 msgstr "Mmmh..."
@@ -51736,10 +51849,10 @@ msgctxt "ui"
 msgid "Mmmm~ I should've done this sooner..."
 msgstr "Mmmm~ Ich hätte das früher tun sollen..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mmmnh~</color>
 #. rich_translation: <color=#EB83FF>Mmmnh~</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mmmnh~"
 msgstr "Mmmnh~"
 
@@ -51828,10 +51941,10 @@ msgctxt "ui"
 msgid "Mnghhh... Little.. Mynx..."
 msgstr "Mnghhh... Kleine.. Mynx..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mnghhhh... </color>
 #. rich_translation: <color=#EB83FF>Mmmh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mnghhhh..."
 msgstr "Mmmh..."
 
@@ -51840,17 +51953,17 @@ msgctxt "speaker:Woman"
 msgid "Mnh- take the picture of our- tits, please...!"
 msgstr "Mmh – mach doch ein Foto von unseren Titten, bitte...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mnh-...</color>
 #. rich_translation: <color=#EB83FF>Mmh-...</color>
 msgctxt "ui"
 msgid "Mnh-..."
 msgstr "Mmh-..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mnh...</color>
 #. rich_translation: <color=#EB83FF>Hm...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mnh..."
 msgstr "Hm..."
 
@@ -51928,10 +52041,10 @@ msgctxt "speaker:Zoey"
 msgid "Mnhh... You're pretty too, hhh..."
 msgstr "Mnhh... Du bist ja auch hübsch, hhh..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mnhh...!</color>
 #. rich_translation: <color=#EB83FF>Mmh...!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mnhh...!"
 msgstr "Mmh...!"
 
@@ -51952,7 +52065,7 @@ msgctxt "ui"
 msgid "Mnhhh..!! Your meaty cock feels so fucking good..!!~"
 msgstr "Mnhhh..!! Dein fleischiger Schwanz fühlt sich so verdammt gut an..!!~"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mnhhh...</color>
 #. rich_translation: <color=#EB83FF>Mmhmm...</color>
 msgctxt "ui"
@@ -51990,7 +52103,7 @@ msgctxt "ui"
 msgid "Mnnhhh... Ghhrmmm..."
 msgstr "Mmmh... Grrr..."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Mnnhhh...~"
 msgstr "Mmmh...~"
@@ -52562,22 +52675,22 @@ msgctxt "ui"
 msgid "Mpfh. Glad we don't need to go through here."
 msgstr "Mpfh. Gut, dass wir hier nicht durch müssen."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Mphh-!</color>
 #. rich_translation: <color=#EB83FF>Mphh—!</color>
 msgctxt "ui"
 msgid "Mphh-!"
 msgstr "Mphh—!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <size=30><color=#EB83FF>Mphh...</color>
 #. rich_translation: <size=30><color=#EB83FF>Mphh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Mphh..."
 msgstr "Mphh..."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Mphh...!"
 msgstr "Mphh...!"
 
@@ -53662,7 +53775,7 @@ msgctxt "speaker:Zoey"
 msgid "Ngh! Fuck-! Hahh! Nghh!"
 msgstr "Ngh! Verdammt! Hahh! Nghh!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ngh-!</color>
 #. rich_translation: <color=#EB83FF>Ngh—!</color>
 msgctxt "ui"
@@ -53684,21 +53797,21 @@ msgctxt "ui"
 msgid "Ngh-.. Th- thanks.."
 msgstr "Ngh-.. D-danke.."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ngh-..!</color>
 #. rich_translation: <color=#EB83FF>Ngh-...!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Ngh-..!"
 msgstr "Ngh-...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ngh-...</color>
 #. rich_translation: <color=#EB83FF>Ngh-...</color>
 msgctxt "ui"
 msgid "Ngh-..."
 msgstr "Ngh-..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ngh-...!</color>
 #. rich_translation: <color=#EB83FF>Ngh-...!</color>
 msgctxt "ui"
@@ -53712,7 +53825,7 @@ msgctxt "ui"
 msgid "Ngh-...! Ah-!"
 msgstr "Ngh-...! Ah-!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ngh...</color>
 #. rich_translation: <color=#EB83FF>Ngh...</color>
 msgctxt "ui"
@@ -53740,7 +53853,7 @@ msgctxt "ui"
 msgid "Nghh.. Y-.. ye-.."
 msgstr "Nghh.. J-... j-..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Nghh...</color>
 #. rich_translation: <color=#EB83FF>Nghh...</color>
 msgctxt "ui"
@@ -53771,14 +53884,14 @@ msgctxt "speaker:Zoey"
 msgid "Nghh... it feels really different..."
 msgstr "Nghh... das fühlt sich wirklich anders an..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Nghh...!</color>
 #. rich_translation: <color=#EB83FF>Nghh...!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Nghh...!"
 msgstr "Nghh...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Nghhh...!</color>
 #. rich_translation: <color=#EB83FF>Nghhh...!</color>
 msgctxt "ui"
@@ -53818,10 +53931,10 @@ msgctxt "ui"
 msgid "Nhh..! I-.. I'll make you feel even better!"
 msgstr "Nhh..! I-.. Ich lasse dich noch besser fühlen!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Nhh...</color>
 #. rich_translation: <color=#EB83FF>Hm...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Nhh..."
 msgstr "Hm..."
 
@@ -54023,14 +54136,14 @@ msgctxt "ui"
 msgid "Nita"
 msgstr "Nita"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Nnnn...</color>
 #. rich_translation: <color=#EB83FF>Mmmh...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Nnnn..."
 msgstr "Mmmh..."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Nnnnhhh!!"
 msgstr "Nnnnhhh!!"
@@ -54557,10 +54670,8 @@ msgctxt "speaker:Bunnyboy"
 msgid "No.. No... Hmm... No..."
 msgstr "Nein.. Nein... Hmm... Nein..."
 
-#. src: bundle
-#. rich_text: <color=#EB83FF>No...</color>
-#. rich_translation: <color=#EB83FF>Nein…</color>
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "No..."
 msgstr "Nein…"
 
@@ -57038,7 +57149,7 @@ msgctxt "ui"
 msgid "Oh-? Um- thanks."
 msgstr "Oh-? Ähm- danke."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Oh."
 msgstr "Oh."
@@ -57048,7 +57159,7 @@ msgctxt "ui"
 msgid "Oh. Yeah, that sucks. Maybe you should take it to a technician?"
 msgstr "Oh. Ja, das ist scheiße. Vielleicht solltest du es zu einem Techniker bringen?"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Oh..."
 msgstr "Oh..."
@@ -58456,7 +58567,7 @@ msgctxt "ui"
 msgid "Ow! Fuck!"
 msgstr "Aua! Verdammt!"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Ow..."
 msgstr "Au..."
@@ -62427,6 +62538,11 @@ msgctxt "speaker:Zoey"
 msgid "R-right...! Yeah!"
 msgstr "R-recht...! Ja!"
 
+#. src: dialog
+msgctxt "ui"
+msgid "RAAA-"
+msgstr "Aaaargh-"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "RAM: #### MB"
@@ -65274,8 +65390,8 @@ msgctxt "ui"
 msgid "STOP FLASHING"
 msgstr "Hör auf zu blitzen!"
 
-#. src: dialog
-msgctxt "speaker-name"
+#. src: bundle
+msgctxt "ui"
 msgid "Sad"
 msgstr "Traurig"
 
@@ -72171,6 +72287,11 @@ msgid "Supporting Developers"
 msgstr "Unterstützung für Entwickler"
 
 #. src: dialog
+msgctxt "speaker:Zoey"
+msgid "Sur-"
+msgstr "Kla-"
+
+#. src: dialog
 msgctxt "speaker:Rosie"
 msgid "Sure am! Excited for your first shift?"
 msgstr "Aber klar! Freust du dich auf deine erste Schicht?"
@@ -75086,6 +75207,11 @@ msgctxt "ui"
 msgid "There-...! I-... I did it... Khh..."
 msgstr "Da...! Ich... Ich hab's geschafft... Khh..."
 
+#. src: bundle
+msgctxt "ui"
+msgid "There."
+msgstr "So."
+
 #. src: dialog
 #. rich_text: <color=#EB83FF>There...</color>
 #. rich_translation: <color=#EB83FF>Da...</color>
@@ -77547,7 +77673,7 @@ msgctxt "ui"
 msgid "Ugh. What the heck! These guys are blocking the way."
 msgstr "Ugh. Was zum Teufel! Diese Typen blockieren den Weg."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Ugh...</color>
 #. rich_translation: <color=#EB83FF>Ugh...</color>
 msgctxt "ui"
@@ -77993,10 +78119,10 @@ msgctxt "speaker:Woman"
 msgid "Um- y-yeah...?"
 msgstr "Äh- ja...?"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Um-...</color>
 #. rich_translation: <color=#EB83FF>Um-...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Um-..."
 msgstr "Um-..."
 
@@ -78054,10 +78180,10 @@ msgctxt "speaker:Zoey"
 msgid "Um-... feet?"
 msgstr "Ähm-... Füße?"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Um...</color>
 #. rich_translation: <color=#EB83FF>Ähm...</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Um..."
 msgstr "Ähm..."
 
@@ -79615,6 +79741,13 @@ msgstr "Voyeurismus"
 msgctxt "ui"
 msgid "Vr helps... Like being someone else. Not... Me."
 msgstr "VR hilft... Wie jemand anderes zu sein. Nicht... ich."
+
+#. src: dialog
+#. rich_text: <color=#EB83FF>W-</color>
+#. rich_translation: <color=#EB83FF>Wa-</color>
+msgctxt "ui"
+msgid "W-"
+msgstr "Wa-"
 
 #. src: dialog
 msgctxt "ui"
@@ -82709,7 +82842,7 @@ msgctxt "ui"
 msgid "Wet Texture Long"
 msgstr "Nassere Textur, lang"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Wh-</color>
 #. rich_translation: <color=#EB83FF>Was—</color>
 msgctxt "ui"
@@ -82792,8 +82925,8 @@ msgctxt "ui"
 msgid "Wh- who are you?!"
 msgstr "W-wer bist du?!"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Wh-!"
 msgstr "W-was?!"
 
@@ -82812,10 +82945,10 @@ msgctxt "ui"
 msgid "Wh-..!"
 msgstr "W-was...!"
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Wh-...</color>
 #. rich_translation: <color=#EB83FF>W-was...?</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Wh-..."
 msgstr "W-was...?"
 
@@ -82831,10 +82964,10 @@ msgctxt "speaker:Zoey"
 msgid "Wh-... N-no... I-..."
 msgstr "W-... N-nein... ich-..."
 
-#. src: bundle
+#. src: dialog
 #. rich_text: <color=#EB83FF>Wh-...!</color>
 #. rich_translation: <color=#EB83FF>W-was...!</color>
-msgctxt "ui"
+msgctxt "speaker:Zoey"
 msgid "Wh-...!"
 msgstr "W-was...!"
 
@@ -82845,8 +82978,8 @@ msgctxt "ui"
 msgid "Wh-...?! N-no I-... I can't-...!"
 msgstr "W-...?! N-nein, ich-... ich kann nicht-...!"
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Wha-"
 msgstr "Wa-"
 
@@ -85598,7 +85731,7 @@ msgctxt "ui"
 msgid "Yep. Looking forward to it!"
 msgstr "Yep. Freue mich darauf!"
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Yep..."
 msgstr "Ja..."
@@ -85809,10 +85942,8 @@ msgctxt "speaker:Zoey"
 msgid "Yes-... I- I understand."
 msgstr "Ja-... I- Ich verstehe."
 
-#. src: bundle
-#. rich_text: <color=#EB83FF>Yes.</color>
-#. rich_translation: <color=#EB83FF>Ja.</color>
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Rugnar"
 msgid "Yes."
 msgstr "Ja."
 
@@ -85826,7 +85957,7 @@ msgctxt "ui"
 msgid "Yes.. Maam.."
 msgstr "Ja.. Maam.."
 
-#. src: bundle
+#. src: dialog
 msgctxt "ui"
 msgid "Yes..."
 msgstr "Ja..."
@@ -88969,7 +89100,7 @@ msgctxt "ui"
 msgid "embarrassed"
 msgstr "Verlegen"
 
-#. src: dialog
+#. src: bundle
 msgctxt "ui"
 msgid "embarrassed laugh"
 msgstr "verlegenes Lachen"
