@@ -48,6 +48,18 @@ const PINUP_NAME = "Bunny Bouncer - Nova";
 const PINUP_NAME_LOCAL = "ЛОКАЛЬНОЕ ИМЯ";
 const CODES = P.languages.map((l) => l.code);
 
+/** Уведомления отряда (BUG-0041): игра склеивает `<color=…>{имя}</color>` + литерал. */
+const PARTY_LEFT = "{0} has left your party!";
+const PARTY_JOINED = "{0} has joined your party!";
+const PARTY_NAME = "Sarah";
+const PARTY_NAME_LOCAL = "Сара";
+
+function templateRow(en: string): Record<string, string> {
+  const row = TEMPLATES.find((t) => t.en === en);
+  assert.ok(row, `в runtimeTemplates нет шаблона: ${en}`);
+  return row;
+}
+
 function harness(): string {
   const cases: string[] = [];
   for (const [i, row] of TEMPLATES.entries()) {
@@ -101,6 +113,20 @@ function harness(): string {
             "подстановка в перевод: ${code}");`);
   }
 
+  // Уведомления отряда: имя подставляется в перевод каждого языка (BUG-0041).
+  const partyFill: string[] = [];
+  for (const pattern of [PARTY_LEFT, PARTY_JOINED]) {
+    const row = templateRow(pattern);
+    // Игра отдаёт ключ с цветовым тегом персонажа — проверяем именно такой.
+    const key = `<color=#ff2e88>${PARTY_NAME}</color>${pattern.slice("{0}".length)}`;
+    for (const code of CODES.filter((c) => c !== "en")) {
+      const expected = fill(row[code], [PARTY_NAME_LOCAL]);
+      partyFill.push(`
+        Check(FilledTpl(${cs(pattern)}, ${cs(key)}, ${cs(row[code])}, ${cs(PARTY_NAME)}, ${cs(PARTY_NAME_LOCAL)}) == ${cs(expected)},
+            "отряд: подстановка имени (${code})");`);
+    }
+  }
+
   return `using System;
 using NeonTranslatorDX;
 
@@ -150,6 +176,15 @@ public static class NeonTemplateHarness
         return NeonTemplateCore.Fill(translatedTemplate, caps, s => s == name ? translatedName : s);
     }
 
+    /// То же для произвольного шаблона: ключ уже с rich-тегами (отряд, BUG-0041).
+    private static string FilledTpl(string pattern, string key, string translatedTemplate,
+        string name, string translatedName)
+    {
+        string[] caps;
+        if (!Match(pattern, key, out caps)) return "<no match>";
+        return NeonTemplateCore.Fill(translatedTemplate, caps, s => s == name ? translatedName : s);
+    }
+
     public static int Main()
     {
         string[] caps;
@@ -169,6 +204,28 @@ ${cases.join("\n")}
 
         // Имя подставляется в шаблон ПЕРЕВОДА (все 10 языков).
 ${fillCases.join("\n")}
+
+        // BUG-0041: уведомления отряда. Цельной строки нет ни в #US, ни в POT:
+        // игра собирает <color=#RRGGBB>{имя}</color> + литерал про отряд.
+        Check(Match(${cs(PARTY_LEFT)}, "Sarah has left your party!", out caps)
+            && Caps(caps, "Sarah"),
+            "отряд: выход без тегов");
+        Check(Match(${cs(PARTY_LEFT)}, "<color=#ff2e88>Sarah</color> has left your party!", out caps)
+            && Caps(caps, "Sarah"),
+            "отряд: выход с rich-тегами");
+        Check(Match(${cs(PARTY_JOINED)}, "<color=#fff>Sarah</color> has joined your party!", out caps)
+            && Caps(caps, "Sarah"),
+            "отряд: вход с rich-тегами");
+        Check(Match(${cs(PARTY_JOINED)}, "<color=#22e1ff>Bunny Bouncer - Nova</color> has joined your party!", out caps)
+            && Caps(caps, "Bunny Bouncer - Nova"),
+            "отряд: имя из нескольких слов");
+        Check(!Match(${cs(PARTY_LEFT)}, "Sarah has joined your party!", out caps),
+            "отряд: «вход» не ловит шаблон «выхода»");
+        Check(!Match(${cs(PARTY_LEFT)}, "Sarah has left your house!", out caps),
+            "отряд: посторонняя фраза не матчится");
+
+        // Подстановка имени в переводы отряда (все 10 языков, оба шаблона).
+${partyFill.join("\n")}
 
         // Не наш случай: литерал не тот — совпадения нет.
         Check(!Match("<b>[{0}]</b> has been unlocked in your Gallery! Do you want to view the pinup?",

@@ -726,6 +726,32 @@
       "pl": "Zbierz jeszcze {0}, aby otrzymać nagrodę!",
       "ko": "보상까지 {0}개 더 모으세요!",
       "it": "Raccogli altri {0} per la ricompensa!"
+    },
+    {
+      "en": "{0} has left your party!",
+      "zh": "{0}离开了队伍！",
+      "ru": "{0} больше не в отряде!",
+      "es": "¡{0} ha dejado tu grupo!",
+      "pt": "{0} saiu do seu grupo!",
+      "de": "{0} hat deine Gruppe verlassen!",
+      "ja": "{0}がパーティーから離脱した！",
+      "fr": "{0} a quitté votre groupe !",
+      "pl": "{0} opuszcza drużynę!",
+      "ko": "{0}이(가) 파티에서 떠났습니다!",
+      "it": "{0} lascia il gruppo!"
+    },
+    {
+      "en": "{0} has joined your party!",
+      "zh": "{0}加入了队伍！",
+      "ru": "{0} в отряде!",
+      "es": "¡{0} se ha unido a tu grupo!",
+      "pt": "{0} entrou no seu grupo!",
+      "de": "{0} ist deiner Gruppe beigetreten!",
+      "ja": "{0}がパーティーに加わった！",
+      "fr": "{0} a rejoint votre groupe !",
+      "pl": "{0} dołącza do drużyny!",
+      "ko": "{0}이(가) 파티에 합류했습니다!",
+      "it": "{0} si unisce al gruppo!"
     }
   ],
   "actions": [
