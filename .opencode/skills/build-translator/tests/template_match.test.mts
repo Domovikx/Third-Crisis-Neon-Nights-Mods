@@ -84,10 +84,7 @@ function harness(): string {
             "декорация: " + ${cs(src)});`,
     )
     .join("");
-  const decoNegatives = [
-    "Just a normal sentence",
-    "Some (text) here",
-  ]
+  const decoNegatives = ["Just a normal sentence", "Some (text) here"]
     .map(
       (src) => `
         Check(NotDecorated(${cs(src)}), "не декорация: " + ${cs(src)});`,
@@ -191,6 +188,27 @@ ${fillCases.join("\n")}
             "[Bunny Bouncer - Nova] has been unlocked in your Gallery! Do you want to view the pinup?",
             out caps) && Caps(caps, "Bunny Bouncer - Nova"),
             "захват без rich-тегов (строка из попапа пикапа)");
+
+        // BUG-0038: попап коллекции котиков. Игра собирает текст из литералов
+        // #US ('<b>You've found a ' + имя + '!</b>' + перевод строки, 'Level' +
+        // '{0}: {1} remaining.' + перевод строки, 'Overall: {0} remaining.',
+        // 'Collect {0} more for reward!'), а плагин получает строку без
+        // rich-тегов и разбирает её построчно. Литералы зафиксированы здесь,
+        // чтобы переименование шаблона не «тихо» вернуло английский в игре.
+        Check(Match("<b>You've found a {0}!</b>", "You've found a Kitty!", out caps)
+            && Caps(caps, "Kitty"),
+            "котики: заголовок (ключ без <b>)");
+        Check(Match("Level: {0} remaining.", "Level: 1 remaining.", out caps)
+            && Caps(caps, "1"),
+            "котики: строка уровня");
+        Check(Match("Overall: {0} remaining.", "Overall: 9 remaining.", out caps)
+            && Caps(caps, "9"),
+            "котики: строка Overall");
+        Check(Match("Collect {0} more for reward!", "Collect 5 more for reward!", out caps)
+            && Caps(caps, "5"),
+            "котики: строка награды");
+        Check(!Match("Level: {0} remaining.", "Overall: 9 remaining.", out caps),
+            "котики: Overall не ловит шаблон уровня");
 
         Console.WriteLine(_fails == 0 ? "OK" : "FAILED " + _fails);
 ${decoChecks}
