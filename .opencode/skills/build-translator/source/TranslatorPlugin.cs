@@ -2182,7 +2182,7 @@ namespace NeonTranslatorDX
             _renderPassMs100 += (int)((Time.realtimeSinceStartupAsDouble - t0) * 100000.0);
             if (++_renderPassCount >= 120)
             {
-                Log("Perf: render pass avg " + ((_renderPassMs100 / 100.0) / _renderPassCount).ToString("0.000")
+                if (_debugTrace) Log("Perf: render pass avg " + ((_renderPassMs100 / 100.0) / _renderPassCount).ToString("0.000")
                     + " ms | populate " + (_passPopMs / _renderPassCount).ToString("0.000")
                     + " | sweep " + (_passSweepMs / _renderPassCount).ToString("0.000")
                     + " | style " + (_passStyleMs / _renderPassCount).ToString("0.000"));
@@ -2818,7 +2818,7 @@ namespace NeonTranslatorDX
             _perfFrames++;
             if (_perfFrames >= 300)
             {
-                Log("Perf: populate avg " + (_perfMs / _perfFrames).ToString("0.000") + " ms, max "
+                if (_debugTrace) Log("Perf: populate avg " + (_perfMs / _perfFrames).ToString("0.000") + " ms, max "
                     + _perfMaxMs.ToString("0.000") + " ms (texts " + (_cachedComponents != null ? _cachedComponents.Count : 0) + ")");
                 _perfMs = 0; _perfMaxMs = 0; _perfFrames = 0;
             }
@@ -2828,7 +2828,7 @@ namespace NeonTranslatorDX
             if (scanSec * 1000.0 > _scanMaxMs) _scanMaxMs = scanSec * 1000.0;
             if (_scanCount >= 30)
             {
-                Log("PerfScan: avg " + (_scanMs / _scanCount).ToString("0.000") + " ms, max "
+                if (_debugTrace) Log("PerfScan: avg " + (_scanMs / _scanCount).ToString("0.000") + " ms, max "
                     + _scanMaxMs.ToString("0.000") + " ms (раз в " + (_scanCount > 0 ? "60 кадров" : "-") + ")");
                 _scanMs = 0; _scanMaxMs = 0; _scanCount = 0;
             }
