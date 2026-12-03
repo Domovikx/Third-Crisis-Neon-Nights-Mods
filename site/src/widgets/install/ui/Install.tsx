@@ -41,6 +41,18 @@ export const Install = () => {
           </article>
         </div>
 
+        <figure className={cx(styles.shot)} data-testid={`${ROOT}--shot`}>
+          <img
+            className={cx(styles.shotImage)}
+            src={`${import.meta.env.BASE_URL}shots/manager.jpg`}
+            alt={t("Manager")}
+            width={1193}
+            height={947}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
         <h3 className={cx(styles.subhead)}>{t("Two steps")}</h3>
         <p className={cx(styles.note)}>
           {t("Requires the Steam version — you already have it.")}{" "}
@@ -50,7 +62,7 @@ export const Install = () => {
         </p>
         <ol className={cx(styles.steps)} data-testid={`${ROOT}--steps`}>
           <li>{t("Download and run the manager — it finds the game itself.")}</li>
-          <li>{t("Start the game and pick the language in the mod menu.")}</li>
+          <li>{t("Start the game and press F9 to pick a language.")}</li>
         </ol>
 
         <p className={cx(styles.note)}>

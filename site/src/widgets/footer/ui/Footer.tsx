@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { LINKS, SITE } from "@/shared/config";
-import { Container, cx, GitHubIcon, HeartIcon } from "@/shared/ui";
+import { BoostyIcon, Container, cx, GitHubIcon, PatreonIcon, SteamIcon } from "@/shared/ui";
 
 import { styles } from "./Footer.styles";
 
@@ -32,14 +32,28 @@ export const Footer = () => {
             </span>
           </li>
           <li className={cx(styles.item)}>
+            <a
+              className={cx(styles.link)}
+              href={LINKS.steamGuide}
+              data-testid={`${ROOT}--steam-guide`}
+            >
+              <SteamIcon size={17} />
+              {t("Steam guide — how to install")}
+            </a>
+            <span className={cx(styles.note)}>
+              {t("Screenshots, the F9 panel and removal — all in one page.")}
+            </span>
+          </li>
+          <li className={cx(styles.item)}>
             <a className={cx(styles.link)} href={LINKS.boosty} data-testid={`${ROOT}--boosty`}>
+              <BoostyIcon size={17} />
               {t("Boosty — support the author")}
             </a>
             <span className={cx(styles.note)}>{t("Project news and voluntary support.")}</span>
           </li>
           <li className={cx(styles.item)}>
             <a className={cx(styles.link)} href={LINKS.patreon} data-testid={`${ROOT}--patreon`}>
-              <HeartIcon size={17} />
+              <PatreonIcon size={17} />
               {t("Patreon — support the author")}
             </a>
             <span className={cx(styles.note)}>

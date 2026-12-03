@@ -21,7 +21,7 @@ export const styles = stylex.create({
   },
   links: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 430px), 1fr))",
     gap: 12,
     margin: "0 0 22px",
     padding: 0,

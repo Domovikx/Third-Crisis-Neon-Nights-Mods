@@ -91,7 +91,7 @@ export const syncDocumentMeta = (): void => {
     description.setAttribute(
       "content",
       tPhrase(
-        "Unofficial text translation of Third Crisis: Neon Nights into ten languages. Game files stay untouched, the original voice and art remain, and the language is picked from the in-game mod menu.",
+        "Unofficial text translation of Third Crisis: Neon Nights into ten languages. Game files stay untouched, and the language is picked with F9 in game.",
       ),
     );
   }

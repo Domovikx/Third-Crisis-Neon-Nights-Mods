@@ -28,4 +28,15 @@ export const styles = stylex.create({
     color: "var(--muted)",
     fontSize: 15,
   },
+  icon: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: 34,
+    height: 34,
+    marginBottom: 12,
+    borderRadius: 10,
+    color: "var(--accent)",
+    backgroundColor: "color-mix(in srgb, var(--accent) 12%, transparent)",
+  },
 });

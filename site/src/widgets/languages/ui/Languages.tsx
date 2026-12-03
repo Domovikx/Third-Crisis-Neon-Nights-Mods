@@ -15,7 +15,7 @@ export const Languages = () => {
       <Section id="languages" title={t("Languages")} testId={`${ROOT}--section`}>
         <p className={cx(styles.lead)} data-testid={`${ROOT}--lead`}>
           {t(
-            "Ten languages plus the English original. Pick yours in the game menu — the whole story, menus and item descriptions are already in it.",
+            "Ten languages plus the English original. Press F9 in game and pick yours — the whole story, menus and item descriptions are already in it.",
           )}
         </p>
         <ul className={cx(styles.grid)} data-testid={`${ROOT}--grid`}>

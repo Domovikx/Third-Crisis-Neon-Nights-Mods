@@ -77,4 +77,19 @@ export const styles = stylex.create({
     borderRadius: 14,
     padding: "18px",
   },
+  shot: {
+    margin: "22px 0 0",
+    padding: 0,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--border)",
+    overflow: "hidden",
+    backgroundColor: "var(--panel)",
+  },
+  shotImage: {
+    display: "block",
+    width: "100%",
+    height: "auto",
+  },
 });

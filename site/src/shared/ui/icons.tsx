@@ -55,3 +55,52 @@ export const GlobeIcon = ({ size = 18 }: IconProps): ReactElement => (
     <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z" />
   </svg>
 );
+
+export const BookIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)}>
+    <path d="M12 6.5C10.5 5 8.6 4.5 6 4.5v13c2.6 0 4.5.5 6 2 1.5-1.5 3.4-2 6-2v-13c-2.6 0-4.5.5-6 2Z" />
+    <path d="M12 6.5v13" />
+  </svg>
+);
+
+export const LayoutIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)}>
+    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+    <path d="M3 9.5h18" />
+    <path d="M9.5 9.5V20" />
+  </svg>
+);
+
+export const TypeIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)}>
+    <path d="M5 6.5V5h14v1.5" />
+    <path d="M12 5v14" />
+    <path d="M9 19h6" />
+  </svg>
+);
+
+export const RefreshIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)}>
+    <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+    <path d="M20 4v4.5h-4.5" />
+  </svg>
+);
+
+export const ShieldIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)}>
+    <path d="M12 3.5 19 6v6c0 4.2-2.9 7.4-7 8.5-4.1-1.1-7-4.3-7-8.5V6l7-2.5Z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
+
+export const BoostyIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)} fill="currentColor" stroke="none">
+    <path d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z" />
+  </svg>
+);
+
+export const PatreonIcon = ({ size = 18 }: IconProps): ReactElement => (
+  <svg {...base(size)} fill="currentColor" stroke="none">
+    <path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z" />
+  </svg>
+);

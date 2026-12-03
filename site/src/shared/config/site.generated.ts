@@ -10,7 +10,7 @@ export const SITE = {
   langs: 10,
   missing: 0,
   coverage: 100,
-  builtAt: "2026-12-02",
+  builtAt: "2026-12-03",
 } as const;
 
 export const LANGS = ["en","zh","ru","es","pt","de","ja","fr","pl","ko","it"] as const;

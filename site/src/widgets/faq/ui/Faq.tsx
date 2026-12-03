@@ -27,7 +27,7 @@ const ITEMS = [
   ],
   [
     "How do I change the language?",
-    "Use the language button in the main menu or on the pause screen. The game remembers your choice after a restart. English is the native mode with no dictionary.",
+    "Press F9 in game to open the language panel. The game remembers your choice after a restart. English is the original with no dictionary.",
   ],
   [
     "Where are the logs?",
