@@ -1,14 +1,15 @@
 /**
- * po_completeness.test.mts — гейт полноты PO по диалоговым строкам.
+ * po_completeness.test.mts — гейт полноты PO по ВСЕМ не-skip строкам POT.
  *
  * BUG-0033 показал класс дефекта: ключ в POT есть, а перевода нет (или он
  * привязан к обрезанному ключу) — в игре английская реплика. POT-инварианты
  * проверяют структуру, но НЕ полноту переводов по языкам. Этот тест её
  * закрывает:
  *
- *   - каждая запись POT с `#. src: dialog` (и `narration`, если появится),
- *     которая не помечена `#, skip`, обязана иметь непустой `msgstr`
- *     в КАЖДОМ из 10 языков (`config/language-priority.mts`, кроме en);
+ *   - КАЖДАЯ запись POT без `#, skip` (dialog, narration, ui, raw) обязана
+ *     иметь непустой `msgstr` в каждом из 10 языков. Раньше гейт смотрел только
+ *     dialog — из-за этого пять UI-задач `(Optional)` (BUG-0039) жили без
+ *     перевода и никто не падал;
  *   - два ключа BUG-0033 закреплены явно: они должны быть в POT и переведены
  *     везде (регресс на «перевод остался на обрезанном ключе»).
  *
@@ -32,8 +33,18 @@ export const LANGS = LANGUAGE_PRIORITY.languages.map((l) => l.code).filter((code
 const srcOf = (entry: PoEntry): string =>
   entry.comments.find((c) => c.startsWith("src: "))?.slice(5) ?? "";
 
+/** Что игрок реально видит: диалог, наррация и UI-строки. */
 const isGameText = (entry: PoEntry): boolean =>
-  ["dialog", "narration"].some((src) => srcOf(entry) === src);
+  ["dialog", "narration", "ui", "raw:MonoBehaviour"].some((src) => srcOf(entry) === src);
+
+/** Ключи из BUG-0039: задачи с маркером (Optional) уходили в skip. */
+const BUG0039_KEYS = [
+  "(Optional) Ask a friend for a picture of their boobs.",
+  "(Optional) Show the dealer your boobs.",
+  "(Optional) Take a picture of the andro woman's boobs.",
+  "(Optional) Use a Slutbox to distract the Enforcers",
+  "(Optional) Wait for the Enforcers to leave",
+];
 
 /** Ключи из BUG-0033: голова реплики терялась на типографском знаке. */
 const BUG0033_KEYS = [
@@ -41,14 +52,14 @@ const BUG0033_KEYS = [
   "…I'm keeping the tip, right?",
 ];
 
-test("каждая dialog/narration-строка POT переведена во всех 10 языках", (t) => {
+test("каждая не-skip строка POT (dialog/ui/raw) переведена во всех 10 языках", (t) => {
   if (!existsSync(POT)) {
     t.skip("нет po/template.pot");
     return;
   }
   const pot = parsePo(readFileSync(POT, "utf8")).filter((e) => e.msgid);
-  const required = pot.filter((e) => isGameText(e) && !e.flags.includes("skip"));
-  assert.ok(required.length > 1000, `подозрительно мало диалоговых записей: ${required.length}`);
+  const required = pot.filter((e) => !e.flags.includes("skip"));
+  assert.ok(required.length > 15000, `подозрительно мало переводимых записей: ${required.length}`);
 
   const problems: string[] = [];
   for (const lang of LANGS) {
@@ -67,8 +78,24 @@ test("каждая dialog/narration-строка POT переведена во �
         }
       }
     }
-    t.diagnostic(`${lang}: dialog-записей ${required.length}, без перевода ${empty}`);
+    t.diagnostic(`${lang}: переводимых записей ${required.length}, без перевода ${empty}`);
     assert.equal(empty, 0, `непереведённые dialog-строки (${empty}):\n  ${problems.join("\n  ")}`);
+  }
+});
+
+test("ключи BUG-0039 (Optional-задачи) в POT и переведены во всех 10 языках", (t) => {
+  if (!existsSync(POT)) {
+    t.skip("нет po/template.pot");
+    return;
+  }
+  const pot = new Set(parsePo(readFileSync(POT, "utf8")).map((e) => e.msgid));
+  for (const key of BUG0039_KEYS) assert.ok(pot.has(key), `нет в POT: ${key}`);
+  for (const lang of LANGS) {
+    const po = new Map(parsePo(readFileSync(join(REPO, "po", `${lang}.po`), "utf8")).map((e) => [e.msgid, e.msgstr]));
+    for (const key of BUG0039_KEYS) {
+      const tr = po.get(key);
+      assert.ok(tr && tr.trim(), `${lang}: пустой перевод для ${key}`);
+    }
   }
 });
 
