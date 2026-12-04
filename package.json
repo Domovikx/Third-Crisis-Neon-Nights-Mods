@@ -68,7 +68,8 @@
     "rt:pass": "node scripts/rich_pass.mts",
     "manual": "node installer-ui/scripts/build_manual_archive.mts",
     "hot": "node scripts/hot_dat.mts",
-    "test:site:static": "npm --prefix site run test:static"
+    "test:site:static": "npm --prefix site run test:static",
+    "version:audit": "node scripts/version_audit.mts"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
