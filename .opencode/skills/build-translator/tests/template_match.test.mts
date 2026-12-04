@@ -12,11 +12,12 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import { UI_LANGUAGE_PAGE as P } from "../../../../config/ui-language-page.mts";
+import { TMP_TAGS } from "../../pipeline-common/scripts/text_filters.mts";
 import { cscCandidates, chooseCsc } from "../scripts/build.mts";
 
 const REPO = resolve(import.meta.dirname, "../../../..");
@@ -60,8 +61,26 @@ function templateRow(en: string): Record<string, string> {
   return row;
 }
 
+/**
+ * Реальная пара «ключ словаря ↔ rich_text» из `po/ru.po` (BUG-0043).
+ * Берём её из файла, а не хардкодим: если ключ в po изменится, регресс
+ * обязан упасть, а не тихо проверять устаревшую строку.
+ */
+function pinEntry(): { msgid: string; rich: string } {
+  const po = readFileSync(resolve(REPO, "po", "ru.po"), "utf8");
+  const block = po
+    .split(/\r?\n\r?\n/)
+    .find((b) => b.includes("Neon-Trust Reserve account is now open"));
+  assert.ok(block, "в po/ru.po нет записи Neon-Trust PIN");
+  const rich = /^#\. rich_text: (.*)$/m.exec(block)?.[1];
+  const msgid = /^msgid "(.*)"$/m.exec(block)?.[1];
+  assert.ok(rich && msgid, "у записи Neon-Trust нет rich_text/msgid");
+  return { msgid, rich };
+}
+
 function harness(): string {
   const cases: string[] = [];
+  const pin = pinEntry();
   for (const [i, row] of TEMPLATES.entries()) {
     const n = countPlaceholders(row.en);
     const values = PLACEHOLDER.slice(0, n);
@@ -144,6 +163,11 @@ public static class NeonTemplateHarness
     private static bool Match(string pattern, string key, out string[] caps)
     {
         return NeonTemplateCore.Match(pattern, key, out caps);
+    }
+
+    private static string Strip(string s)
+    {
+        return NeonTemplateCore.StripRichTags(s);
     }
 
     private static bool NotDecorated(string src)
@@ -267,6 +291,24 @@ ${partyFill.join("\n")}
         Check(!Match("Level: {0} remaining.", "Overall: 9 remaining.", out caps),
             "котики: Overall не ловит шаблон уровня");
 
+        // BUG-0043: Neon-Trust PIN. Игра собирает строку шаблоном "… <{0}>",
+        // где {0} — цветной код, поэтому в TMP приходит
+        // "… <<color=yellow>7192</color>>", а словарь (и POT) хранит ключ
+        // "… <7192>". Чистка тегов обязана снять ТОЛЬКО известные TMP-теги:
+        // жадный "<[^>]+>" съедал литеральный "<" и оставлял "7192>".
+        Check(Strip(${cs(pin.rich)}) == ${cs(pin.msgid)},
+            "Neon-Trust: rich <<color=…>7192</color>> даёт ключ словаря");
+        Check(Strip(${cs("<i>" + pin.msgid + "</i>")}) == ${cs(pin.msgid)},
+            "Neon-Trust: plain-вариант в <i> даёт ключ словаря");
+        Check(Strip("<<color=yellow>7192</color>>") == "<7192>",
+            "двойные скобки вокруг цветного кода не теряют литеральный <");
+        Check(Strip("<color=yellow>5297</color>") == "5297",
+            "обычный color-тег по-прежнему снимается");
+        Check(Strip("Kch... <i>really</i>") == "Kch... really",
+            "известные теги снимаются, текст остаётся");
+        Check(Strip("< Like this, author text >") == "< Like this, author text >",
+            "авторские угловые скобки не считаются тегом");
+
         Console.WriteLine(_fails == 0 ? "OK" : "FAILED " + _fails);
 ${decoChecks}
 ${decoNegatives}
@@ -300,4 +342,17 @@ test("NeonTemplateCore: шаблоны с rich-text тегами матчатс�
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+/**
+ * Список тегов в рантайме — КОПИЯ пайплайна (`csc` не умеет импортировать
+ * `.mts`). Расхождение копий и было причиной BUG-0043, поэтому паритет
+ * стережём отдельным тестом: новый тег в пайплайне обязан появиться и здесь.
+ */
+test("NeonTemplateCore: список TMP-тегов совпадает с пайплайном", () => {
+  const src = readFileSync(CORE, "utf8");
+  const block = /private static readonly string\[\] TmpTags\s*=\s*\{([\s\S]*?)\};/.exec(src);
+  assert.ok(block, "в NeonTemplateCore.cs не найден список TmpTags");
+  const csTags = [...block[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...csTags].sort(), [...TMP_TAGS].sort());
 });

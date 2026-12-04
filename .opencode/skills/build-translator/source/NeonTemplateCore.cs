@@ -15,9 +15,52 @@ namespace NeonTranslatorDX
     /// </summary>
     public static class NeonTemplateCore
     {
-        private static readonly Regex RichTagRx = new Regex("<[^>]+>", RegexOptions.Compiled);
+        /// <summary>
+        /// Известные TMP-теги — 1:1 со списком пайплайна
+        /// (`.opencode/skills/pipeline-common/scripts/text_filters.mts`,
+        /// `TMP_TAGS`). По нему же POT/словарь строит `msgid`, поэтому рантайм
+        /// обязан чистить разметку ТЕМ ЖЕ правилом, иначе ключи расходятся.
+        /// </summary>
+        private static readonly string[] TmpTags =
+        {
+            "i", "b", "u", "s", "size", "color", "alpha", "material", "link",
+            "sprite", "pos", "align", "cspace", "indent", "line-height",
+            "mspace", "space", "voffset", "width", "font", "mark", "nobr",
+            "noparse", "page", "br",
+        };
 
-        /// <summary>`<b>`, `</b>`, `<color=…>` и прочая rich-text разметка.</summary>
+        private static readonly Regex RichTagRx = BuildTagRegex();
+
+        /// <summary>
+        /// `<`, необязательный `/`, имя из <see cref="TmpTags"/>, граница имени
+        /// (пробел/`=`/`/`/`>`) и параметры до `>`; `<` внутри параметров
+        /// запрещён. Регистр — как в данных (`<B>` встречается).
+        /// </summary>
+        private static Regex BuildTagRegex()
+        {
+            var tags = (string[])TmpTags.Clone();
+            Array.Sort(tags, (a, b) => b.Length.CompareTo(a.Length));
+            var sb = new StringBuilder("<\\/?(?:");
+            for (int i = 0; i < tags.Length; i++)
+            {
+                if (i > 0) sb.Append('|');
+                sb.Append(Regex.Escape(tags[i]));
+            }
+            sb.Append(")(?=[\\s=/>])[^<>]*>");
+            return new Regex(sb.ToString(), RegexOptions.Compiled | RegexOptions.IgnoreCase);
+        }
+
+        /// <summary>
+        /// Снять ТОЛЬКО известные TMP-теги (`<b>`, `</b>`, `<color=…>`, `<i>` и
+        /// пр.); прочие `<…>` — авторский текст и остаются (BUG-0043).
+        ///
+        /// Почему не «любой `&lt;[^&gt;]+&gt;`»: игра собирает часть строк
+        /// шаблоном `… &lt;{0}&gt;`, куда подставляет цветной код. Неон-Траст
+        /// PIN приходит как `… &lt;&lt;color=yellow&gt;7192&lt;/color&gt;&gt;`:
+        /// жадный регекс съедал и литеральный `&lt;`, оставляя `7192&gt;`, и
+        /// ключ не совпадал с `msgid` `… &lt;7192&gt;`. Чистка по списку даёт
+        /// `… &lt;7192&gt;` — ровно то, что лежит в словаре и видит игрок.
+        /// </summary>
         public static string StripRichTags(string s)
         {
             if (string.IsNullOrEmpty(s)) return s;
