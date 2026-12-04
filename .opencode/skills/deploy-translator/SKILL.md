@@ -107,6 +107,57 @@ cat "$M/install-manifest.json"                    # список поставл�
 Затем перезапустить игру и смотреть `mods/NeonTranslatorDX/NeonTranslatorDX.log`
 (`Lang: ru`, `Translations: N`).
 
+## E2E языков в живой игре (`lang_e2e.mts`)
+
+Проверяет, что каждый язык **реально поднимается и переводит интерфейс**, а не
+только «словарь собрался». Игра должна быть закрыта (скрипт откажется работать с
+запущенной); `active_lang.txt` пишется перед запуском и восстанавливается в
+`finally`; в установку ничего не копируется.
+
+```bash
+# по умолчанию: 11 запусков (10 языков + контрольный en), ~3 мин
+node .opencode/skills/deploy-translator/scripts/lang_e2e.mts
+node .opencode/skills/deploy-translator/scripts/lang_e2e.mts --langs ru,de
+node .opencode/skills/deploy-translator/scripts/lang_e2e.mts --no-shot
+# один запуск: клики по плиткам страницы языка, ~40 с
+node .opencode/skills/deploy-translator/scripts/lang_e2e.mts --switcher
+```
+
+Как читает результат: по байтовому offset `mods/NeonTranslatorDX/NeonTranslatorDX.log`
+(скриншоты — клиентской области, DPI-aware, в `tmp/e2e/lang-<code>.png`).
+
+PASS на язык (все пункты обязательны):
+
+- `Lang: <code>` и `source:` оканчивается на `patch_<code>.dat` (не фолбэк
+  `patch_ru.dat`);
+- `Translations: N` == офлайн-оракул по **установленному** dat (оракул повторяет
+  загрузчик: первый не-копийный ключ побеждает, регистр не важен);
+- `Populate: replaced >= 8` и подписи `New Game` / `Options` / `Exit` совпадают с
+  оракулом (в `en` — `Translations: 0` и никаких `Populate`);
+- `Font: preload chain <code> = True`, `covered == needed`, `unrenderable 0`;
+- `Switcher: ready (...)` со всеми 11 кодами;
+- нет error-маркеров (`ERROR:`, `Switcher error:`, `Page … error`, `Fonts: …
+failed/unavailable`, `Fonts: unrenderable`); `Overflow:` и `Fit: shrunk` —
+  белый список (типографика, не дефект);
+- скриншот 1300×780, не пустой (цвета/яркость), снят после init.
+
+`--switcher` проверяет **сам переключатель**: один запуск, клик по чипу и по
+плиткам всех языков; для каждого — `Lang switched: <code>`, `Translations`,
+`Font chain`. Меню игры при этом остаётся прежним — это ожидаемо (страница
+применяется после рестарта), поэтому UI языков `--switcher` НЕ доказывает.
+
+Что e2e **не** покрывает:
+
+- качество перевода (смысл, естественность) — только человек;
+- вёрстку/читаемость (обрезка длинных строк, переносы, «тофу» редких глифов,
+  CJK-интерлиньяж) — «unrenderable 0» покрывает только корпус словаря;
+- экраны вне главного меню (диалоги, журнал, квесты, сохранения/загрузка) —
+  нужен проход по игре или `qa_mode.txt` + `qa_log.txt`;
+- кнопку ✓ `RestartGame` (её процесс запускает сама игра) — проверять отдельно.
+
+Отчёты: `tmp/e2e/lang-e2e-restart-report.json` / `…-switcher-report.json`
+(JSON с проверками по каждому языку).
+
 ## Файлы
 
 - `scripts/deploy.mts` — вся логика: `planDeploy`/`executeDeploy`,
@@ -114,6 +165,9 @@ cat "$M/install-manifest.json"                    # список поставл�
   `executeMigrate`, атомарные `writeAtomic`/`copyAtomic`, разбор CLI.
 - `tests/deploy.test.mts` — тесты на фейковой установке в `tmp/` (раскладка,
   манифест, uninstall, migrate с переносом, паритет `.dat`).
+- `scripts/lang_e2e.mts` — живой e2e языков (см. выше); `scripts/e2e_window.ps1`
+  (DPI-aware окно: resize/move/click/close) и `scripts/shot_screen.ps1`
+  (снимок клиентской области + проверка «не пусто» по цветам).
 - `runtime/NeonTranslatorDX.dll`, `runtime/patch_<lang>.dat` — артефакты сборки
   (в git не попадают).
 - `<игра>/dwmapi.dll` — лоадер; Steam «verify integrity» его удаляет → просто
