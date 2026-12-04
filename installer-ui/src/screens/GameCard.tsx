@@ -1,5 +1,3 @@
-import { useRef, useState } from "react";
-
 import { installPercent, updateAvailable } from "@/core/flow";
 import type {
   InstallProgress,
@@ -57,10 +55,6 @@ export function GameCard(props: {
 }) {
   const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
     t(props.locale, key, vars);
-  const [confirm, setConfirm] = useState(false);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const uninstallRef = useRef<HTMLButtonElement>(null);
-  const setFocusBack = () => uninstallRef.current?.focus();
   const installed = Boolean(props.status?.installed);
   const hasUpdate = updateAvailable({ status: props.status, payload: props.payload });
   const unknownVersion = Boolean(installed && props.payload?.exists && !props.status?.version);
@@ -187,72 +181,26 @@ export function GameCard(props: {
           <Note tone="ok">{tr("opDoneLine", { copied: props.result.copied })}</Note>
         ) : null}
 
-        {confirm && !props.busy ? (
-          <div
-            className={cx(styles.confirm)}
-            data-testid={`${ROOT}--confirm`}
-            role="alertdialog"
-            aria-labelledby={`${ROOT}-confirm-title`}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setConfirm(false);
-                cancelRef.current?.focus();
-              }
-            }}
+        <div className={cx(styles.actions)}>
+          <Button
+            variant="primary"
+            disabled={primaryDisabled}
+            title={!props.payload?.exists ? tr("whyNoPackage") : undefined}
+            onClick={primaryAction}
+            testId={`${ROOT}--primary`}
           >
-            <p className={cx(styles.lead)} id={`${ROOT}-confirm-title`}>
-              {tr("uninstallBody")}
-            </p>
-            <div className={cx(styles.actionsStart)}>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  setConfirm(false);
-                  setFocusBack();
-                }}
-                testId={`${ROOT}--confirm-no`}
-                buttonRef={cancelRef}
-              >
-                {tr("uninstallCancel")}
-              </Button>
-              <Button
-                variant="danger"
-                onClick={() => {
-                  setConfirm(false);
-                  props.onUninstall();
-                }}
-                testId={`${ROOT}--confirm-yes`}
-              >
-                {tr("uninstallConfirm")}
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <div className={cx(styles.actions)}>
-            <Button
-              variant="primary"
-              disabled={primaryDisabled}
-              title={!props.payload?.exists ? tr("whyNoPackage") : undefined}
-              onClick={primaryAction}
-              testId={`${ROOT}--primary`}
-            >
-              {primaryLabel}
-            </Button>
-            <Button
-              variant="danger"
-              title={!installed ? tr("unavailableNotInstalled") : undefined}
-              disabled={!installed || props.busy}
-              onClick={() => {
-                setConfirm(true);
-                requestAnimationFrame(() => cancelRef.current?.focus());
-              }}
-              buttonRef={uninstallRef}
-              testId={`${ROOT}--uninstall`}
-            >
-              {tr("actionUninstall")}
-            </Button>
-          </div>
-        )}
+            {primaryLabel}
+          </Button>
+          <Button
+            variant="danger"
+            title={!installed ? tr("unavailableNotInstalled") : undefined}
+            disabled={!installed || props.busy}
+            onClick={props.onUninstall}
+            testId={`${ROOT}--uninstall`}
+          >
+            {tr("actionUninstall")}
+          </Button>
+        </div>
 
         {!installed ? (
           <p className={cx(styles.muted)} data-testid={`${ROOT}--uninstall-reason`}>
