@@ -54,9 +54,24 @@ description: >-
 
    Расхождения 1–5 чинить здесь, а не после сборки.
 
-1. **Поднять версии** (менеджер `YYYY.MM.N`, пакет `YYYY.MM.DD`):
-   `installer-ui/package.json`, `tauri.conf.json`, `Cargo.toml`,
-   `scripts/site_data.mts`, README.
+0.5 **Аудиты потеряшек** (решение владельца 2026-12-04: ловить оптом, а не по
+одному скрину). Все три — не блокирующие, но их цифры идут в релиз:
+
+   ```bash
+   node .opencode/skills/extract-text/scripts/untranslated_audit.mts   # msgstr == msgid
+   node .opencode/skills/extract-text/scripts/names_audit.mts          # латиница в именах
+   node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строки, собранные в рантайме
+   ```
+
+   `runtime_gap_audit` — тот, что закрывает класс CLASS-1
+   (`bugs/BUG-CLASS-runtime-strings.md`): PlayMaker `BuildString` в дампе и
+   `{0}`-форматы в `Assembly-CSharp.dll`, которых нет ни в POT, ни в
+   `runtimeTemplates`. Новые `gap` → строки в таблицу класса → **один коммит на
+   батч**, не по кейсу.
+
+1. **Поднять версии** (одна дата `YYYY.MM.DD`; в semver-файлах день без нуля
+   — `YYYY.MM.D`): `installer-ui/package.json`, `tauri.conf.json`,
+   `Cargo.toml`, `scripts/site_data.mts`, README.
 
 2. **Тесты и данные** — обязательно до сборки:
 
