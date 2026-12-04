@@ -74,12 +74,19 @@ TODO: грамматический род адресата, склонение �
 
 ### 9. Консистентность (глоссарий, решает переводчик)
 
-- `Zoey` → `Zoey` (feminine, indeclinable?)
-- `Sarah` → `Sarah` (feminine)
-- `Max` → `Max` (feminine! per RU corpus)
-- `Nova` → `Nova` (feminine)
-- `Klaudia` → `Klaudia` (feminine)
-- `Jay` → `Jay` (masculine)
-- `Redlight District` → `Rotlichtviertel`
+| Оригинал              | Перевод               | Примечание          |
+| --------------------- | --------------------- | ------------------- |
+| `Zoey`                | `Zoey`                | женский             |
+| `Sarah`               | `Sarah`               | женский             |
+| `Max`                 | `Max`                 | **женский!**        |
+| `Nova`                | `Nova`                | женский             |
+| `Klaudia`             | `Klaudia`             | женский             |
+| `Jay`                 | `Jay`                 | мужской             |
+| `Res District`        | `Wohnviertel`         | не «Res-Viertel»    |
+| `the Res`             | `Wohnviertel`         | тот же район        |
+| `Neon Rise`           | `Neon Rise`           | латиницей           |
+| `Neon City`           | `Neon City`           | латиницей           |
+| `Sector 1`/`Sector 2` | `Sektor 1`/`Sektor 2` |                     |
+| `Redlight District`   | `Rotlichtviertel`     | не «Rotlichtbezirk» |
 
 Одинаковые английские фразы в разных файлах — одинаково. Контекст 3–5 строк.

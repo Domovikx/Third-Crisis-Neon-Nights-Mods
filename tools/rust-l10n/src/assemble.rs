@@ -1259,6 +1259,47 @@ mod tests {
         );
     }
 
+    /// CLASS-2, объект 824 (`Chapter3_2_FreeLio_2_ExaminePrinter_1`): глитч-
+    /// реплика Ян лежит в PlayMaker-группе `line_2` между пресетом эмоции и
+    /// «Unknown». Сканер её больше не рвёт (U+0334–U+0338 — часть текста), и
+    /// сборка обязана дать РЕПЛИКУ без спикера, не задвоив соседние группы.
+    #[test]
+    fn playmaker_глитч_реплика_с_комбинирующими() {
+        let glitch =
+            "H\u{337}e\u{335}'\u{338}s\u{337} \u{335}m\u{334}i\u{336}n\u{334}e\u{338}.\u{334}";
+        let raw: Vec<String> = vec![
+            "Chapter3_2_FreeLio_2_ExaminePrinter_1".into(),
+            "line_0".into(),
+            "<i>(Uhhh... What the hell was that?)</i>".into(),
+            "separatedexpressions/eyes/embarrassed".into(),
+            "line_1".into(),
+            "line_1".into(),
+            "<i>(Something turned the power off...)</i>".into(),
+            "line_2".into(),
+            "line_2".into(),
+            glitch.into(),
+            "January_Presets".into(),
+            "Unknown".into(),
+            "line_3".into(),
+            "line_3".into(),
+            "U-Uh... hello? Who's there?".into(),
+            "expressions/shocked".into(),
+        ];
+        let out = parse_playmaker_dialogues(&raw);
+        let rendered: Vec<String> = out.iter().map(render).collect();
+        // Ровно четыре реплики: глитч не съел соседние и не дал дубля.
+        assert_eq!(rendered.len(), 4, "реплики: {rendered:?}");
+        assert_eq!(
+            rendered[2],
+            format!(r#"{{"speaker": "", "text": "{glitch}", "rich_text": ""}}"#)
+        );
+        // Пресет и «Unknown» не стали спикером, следующая реплика цела.
+        assert_eq!(
+            rendered[3],
+            r#"{"speaker": "", "text": "U-Uh... hello? Who's there?", "rich_text": ""}"#
+        );
+    }
+
     #[test]
     fn playmaker_stage_direction_does_not_take_the_line() {
         // BUG-0014: в `line_3` два элемента — ремарка автора и настоящая

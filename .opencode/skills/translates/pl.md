@@ -60,10 +60,19 @@ TODO: типичные кальки EN→PL и замены.
 
 ### 9. Консистентность (глоссарий, решает переводчик)
 
-- `Zoey` → `Zoey` (feminine)
-- `Sarah` → `Sara` (feminine)
-- `Max` → `Max` (feminine! per RU corpus)
-- `Nova` → `Nova` (feminine)
-- `Jay` → `Jay` (masculine)
+| Оригинал               | Перевод                        | Примечание                    |
+| ---------------------- | ------------------------------ | ----------------------------- |
+| `Zoey`                 | `Zoey`                         | женский                       |
+| `Sarah`                | `Sara`                         | женский                       |
+| `Max`                  | `Max`                          | **женский!**                  |
+| `Nova`                 | `Nova`                         | женский                       |
+| `Jay`                  | `Jay`                          | мужской                       |
+| `Res District`         | `Dzielnica Mieszkalna`         | не «Rezydencjalna» / не «Res» |
+| `the Res`              | `Dzielnica Mieszkalna`         | тот же район                  |
+| `Residential District` | `Dzielnica Mieszkalna`         |                               |
+| `Neon Rise`            | `Neon Rise`                    | латиницей                     |
+| `Neon City`            | `Neon City`                    | латиницей                     |
+| `Sector 1`/`Sector 2`  | `Sektor 1`/`Sektor 2`          |                               |
+| `Redlight District`    | `Dzielnica Czerwonego Światła` | не «Czerwonych Latarni»       |
 
 Одинаковые английские фразы в разных файлах — одинаково. Контекст 3–5 строк.

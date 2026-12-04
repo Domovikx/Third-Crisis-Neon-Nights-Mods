@@ -99,17 +99,23 @@ Chinese specifics:
 
 ## 6. 术语（游戏世界）
 
-| 英文               | 中文                   |
-| ------------------ | ---------------------- |
-| Crush (drug/state) | 冲动                   |
-| Crush Blocker      | 冲动阻断器             |
-| Andro              | 安卓人                 |
-| Slutbox            | 荡妇盒                 |
-| Smutgram           | Smutgram（品牌，不译） |
-| EZMail             | EZMail（品牌）         |
-| Glowing Hole       | 霓虹洞                 |
-| Neon Rise          | 霓虹崛起               |
-| Cartel             | 卡特尔                 |
+| 英文                 | 中文                   |
+| -------------------- | ---------------------- |
+| Crush (drug/state)   | 冲动                   |
+| Crush Blocker        | 冲动阻断器             |
+| Andro                | 安卓人                 |
+| Slutbox              | 荡妇盒                 |
+| Smutgram             | Smutgram（品牌，不译） |
+| EZMail               | EZMail（品牌）         |
+| Glowing Hole         | 霓虹洞                 |
+| Neon Rise            | 霓虹崛起               |
+| Neon City            | 霓虹城                 |
+| Res District         | 住宅区                 |
+| the Res              | 住宅区                 |
+| Residential District | 住宅区                 |
+| Sector 1 / Sector 2  | 第一区 / 第二区        |
+| Redlight District    | 红灯区                 |
+| Cartel               | 卡特尔                 |
 
 ## 7. 排版与断行
 

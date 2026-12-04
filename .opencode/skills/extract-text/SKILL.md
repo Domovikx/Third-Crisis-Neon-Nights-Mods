@@ -48,6 +48,19 @@ description: PO-пайплайн текста игры (inventory, pot_rules, po
   переводах `ru/ja/ko/zh` вне технических подписей (FSM/ассеты скрыты,
   `--include-technical`). Всегда exit 0 — отчёт для человека перед релизом;
   канон запрещённых форм — `scripts/name_canon.mts` (это другой слой).
+- `untranslated_audit.mts` — НЕблокирующий аудит `msgstr == msgid`: перевод
+  формально есть, но совпадает с оригиналом (так жил `GRANTED!`, BUG-0044).
+  Печатает кандидатов по языкам, фильтрует `#, skip`, не-игровой провенанс,
+  технические ID/шрифты/FSM и бренды/имена/стоны; `--json`, `--min-words 1`
+  для однокнопочных подписей, `--include-technical/--include-allowed` — показать
+  скрытое. Всегда exit 0 — отчёт для человека, а не гейт.
+- `runtime_gap_audit.mts` — НЕблокирующий аудит строк, которые игра СОБИРАЕТ в
+  рантайме из литерала + числа/имени (BUG-0032/0037/0038/0041/0047). Ищет
+  `BuildString`/`ConvertIntToString`/`PMA_ShowNotification*`/`SetText` в дампе и
+  `{0}`/`{1}`-строки в куче `#US` сборок, проверяет покрытие
+  `po/template.pot` + `runtimeTemplates`/`runtimeStrings` и делит на
+  covered/gap/noise и порции P0/P1/P2. `--json`, `--out`, `--all-dlls`.
+  Всегда exit 0.
 
 Удалены после миграции на Rust (брать из `rust-l10n`): `prefill_po.mts`,
 `po2dat.mts`, `find_source.mts`, `potgen.mts`, `po_update.mts` (2026-11-24).
@@ -98,6 +111,12 @@ npm run rich:audit -- --examples 20 --out tmp/rich-audit.md
 # Аудит имён: латиница в переводах ru/ja/ko/zh (отчёт, exit 0)
 node .opencode/skills/extract-text/scripts/names_audit.mts
 node .opencode/skills/extract-text/scripts/names_audit.mts --include-technical
+
+# Аудит строк, собираемых в рантайме (gap → runtimeTemplates; отчёт, exit 0)
+node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts
+node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts --json
+node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts \
+  --out bugs/attachments/runtime-gaps-2026-12-04.md
 ```
 
 Запись `template.pot`, `po/<lang>.po` и `.dat` атомарная (`.part` → rename):

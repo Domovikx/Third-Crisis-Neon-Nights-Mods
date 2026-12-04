@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: NeonTranslator 1.0\n"
-"POT-Creation-Date: 2026-12-03 13:43+0000\n"
+"POT-Creation-Date: 2026-12-04 13:46+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
@@ -221,13 +221,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "\"\"\"\"\"\"0@=ZZZ"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "\"\"JO"
 msgstr ""
 
 #. src: raw:Transform
@@ -472,9 +465,8 @@ msgid "\"It worked... too well. The ramifications are horrifying. My coworkers a
 msgstr ""
 
 #. src: dialog
-#. emotion: Desperate and pleading
 msgctxt "ui"
-msgid "\"It's not a toy, mom!!\" That sorta vibe.X"
+msgid "\"It's not a toy, mom!!\" That sorta vibe."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -751,13 +743,6 @@ msgctxt "ui"
 msgid "#\"\"vww(@"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "#\"tA"
-msgstr ""
-
 #. src: us
 #. skip: hex-color
 #, skip
@@ -1001,13 +986,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "#TakenFromInventoryText# #ItemName#."
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "#bX@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -1334,13 +1312,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "$bX@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "$iE%Cd"
 msgstr ""
 
@@ -1433,13 +1404,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "%(EA"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "%1CA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -1573,13 +1537,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "%FB^"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "%I;A?"
 msgstr ""
 
 #. src: raw:Transform
@@ -2341,13 +2298,6 @@ msgctxt "ui"
 msgid "'gl"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "'k&Ab"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -2367,13 +2317,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "( AR"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "( l@'j,"
 msgstr ""
 
 #. src: dialog
@@ -3975,13 +3918,6 @@ msgstr ""
 #. rich_text: <i>(Duh, of course it is.)</i>
 msgctxt "ui"
 msgid "(Duh, of course it is.)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "(EF@"
 msgstr ""
 
 #. src: dialog
@@ -14007,7 +13943,7 @@ msgctxt "ui"
 msgid ")\\O?)\\O?)\\O?"
 msgstr ""
 
-#. src: raw:BoxCollider
+#. src: raw:SpriteRenderer
 #. skip: short-token
 #, skip
 msgctxt "ui"
@@ -14636,20 +14572,6 @@ msgctxt "ui"
 msgid "+Z>`N"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "+ghB"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "+gz"
-msgstr ""
-
 #. src: raw:RectTransform
 #. skip: short-token
 #, skip
@@ -14683,13 +14605,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "+tz?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "+ub@l"
 msgstr ""
 
 #. src: raw:Transform
@@ -15743,13 +15658,6 @@ msgctxt "ui"
 msgid "-Iz"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "-RF="
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -15841,24 +15749,10 @@ msgid "-pA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "-q5B"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
 msgctxt "ui"
 msgid "-r?XwY?"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "-vI@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -18854,8 +18748,10 @@ msgid "0.4 - GlowingHoleBartending - RichCustomerVaren - 4 - 1 - Bring Drink"
 msgstr ""
 
 #. src: raw:MonoBehaviour
+#. skip: state-label
+#, skip
 msgctxt "ui"
-msgid "0.4 - GlowingHoleBartending - RichCustomerVaren - 4 - 2 - Accept!"
+msgid "0.4 - GlowingHoleBartending - RichCustomerVaren - 4 - 2 - Accept"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -19442,7 +19338,7 @@ msgstr ""
 #. skip: state-label
 #, skip
 msgctxt "ui"
-msgid "0.4 - TunnelAddition - 5 - Agree to help man - 1:"
+msgid "0.4 - TunnelAddition - 5 - Agree to help man - 1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -20097,10 +19993,8 @@ msgid "01ccbe56-ef1a-4a83-ae49-22e9652c100f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "01d18417d96fa194eb0033e89e9426bc$"
+msgid "01d18417d96fa194eb0033e89e9426bc"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -21403,13 +21297,6 @@ msgctxt "ui"
 msgid "0KB"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "0Kt@"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -21586,10 +21473,8 @@ msgid "0a474e36a34e76e4b92cea5d33fcdeff"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "0a47a69dff8dd2646bf176dc0210ce35u"
+msgid "0a47a69dff8dd2646bf176dc0210ce35"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -21761,10 +21646,8 @@ msgid "0b6dc534942db0248b587ebf3a8ac924"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "0b6de7210195c8943a4585c4dea1d640l"
+msgid "0b6de7210195c8943a4585c4dea1d640"
 msgstr ""
 
 #. src: bundle
@@ -21789,10 +21672,8 @@ msgid "0bB"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "0bb5f0bf842a5894a91013e118aef46dN"
+msgid "0bb5f0bf842a5894a91013e118aef46d"
 msgstr ""
 
 #. src: bundle
@@ -21810,10 +21691,8 @@ msgid "0bdae69687d0e61468811c399a755657"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "0be04b06d97c57543b1a38fc6212cff0!"
+msgid "0be04b06d97c57543b1a38fc6212cff0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -22831,10 +22710,8 @@ msgid "10d5dcf2-2faf-4ab6-a72c-e16e56d49c49"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "10e843c8d4dc21049a31153af345f559g"
+msgid "10e843c8d4dc21049a31153af345f559"
 msgstr ""
 
 #. src: bundle
@@ -22852,10 +22729,8 @@ msgid "10fd179b-f7a6-481f-9022-c93506ef3ba7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "11037be2209cc9c48bb2336fab5ff7eb&"
+msgid "11037be2209cc9c48bb2336fab5ff7eb"
 msgstr ""
 
 #. src: field:m_AssetBundleName
@@ -23055,10 +22930,8 @@ msgid "12047328-fc9e-4285-bdd7-ebfdd5465ada"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "120c89f5031857140b0bf26eb0f45b17u"
+msgid "120c89f5031857140b0bf26eb0f45b17"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -23181,10 +23054,8 @@ msgid "12b42630-56a7-448f-9861-775d50c4b590"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "12d7046dca3bc7148b7c2c438ecaac51k"
+msgid "12d7046dca3bc7148b7c2c438ecaac51"
 msgstr ""
 
 #. src: field:guid
@@ -23830,10 +23701,8 @@ msgid "1801bb3b5acf2264498ede61598d8625"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "1807abe4150dfec439b46cff6842b4cc?"
+msgid "1807abe4150dfec439b46cff6842b4cc"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -23977,10 +23846,8 @@ msgid "18f938d42d350164ab8794b60b1ba097"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "1902b537ca8e02b4b94ee1ea467ead2cV"
+msgid "1902b537ca8e02b4b94ee1ea467ead2c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -24068,10 +23935,8 @@ msgid "196cc92d2c1f1c1459c71d3d4d5219c8"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "1975020d1766f8a4292dd119ba5299d5A"
+msgid "1975020d1766f8a4292dd119ba5299d5"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -24096,10 +23961,8 @@ msgid "19a2b04f-e421-429c-95db-ebdd94ca0c44"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "19adcec48082179428f0a8f5036f8bc1!"
+msgid "19adcec48082179428f0a8f5036f8bc1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -24285,10 +24148,8 @@ msgid "1_TalkToLio"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "1a041e82eca2f464988c9ccc050d3919!"
+msgid "1a041e82eca2f464988c9ccc050d3919"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -24313,10 +24174,8 @@ msgid "1a12effffeb2b42e0a835ebb122fe324"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "1a168a882d827d04f9c086f6912e63bbt"
+msgid "1a168a882d827d04f9c086f6912e63bb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -25062,9 +24921,8 @@ msgid "1}CH"
 msgstr ""
 
 #. src: dialog
-#. emotion: Grinning with dark satisfaction
 msgctxt "ui"
-msgid "2 more tentacles dig into Zoeys Ass.;"
+msgid "2 more tentacles dig into Zoeys Ass."
 msgstr ""
 
 #. src: raw:Transform
@@ -25128,10 +24986,8 @@ msgid "2027d80c-2fa0-4202-8343-a29d892bb73c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2042c7b57eabafd44a4b91bfaa7e4611&"
+msgid "2042c7b57eabafd44a4b91bfaa7e4611"
 msgstr ""
 
 #. src: bundle
@@ -25371,10 +25227,8 @@ msgid "2204e5da-a23e-4f1e-8f22-8f32c628a9e2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "22348d31eff553949bc9a78cfe84fca1L"
+msgid "22348d31eff553949bc9a78cfe84fca1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -25441,10 +25295,8 @@ msgid "22d6a977-030b-4fe3-ba3a-424cea9349b4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "22e9af4c25d75c746a2ce2fce6a220c50"
+msgid "22e9af4c25d75c746a2ce2fce6a220c5"
 msgstr ""
 
 #. src: bundle
@@ -25684,10 +25536,8 @@ msgid "24853084-8541-43d1-8413-ba72719cce82"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2486cfe6eea163d45a712b696f51b011>"
+msgid "2486cfe6eea163d45a712b696f51b011"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -25878,10 +25728,8 @@ msgid "2673e90c0fb17264396a3f46ef0db88c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "26795bb2acb90d740b605516ecc986f40"
+msgid "26795bb2acb90d740b605516ecc986f4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -26228,10 +26076,8 @@ msgid "296d732c71e91a947b09dd340292a72a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "29806bf1e76eb4540a2ee552e36c892d["
+msgid "29806bf1e76eb4540a2ee552e36c892d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -26256,10 +26102,8 @@ msgid "298e71b4-1612-4001-969d-1bdfb3e4e019"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "29918f8b3cef9724e92bdd0303c51d82~"
+msgid "29918f8b3cef9724e92bdd0303c51d82"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -26519,10 +26363,8 @@ msgid "2a16b487-2bac-4d57-8cfb-c1bcdec0213b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
 msgctxt "ui"
-msgid "2a16f079b5b0ea04ba88ebfabc09c9d0/"
+msgid "2a16f079b5b0ea04ba88ebfabc09c9d0"
 msgstr ""
 
 #. src: field:m_AssetBundleName
@@ -26792,10 +26634,8 @@ msgid "2c3f30db32157c24eb53a2bc36590380"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2c4c4f96a4045e940951338b788d0303K"
+msgid "2c4c4f96a4045e940951338b788d0303"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -26918,10 +26758,8 @@ msgid "2ced9d3b-f509-48a3-b1db-f729b2a0390d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2cf05baf877268a4f8873c6d8f48fe0d7"
+msgid "2cf05baf877268a4f8873c6d8f48fe0d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -26932,10 +26770,8 @@ msgid "2cf9ec8e-4ee9-47dd-91a4-bfc3ed85098f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2d00c1602d1809b4eae6908af4df5ac65"
+msgid "2d00c1602d1809b4eae6908af4df5ac6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -27037,10 +26873,8 @@ msgid "2de45a2340b679447bfbe93fbd99bbf5"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "2de6beaeb5a70ba42b48cf3a10578988Y"
+msgid "2de6beaeb5a70ba42b48cf3a10578988"
 msgstr ""
 
 #. src: field:m_AssetBundleName
@@ -27298,13 +27132,6 @@ msgctxt "ui"
 msgid "3'cAt6"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "3,J@V"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "3-Large"
@@ -27318,10 +27145,8 @@ msgid "300829512aefeea4c8c56d42c3553e37"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "300b6dad290e515489a85d04f9f4fdbbx"
+msgid "300b6dad290e515489a85d04f9f4fdbb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -27423,10 +27248,8 @@ msgid "30bee64855e15fc7b80476b6d291a49c.bundle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "30c819bd9dbec35478ae909636e307a3W"
+msgid "30c819bd9dbec35478ae909636e307a3"
 msgstr ""
 
 #. src: field:guid
@@ -27815,10 +27638,8 @@ msgid "338fa364-e447-4737-bddb-8afa0e85dd50"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "33998094b7aedab48b87b9dd9978902ap"
+msgid "33998094b7aedab48b87b9dd9978902a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -27959,13 +27780,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "33e799a1-aa46-4bb6-b950-3465ec897de6"
-msgstr ""
-
-#. src: raw:Camera
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "33gA"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -28312,10 +28126,8 @@ msgid "35c8786c-f92b-4540-957f-86242d09ceb3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "35ccb3860c50e464099e94cedaf3b01b7"
+msgid "35ccb3860c50e464099e94cedaf3b01b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -28354,10 +28166,8 @@ msgid "360c30f1-a9a0-4ac1-90c8-ba173ce07951"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "36166f817c87c1f4a9cc60ceec69c854o"
+msgid "36166f817c87c1f4a9cc60ceec69c854"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -28417,10 +28227,8 @@ msgid "36ac316d-8ed0-49ed-b1a9-da813d2f717d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "36adc0a99565af24e8acc2f0bcd4eac2?"
+msgid "36adc0a99565af24e8acc2f0bcd4eac2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -28683,10 +28491,8 @@ msgid "3948b49624704244590fff9681adaa88"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "396382973ed031c43bb36455d67641ff~"
+msgid "396382973ed031c43bb36455d67641ff"
 msgstr ""
 
 #. src: bundle
@@ -28725,24 +28531,18 @@ msgid "3990f812-fa5a-48bd-aee9-80d3c1345115"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "3994bf0ea5d361f44ac2067dfdfda831p"
+msgid "3994bf0ea5d361f44ac2067dfdfda831"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "39be88f1d6d4f5c4bb1e2c44fe79636e="
+msgid "39be88f1d6d4f5c4bb1e2c44fe79636e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "39d1acac7cb3cf044bf15b2aeacfb3f7?"
+msgid "39d1acac7cb3cf044bf15b2aeacfb3f7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -29162,10 +28962,8 @@ msgid "3bb6a252-04d3-43ef-9649-c3386cd35a48"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "3bd6e3a0c7527a44096ee19c0d4cc8b0l"
+msgid "3bd6e3a0c7527a44096ee19c0d4cc8b0"
 msgstr ""
 
 #. src: bundle
@@ -29792,13 +29590,6 @@ msgctxt "ui"
 msgid "4,CUUIC"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "4/kA"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
@@ -29863,10 +29654,8 @@ msgid "4093fe80-0ef1-4aee-bbbd-d96db9d232ca"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "40968bffec31a96489f3cdc280eea7fe7"
+msgid "40968bffec31a96489f3cdc280eea7fe"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -29891,10 +29680,8 @@ msgid "40c3f661-8f9a-43b1-b048-09312185f15b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "40cae645a7065164a98861c701c8b8b3!"
+msgid "40cae645a7065164a98861c701c8b8b3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -30318,10 +30105,8 @@ msgid "447a1179def3c194799994af411c6886"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "4495ad69c7eaa384bb8d0db7b6ae50e5P"
+msgid "4495ad69c7eaa384bb8d0db7b6ae50e5"
 msgstr ""
 
 #. src: bundle
@@ -30682,10 +30467,8 @@ msgid "479b551eff7c02b45b7f4c0dca52720b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "47b5070b3b2cba444a81baf820f271ebl"
+msgid "47b5070b3b2cba444a81baf820f271eb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -31151,10 +30934,8 @@ msgid "4a2ba623-79b4-4385-846c-095345e36594"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "4a36e21143dde2649a875670f001de07_"
+msgid "4a36e21143dde2649a875670f001de07"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -31200,10 +30981,8 @@ msgid "4a980785fd4aa4429bda04b1bfd5182a"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "4aa1872c22755fd44bcf0874b96992fcn"
+msgid "4aa1872c22755fd44bcf0874b96992fc"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -31368,10 +31147,8 @@ msgid "4c191405-5738-4d4b-a523-c6a301dbf754"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "4c3cef21688fd62428bf9881e579e775?"
+msgid "4c3cef21688fd62428bf9881e579e775"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -31830,10 +31607,8 @@ msgid "4f952ccabc1a8ea42be3226b8645f9bb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "4f9b04c55172a6e469e62f4e21d263acp"
+msgid "4f9b04c55172a6e469e62f4e21d263ac"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -32147,17 +31922,13 @@ msgid "50ff5800cfbf8b0732430cfdd7d33cdc.bundle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "511ba6d0d2e72624bb3ee587b48e0fe7O"
+msgid "511ba6d0d2e72624bb3ee587b48e0fe7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "513d5eefc12bbd74484895b9fcce3c9eg"
+msgid "513d5eefc12bbd74484895b9fcce3c9e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -32196,10 +31967,8 @@ msgid "5182c400-c027-4ca6-9127-fb2f7a4d28e4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "51a39c4abe630ca4f88ddaade7105a36e"
+msgid "51a39c4abe630ca4f88ddaade7105a36"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -32588,10 +32357,8 @@ msgid "545c0297f4c053643bd4b20499644759"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5467a2b70abd5644787bf1af7a8c8ee4p"
+msgid "5467a2b70abd5644787bf1af7a8c8ee4"
 msgstr ""
 
 #. src: bundle
@@ -33092,10 +32859,8 @@ msgid "58aa6a202ec26d34fbae385705038cc9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "58d04552198a7af4983a7dc4315fad9a&"
+msgid "58d04552198a7af4983a7dc4315fad9a"
 msgstr ""
 
 #. src: bundle
@@ -33923,10 +33688,8 @@ msgid "5b2d6b9a-6fe7-4ee8-a509-ba5aabd30c19"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5b313c4515a106641bf598630a60b835m"
+msgid "5b313c4515a106641bf598630a60b835"
 msgstr ""
 
 #. src: bundle
@@ -33972,10 +33735,8 @@ msgid "5b7a0a78-8038-4d8e-9452-cb51b22adeb9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5b8eee4919dd8914a9045b5364866c430"
+msgid "5b8eee4919dd8914a9045b5364866c43"
 msgstr ""
 
 #. src: field:m_AssetBundleName
@@ -33986,10 +33747,8 @@ msgid "5b8ff9dc72eb57e2c8643d65f7f4b151.bundle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5b95ea6d98353904c8a1b4cb69fa6c0a'"
+msgid "5b95ea6d98353904c8a1b4cb69fa6c0a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -34021,10 +33780,8 @@ msgid "5bf05db2-eaa9-4d00-8503-b7488b5e5bb0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5bf3eecb9ef7b3641aa6a492414ba586p"
+msgid "5bf3eecb9ef7b3641aa6a492414ba586"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -34441,10 +34198,8 @@ msgid "5f5479da-dd0a-4299-b5c7-760ca89a878f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "5f74db994f58ea74a97079f8632f942fN"
+msgid "5f74db994f58ea74a97079f8632f942f"
 msgstr ""
 
 #. src: field:m_AssetBundleName
@@ -34798,10 +34553,8 @@ msgid "61d9a38f-0572-4aca-97b3-5c7a3efe0fa5"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "61e4704f6b04a134ba9909303075dce1-"
+msgid "61e4704f6b04a134ba9909303075dce1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -34833,10 +34586,8 @@ msgid "62001de89572f4441ada5931edd07204"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6220ff8207c53b54cbd6c3a6d3327b48n"
+msgid "6220ff8207c53b54cbd6c3a6d3327b48"
 msgstr ""
 
 #. src: bundle
@@ -34903,10 +34654,8 @@ msgid "62965aa4-c3be-4c22-b11a-0688f96d08fd"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "62bc1356ce335e844a27355d359e1796X"
+msgid "62bc1356ce335e844a27355d359e1796"
 msgstr ""
 
 #. src: bundle
@@ -35022,10 +34771,8 @@ msgid "63551247-527b-4d6d-abe1-7a46cb842691"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "635eac0d739e7684eabdb27fd4eeaa87W"
+msgid "635eac0d739e7684eabdb27fd4eeaa87"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -35239,10 +34986,8 @@ msgid "64ef3f49-dccf-45dd-8bab-ec471030cc2c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "650d0194fedc1eb4bae2a2505ae5afb8*"
+msgid "650d0194fedc1eb4bae2a2505ae5afb8"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -35498,10 +35243,8 @@ msgid "66ef06e7-051e-4a8c-bbfd-2c0815e74df9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "67029862b554609409072f734c52b7e2l"
+msgid "67029862b554609409072f734c52b7e2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -35554,10 +35297,8 @@ msgid "677a83ec55a76ff499e1f9c7ae9b186f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "678caba42e11c1b46a9f8dd103575a03k"
+msgid "678caba42e11c1b46a9f8dd103575a03"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -35596,10 +35337,8 @@ msgid "67e43eed-f303-401a-a80c-4aeb483791c7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "67f0ef1c767df4341a0448a5f416d189J"
+msgid "67f0ef1c767df4341a0448a5f416d189"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36017,13 +35756,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "6Rw@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "6Z>P"
 msgstr ""
 
@@ -36140,10 +35872,8 @@ msgid "6aC"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6aa39543527b4d748b5e612ec0eacf88O"
+msgid "6aa39543527b4d748b5e612ec0eacf88"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36196,10 +35926,8 @@ msgid "6aff84b0144315f49b2fa8c0ea101c51"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6b16c28f75fb1ee4bbf02a398d734ec9n"
+msgid "6b16c28f75fb1ee4bbf02a398d734ec9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36294,10 +36022,8 @@ msgid "6bbd430442c16233d17d250b673174c1.bundle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6bbdf45a33f79b342b8750238f576ba4k"
+msgid "6bbdf45a33f79b342b8750238f576ba4"
 msgstr ""
 
 #. src: bundle
@@ -36623,10 +36349,8 @@ msgid "6eaa35a8fa48dd942af914dc00e8eabb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6ead37fbc46a60d4d95b94d40db84720_"
+msgid "6ead37fbc46a60d4d95b94d40db84720"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36714,10 +36438,8 @@ msgid "6f6f84b4-1164-4053-8bad-e7a0181c23e7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6f76c71c19aa2694c9c0eb0b13bbbd41u"
+msgid "6f76c71c19aa2694c9c0eb0b13bbbd41"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36777,10 +36499,8 @@ msgid "6fcd3dd2-eee9-4ba3-888b-11a7493c9a4e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "6fd3537348369cb49b0d3818613fcd64-"
+msgid "6fd3537348369cb49b0d3818613fcd64"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -36837,13 +36557,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "6tC"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "6ub@u"
 msgstr ""
 
 #. src: raw:SpriteRenderer
@@ -37519,10 +37232,8 @@ msgid "7557bd97-fbce-43ad-ad5f-b31354757131"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "755f269a194a6d8408df3083026723f0p"
+msgid "755f269a194a6d8408df3083026723f0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -38163,10 +37874,8 @@ msgid "79eb448ba2c3ba84ba297ab7dc74aa52"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "79ee40029cc6d2744a3bd0bd4edbb4a3f"
+msgid "79ee40029cc6d2744a3bd0bd4edbb4a3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -38420,10 +38129,8 @@ msgid "7a147cdc-46fd-428e-9855-3379ee2d275b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "7a4bfe37fcad8c0499d1d6ede5482eec,"
+msgid "7a4bfe37fcad8c0499d1d6ede5482eec"
 msgstr ""
 
 #. src: bundle
@@ -38980,10 +38687,8 @@ msgid "7f1f396978cb4244da262a16789796a8"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "7f29451dac119614d887098aaa63ddfe<"
+msgid "7f29451dac119614d887098aaa63ddfe"
 msgstr ""
 
 #. src: bundle
@@ -39525,10 +39230,8 @@ msgid "833edfe819b40894c8a11bff83c342a4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8343659083dc14d46bc2012121392b9f%"
+msgid "8343659083dc14d46bc2012121392b9f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -39756,10 +39459,8 @@ msgid "85293403-41fa-46ee-90d1-5b5dff86e7ef"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8531f31ad86b06744a49808e15616483S"
+msgid "8531f31ad86b06744a49808e15616483"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -39798,10 +39499,8 @@ msgid "855fb25eaa63b9c4cb44a71c80fc3127"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "856c893c7111f7046af961d7ad0f85bfk"
+msgid "856c893c7111f7046af961d7ad0f85bf"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -39847,10 +39546,8 @@ msgid "858a248cab473e94fa1cc01728bdfd5b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "858a709bec5020e4daee0832dd988aa1%"
+msgid "858a709bec5020e4daee0832dd988aa1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -40064,10 +39761,8 @@ msgid "88304814d00e3f242b87b07467d41548"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8851306f5c8c1cb4490e0dabc1f4a393*"
+msgid "8851306f5c8c1cb4490e0dabc1f4a393"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -40253,10 +39948,8 @@ msgid "89b834c3-b203-4fe7-8e4d-314ee5d4b380"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "89bc55d0ebb3d4e42abc19118c313d95m"
+msgid "89bc55d0ebb3d4e42abc19118c313d95"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -40411,13 +40104,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "8KD"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "8LQ?"
 msgstr ""
 
 #. src: raw:Transform
@@ -40708,10 +40394,8 @@ msgid "8bb5b413ed5e42b47a468b1d741d617a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8bb6ec7ab663f6d4a8702e7973620cd9k"
+msgid "8bb6ec7ab663f6d4a8702e7973620cd9"
 msgstr ""
 
 #. src: bundle
@@ -40799,10 +40483,8 @@ msgid "8c06d0ce-4cfd-4710-b555-6bd887b6a3fd"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8c1d1ecd1aeada849b4b71907de9ca220"
+msgid "8c1d1ecd1aeada849b4b71907de9ca22"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -41016,10 +40698,8 @@ msgid "8e069f48497e69740aa42b76aaa32b6c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8e159eb916a761847bad77258348c285e"
+msgid "8e159eb916a761847bad77258348c285"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -41135,10 +40815,8 @@ msgid "8ec1161db69bd014fb1d6c78cf16f680"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "8ec74a39c2375c541bc7996471e710dbk"
+msgid "8ec74a39c2375c541bc7996471e710db"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -41302,13 +40980,6 @@ msgctxt "ui"
 msgid "8kB"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "8mQA"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -41394,10 +41065,8 @@ msgid "901e420cf97727745a0b79971f958c9e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "90258a4c63306314cbd45d5067ed7363g"
+msgid "90258a4c63306314cbd45d5067ed7363"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -41520,10 +41189,8 @@ msgid "90f755fb-00dd-4220-b09e-e76f3543edb9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "90f97bf5737d26a45bbada92e9cb3d42e"
+msgid "90f97bf5737d26a45bbada92e9cb3d42"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -41576,10 +41243,8 @@ msgid "9139d732-edc9-4079-b72a-512e42b15417"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "913be8947d919bf4a89e5edd4e3e33eak"
+msgid "913be8947d919bf4a89e5edd4e3e33ea"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -42164,10 +41829,8 @@ msgid "96597d76-16b2-466b-b540-5ac508c4744c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "966157d0b6cf2f740b4c721bcc291dd4v"
+msgid "966157d0b6cf2f740b4c721bcc291dd4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -42941,10 +42604,8 @@ msgid "9a2a3472-ab2d-448b-8087-630636642596"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "9a48679d2d5737e4d9db1df1b41a2d0fa"
+msgid "9a48679d2d5737e4d9db1df1b41a2d0f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -43060,10 +42721,8 @@ msgid "9b5a335446309994f8c81d034de4dcc3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "9b5b2a8766b44e5499b495311547c0b6w"
+msgid "9b5b2a8766b44e5499b495311547c0b6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -43410,10 +43069,8 @@ msgid "9e14442c-0971-4b5c-b5fd-887cef1e3bc7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "9e1557290bce9de48b88c23b2cc21a16="
+msgid "9e1557290bce9de48b88c23b2cc21a16"
 msgstr ""
 
 #. src: bundle
@@ -44360,13 +44017,6 @@ msgctxt "ui"
 msgid ";DUU"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid ";EB@"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
@@ -44468,13 +44118,6 @@ msgctxt "ui"
 msgid ";^Aff"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid ";a]A"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -44501,13 +44144,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid ";kS"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid ";o=A"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -45296,13 +44932,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "<K+D="
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "<K9A"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -46555,20 +46184,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "=Fe"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "=G&AL"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "=H'f"
 msgstr ""
 
@@ -46689,13 +46304,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "=YE"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "=ZX?L"
 msgstr ""
 
 #. src: raw:Transform
@@ -57733,13 +57341,6 @@ msgctxt "ui"
 msgid "@Py"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "@QS@h"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -57751,7 +57352,7 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "@Qw?"
+msgid "@Qw"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -58510,13 +58111,6 @@ msgctxt "ui"
 msgid "@iBw"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "@iO@\""
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -58538,25 +58132,11 @@ msgctxt "ui"
 msgid "@je"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "@k6?P"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
 msgid "@kL?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "@kl"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -59299,7 +58879,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "A Moment in Timer"
+msgid "A Moment in Time"
 msgstr ""
 
 #. src: dialog
@@ -61131,48 +60711,6 @@ msgctxt "ui"
 msgid "ANToolkit.Cam.CameraPopTransform"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform#"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform+"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.CameraPopTransform0"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
@@ -61212,14 +60750,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "ANToolkit.Cam.PMA_BlurCamera*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Cam.PMA_BlurCamera-"
+msgid "ANToolkit.Cam.PMA_BlurCamera"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61251,10 +60782,8 @@ msgid "ANToolkit.Controllers.GetCharacterLookDirection"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ANToolkit.Controllers.GetDirectionToPosition@"
+msgid "ANToolkit.Controllers.GetDirectionToPosition"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61292,20 +60821,6 @@ msgctxt "ui"
 msgid "ANToolkit.Controllers.RestrainMovementMultiplier"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Controllers.RestrainMovementMultiplier)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Controllers.RestrainMovementMultiplier0"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
@@ -61332,20 +60847,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.Level.AddOpenDoorRestraint"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Level.AddOpenDoorRestraint-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Level.AddOpenDoorRestraint1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61395,13 +60896,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.Level.LockAllDoors"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Level.LockAllDoors0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61482,24 +60976,8 @@ msgid "ANToolkit.PlayMakerExtension.GetComponentFromComponent"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent@"
+msgid "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61523,109 +61001,11 @@ msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection,"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection-"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection0"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection4"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharLookInDirection5"
-msgstr ""
-
 #. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt+"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt-"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_CharacterLookAt0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61733,74 +61113,11 @@ msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_SetAnimatorBool"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetAnimatorBool0"
-msgstr ""
-
 #. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition!"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition%"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition)"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition-"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition0"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetPosition4"
 msgstr ""
 
 #. src: bundle
@@ -61815,27 +61132,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_SetTime"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetTime*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetTime+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_SetTime0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -61857,62 +61153,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.PlayMakerExtension.PMA_Trigger"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger'"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.PlayMakerExtension.PMA_Trigger1"
 msgstr ""
 
 #. src: bundle
@@ -62168,17 +61408,8 @@ msgid "ANToolkit.Utility.DynamicTableGetFloat"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ANToolkit.Utility.DynamicTableGetInt'"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Utility.DynamicTableGetInt("
+msgid "ANToolkit.Utility.DynamicTableGetInt"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -62207,13 +61438,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ANToolkit.Utility.DynamicTableSetInt"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ANToolkit.Utility.DynamicTableSetInt("
 msgstr ""
 
 #. src: bundle
@@ -66358,7 +65582,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "An Arousing Taskz"
+msgid "An Arousing Task"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -67367,11 +66591,9 @@ msgctxt "ui"
 msgid "Annoyed / Angry"
 msgstr ""
 
-#. src: bundle
-#. skip: code-ref
-#, skip
+#. src: dialog
 msgctxt "ui"
-msgid "Annoyed./"
+msgid "Annoyed."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -67390,9 +66612,8 @@ msgid "Another fatality."
 msgstr ""
 
 #. src: dialog
-#. emotion: Mocking and breathless
 msgctxt "ui"
-msgid "Another tentacle7"
+msgid "Another tentacle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -69100,10 +68321,10 @@ msgid "Apl_Femboy_Worn_beanie_furry_with_metal_rivets"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "Apl_Femboy_Worn_beanie_furry_with_spikes%"
+msgid "Apl_Femboy_Worn_beanie_furry_with_spikes"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -71246,11 +70467,6 @@ msgctxt "ui"
 msgid "Ask for Upstairs"
 msgstr ""
 
-#. src: bundle
-msgctxt "ui"
-msgid "Ask for Upstairs-"
-msgstr ""
-
 #. src: dialog
 msgctxt "ui"
 msgid "Ask for Work"
@@ -71710,7 +70926,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/Characters/Resources/Characters/Jenna/LimbEffects/Cum/icons8-wet-filled-50.png5"
+msgid "Assets/AssetPacks/ThirdCrisis/Characters/Resources/Characters/Jenna/LimbEffects/Cum/icons8-wet-filled-50.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -71892,49 +71108,49 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0002_Layer-10.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0002_Layer-10.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0003_Layer-11.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0003_Layer-11.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0004_Layer-13.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0004_Layer-13.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0007_Layer-19.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0007_Layer-19.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0009_Layer-20.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0009_Layer-20.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0010_Layer-21.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0010_Layer-21.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0011_Layer-22.pngA"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Peitho/Peitho_UI_list_separated_0011_Layer-22.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -71962,7 +71178,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Status/status-elements_0000s_0007_Layer-6.png="
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/TabMenu/Textures/Status/status-elements_0000s_0007_Layer-6.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -71990,7 +71206,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-body-armor-filled-50.png-"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-body-armor-filled-50.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72004,7 +71220,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-happy-48.png!"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-happy-48.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72046,7 +71262,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-timer-90.png!"
+msgid "Assets/AssetPacks/ThirdCrisis/UI/Resources/UI/Textures/Icons/icons8-timer-90.png"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72094,34 +71310,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Asuna.CharManagement.AddCharacterToParty*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.AddCharacterToParty+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.AddCharacterToParty-"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.AddCharacterToParty0"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Asuna.CharManagement.Character"
 msgstr ""
 
@@ -72161,17 +71349,13 @@ msgid "Asuna.CharManagement.ForceStatBarInvisible"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.CharManagement.ForceStatBarVisible0"
+msgid "Asuna.CharManagement.ForceStatBarVisible"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.CharManagement.GetCharacterFromHandler*"
+msgid "Asuna.CharManagement.GetCharacterFromHandler"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72200,20 +71384,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Asuna.CharManagement.GetPartyFollowerHandler"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.GetPartyFollowerHandler\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.GetPartyFollowerHandler@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72256,13 +71426,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Asuna.CharManagement.IsCharacterNude"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.IsCharacterNude("
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72318,49 +71481,14 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Asuna.CharManagement.OverrideCharacterExpression'"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.OverrideCharacterExpression*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Asuna.CharManagement.OverwhelmCharacter"
 msgstr ""
 
-#. src: raw:MonoBehaviour
+#. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
 msgid "Asuna.CharManagement.PMA_AddStat"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.PMA_AddStat\""
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.PMA_AddStat*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.PMA_AddStat0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72375,20 +71503,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Asuna.CharManagement.PMA_SetStat"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.PMA_SetStat,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.PMA_SetStat0"
 msgstr ""
 
 #. src: bundle
@@ -72434,17 +71548,8 @@ msgid "Asuna.CharManagement.SetHairMessy"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.CharManagement.StowCharacterWeapon'"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.CharManagement.StowCharacterWeapon*"
+msgid "Asuna.CharManagement.StowCharacterWeapon"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72578,39 +71683,11 @@ msgctxt "ui"
 msgid "Asuna.Items.CameraViewfinder, Assembly-CSharp"
 msgstr ""
 
-#. src: raw:MonoBehaviour
+#. src: bundle
 #. skip: reviewed
 #, skip
 msgctxt "ui"
 msgid "Asuna.Items.CheckForPictureWithCharacter"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.CheckForPictureWithCharacter("
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.CheckForPictureWithCharacter+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.CheckForPictureWithCharacter-"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.CheckForPictureWithCharacter0"
 msgstr ""
 
 #. src: bundle
@@ -72722,48 +71799,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Items.UnEquipEquipment0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Asuna.Items.Upgrade"
 msgstr ""
 
@@ -72810,10 +71845,8 @@ msgid "Asuna.Journal.JournalEntry"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.Journal.RemoveJournalEntry+"
+msgid "Asuna.Journal.RemoveJournalEntry"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -72904,21 +71937,7 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Asuna.Levels.WaitForHideable-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Asuna.Levels.WaitForSeat"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Levels.WaitForSeat,"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -73027,10 +72046,8 @@ msgid "Asuna.NewMissions.CanStartMission"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.NewMissions.GetDataFromMission%"
+msgid "Asuna.NewMissions.GetDataFromMission"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -73041,17 +72058,13 @@ msgid "Asuna.NewMissions.GetDataFromTask"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.NewMissions.GetMission$"
+msgid "Asuna.NewMissions.GetMission"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Asuna.NewMissions.GetTaskFromMission!"
+msgid "Asuna.NewMissions.GetTaskFromMission"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -73066,13 +72079,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Asuna.NewMissions.HasMission"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.NewMissions.HasMission3"
 msgstr ""
 
 #. src: bundle
@@ -73138,62 +72144,6 @@ msgctxt "ui"
 msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue%"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue'"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue,"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue-"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_AddChoiceToDialogue3"
-msgstr ""
-
 #. src: bundle
 #. skip: snake-case
 #, skip
@@ -73220,20 +72170,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Asuna.PlayMakerExtension.PMA_CheckTaskStatus"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_CheckTaskStatus,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_CheckTaskStatus0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -73296,7 +72232,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_RemoveLimbEffectsByType-"
+msgid "Asuna.PlayMakerExtension.PMA_RemoveLimbEffectsByType"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -73331,7 +72267,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Asuna.PlayMakerExtension.PMA_SetTimelineCutscenePosition0"
+msgid "Asuna.PlayMakerExtension.PMA_SetTimelineCutscenePosition"
 msgstr ""
 
 #. src: bundle
@@ -73453,13 +72389,6 @@ msgctxt "ui"
 msgid "Asuna.Playground.ResetChallenges"
 msgstr ""
 
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Asuna.Playground.ResetChallenges#"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
@@ -73555,7 +72484,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Asuna.UI.PMA_RestrainTab-"
+msgid "Asuna.UI.PMA_RestrainTab"
 msgstr ""
 
 #. src: bundle
@@ -74266,10 +73195,8 @@ msgid "Axel M."
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Axis$"
+msgid "Axis"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -74490,13 +73417,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "B*P"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "B+7A"
 msgstr ""
 
 #. src: raw:SpriteShapeRenderer
@@ -75631,7 +74551,7 @@ msgstr ""
 
 #. src: bundle
 msgctxt "ui"
-msgid "Backroom Cleanup("
+msgid "Backroom Cleanup"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -76630,9 +75550,8 @@ msgid "Beginning fall out of window cutsceneTimeline"
 msgstr ""
 
 #. src: dialog
-#. emotion: Gritty and breathless
 msgctxt "ui"
-msgid "Begins rubbing her pussy\""
+msgid "Begins rubbing her pussy"
 msgstr ""
 
 #. src: us
@@ -76885,13 +75804,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Bhair2_base2 highlight"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Bhair2_base2)\\"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -77333,13 +76245,6 @@ msgctxt "ui"
 msgid "Bn@h!"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "Bo/@"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -77435,10 +76340,8 @@ msgid "Bodywriting - Tallymark Front Thigh"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
 msgctxt "ui"
-msgid "BoldZ"
+msgid "Bold"
 msgstr ""
 
 #. src: dialog
@@ -79931,7 +78834,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "CC_Option_Bodywriting - Tallymark Back Thigh\""
+msgid "CC_Option_Bodywriting - Tallymark Back Thigh"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -79973,7 +78876,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "CC_Option_Bottoms_Baggy Tracksuit Pants V2 (Striped)\""
+msgid "CC_Option_Bottoms_Baggy Tracksuit Pants V2 (Striped)"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -80659,7 +79562,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "CC_Option_Headgear_Dark Beanie Damaged With Pins (Furry)&"
+msgid "CC_Option_Headgear_Dark Beanie Damaged With Pins (Furry)"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -81560,14 +80463,14 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "CG 1 - fingering cum\""
+msgid "CG 1 - fingering cum"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "CG 20"
+msgid "CG 2"
 msgstr ""
 
 #. src: us
@@ -81748,13 +80651,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "CREATE NEW SAVE"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "CRH@b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -82420,8 +81316,10 @@ msgid "Calliach_1_Intro.Use_Machine"
 msgstr ""
 
 #. src: raw:MonoBehaviour
+#. skip: identifier
+#, skip
 msgctxt "ui"
-msgid "Calliach_1_Intro_1_Intro#"
+msgid "Calliach_1_Intro_1_Intro"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -87728,13 +86626,6 @@ msgid "Citizens"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Citizens("
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Civil Compliance"
 msgstr ""
@@ -87931,9 +86822,7 @@ msgctxt "ui"
 msgid "ClearQueueSources currentlyplaying:"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
+#. src: bundle
 msgctxt "ui"
 msgid "ClearSpineCharacterAnimation"
 msgstr ""
@@ -87941,41 +86830,6 @@ msgstr ""
 #. src: us
 msgctxt "ui"
 msgid "ClearSpineCharacterAnimation has no SkeletonAnimation on FSM:"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ClearSpineCharacterAnimation#"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ClearSpineCharacterAnimation*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ClearSpineCharacterAnimation-"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ClearSpineCharacterAnimation0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "ClearSpineCharacterAnimation1"
 msgstr ""
 
 #. src: bundle
@@ -88131,9 +86985,8 @@ msgid "Close tab menu"
 msgstr ""
 
 #. src: dialog
-#. emotion: Strained, breathless whisper
 msgctxt "ui"
-msgid "Close to cumming="
+msgid "Close to cumming"
 msgstr ""
 
 #. src: dialog
@@ -90360,11 +89213,6 @@ msgctxt "ui"
 msgid "Cypher waits"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Cypher waitsT"
-msgstr ""
-
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Cypher's Hat"
@@ -91192,13 +90040,6 @@ msgctxt "ui"
 msgid "DAxw"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "DB+A"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
@@ -91218,13 +90059,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "DCUU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "DDD"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -91624,13 +90458,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "DX94<"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "DY}@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -92514,7 +91341,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "DenyBedSleep1"
+msgid "DenyBedSleep"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -92525,9 +91352,8 @@ msgid "DenyGetOutOfBed"
 msgstr ""
 
 #. src: dialog
-#. emotion: Self-deprecatingly resigned
 msgctxt "ui"
-msgid "Denying that her boobs are too small would mean she was staring at them, fumbling around7"
+msgid "Denying that her boobs are too small would mean she was staring at them, fumbling around"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -92846,13 +91672,6 @@ msgstr ""
 #. src: bundle
 msgctxt "ui"
 msgid "Dialogue where Zoey asks to get past"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Dialogue$"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -93341,16 +92160,6 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Did Nova grope Zoey?5"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did Nova grope Zoey?9"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "Did Nova route"
 msgstr ""
 
@@ -93577,11 +92386,6 @@ msgstr ""
 #. src: bundle
 msgctxt "ui"
 msgid "Did rat out?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did rat out?)"
 msgstr ""
 
 #. src: bundle
@@ -93994,11 +92798,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Did we talk to the lady?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did we talk to the lady?!"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -97324,13 +96123,6 @@ msgctxt "ui"
 msgid "ERC"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ERH@"
-msgstr ""
-
 #. src: us
 msgctxt "ui"
 msgid "ERROR: Tried adding Null skin"
@@ -97346,13 +96138,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ES$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ESB>"
 msgstr ""
 
 #. src: raw:Transform
@@ -97661,9 +96446,8 @@ msgid "Effort in stroking"
 msgstr ""
 
 #. src: dialog
-#. emotion: Breathless exertion
 msgctxt "ui"
-msgid "Effort of thrusting rosies boobs0"
+msgid "Effort of thrusting rosies boobs"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -97817,8 +96601,9 @@ msgctxt "speaker:Customer"
 msgid "Eheh... Whatever ya sayyy..."
 msgstr ""
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+#. emotion: Coldly analytical
+msgctxt "speaker:Zoey"
 msgid "Eheh... With every lie you tell yourself, it consumes you more."
 msgstr ""
 
@@ -99023,13 +97808,6 @@ msgid "Errr... what can I get you?"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "EsC]"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Escape"
 msgstr ""
@@ -99187,6 +97965,11 @@ msgstr ""
 
 #. src: bundle
 msgctxt "ui"
+msgid "Evil"
+msgstr ""
+
+#. src: bundle
+msgctxt "ui"
 msgid "Evil Zoey Dialogue Presets"
 msgstr ""
 
@@ -99206,39 +97989,6 @@ msgstr ""
 #. emotion: Manic glee
 msgctxt "ui"
 msgid "Evil, losing composure, too excited, giggling evily"
-msgstr ""
-
-#. src: dialog
-msgctxt "ui"
-msgid "Evil?"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "EvilA"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Evil\\"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Evilh"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Evilu"
 msgstr ""
 
 #. src: raw:LineRenderer
@@ -99680,13 +98430,6 @@ msgctxt "ui"
 msgid "Eyes"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Eyes<"
-msgstr ""
-
 #. src: settings
 msgctxt "ui"
 msgid "F P S Limit"
@@ -100051,20 +98794,6 @@ msgstr ""
 #. src: dialog
 msgctxt "speaker-name"
 msgid "FINISHED"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "FINISHED$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "FINISHED+"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -102355,24 +101084,10 @@ msgid "Fhair2_Fbase variant base"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Fhair2_Fbase)\\"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
 msgid "Fhair2_bang1"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Fhair2_bang1)\\"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -102393,13 +101108,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Fhair2_bang2)\\"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Fhair2_bang2]zL?6"
 msgstr ""
 
@@ -102414,13 +101122,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "Fhair2_bang3)\\"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "Fhair2_bang3]zL?6"
 msgstr ""
 
@@ -102428,21 +101129,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "Fhair2_bang3q"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
 msgid "Fhair2_bang4"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Fhair2_bang4)\\"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -102464,13 +101151,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Fhair2_bang5"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Fhair2_bang5)\\"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -103227,13 +101907,6 @@ msgid "Five"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Five<"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Fix a bug where jaimes bathroom door is locked"
 msgstr ""
@@ -103757,15 +102430,8 @@ msgid "Flustered by the \"compliment\""
 msgstr ""
 
 #. src: dialog
-#. emotion: Confidently intimate
 msgctxt "ui"
-msgid "Flustered. Hot milf.B"
-msgstr ""
-
-#. src: dialog
-#. emotion: Playful and teasing
-msgctxt "ui"
-msgid "Flustered. Hot milf.o"
+msgid "Flustered. Hot milf."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -106729,10 +105395,10 @@ msgid "GetComponentInChildrenFromComponent: Could not find type '"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "GetDataFromCharacter%"
+msgid "GetDataFromCharacter"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -107077,11 +105743,6 @@ msgstr ""
 #. src: us
 msgctxt "ui"
 msgid "Girls' Night Out"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Girls' Night Outs"
 msgstr ""
 
 #. src: bundle
@@ -107449,7 +106110,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Glowing Hole 201 Peeking 3 Horny'"
+msgid "Glowing Hole 201 Peeking 3 Horny"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -109869,13 +108530,6 @@ msgctxt "ui"
 msgid "Guy waiting?"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Gvo"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -110114,13 +108768,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "H33s?ff"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "H4!A"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -110602,7 +109249,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "HVDComicSerifPro SDFFg"
+msgid "HVDComicSerifPro SDF"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -111054,13 +109701,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Hair 9"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Hair("
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -111534,9 +110174,8 @@ msgid "Half naked Guy"
 msgstr ""
 
 #. src: dialog
-#. emotion: Internal conflict and self-loathing
 msgctxt "ui"
-msgid "Half of her is trying to answer with \"no\", the other half is trying to stop her.;"
+msgid "Half of her is trying to answer with \"no\", the other half is trying to stop her."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -111792,11 +110431,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Handjob Down"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Handjob Down2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -112351,9 +110985,8 @@ msgid "He begins to grope Zoey"
 msgstr ""
 
 #. src: dialog
-#. emotion: Casual and predatory
 msgctxt "ui"
-msgid "He begins to grope Zoeys breasts,"
+msgid "He begins to grope Zoeys breasts"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -113963,13 +112596,6 @@ msgid "Hf@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Hg,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
 msgctxt "ui"
@@ -114993,13 +113619,6 @@ msgctxt "ui"
 msgid "Hmph. Why do you ask?"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "Hn*@"
-msgstr ""
-
 #. src: dialog
 msgctxt "speaker:Zoey"
 msgid "Hng-!!"
@@ -115863,125 +114482,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject!"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject\""
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject#"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject%"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject'"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject)"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject*"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject+"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject,"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject."
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject0"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject1"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject3"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ActivateGameObject5"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.AddComponent"
 msgstr ""
 
@@ -116011,13 +114511,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.ArrayGetRandom"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ArrayGetRandom*"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -116077,80 +114570,8 @@ msgid "HutongGames.PlayMaker.Actions.CallMethod"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod'"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.CallMethod0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ConvertIntToString)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.ConvertIntToString0"
+msgid "HutongGames.PlayMaker.Actions.ConvertIntToString"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -116245,10 +114666,8 @@ msgid "HutongGames.PlayMaker.Actions.GetComponent"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.GetFsmBool&"
+msgid "HutongGames.PlayMaker.Actions.GetFsmBool"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -116304,34 +114723,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.IntAdd$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.IntAdd&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.IntAdd("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.IntAdd0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.IntClamp"
 msgstr ""
 
@@ -116340,13 +114731,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.IntCompare"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.IntCompare("
 msgstr ""
 
 #. src: bundle
@@ -116479,27 +114863,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorInt\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorInt+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorInt0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.SetAnimatorSpeed"
 msgstr ""
 
@@ -116508,34 +114871,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "HutongGames.PlayMaker.Actions.SetAnimatorTrigger"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorTrigger\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorTrigger+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorTrigger-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "HutongGames.PlayMaker.Actions.SetAnimatorTrigger0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -116793,6 +115128,11 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "H}K"
+msgstr ""
+
+#. src: dialog
+msgctxt "ui"
+msgid "H̷e̵'̸s̷ ̵m̴i̶n̴e̸.̴"
 msgstr ""
 
 #. src: raw:Transform
@@ -118295,7 +116635,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "I wish that were me.)"
+msgid "I wish that were me."
 msgstr ""
 
 #. src: dialog
@@ -121284,9 +119624,8 @@ msgid "Insecure sound about being squirted on while eating nova out like crazy"
 msgstr ""
 
 #. src: dialog
-#. emotion: Self-deprecating and breathless
 msgctxt "ui"
-msgid "Insecure, maybe even whispering?#"
+msgid "Insecure, maybe even whispering?"
 msgstr ""
 
 #. src: us
@@ -121485,11 +119824,6 @@ msgstr ""
 #. src: bundle
 msgctxt "ui"
 msgid "Interactable"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Interactable\""
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -123253,25 +121587,6 @@ msgctxt "ui"
 msgid "IsCancelBind"
 msgstr ""
 
-#. src: bundle
-msgctxt "ui"
-msgid "IsCancelBind*"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "IsCancelBind2"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "IsCancelBindK"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -124539,13 +122854,6 @@ msgctxt "ui"
 msgid "J@c"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "J@i?F"
-msgstr ""
-
 #. src: raw:SpriteShapeRenderer
 #. skip: short-token
 #, skip
@@ -124703,13 +123011,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "JCUU"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "JDA@"
 msgstr ""
 
 #. src: raw:BoxCollider
@@ -125699,13 +124000,6 @@ msgid "Joystick"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Joystick$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -126135,13 +124429,6 @@ msgctxt "ui"
 msgid "Justin M."
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Jv{A$"
-msgstr ""
-
 #. src: raw:SpriteShapeRenderer
 #. skip: no-word
 #, skip
@@ -126456,13 +124743,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "KC*"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "KDA@"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -127087,10 +125367,8 @@ msgid "KeyPuzzle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Keyboard$"
+msgid "Keyboard"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -127103,13 +125381,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Keyboard&Mouse;Gamepad;Touch;Joystick;XR"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Keyboarda"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -127864,13 +126135,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Klaus Tansa"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "KmV"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -129006,7 +127270,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "LVLBG_NeonRise_Lobbya"
+msgid "LVLBG_NeonRise_Lobby"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -129020,7 +127284,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "LVLBG_WitchsCauldrona"
+msgid "LVLBG_WitchsCauldron"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -131207,9 +129471,8 @@ msgid "Like you're calling a pet."
 msgstr ""
 
 #. src: dialog
-#. emotion: Mocking and self-deprecating
 msgctxt "ui"
-msgid "Like you're talking to your cat.?"
+msgid "Like you're talking to your cat."
 msgstr ""
 
 #. src: dialog
@@ -131273,11 +129536,6 @@ msgstr ""
 #. src: us
 msgctxt "ui"
 msgid "Limb Effects"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Limb EffectsZ"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -132528,13 +130786,6 @@ msgid "Lock the player"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Lock#"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
@@ -133032,7 +131283,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Looking for or found Salon Backroom?w"
+msgid "Looking for or found Salon Backroom?"
 msgstr ""
 
 #. src: dialog
@@ -133669,13 +131920,6 @@ msgctxt "ui"
 msgid "Lute, The Lightning Dragon"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Lv{A"
-msgstr ""
-
 #. src: raw:RectTransform
 #. skip: short-token
 #, skip
@@ -133722,13 +131966,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "M$?JQD?"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "M%9A{"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -134321,13 +132558,6 @@ msgctxt "ui"
 msgid "MPK"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "MQd>"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -134867,9 +133097,8 @@ msgid "Man begins to tug zoeys skirt up."
 msgstr ""
 
 #. src: dialog
-#. emotion: Gritted teeth and heavy breath
 msgctxt "ui"
-msgid "Man cums between her thighs with the cum squirting on her thighs3"
+msgid "Man cums between her thighs with the cum squirting on her thighs"
 msgstr ""
 
 #. src: dialog
@@ -135749,13 +133978,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Memories from the past leave a scar"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Memoriesp"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -136693,10 +134915,10 @@ msgid "Mission: The base task for '"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "MissionContainer*"
+msgid "MissionContainer"
 msgstr ""
 
 #. src: us
@@ -138851,21 +137073,7 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "N!J"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "N(D"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "N)b@"
 msgstr ""
 
 #. src: dialog
@@ -139813,52 +138021,17 @@ msgid "NN_WaitressingMinigame_MarkResponseAsDone"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "NN_WaitressingMinigame_ResetCooldown("
+msgid "NN_WaitressingMinigame_ResetCooldown"
 msgstr ""
 
 #. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble!"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble("
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_RestrainCanShowBubble0"
+msgid "NN_WaitressingMinigame_RestrainCanShowBubble"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -139866,34 +138039,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "NN_WaitressingMinigame_SetCustomerDesire"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_SetCustomerDesire&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_SetCustomerDesire'"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_SetCustomerDesire*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "NN_WaitressingMinigame_SetCustomerDesire,"
 msgstr ""
 
 #. src: bundle
@@ -140102,13 +138247,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "N`A_"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "N`x"
 msgstr ""
 
 #. src: us
@@ -140691,17 +138829,8 @@ msgid "NeonNights.Masturbation.MasturbationStyle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "NeonNights.Masturbation.ResetMasturbationCharges*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.Masturbation.ResetMasturbationCharges2"
+msgid "NeonNights.Masturbation.ResetMasturbationCharges"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -140733,45 +138862,17 @@ msgid "NeonNights.Masturbation.WaitForOverwhelm"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.Masturbation.WaitForOverwhelm)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.Masturbation.WaitForOverwhelm-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: code-ref
 #, skip
 msgctxt "ui"
 msgid "NeonNights.Minigames.ShowerManager, Assembly-CSharp"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.Minigames.StartShowerMinigame"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "NeonNights.Minigames.StartShowerMinigame%"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.Minigames.StartShowerMinigame0"
+msgid "NeonNights.Minigames.StartShowerMinigame"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -140781,18 +138882,11 @@ msgctxt "ui"
 msgid "NeonNights.Transit.TransitAudioManager"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "NeonNights.UI.CreateChapterPopup"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "NeonNights.UI.CreateChapterPopup+"
+msgid "NeonNights.UI.CreateChapterPopup"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -141647,10 +139741,8 @@ msgid "Niiice, hehehe. Not only are your tits organic. They're so fucking hot."
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Nine,<,"
+msgid "Nine"
 msgstr ""
 
 #. src: field:ItemName
@@ -141725,20 +139817,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Nita"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "NjeA"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "Nn)@t"
 msgstr ""
 
 #. src: raw:Transform
@@ -142567,9 +140645,8 @@ msgid "Not dead, you mean?"
 msgstr ""
 
 #. src: dialog
-#. emotion: Dryly defensive
 msgctxt "ui"
-msgid "Not enjoying the word \"sweeties\", only using it because Klaudia used it.#"
+msgid "Not enjoying the word \"sweeties\", only using it because Klaudia used it."
 msgstr ""
 
 #. src: us
@@ -142860,7 +140937,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "NotoSerifSC UI Black Outline::A"
+msgid "NotoSerifSC UI Black Outline"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -143592,13 +141669,6 @@ msgid "Nr@Er"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "NrY"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
 msgctxt "ui"
@@ -143688,13 +141758,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "N~A"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "N~N"
 msgstr ""
 
 #. src: dialog
@@ -143919,13 +141982,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "O9A"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "O;y?"
 msgstr ""
 
 #. src: raw:Transform
@@ -144327,13 +142383,6 @@ msgctxt "ui"
 msgid "O[A"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "O`y?"
-msgstr ""
-
 #. src: dialog
 #. emotion: Guttural and overwhelmed
 msgctxt "ui"
@@ -144342,7 +142391,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Obedient CitizenC"
+msgid "Obedient Citizen"
 msgstr ""
 
 #. src: us
@@ -146002,13 +144051,6 @@ msgctxt "ui"
 msgid "Oi}"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "Oj\"="
-msgstr ""
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Ok Ok, I pay it. No need for unnecessary force."
@@ -146776,13 +144818,6 @@ msgctxt "ui"
 msgid "OnDoesntHaveTask"
 msgstr ""
 
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "OnDoesntHaveTask#"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -147380,13 +145415,6 @@ msgstr ""
 #. skip: reviewed
 #, skip
 msgctxt "ui"
-msgid "OnQueueEmptyr"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
 msgid "OnReShowingDesiredItem"
 msgstr ""
 
@@ -147750,13 +145778,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Oo>"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "OoC@"
 msgstr ""
 
 #. src: dialog
@@ -148127,18 +146148,9 @@ msgctxt "ui"
 msgid "OpenOptionsMenu"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
+#. src: bundle
 msgctxt "ui"
 msgid "OpenRemoteCamera"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "OpenRemoteCamera*"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -148266,11 +146278,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Orbitron Superbold White"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Orbitron Superbold Whiter"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -148943,13 +146950,6 @@ msgctxt "ui"
 msgid "P\"A"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "P\"B"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -148997,13 +146997,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "P*B"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "P*w@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -149166,13 +147159,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "P7q@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "P8B"
 msgstr ""
 
@@ -149300,13 +147286,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "P?HR"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "P?JA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -149711,13 +147690,6 @@ msgid "PHAO"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PHe"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -149830,10 +147802,10 @@ msgid "PMA_ActivateComponent"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "PMA_ActivateRandomGameobject-"
+msgid "PMA_ActivateRandomGameobject"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -149861,48 +147833,6 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "PMA_AddHorny("
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_AddHorny*"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_AddHorny+"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_AddHorny-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_AddHorny0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_AddHorny4"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
 msgid "PMA_AddPerversion"
 msgstr ""
 
@@ -149914,10 +147844,10 @@ msgid "PMA_AreThereAnySaveGames"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "PMA_AttachObjectToOverworldCharacter("
+msgid "PMA_AttachObjectToOverworldCharacter"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -149932,20 +147862,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "PMA_AttachPrefabToOverworldCharacter"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_AttachPrefabToOverworldCharacter-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_AttachPrefabToOverworldCharacter0"
 msgstr ""
 
 #. src: bundle
@@ -150004,27 +147920,6 @@ msgctxt "ui"
 msgid "PMA_ClearSpineCharacterAnimation"
 msgstr ""
 
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_ClearSpineCharacterAnimation+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_ClearSpineCharacterAnimation-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_ClearSpineCharacterAnimation0"
-msgstr ""
-
 #. src: us
 #. skip: snake-case
 #, skip
@@ -150050,7 +147945,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "PMA_DisableLetterInScrambler0"
+msgid "PMA_DisableLetterInScrambler"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -150149,13 +148044,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "PMA_GameplayCutscene"
-msgstr ""
-
-#. src: bundle
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_GameplayCutscene)"
 msgstr ""
 
 #. src: bundle
@@ -150348,10 +148236,10 @@ msgid "PMA_Phonecall"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "PMA_PlayAddressableMusic,"
+msgid "PMA_PlayAddressableMusic"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -150375,18 +148263,11 @@ msgctxt "ui"
 msgid "PMA_PreloadAddressable"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_QueueMusicTracks"
-msgstr ""
-
 #. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "PMA_QueueMusicTracks*"
+msgid "PMA_QueueMusicTracks"
 msgstr ""
 
 #. src: bundle
@@ -150422,13 +148303,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "PMA_SetCameraFollowSpeed"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_SetCameraFollowSpeed*"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -150562,34 +148436,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "PMA_StartDoorPeeking"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_StartDoorPeeking\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_StartDoorPeeking+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "PMA_StartDoorPeeking-"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "PMA_StartDoorPeeking0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -150928,13 +148774,6 @@ msgctxt "ui"
 msgid "PX]"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "PZ >"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -151028,9 +148867,8 @@ msgid "Panel Title"
 msgstr ""
 
 #. src: dialog
-#. emotion: Terrified whisper
 msgctxt "ui"
-msgid "Panic and trauma setting in.p"
+msgid "Panic and trauma setting in."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -151454,7 +149292,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Pay 50fBT"
+msgid "Pay 50fB"
 msgstr ""
 
 #. src: dialog
@@ -152573,6 +150411,13 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
+msgid "Pinup_0.4_Calliach_MiniComic"
+msgstr ""
+
+#. src: raw:MonoBehaviour
+#. skip: snake-case
+#, skip
+msgctxt "ui"
 msgid "Pinup_0.4_Calliach_MiniComic - UNUSED"
 msgstr ""
 
@@ -152581,13 +150426,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Pinup_0.4_Calliach_MiniComic_NoDialogue"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "Pinup_0.4_Calliach_MiniComica"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -152777,13 +150615,6 @@ msgstr ""
 #. skip: short-token
 #, skip
 msgctxt "ui"
-msgid "Pj\"="
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
 msgid "Pj\"=^M"
 msgstr ""
 
@@ -152954,11 +150785,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Play Dialogue before Klaudia Interaction"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Play Dialogue before Klaudia Interaction+"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -154072,11 +151898,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Play-Regular SDF"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Play-Regular SDFBg"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -157142,13 +154963,6 @@ msgctxt "ui"
 msgid "QF?"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "QG@A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -157846,13 +155660,6 @@ msgctxt "ui"
 msgid "R8?\"d"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "R9+A"
-msgstr ""
-
 #. src: raw:BoxCollider
 #. skip: short-token
 #, skip
@@ -158352,13 +156159,6 @@ msgid "RTL?0t"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "RUU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "RUU\"@"
 msgstr ""
@@ -158725,9 +156525,8 @@ msgid "Realizing she slapped the customer in a fit of rage."
 msgstr ""
 
 #. src: dialog
-#. emotion: Self-deprecatingly amused
 msgctxt "ui"
-msgid "Realizing she's a bunny herself.9"
+msgid "Realizing she's a bunny herself."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -159063,34 +156862,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Redlight_Intro"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Redlightf"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Redlightl"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Redlightr"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Redlight|"
 msgstr ""
 
 #. src: bundle
@@ -160691,11 +158462,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Restore after lights"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Restore after lightsT"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -163677,7 +161443,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Sarahs Nightlifea"
+msgid "Sarahs Nightlife"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -164576,7 +162342,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "SemiBoldZ"
+msgid "SemiBold"
 msgstr ""
 
 #. src: dialog
@@ -164668,7 +162434,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Sentinel Type - BigNoodleToo SDF With ShadowY"
+msgid "Sentinel Type - BigNoodleToo SDF With Shadow"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -165655,17 +163421,17 @@ msgid "SetObject second parameter was neither \"1\", nor \"9\""
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "SetOrdererOffset)"
+msgid "SetOrdererOffset"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "SetOrdererTarget)"
+msgid "SetOrdererTarget"
 msgstr ""
 
 #. src: us
@@ -166147,7 +163913,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "SettingsLocalizationC"
+msgid "SettingsLocalization"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -167927,13 +165693,6 @@ msgctxt "ui"
 msgid "Sinister, Satisfied with the answer"
 msgstr ""
 
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "SinisterA"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -168953,9 +166712,8 @@ msgid "Snap out of it."
 msgstr ""
 
 #. src: dialog
-#. emotion: Sharp, self-aware realization
 msgctxt "ui"
-msgid "Snapping out of her horny tranceK"
+msgid "Snapping out of her horny trance"
 msgstr ""
 
 #. src: dialog
@@ -169538,9 +167296,8 @@ msgid "Someone like you deserves a little extra encouragement... Double the tip,
 msgstr ""
 
 #. src: dialog
-#. emotion: Slightly self-conscious
 msgctxt "ui"
-msgid "Someone's noticed you talking on the phone, and you're talking to them first before talking to Zoey.A"
+msgid "Someone's noticed you talking on the phone, and you're talking to them first before talking to Zoey."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -171212,9 +168969,8 @@ msgid "Starting room layout generation!"
 msgstr ""
 
 #. src: dialog
-#. emotion: Anxious and self-doubting
 msgctxt "ui"
-msgid "Starting to get distraught over the idea of losing your cat.F"
+msgid "Starting to get distraught over the idea of losing your cat."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -172038,9 +169794,8 @@ msgid "Stumble cutscene"
 msgstr ""
 
 #. src: dialog
-#. emotion: Self-deprecatingly amused
 msgctxt "ui"
-msgid "Stumbling over her own wordsY"
+msgid "Stumbling over her own words"
 msgstr ""
 
 #. src: dialog
@@ -172295,11 +170050,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Suitcase Bad End Final"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Suitcase Bad End]"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -173519,13 +171269,6 @@ msgctxt "ui"
 msgid "T'was a night of pleasantry and shared romance. Our love had no equal, nay the stars above could not match the depth of our passion!"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "T(Z"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
@@ -173682,13 +171425,6 @@ msgctxt "ui"
 msgid "T<o"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "T>'A"
-msgstr ""
-
 #. src: raw:SpriteShapeRenderer
 #. skip: short-token
 #, skip
@@ -173792,13 +171528,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "TA["
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "TA_"
 msgstr ""
 
 #. src: raw:Transform
@@ -174103,13 +171832,6 @@ msgctxt "ui"
 msgid "TWC"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "TZ$?"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
@@ -174150,13 +171872,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "T^=d"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "Ta)A"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -174976,9 +172691,8 @@ msgid "TakeShower"
 msgstr ""
 
 #. src: dialog
-#. emotion: Self-deprecatingly amused
 msgctxt "ui"
-msgid "Taken by surprise by the reaction of the customer. Didn't think about *why* the customer would want to see her tits until now. Realizing it's because she's hot, which she can't accept but makes her feel good.'"
+msgid "Taken by surprise by the reaction of the customer. Didn't think about *why* the customer would want to see her tits until now. Realizing it's because she's hot, which she can't accept but makes her feel good."
 msgstr ""
 
 #. src: dialog
@@ -175689,9 +173403,8 @@ msgid "Tentacle penetrates her ass"
 msgstr ""
 
 #. src: dialog
-#. emotion: Sharp, clinical, detached
 msgctxt "ui"
-msgid "Tentacle thrusts into her pussy.'"
+msgid "Tentacle thrusts into her pussy."
 msgstr ""
 
 #. src: bundle
@@ -176858,9 +174571,8 @@ msgid "The \"Hhh\" is a quick breath to collect herself"
 msgstr ""
 
 #. src: dialog
-#. emotion: Sharp and incredulous
 msgctxt "ui"
-msgid "The \"What?!\" is not a question, but an exclamation. Calling out Zoeyk"
+msgid "The \"What?!\" is not a question, but an exclamation. Calling out Zoey"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -176897,7 +174609,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "The Cougar's Denp"
+msgid "The Cougar's Den"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -177134,9 +174846,8 @@ msgid "The last thing we need is you getting arrested when we're so close to fin
 msgstr ""
 
 #. src: dialog
-#. emotion: Heavy, intoxicated, and breathless
 msgctxt "ui"
-msgid "The lewd gas has taken her over.."
+msgid "The lewd gas has taken her over."
 msgstr ""
 
 #. src: dialog
@@ -178092,13 +175803,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ThirdCrisis.Minigames.ShowKeypad"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ThirdCrisis.Minigames.ShowKeypad*"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -179576,14 +177280,12 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Tool Pickup"
+msgid "Tool"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "Tool$"
+msgid "Tool Pickup"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -179998,10 +177700,10 @@ msgid "Train_Car_Passenger_Middle_Benches"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "Train_Car_Passenger_Middle_Benches_Empty!"
+msgid "Train_Car_Passenger_Middle_Benches_Empty"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -180706,7 +178408,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "Transit_SexScene_3_Yes 1\""
+msgid "Transit_SexScene_3_Yes 1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -181061,9 +178763,8 @@ msgid "TryMovingUp"
 msgstr ""
 
 #. src: dialog
-#. emotion: Strained and desperate
 msgctxt "ui"
-msgid "Trying so hard to remain quiet as she comes up to an orgasm.="
+msgid "Trying so hard to remain quiet as she comes up to an orgasm."
 msgstr ""
 
 #. src: dialog
@@ -181128,9 +178829,8 @@ msgid "Trying to stop yourself from spiraling."
 msgstr ""
 
 #. src: dialog
-#. emotion: Overwhelmed and breathless
 msgctxt "ui"
-msgid "Trying to think of the blocker but overwhelmed with the lewd gasC"
+msgid "Trying to think of the blocker but overwhelmed with the lewd gas"
 msgstr ""
 
 #. src: bundle
@@ -181242,13 +178942,6 @@ msgstr ""
 #. src: field:DisplayName
 msgctxt "ui"
 msgid "Tube"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "Tube#"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -182478,13 +180171,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "UK>P"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "UM>"
 msgstr ""
 
@@ -182703,13 +180389,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "UUUUUU?@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "UUl{"
 msgstr ""
 
 #. src: raw:Transform
@@ -185039,13 +182718,6 @@ msgid "Utilizing the SLUT Box"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Uu;"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Uwa!"
 msgstr ""
@@ -185185,27 +182857,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "V:J?"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "V;)A"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "V;)A{"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "V<RA"
 msgstr ""
 
 #. src: raw:Transform
@@ -185560,13 +183211,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "VUUUUU)@733333"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "VUuc"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -186907,13 +184551,6 @@ msgctxt "ui"
 msgid "V~l@("
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "W 5A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -187298,10 +184935,8 @@ msgid "WARNING: Setting FPS lower than normal may make the game unplayable!"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "WASD$"
+msgid "WASD"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -187452,27 +185087,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "WPop"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "WR^@s%"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "WUU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "WUUUU"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -187732,11 +185346,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Wait a frame"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Wait a frame6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -189678,11 +187287,6 @@ msgstr ""
 #. src: field:DisplayName
 msgctxt "ui"
 msgid "Warm Embrace"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Warm EmbraceI"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -191897,16 +189501,14 @@ msgid "Which room did we pick?"
 msgstr ""
 
 #. src: dialog
-#. emotion: Softly breathless and intimate
 msgctxt "ui"
-msgid "While making out (each word in between kisses)"
+msgid "While making out"
 msgstr ""
 
 #. src: dialog
-#. skip: reviewed
-#, skip
+#. emotion: Softly breathless and intimate
 msgctxt "ui"
-msgid "While making out>"
+msgid "While making out (each word in between kisses)"
 msgstr ""
 
 #. src: dialog
@@ -191932,9 +189534,8 @@ msgid "Whispering."
 msgstr ""
 
 #. src: dialog
-#. emotion: Gently intimate and soothing
 msgctxt "ui"
-msgid "Whispers into Zoeys ear.B"
+msgid "Whispers into Zoeys ear."
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -192989,13 +190590,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "Wr3"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "Wr?"
 msgstr ""
 
@@ -193117,7 +190711,7 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "X)l@"
+msgid "X)l"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -193470,13 +191064,6 @@ msgctxt "ui"
 msgid "XK-"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "XK|?"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -193524,13 +191111,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "XOy?"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "XPI@"
 msgstr ""
 
 #. src: bundle
@@ -193601,13 +191181,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "XUUUUU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "XVc"
 msgstr ""
 
 #. src: raw:Transform
@@ -194250,13 +191823,6 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "XtC"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
 msgid "XuB"
 msgstr ""
 
@@ -194744,13 +192310,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "YAV$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "YA_"
 msgstr ""
 
 #. src: raw:Transform
@@ -195444,9 +193003,8 @@ msgctxt "ui"
 msgid "Yeah, you got it Boss. See you then."
 msgstr ""
 
-#. src: dialog
-#. emotion: Playful and teasing
-msgctxt "speaker:Zoey"
+#. src: bundle
+msgctxt "ui"
 msgid "Yeah, you got me real good. Now about my pay..."
 msgstr ""
 
@@ -197514,9 +195072,8 @@ msgid "You're disappointed, but get cut off by the phone hanging up."
 msgstr ""
 
 #. src: dialog
-#. emotion: Softly self-mocking
 msgctxt "ui"
-msgid "You're disappointed.C"
+msgid "You're disappointed."
 msgstr ""
 
 #. src: dialog
@@ -198288,13 +195845,6 @@ msgctxt "ui"
 msgid "Z B"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Z J"
-msgstr ""
-
 #. src: raw:BoxCollider
 #. skip: short-token
 #, skip
@@ -198439,13 +195989,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "Z<s?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "Z<x@"
 msgstr ""
 
 #. src: raw:Transform
@@ -198674,7 +196217,7 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "ZC%A@"
+msgid "ZC%A"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -199058,7 +196601,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Zero\""
+msgid "Zero"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -199799,13 +197342,6 @@ msgctxt "ui"
 msgid "Zx?N"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "ZyH@"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -200048,13 +197584,6 @@ msgctxt "ui"
 msgid "[PATIENT] will undergo various orientation tests before beginning [TREATMENT]. If successful, [TREATMENT] will repeat daily."
 msgstr ""
 
-#. src: raw:SphereCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "[RC?"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "[REDACTED]"
@@ -200129,13 +197658,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "[aC"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "[d`B"
 msgstr ""
 
 #. src: raw:Transform
@@ -200327,32 +197849,11 @@ msgctxt "ui"
 msgid "\\uA"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "\\xz?"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
 msgid "\\~LW"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "]%MA{"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "]=EA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -200510,13 +198011,6 @@ msgid "]kQ?6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "]qAA"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -200556,13 +198050,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "^$?Cu"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "^4AAh"
 msgstr ""
 
 #. src: raw:SpriteRenderer
@@ -200731,13 +198218,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "^TA"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "^V'A"
 msgstr ""
 
 #. src: raw:Transform
@@ -201470,13 +198950,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "`!q?P"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "`\"BK"
 msgstr ""
 
@@ -201855,13 +199328,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "`VK?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "`XB"
 msgstr ""
 
@@ -202023,13 +199489,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "`cQ?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "`db"
 msgstr ""
 
@@ -202107,13 +199566,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "`gB"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "`iB"
 msgstr ""
 
@@ -202152,13 +199604,6 @@ msgctxt "ui"
 msgid "`kQ"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "`mq@"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -202192,13 +199637,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "`pL"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "`qWA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -202332,13 +199770,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "a\"B"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "a#Q?"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -203105,10 +200536,8 @@ msgid "a6718efc-4768-4319-aaa6-249344f63974"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "a686154a046ce194d8c65aa862401ee2f"
+msgid "a686154a046ce194d8c65aa862401ee2"
 msgstr ""
 
 #. src: bundle
@@ -203126,10 +200555,8 @@ msgid "a6ca1a90-da1b-4821-bd97-5dde0b4fb892"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "a6cd44ed1ec956b468bc1534cb639ec80"
+msgid "a6cd44ed1ec956b468bc1534cb639ec8"
 msgstr ""
 
 #. src: bundle
@@ -203252,10 +200679,8 @@ msgid "a7bcfd5131ad346408145bfb407e0b9f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
 msgctxt "ui"
-msgid "a7c66972460069549a6f77b45c3406ab/"
+msgid "a7c66972460069549a6f77b45c3406ab"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -203301,10 +200726,8 @@ msgid "a7eb11a9-c817-490e-b200-8f8f7fa38cb3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "a807f6a2128f8244599104498da5a7d2z"
+msgid "a807f6a2128f8244599104498da5a7d2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -204445,18 +201868,11 @@ msgctxt "ui"
 msgid "actions/dancing/dance4"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "actions/faint/faint_fall"
-msgstr ""
-
 #. src: bundle
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "actions/faint/faint_fall4"
+msgid "actions/faint/faint_fall"
 msgstr ""
 
 #. src: bundle
@@ -204611,13 +202027,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "actions/lewd/masturbation/masturbate_standing_orgasm"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "actions/lewd/masturbation/masturbate_standing_orgasm5"
 msgstr ""
 
 #. src: bundle
@@ -205422,10 +202831,8 @@ msgid "ad61474d26afa9140acac4c1d515f6a0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ad66b27fe7faf7042ae9160e080be662e"
+msgid "ad66b27fe7faf7042ae9160e080be662"
 msgstr ""
 
 #. src: bundle
@@ -205443,10 +202850,8 @@ msgid "ad852602-5ac9-4aa3-a1b8-e65c6b28fd1b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ad8facfe25ff83145adece8a9f1a1ed3a"
+msgid "ad8facfe25ff83145adece8a9f1a1ed3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -205523,10 +202928,8 @@ msgid "addZ"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ade12c1667fae294a89e6ecef16e7b04K"
+msgid "ade12c1667fae294a89e6ecef16e7b04"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -205712,10 +203115,8 @@ msgid "af7d15fc363bbf24a92ced74744d370c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "af81d263b1d37ab478744945de2c4ab8F"
+msgid "af81d263b1d37ab478744945de2c4ab8"
 msgstr ""
 
 #. src: bundle
@@ -205879,13 +203280,6 @@ msgctxt "ui"
 msgid "aq>"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "aqAA"
-msgstr ""
-
 #. src: raw:AudioMixerGroupController
 #. skip: short-token
 #, skip
@@ -205943,6 +203337,11 @@ msgctxt "ui"
 msgid "as?"
 msgstr ""
 
+#. src: bundle
+msgctxt "ui"
+msgid "asmr"
+msgstr ""
+
 #. src: dialog
 #. emotion: Releasing tension with pure joy
 msgctxt "ui"
@@ -205953,20 +203352,6 @@ msgstr ""
 #. emotion: Soft ASMR whisper
 msgctxt "ui"
 msgid "asmr whispering (not a full on whisper, but like a really soft spoken asmr-esque voice. the following lines are the same.)"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "asmr*"
-msgstr ""
-
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "asmr["
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -206043,13 +203428,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "a{z@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "b ]@K"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -206200,17 +203578,13 @@ msgid "b0adbc0b-accd-45e8-bba6-ff8207fe6624"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b0c443210337dba45b15d9f161ff34317"
+msgid "b0c443210337dba45b15d9f161ff3431"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b0d839e3e02a1ee41a542e1326bcc659e"
+msgid "b0d839e3e02a1ee41a542e1326bcc659"
 msgstr ""
 
 #. src: bundle
@@ -206333,10 +203707,8 @@ msgid "b182b417c2793d64ab318296a4d71407"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b1853cb15d1615748bf018922b3d7caff"
+msgid "b1853cb15d1615748bf018922b3d7caf"
 msgstr ""
 
 #. src: bundle
@@ -206585,10 +203957,8 @@ msgid "b3b7c12866509f34ebd392b95ac4289a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b3bb8646fc3a40347a7fdbde4ea1fbcag"
+msgid "b3bb8646fc3a40347a7fdbde4ea1fbca"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -206627,10 +203997,8 @@ msgid "b3f66d0b-7751-423f-908b-a11c5bd95930"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b3faa251114d4714b9488caa48ab7851p"
+msgid "b3faa251114d4714b9488caa48ab7851"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -206788,10 +204156,8 @@ msgid "b560b018db2a8694c8be5a5048a1031b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "b569e91d53ab62e4ca7c5432fd4ef9bd?"
+msgid "b569e91d53ab62e4ca7c5432fd4ef9bd"
 msgstr ""
 
 #. src: bundle
@@ -207466,13 +204832,6 @@ msgctxt "ui"
 msgid "bR>"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "bS&Al"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -207506,13 +204865,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "bZ@"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "b\\M@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -207551,10 +204903,8 @@ msgid "ba4fd26f-7b89-43ec-82c2-f0c9d165b968"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ba66403c1858ae54195b370e407c2021V"
+msgid "ba66403c1858ae54195b370e407c2021"
 msgstr ""
 
 #. src: bundle
@@ -207961,10 +205311,8 @@ msgid "bcefd14bdd510244082f9cc3d3b1d1df"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "bcf8067d0caeba4499aa989b9d411d9e9"
+msgid "bcf8067d0caeba4499aa989b9d411d9e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -208045,10 +205393,8 @@ msgid "bd78b947d57a00a4b854927f0364db99"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "bd791db6f42a6954dbe352019ef85265@"
+msgid "bd791db6f42a6954dbe352019ef85265"
 msgstr ""
 
 #. src: bundle
@@ -208136,10 +205482,8 @@ msgid "be40e17d-cc37-40a1-b613-69f00a635ee9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "be492f9f719a98042a7e8285b7e3c3f0~"
+msgid "be492f9f719a98042a7e8285b7e3c3f0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -208186,7 +205530,7 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "bearcore\""
+msgid "bearcore"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -208748,13 +206092,6 @@ msgctxt "ui"
 msgid "c#E"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "c#dA"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -208812,10 +206149,8 @@ msgid "c02753a99d57c364593dd1dbca149147"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c0386d44ea54d52438c47f0645c083d91"
+msgid "c0386d44ea54d52438c47f0645c083d9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -208938,10 +206273,8 @@ msgid "c120c403-5ef8-4320-841c-70bfd119b5c9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c12d9f37cfebe8b48b799f838a6dfb23?"
+msgid "c12d9f37cfebe8b48b799f838a6dfb23"
 msgstr ""
 
 #. src: bundle
@@ -209001,10 +206334,8 @@ msgid "c1b74926-1998-4c51-8a22-f496db84f91b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c1c34e3452a152442830ecd9e155be92A"
+msgid "c1c34e3452a152442830ecd9e155be92"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -209169,10 +206500,8 @@ msgid "c2fc92b6-b612-441e-a017-10cf3be147fc"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c30a64a855f1493478eb8e8679ed2206N"
+msgid "c30a64a855f1493478eb8e8679ed2206"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -209239,10 +206568,8 @@ msgid "c36a3c9e-bce7-462a-983c-5d44d3200991"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c36aaf0f6fa79d249971886301198460C"
+msgid "c36aaf0f6fa79d249971886301198460"
 msgstr ""
 
 #. src: bundle
@@ -209372,10 +206699,8 @@ msgid "c4596a63-8256-4be8-ad77-8092b7071cb1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c466e89299a9a2546b08aa8c037449cdD"
+msgid "c466e89299a9a2546b08aa8c037449cd"
 msgstr ""
 
 #. src: bundle
@@ -209540,10 +206865,8 @@ msgid "c54b44ab-84cf-427b-89c9-cd59e72e9d9b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c54c76cb201470c4e9a3c01498eb1bc6Z"
+msgid "c54c76cb201470c4e9a3c01498eb1bc6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -209617,10 +206940,8 @@ msgid "c5f8e2bf230db454fb8f34f3b038e13f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c60e50e8dca560345adbd72ef42e1a237"
+msgid "c60e50e8dca560345adbd72ef42e1a23"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -209939,10 +207260,8 @@ msgid "c8d3fb702fe7f454cbe5d60b2839a9df"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c91335131f847a9418da9bcd72a52e43?"
+msgid "c91335131f847a9418da9bcd72a52e43"
 msgstr ""
 
 #. src: bundle
@@ -210016,10 +207335,8 @@ msgid "c9f6d0e7bc8541498c9a4799ba184ede"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "c9ff6642cae20814aad47b46a1f7f18en"
+msgid "c9ff6642cae20814aad47b46a1f7f18e"
 msgstr ""
 
 #. src: raw:Transform
@@ -210408,6 +207725,11 @@ msgid "cab-5d5ebec56be24d2c49b7aa54d2589171"
 msgstr ""
 
 #. src: field:m_Dependencies
+msgctxt "ui"
+msgid "cab-9d4f0e53e15b91894aa005da775f9775"
+msgstr ""
+
+#. src: field:m_Dependencies
 #. skip: reviewed
 #, skip
 msgctxt "ui"
@@ -210415,10 +207737,8 @@ msgid "cab-a904a4361130406e4201ce349c1a2643"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "caf2321817956464b898ea06d73ec2a1T"
+msgid "caf2321817956464b898ea06d73ec2a1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -210443,13 +207763,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "cancelOnExit"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "cancelOnExit0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -210878,10 +208191,8 @@ msgid "ce011b08833cdde498d96ed92dbff634"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ce08578083a6cee48b4f5235db4c75c0F"
+msgid "ce08578083a6cee48b4f5235db4c75c0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -210892,10 +208203,8 @@ msgid "ce13e2de-e6b7-4889-a78c-549f6b145a66"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
 msgctxt "ui"
-msgid "ce1d43ddfcc52574081a9779dd030ce0/"
+msgid "ce1d43ddfcc52574081a9779dd030ce0"
 msgstr ""
 
 #. src: bundle
@@ -211081,10 +208390,8 @@ msgid "cf461949-ad2e-4e6c-8605-e3a92da501b4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "cf47eeb44e8317340bb8fdc935945384F"
+msgid "cf47eeb44e8317340bb8fdc935945384"
 msgstr ""
 
 #. src: bundle
@@ -211432,13 +208739,6 @@ msgid "crawling"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ctc<"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "cube"
 msgstr ""
@@ -211717,10 +209017,8 @@ msgid "d17f2f67-4c22-4901-995a-7d1c2459373c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d1877939f98d3ef4e8adbc0926511d8e0"
+msgid "d1877939f98d3ef4e8adbc0926511d8e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -211752,10 +209050,8 @@ msgid "d21e8fbc-2569-4a5e-af68-7aa96a80df7e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d24133ccac359fa45b6bb7114e1bc743M"
+msgid "d24133ccac359fa45b6bb7114e1bc743"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -211850,10 +209146,8 @@ msgid "d31ac757af6d708499884e685d1a907b"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d31d6a35b4d1d754ebc006cd55b2a53f%"
+msgid "d31d6a35b4d1d754ebc006cd55b2a53f"
 msgstr ""
 
 #. src: bundle
@@ -211885,10 +209179,8 @@ msgid "d34d6687-cfd2-43d6-9973-50104747cdd4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d352ffe51eac0fd458f381411e696e1a="
+msgid "d352ffe51eac0fd458f381411e696e1a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -211920,10 +209212,8 @@ msgid "d39f85b8b5577334483e62171a719757"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d3aa37f8-30c1-454f-b4f5-e846ce924b48!"
+msgid "d3aa37f8-30c1-454f-b4f5-e846ce924b48"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -211990,10 +209280,8 @@ msgid "d42e926e-b4e9-4f3b-9c74-4aa4d42ed45f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d435ff81ac57cc344a350f6e90f1b6817"
+msgid "d435ff81ac57cc344a350f6e90f1b681"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -212193,10 +209481,8 @@ msgid "d5cf3ef66d278d149afcaf68f63b523f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d5d5d963cb8b27a4c872c47046a40687P"
+msgid "d5d5d963cb8b27a4c872c47046a40687"
 msgstr ""
 
 #. src: bundle
@@ -212263,10 +209549,8 @@ msgid "d65c8f3646c53f149b3db803d1a33491"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d6690a930cca03049bafe27fd0125dd9N"
+msgid "d6690a930cca03049bafe27fd0125dd9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -212417,17 +209701,13 @@ msgid "d717a8df9a815154c9f40a90f188a41f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d7240d9336e9bc6448ebf692453c5f29k"
+msgid "d7240d9336e9bc6448ebf692453c5f29"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d734bce3031a0874e94a05bf2d79bf891"
+msgid "d734bce3031a0874e94a05bf2d79bf89"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -212592,10 +209872,8 @@ msgid "d8178cf8-d2e6-430c-8620-a3f61bb08370"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d8203b0b2041d5d47b96b124e1db2a56!"
+msgid "d8203b0b2041d5d47b96b124e1db2a56"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -212634,10 +209912,8 @@ msgid "d892363a-c9f2-4f2d-a8a7-459ee0732b27"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d89b92c428bdfa9488c4bf95c2b3ef9eJ"
+msgid "d89b92c428bdfa9488c4bf95c2b3ef9e"
 msgstr ""
 
 #. src: bundle
@@ -212718,10 +209994,8 @@ msgid "d92f2a1cd04c7964f89ce3d773df307d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "d944824ad11732144b0975443f990eaeK"
+msgid "d944824ad11732144b0975443f990eae"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -213402,10 +210676,8 @@ msgid "db8e4b9928f68c249bedaccdca4228aa"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "db9b612e015822b4da0ee7631e04fb6ek"
+msgid "db9b612e015822b4da0ee7631e04fb6e"
 msgstr ""
 
 #. src: bundle
@@ -213640,10 +210912,8 @@ msgid "ddde6f0d1daaf7a4daece91336d1ce1a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ddeb36d84e7777c4dab7bca8a8f5d6ee!"
+msgid "ddeb36d84e7777c4dab7bca8a8f5d6ee"
 msgstr ""
 
 #. src: bundle
@@ -213886,10 +211156,8 @@ msgid "df464708-7370-4527-8025-9a5503171f83"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "df60c19c8cc7e86419b69e205f1846de@"
+msgid "df60c19c8cc7e86419b69e205f1846de"
 msgstr ""
 
 #. src: bundle
@@ -214107,10 +211375,8 @@ msgid "doesn't have the lineId"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "dominant9"
+msgid "dominant"
 msgstr ""
 
 #. src: bundle
@@ -214146,10 +211412,8 @@ msgid "dowA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "down$"
+msgid "down"
 msgstr ""
 
 #. src: raw:Transform
@@ -214241,25 +211505,11 @@ msgctxt "ui"
 msgid "dz?I"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "d~2@m"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
 msgid "e!B"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "e$N"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -214375,10 +211625,8 @@ msgid "e08a9740e8fedbf4abbfd08c8fd52d2e"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "e096e2473b8df6745b0e3e72dc7f2bca("
+msgid "e096e2473b8df6745b0e3e72dc7f2bca"
 msgstr ""
 
 #. src: bundle
@@ -214431,10 +211679,8 @@ msgid "e10baf08-30a3-48c1-852e-4271032aae09"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "e10d03d62e555ad45889921b97f32343m"
+msgid "e10d03d62e555ad45889921b97f32343"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -214529,10 +211775,8 @@ msgid "e1924e7d-0759-4dc9-9198-9231d3960a09"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "e1a39d14789ccb44f90b8fb90e7a91c6'"
+msgid "e1a39d14789ccb44f90b8fb90e7a91c6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -215542,10 +212786,8 @@ msgid "e917f8da-5a61-4098-be34-41e65ec0788f"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "e92329cde53a1d243a86de2e64374507!"
+msgid "e92329cde53a1d243a86de2e64374507"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -215857,10 +213099,8 @@ msgid "ea08a468a3307d54abba47edd332c977"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ea195db44c3c1cf4d9ac39d87aa18a14\\"
+msgid "ea195db44c3c1cf4d9ac39d87aa18a14"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -216032,10 +213272,8 @@ msgid "eb5a3f88-31c4-433a-86cc-16ff7e7bacd9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "eb60e8f5a7023df47949031288e4b9e9e"
+msgid "eb60e8f5a7023df47949031288e4b9e9"
 msgstr ""
 
 #. src: bundle
@@ -216102,10 +213340,8 @@ msgid "ebbfe89e-abd5-4e02-bcad-9b5141b77de6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ebcf116ec6d96e640bb6457a552b996eP"
+msgid "ebcf116ec6d96e640bb6457a552b996e"
 msgstr ""
 
 #. src: bundle
@@ -216585,10 +213821,8 @@ msgid "ef92cc5a-1b67-42a3-8f25-29ab93506a84"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "ef9da6baf8ac4e641b765b1221c6d085Q"
+msgid "ef9da6baf8ac4e641b765b1221c6d085"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -216620,10 +213854,8 @@ msgid "efb7e28d933c8274f982cedabe929a5d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "efbf6a679ccb1d24bb312d281d4582ebN"
+msgid "efbf6a679ccb1d24bb312d281d4582eb"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -216659,11 +213891,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "effff"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "egv"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -216800,13 +214027,6 @@ msgctxt "ui"
 msgid "equalEvent"
 msgstr ""
 
-#. src: raw:SphereCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "er/?"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "erversion"
@@ -216876,13 +214096,6 @@ msgid "everyFrameOption"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "everyFrameOption)"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -216920,13 +214133,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "expressionadditive/blush"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "expressionadditive/blush\""
 msgstr ""
 
 #. src: bundle
@@ -216983,13 +214189,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "expressionadditive/sweat"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "expressionadditive/sweat'"
 msgstr ""
 
 #. src: bundle
@@ -218060,7 +215259,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "extras/bodymarkings/hickeys/boob_front_1("
+msgid "extras/bodymarkings/hickeys/boob_front_1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -218102,21 +215301,21 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "extras/bodymarkings/hickeys/legs_front_1("
+msgid "extras/bodymarkings/hickeys/legs_front_1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "extras/bodymarkings/hickeys/legs_front_2("
+msgid "extras/bodymarkings/hickeys/legs_front_2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "extras/bodymarkings/hickeys/legs_front_3("
+msgid "extras/bodymarkings/hickeys/legs_front_3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -218441,13 +215640,6 @@ msgctxt "ui"
 msgid "ezE"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "e~DA"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -218540,10 +215732,8 @@ msgid "f019a61c-11d2-4b2a-a731-f45e2699d4a1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f02fd816598c75447bf860b0b109addc<"
+msgid "f02fd816598c75447bf860b0b109addc"
 msgstr ""
 
 #. src: bundle
@@ -218715,10 +215905,8 @@ msgid "f1ab85dc-a8b4-45cc-8428-028bf6dac10e"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f1b0845e9ab99e14a9784df1cd1b1006n"
+msgid "f1b0845e9ab99e14a9784df1cd1b1006"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219107,10 +216295,8 @@ msgid "f51ac98ed15942e4b3c2d4d933d98b41.bundle"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f53899bb5f9b33242b36e5c4d6c021ea<"
+msgid "f53899bb5f9b33242b36e5c4d6c021ea"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219121,10 +216307,8 @@ msgid "f5395942-9d78-4155-b3af-5aa6e6d83a29"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f5468d0e229070244a92e9b1ff737b47B"
+msgid "f5468d0e229070244a92e9b1ff737b47"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219135,10 +216319,8 @@ msgid "f55748e4"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f57710486d2445143926bd881929944dk"
+msgid "f57710486d2445143926bd881929944d"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219436,10 +216618,8 @@ msgid "f7475773-fbef-42bb-8082-91e4dc4f0cf7"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f79c6dc8d54aff440a4ae2e2fa5accdc0"
+msgid "f79c6dc8d54aff440a4ae2e2fa5accdc"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -219464,10 +216644,8 @@ msgid "f7b067b7-f353-4c0a-90f3-113c49a8befd"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f7b0ba8e534b6b74791d74f0bc1d1091="
+msgid "f7b0ba8e534b6b74791d74f0bc1d1091"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219527,10 +216705,8 @@ msgid "f816cd23-8a03-4287-90cd-3e94478f0193"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f820bc74b8402974b889b9822b6d566ag"
+msgid "f820bc74b8402974b889b9822b6d566a"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -219618,10 +216794,8 @@ msgid "f8caaa1fd4407f0488f2cba33c0ac722"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f8cd98426b6b5644985aad5dd414b91aY"
+msgid "f8cd98426b6b5644985aad5dd414b91a"
 msgstr ""
 
 #. src: bundle
@@ -219667,10 +216841,8 @@ msgid "f916984a877241b45b68eceef7b7b468"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "f92ccd90660aa3649ae81f75bd040aa8p"
+msgid "f92ccd90660aa3649ae81f75bd040aa8"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -220701,13 +217873,6 @@ msgctxt "ui"
 msgid "fdfbf520-3f1c-4433-8ee1-b97012c6b5e6"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "fdj@"
-msgstr ""
-
 #. src: bundle
 #. skip: reviewed
 #, skip
@@ -220812,7 +217977,7 @@ msgctxt "ui"
 msgid "female_light"
 msgstr ""
 
-#. src: raw:MonoBehaviour
+#. src: raw:RectTransform
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -221071,13 +218236,6 @@ msgctxt "ui"
 msgid "ff6?33C?"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "ff6@5"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: reviewed
 #, skip
@@ -221111,20 +218269,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ff9f6eefe0a13d24a9b71e15034f8019"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "ff:A{"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "ff:B"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -221169,13 +218313,6 @@ msgctxt "ui"
 msgid "ffJB"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "ffNA"
-msgstr ""
-
 #. src: raw:RectTransform
 #. skip: short-token
 #, skip
@@ -221188,13 +218325,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ffPB"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ffV@R"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -221351,18 +218481,11 @@ msgctxt "ui"
 msgid "fff?gff?"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
+#. src: raw:SpriteRenderer
+#. skip: short-token
 #, skip
 msgctxt "ui"
 msgid "fff?{"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "fffA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -221452,13 +218575,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "ffr@"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "ffv@"
 msgstr ""
 
 #. src: raw:SpriteRenderer
@@ -221821,13 +218937,6 @@ msgctxt "ui"
 msgid "g=D"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "g?3Aq="
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -222071,13 +219180,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "gV>XSz?H"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "gV_A"
 msgstr ""
 
 #. src: raw:Transform
@@ -222676,13 +219778,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "h*5T."
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "h/*A"
 msgstr ""
 
 #. src: raw:Transform
@@ -223629,13 +220724,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "hf&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "hf&A"
 msgstr ""
 
@@ -224015,21 +221103,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "https://nita.uwu.ai/+"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "https://nita.uwu.ai/3"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "https://nita.uwu.ai/:"
+msgid "https://nita.uwu.ai/"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -224183,13 +221257,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "https://www.patreon.com/inspyart%"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "https://www.patreon.com/ratedehcs"
 msgstr ""
 
@@ -224211,7 +221278,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "https://x.com/1500sumire9"
+msgid "https://x.com/1500sumire"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -224226,13 +221293,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "https://x.com/Iceagi"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "https://x.com/Iceagi0"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -224427,13 +221487,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "hz8"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "hzdAz"
 msgstr ""
 
 #. src: raw:Transform
@@ -224956,10 +222009,8 @@ msgid "indexOutOfRange"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "insecureG"
+msgid "insecure"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -225428,13 +222479,6 @@ msgctxt "ui"
 msgid "jAm"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "jB5?"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -225694,11 +222738,6 @@ msgstr ""
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "jffff"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "jfffff"
 msgstr ""
 
@@ -225724,13 +222763,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "jim"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "jiq?Z"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -226294,13 +223326,6 @@ msgctxt "ui"
 msgid "kEj?O"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "kH&A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -226419,13 +223444,6 @@ msgstr ""
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "knicknack"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "kr{A"
 msgstr ""
 
 #. src: raw:Transform
@@ -226910,13 +223928,6 @@ msgctxt "ui"
 msgid "lBq=;"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "lC*A"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
@@ -227157,13 +224168,6 @@ msgid "left lock open?"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "left$"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "leftbutton"
 msgstr ""
@@ -227267,13 +224271,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "lh="
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "li?"
 msgstr ""
 
 #. src: raw:Transform
@@ -227979,13 +224976,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "lq0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "lq^@"
 msgstr ""
 
@@ -228190,13 +225180,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "m4`A"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "m6J?"
 msgstr ""
 
 #. src: raw:SpriteRenderer
@@ -228540,13 +225523,6 @@ msgid "manualUI"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "manualUI/"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
@@ -228629,11 +225605,6 @@ msgctxt "ui"
 msgid "mdO?j@#@"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "mdt"
-msgstr ""
-
 #. src: bundle
 #. rich_text: menu! Select an option...</i>
 msgctxt "ui"
@@ -228656,35 +225627,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "messy_Blong strands1\"w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands1]l"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
 msgid "messy_Blong strands2"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands2\"w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands2]l"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -228698,35 +225641,7 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "messy_Blong strands3\"w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands3]l"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
 msgid "messy_Blong strands4"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands4\"w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "messy_Blong strands4]l"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -229325,13 +226240,6 @@ msgid "nR@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "nUU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -229378,20 +226286,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "n\\A"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "n\\j?"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "n_)?j"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -230591,13 +227485,6 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "outfit_FStockingKneeo"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
 msgid "outfit_FUSleeve"
 msgstr ""
 
@@ -230735,13 +227622,6 @@ msgid "outfit_pants"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "outfit_pants$w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
@@ -230767,13 +227647,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "outfit_tie_frontx+{>x+{>x+{>"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "outfit_tie_front|^"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -231432,13 +228305,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "outfits/customer/feet/punk_shoes"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "outfits/customer/feet/punk_shoes#"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -233226,13 +230092,6 @@ msgctxt "ui"
 msgid "p/Bs"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "p18@w"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -233443,13 +230302,6 @@ msgctxt "ui"
 msgid "p=*@d"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "p=:@h"
-msgstr ""
-
 #. src: raw:SpriteRenderer
 #. skip: short-token
 #, skip
@@ -233518,13 +230370,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "p>B"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "p>l"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -234123,13 +230968,6 @@ msgstr ""
 #. skip: short-token
 #, skip
 msgctxt "ui"
-msgid "pRJ@"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
 msgid "pSZ@Dv1@"
 msgstr ""
 
@@ -234278,13 +231116,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "p`D"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "pa*@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -234872,13 +231703,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "pn6"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "po;"
 msgstr ""
 
@@ -235265,11 +232089,6 @@ msgctxt "ui"
 msgid "py+?"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "pyd"
-msgstr ""
-
 #. src: raw:BoxCollider
 #. skip: short-token
 #, skip
@@ -235480,13 +232299,6 @@ msgctxt "ui"
 msgid "q=:@x6f"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "q=<B{"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -235526,13 +232338,6 @@ msgstr ""
 #. skip: no-word
 #, skip
 msgctxt "ui"
-msgid "q=J"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
 msgid "q=J?"
 msgstr ""
 
@@ -235548,13 +232353,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "q=J?R"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "q=J?`"
 msgstr ""
 
 #. src: raw:Transform
@@ -235620,13 +232418,6 @@ msgctxt "ui"
 msgid "q=R"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "q=V"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -235653,13 +232444,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "q=d;"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "q=fA"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -235697,8 +232481,8 @@ msgctxt "ui"
 msgid "q=xA"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
+#. src: raw:Transform
+#. skip: short-token
 #, skip
 msgctxt "ui"
 msgid "q=z@"
@@ -236099,13 +232883,6 @@ msgctxt "ui"
 msgid "r*A"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "r.6@K"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -236195,13 +232972,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "r@33s"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "r@EA\\"
 msgstr ""
 
 #. src: raw:Transform
@@ -236407,13 +233177,6 @@ msgctxt "ui"
 msgid "rU?"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "rUU"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -236518,13 +233281,6 @@ msgctxt "ui"
 msgid "realTime"
 msgstr ""
 
-#. src: bundle
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "realTime%"
-msgstr ""
-
 #. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
@@ -236564,7 +233320,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "recolor_condom_68"
+msgid "recolor_condom_6"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -236585,7 +233341,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "recolor_condom_98"
+msgid "recolor_condom_9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -236599,125 +233355,6 @@ msgstr ""
 #. skip: snake-case
 #, skip
 msgctxt "ui"
-msgid "recolor_eyeL\""
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL,"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL3"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL?(9?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLDj"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLI"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLN0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLP"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLR"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLU"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL^"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL`"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLe"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLj"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLk"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
 msgid "recolor_eyeLl#V?~"
 msgstr ""
 
@@ -236725,49 +233362,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "recolor_eyeLw"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeLz"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeL{mD?"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
 msgid "recolor_eyeR"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeR#"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeR&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "recolor_eyeR2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -236855,31 +233450,10 @@ msgid "recolor_hair_BM1"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_BM1\"w"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_BM1]l"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
 msgid "recolor_hair_BM2"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_BM2]l"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -236890,24 +233464,10 @@ msgid "recolor_hair_BM3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_BM3]l"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: identifier
 #, skip
 msgctxt "ui"
 msgid "recolor_hair_BM4"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_BM4]l"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -236943,13 +233503,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "recolor_hair_FHDbase"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: snake-case
-#, skip
-msgctxt "ui"
-msgid "recolor_hair_FHDbase+"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -237420,13 +233973,6 @@ msgid "rw@R"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "rw^At"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "rwwwww"
 msgstr ""
@@ -237716,13 +234262,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "sD?"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "sDR?"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -238082,41 +234621,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/brows/angry!"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/angry\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/angry#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/angry$"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/angry&"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/brows/annoyed"
 msgstr ""
 
@@ -238125,34 +234629,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "separatedexpressions/brows/confident"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/confident!"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/confident\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/confident#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/confident$"
 msgstr ""
 
 #. src: bundle
@@ -238173,49 +234649,7 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/brows/doubt!"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/doubt\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/doubt#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/doubt$"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/doubt&"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/brows/happy"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/happy,"
 msgstr ""
 
 #. src: bundle
@@ -238236,20 +234670,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/brows/horny#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/horny$"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/brows/idle"
 msgstr ""
 
@@ -238258,13 +234678,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "separatedexpressions/brows/laugh"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/laugh$"
 msgstr ""
 
 #. src: bundle
@@ -238313,13 +234726,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/brows/seductive$"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/brows/shocked"
 msgstr ""
 
@@ -238328,27 +234734,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "separatedexpressions/brows/surprised"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/surprised!"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/surprised\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/brows/surprised$"
 msgstr ""
 
 #. src: bundle
@@ -238369,20 +234754,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/eyes/ahegao\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/ahegao#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/eyes/angry"
 msgstr ""
 
@@ -238391,41 +234762,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "separatedexpressions/eyes/closed"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/closed!"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/closed\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/closed#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/closed$"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/closed%"
 msgstr ""
 
 #. src: bundle
@@ -238509,13 +234845,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/eyes/passionate%"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/eyes/sad"
 msgstr ""
 
@@ -238551,20 +234880,6 @@ msgstr ""
 #. skip: code-ref
 #, skip
 msgctxt "ui"
-msgid "separatedexpressions/eyes/sleepy\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/sleepy#"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
 msgid "separatedexpressions/eyes/thinking"
 msgstr ""
 
@@ -238580,20 +234895,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "separatedexpressions/eyes/uneasy"
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/uneasy\""
-msgstr ""
-
-#. src: bundle
-#. skip: code-ref
-#, skip
-msgctxt "ui"
-msgid "separatedexpressions/eyes/uneasy#"
 msgstr ""
 
 #. src: bundle
@@ -239187,10 +235488,8 @@ msgid "sigils/wombsigil_01"
 msgstr ""
 
 #. src: bundle
-#. skip: reviewed
-#, skip
 msgctxt "ui"
-msgid "sinister2"
+msgid "sinister"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -239458,10 +235757,10 @@ msgid "slutservice_horny_14"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "slutservice_horny_15$"
+msgid "slutservice_horny_15"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -239528,10 +235827,10 @@ msgid "slutservice_horny_9"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "slutservice_perversion_2$"
+msgid "slutservice_perversion_2"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -239951,10 +236250,10 @@ msgid "stat_count_cumml"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_count_cumml_description#"
+msgid "stat_count_cumml_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -239965,10 +236264,10 @@ msgid "stat_count_cummlanal"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_count_cummlanal_description+"
+msgid "stat_count_cummlanal_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -239982,7 +236281,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_count_exhibitionism_description1"
+msgid "stat_count_exhibitionism_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240021,10 +236320,10 @@ msgid "stat_count_orgasm_denied"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_count_orgasm_denied_description$"
+msgid "stat_count_orgasm_denied_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240077,10 +236376,10 @@ msgid "stat_count_vaginaSex"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_count_vaginaSex_description)"
+msgid "stat_count_vaginaSex_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240108,7 +236407,7 @@ msgstr ""
 #. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_crit_chance_descriptiong"
+msgid "stat_crit_chance_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240280,10 +236579,10 @@ msgid "stat_xp_anal"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_xp_anal_description("
+msgid "stat_xp_anal_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240322,10 +236621,10 @@ msgid "stat_xp_oral"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: snake-case
+#. skip: identifier
 #, skip
 msgctxt "ui"
-msgid "stat_xp_oral_description*"
+msgid "stat_xp_oral_description"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -240694,13 +236993,6 @@ msgctxt "ui"
 msgid "t5B"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "t7%A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -241021,13 +237313,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "tOe?|"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "tP!@"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -241467,13 +237752,6 @@ msgctxt "ui"
 msgid "triggered"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "ttz@"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -241719,13 +237997,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "u'$Ah5"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "u,s>3"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -242604,13 +238875,6 @@ msgctxt "ui"
 msgid "uwwwww"
 msgstr ""
 
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "ux,A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -242623,13 +238887,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "uy>"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "uyN?"
 msgstr ""
 
 #. src: raw:RectTransform
@@ -242651,13 +238908,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "u|m&"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "u~M?c"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -243100,13 +239350,6 @@ msgctxt "ui"
 msgid "variables"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "vbG"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -243185,15 +239428,8 @@ msgid "vi@"
 msgstr ""
 
 #. src: dialog
-#. emotion: Hollow and resigned
 msgctxt "ui"
-msgid "vibrator still going)"
-msgstr ""
-
-#. src: dialog
-#. emotion: Dazed and overwhelmed
-msgctxt "ui"
-msgid "vibrator still going-"
+msgid "vibrator still going"
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -243368,13 +239604,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "w47TJ"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "w7i^"
 msgstr ""
 
 #. src: raw:Transform
@@ -244006,9 +240235,8 @@ msgid "whatAgameFAN"
 msgstr ""
 
 #. src: dialog
-#. emotion: Seductive and intimate
 msgctxt "ui"
-msgid "while making out#"
+msgid "while making out"
 msgstr ""
 
 #. src: raw:Transform
@@ -244994,13 +241222,6 @@ msgctxt "ui"
 msgid "xsP"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "xs[@"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -245108,13 +241329,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "y$B"
-msgstr ""
-
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "y%@A"
 msgstr ""
 
 #. src: raw:Transform
@@ -245741,9 +241955,8 @@ msgid "yo@"
 msgstr ""
 
 #. src: dialog
-#. emotion: Devastated and self-reproachful
 msgctxt "ui"
-msgid "you just watched someone die because you couldn't save them.\""
+msgid "you just watched someone die because you couldn't save them."
 msgstr ""
 
 #. src: dialog
@@ -246439,20 +242652,6 @@ msgid "zNC"
 msgstr ""
 
 #. src: raw:MonoBehaviour
-#. skip: identifier
-#, skip
-msgctxt "ui"
-msgid "zOA"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "zP0"
-msgstr ""
-
-#. src: raw:MonoBehaviour
 #. skip: no-word
 #, skip
 msgctxt "ui"
@@ -246541,13 +242740,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "zVyA"
-msgstr ""
-
-#. src: raw:MonoBehaviour
-#. skip: no-word
-#, skip
-msgctxt "ui"
-msgid "zX="
 msgstr ""
 
 #. src: raw:MonoBehaviour
@@ -246880,13 +243072,6 @@ msgctxt "ui"
 msgid "zzB"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "z|!A"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -247109,13 +243294,6 @@ msgctxt "ui"
 msgid "|cC"
 msgstr ""
 
-#. src: raw:MonoBehaviour
-#. skip: reviewed
-#, skip
-msgctxt "ui"
-msgid "|e4AV"
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -247298,13 +243476,6 @@ msgctxt "ui"
 msgid "}L@D"
 msgstr ""
 
-#. src: raw:BoxCollider
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "}LC="
-msgstr ""
-
 #. src: raw:Transform
 #. skip: short-token
 #, skip
@@ -247359,13 +243530,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "}is?\\"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "}uR@"
 msgstr ""
 
 #. src: raw:Transform
@@ -247637,13 +243801,6 @@ msgstr ""
 #, skip
 msgctxt "ui"
 msgid "~k=w|"
-msgstr ""
-
-#. src: raw:SpriteRenderer
-#. skip: short-token
-#, skip
-msgctxt "ui"
-msgid "~k\\Az"
 msgstr ""
 
 #. src: raw:Transform

@@ -38,3 +38,15 @@ Italian specifics:
 ## 3. Типографика
 
 Одна строка = одна реплика; бренды латиницей (`Smutgram`, `CUM`).
+
+## 4. Coerenza (toponimi)
+
+| Originale               | Traduzione                | Nota                |
+| ----------------------- | ------------------------- | ------------------- |
+| `Res District`          | `Quartiere Residenziale`  | non «Distretto Res» |
+| `the Res`               | `Quartiere Residenziale`  | lo stesso quartiere |
+| `Residential District`  | `Quartiere Residenziale`  |                     |
+| `Neon Rise`             | `Neon Rise`               | non tradotto        |
+| `Neon City`             | `Neon City`               | non tradotto        |
+| `Sector 1` / `Sector 2` | `Settore 1` / `Settore 2` |                     |
+| `Redlight District`     | `Quartiere Rosso`         |                     |

@@ -40,3 +40,15 @@ French specifics:
 
 Пробел перед `! ? : ;` — обязателен по-французски. Одна строка = одна реплика.
 Бренды латиницей (`Smutgram`, `CUM`).
+
+## 4. Cohérence (toponymes)
+
+| Original                | Traduction                | Note               |
+| ----------------------- | ------------------------- | ------------------ |
+| `Res District`          | `quartier résidentiel`    | pas «quartier Res» |
+| `the Res`               | `quartier résidentiel`    | le même quartier   |
+| `Residential District`  | `quartier résidentiel`    |                    |
+| `Neon Rise`             | `Neon Rise`               | non traduit        |
+| `Neon City`             | `Neon City`               | non traduit        |
+| `Sector 1` / `Sector 2` | `Secteur 1` / `Secteur 2` |                    |
+| `Redlight District`     | `Quartier rouge`          |                    |

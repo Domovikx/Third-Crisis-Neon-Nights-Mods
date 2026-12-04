@@ -80,7 +80,7 @@ msgstr "\"효과가 있었어... 너무 잘. 그 결과는 끔찍해. 내 동료
 
 #. src: dialog
 msgctxt "ui"
-msgid "\"It's not a toy, mom!!\" That sorta vibe.X"
+msgid "\"It's not a toy, mom!!\" That sorta vibe."
 msgstr "\"장난감이 아니라고요, 엄마!!\" 그런 느낌이에요."
 
 #. src: dialog
@@ -11504,7 +11504,7 @@ msgstr "- 리오와 기계의 CG가 추가되었습니다."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added Lower Redlight District Transit Station."
-msgstr "- 하부 레드라이트 지구 교통역이 추가되었습니다."
+msgstr "- 하층 레드라이트 지구 교통역이 추가되었습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11609,7 +11609,7 @@ msgstr "터널 레벨에 새로운 의상과 음란한 장면을 추가했습니
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added a new scene to the Res District featuring an enforcer after getting groped by her in the Neon Rise lobby."
-msgstr "네온 라이즈 로비에서 집행관에게 성추행을 당한 후, 레스 지구에 새로운 장면을 추가했습니다."
+msgstr "네온 라이즈 로비에서 집행관에게 성추행을 당한 후, 주거 지역에 새로운 장면을 추가했습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11624,7 +11624,7 @@ msgstr "조이가 여러 조명 옆을 지나갈 때 림라이트 효과가 추�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added a scene with two ladies in the Lower Redlight District."
-msgstr "- 하층 홍등가에 두 여성이 등장하는 장면을 추가했습니다."
+msgstr "- 하층 레드라이트 지구에 두 여성이 등장하는 장면을 추가했습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11644,7 +11644,7 @@ msgstr "- M31에서 D13 터널로 가는 지름길을 추가했습니다."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added ability to travel to and from the Lower Redlight District."
-msgstr "- 하부 레드라이트 지구로 이동하고 돌아올 수 있는 기능이 추가되었습니다."
+msgstr "- 하층 레드라이트 지구로 이동하고 돌아올 수 있는 기능이 추가되었습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11704,7 +11704,7 @@ msgstr "- 비행 자동차가 추가되었습니다(이번에는 진짜로요)."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added four new levels: Neon Rise apartments, Hello Gorgeous nail salon, the Residential District, and a secret level."
-msgstr "네온 라이즈 아파트, 헬로 고제이시스 네일 살롱, 주거 구역, 그리고 비밀 레벨까지 총 네 개의 새로운 레벨이 추가되었습니다."
+msgstr "네온 라이즈 아파트, 헬로 고제이시스 네일 살롱, 주거 지역, 그리고 비밀 레벨까지 총 네 개의 새로운 레벨이 추가되었습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11804,7 +11804,7 @@ msgstr "- 부어오른 보지 비주얼이 추가되었습니다."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added the Lower Redlight District."
-msgstr "- 하부 적신구(Lower Redlight District)가 추가되었습니다."
+msgstr "- 하층 레드라이트 지구가 추가되었습니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -11824,7 +11824,7 @@ msgstr "- 완전히 애니메이션화되고 성우가 연기한 새로운 캐�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "- Added three optional missions that unlock after completing the main story content of this release. One starts at Zoey's apartment, another starts at the 24/7 Kiosk, and the other starts in the top right corner of the Residential District."
-msgstr "이번 버전의 메인 스토리를 완료하면 잠금 해제되는 세 개의 선택적 미션이 추가되었습니다. 하나는 조이의 아파트에서 시작하고, 다른 하나는 24시간 키오스크에서 시작하며, 마지막 하나는 주거 구역의 오른쪽 상단 모서리에서 시작합니다."
+msgstr "이번 버전의 메인 스토리를 완료하면 잠금 해제되는 세 개의 선택적 미션이 추가되었습니다. 하나는 조이의 아파트에서 시작하고, 다른 하나는 24시간 키오스크에서 시작하며, 마지막 하나는 주거 지역의 오른쪽 상단 모서리에서 시작합니다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -12255,11 +12255,6 @@ msgstr "주거 지역 집행관의 더듬기 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "0.4 - GlowingHoleBartending - RichCustomerVaren - 4 - 2 - Accept!"
-msgstr "동의해!"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "0.4 - GlowingHoleBartending - Trying to Leave While in Shift"
 msgstr "0.4 - 빛나는 구멍 바텐딩 - 근무 중 떠나다 시도하기"
 
@@ -12321,7 +12316,7 @@ msgstr "0.5 - 메인 스토리 - 리오 부품 획득"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "0.5 - Main Story - Get Lio Parts.WaitAtUpperRedlightEntrance"
-msgstr "0.5 - 메인 스토리 - 리오의 부품 획득하기. 위쪽 신호등 입구에서 대기."
+msgstr "0.5 - 메인 스토리 - 리오의 부품 획득하기. 상부 레드라이트 입구에서 대기."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -12348,10 +12343,35 @@ msgctxt "ui"
 msgid "0.9 Content"
 msgstr "0.9 내용"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "01d18417d96fa194eb0033e89e9426bc"
+msgstr "01d18417d96fa194eb0033e89e9426bc"
+
 #. src: field:m_AssetBundleName
 msgctxt "ui"
 msgid "0467eb11d04797fbfd00a8036a00cda5.bundle"
 msgstr "bundle 파일입니다."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "0a47a69dff8dd2646bf176dc0210ce35"
+msgstr "0a47a69dff8dd2646bf176dc0210ce35"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "0b6de7210195c8943a4585c4dea1d640"
+msgstr "0b6de7210195c8943a4585c4dea1d640"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "0bb5f0bf842a5894a91013e118aef46d"
+msgstr "0bb5f0bf842a5894a91013e118aef46d"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "0be04b06d97c57543b1a38fc6212cff0"
+msgstr "0be04b06d97c57543b1a38fc6212cff0"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -12375,12 +12395,62 @@ msgstr "10. 아이템 주우기"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "10e843c8d4dc21049a31153af345f559"
+msgstr "10e843c8d4dc21049a31153af345f559"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "11037be2209cc9c48bb2336fab5ff7eb"
+msgstr "11037be2209cc9c48bb2336fab5ff7eb"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "120c89f5031857140b0bf26eb0f45b17"
+msgstr "120c89f5031857140b0bf26eb0f45b17"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "12d7046dca3bc7148b7c2c438ecaac51"
+msgstr "12d7046dca3bc7148b7c2c438ecaac51"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "1500sumire - @1500sumire"
 msgstr "1500sumire - @1500sumire"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "1807abe4150dfec439b46cff6842b4cc"
+msgstr "1807abe4150dfec439b46cff6842b4cc"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "1902b537ca8e02b4b94ee1ea467ead2c"
+msgstr "1902b537ca8e02b4b94ee1ea467ead2c"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "1975020d1766f8a4292dd119ba5299d5"
+msgstr "1975020d1766f8a4292dd119ba5299d5"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "19adcec48082179428f0a8f5036f8bc1"
+msgstr "19adcec48082179428f0a8f5036f8bc1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "1a041e82eca2f464988c9ccc050d3919"
+msgstr "1a041e82eca2f464988c9ccc050d3919"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "1a168a882d827d04f9c086f6912e63bb"
+msgstr "1a168a882d827d04f9c086f6912e63bb"
+
 #. src: dialog
 msgctxt "ui"
-msgid "2 more tentacles dig into Zoeys Ass.;"
+msgid "2 more tentacles dig into Zoeys Ass."
 msgstr "두 개의 촉수가 더 조이의 엉덩이 속으로 파고든다."
 
 #. src: raw:MonoBehaviour
@@ -12392,6 +12462,11 @@ msgstr "2-대형"
 msgctxt "ui"
 msgid "200 FB. Yours in cash. What do you think?"
 msgstr "200 FB. 현금으로 줄게. 어때?"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2042c7b57eabafd44a4b91bfaa7e4611"
+msgstr "2042c7b57eabafd44a4b91bfaa7e4611"
 
 #. src: dialog
 msgctxt "ui"
@@ -12408,13 +12483,43 @@ msgstr "2051 사이버 라이프 인텔리전트 테크놀로지. CLIT. 우리�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "22348d31eff553949bc9a78cfe84fca1"
+msgstr "22348d31eff553949bc9a78cfe84fca1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "22e9af4c25d75c746a2ce2fce6a220c5"
+msgstr "22e9af4c25d75c746a2ce2fce6a220c5"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "24/7 Kiosk"
 msgstr "24시간 키오스크"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "2486cfe6eea163d45a712b696f51b011"
+msgstr "2486cfe6eea163d45a712b696f51b011"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "25 s Delay"
 msgstr "25초 지연"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "26795bb2acb90d740b605516ecc986f4"
+msgstr "26795bb2acb90d740b605516ecc986f4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "29806bf1e76eb4540a2ee552e36c892d"
+msgstr "29806bf1e76eb4540a2ee552e36c892d"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "29918f8b3cef9724e92bdd0303c51d82"
+msgstr "29918f8b3cef9724e92bdd0303c51d82"
 
 #. src: us
 msgctxt "ui"
@@ -12441,6 +12546,31 @@ msgctxt "ui"
 msgid "2_Explore"
 msgstr "2. 탐색하기"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2a16f079b5b0ea04ba88ebfabc09c9d0"
+msgstr "2a16f079b5b0ea04ba88ebfabc09c9d0"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2c4c4f96a4045e940951338b788d0303"
+msgstr "2c4c4f96a4045e940951338b788d0303"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2cf05baf877268a4f8873c6d8f48fe0d"
+msgstr "2cf05baf877268a4f8873c6d8f48fe0d"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2d00c1602d1809b4eae6908af4df5ac6"
+msgstr "2d00c1602d1809b4eae6908af4df5ac6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "2de6beaeb5a70ba42b48cf3a10578988"
+msgstr "2de6beaeb5a70ba42b48cf3a10578988"
+
 #. src: bundle
 msgctxt "ui"
 msgid "2nd Agree Dialogue"
@@ -12456,6 +12586,56 @@ msgctxt "ui"
 msgid "3-Large"
 msgstr "3-대형"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "300b6dad290e515489a85d04f9f4fdbb"
+msgstr "300b6dad290e515489a85d04f9f4fdbb"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "30c819bd9dbec35478ae909636e307a3"
+msgstr "30c819bd9dbec35478ae909636e307a3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "33998094b7aedab48b87b9dd9978902a"
+msgstr "33998094b7aedab48b87b9dd9978902a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "35ccb3860c50e464099e94cedaf3b01b"
+msgstr "35ccb3860c50e464099e94cedaf3b01b"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "36166f817c87c1f4a9cc60ceec69c854"
+msgstr "36166f817c87c1f4a9cc60ceec69c854"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "36adc0a99565af24e8acc2f0bcd4eac2"
+msgstr "36adc0a99565af24e8acc2f0bcd4eac2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "396382973ed031c43bb36455d67641ff"
+msgstr "396382973ed031c43bb36455d67641ff"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "3994bf0ea5d361f44ac2067dfdfda831"
+msgstr "3994bf0ea5d361f44ac2067dfdfda831"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "39be88f1d6d4f5c4bb1e2c44fe79636e"
+msgstr "39be88f1d6d4f5c4bb1e2c44fe79636e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "39d1acac7cb3cf044bf15b2aeacfb3f7"
+msgstr "39d1acac7cb3cf044bf15b2aeacfb3f7"
+
 #. src: us
 msgctxt "ui"
 msgid "3: In the app, go to 'Discover' and enable 'Game Mode'."
@@ -12465,6 +12645,11 @@ msgstr "3. 앱에서 'Discover'로 가서 '게임 모드'를 활성화하세요.
 msgctxt "ui"
 msgid "3=D d3654b79-4b80-4b6e-87fe-d498dc61f0c7"
 msgstr "3=D d3654b79-4b80-4b6e-87fe-d498dc61f0c7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "3bd6e3a0c7527a44096ee19c0d4cc8b0"
+msgstr "3bd6e3a0c7527a44096ee19c0d4cc8b0"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -12518,6 +12703,46 @@ msgstr "숫자 뒤에 3D 대화"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "40968bffec31a96489f3cdc280eea7fe"
+msgstr "40968bffec31a96489f3cdc280eea7fe"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "40cae645a7065164a98861c701c8b8b3"
+msgstr "40cae645a7065164a98861c701c8b8b3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "4495ad69c7eaa384bb8d0db7b6ae50e5"
+msgstr "4495ad69c7eaa384bb8d0db7b6ae50e5"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "47b5070b3b2cba444a81baf820f271eb"
+msgstr "47b5070b3b2cba444a81baf820f271eb"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "4a36e21143dde2649a875670f001de07"
+msgstr "4a36e21143dde2649a875670f001de07"
+
+#. src: bundle
+msgctxt "ui"
+msgid "4aa1872c22755fd44bcf0874b96992fc"
+msgstr "4aa1872c22755fd44bcf0874b96992fc"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "4c3cef21688fd62428bf9881e579e775"
+msgstr "4c3cef21688fd62428bf9881e579e775"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "4f9b04c55172a6e469e62f4e21d263ac"
+msgstr "4f9b04c55172a6e469e62f4e21d263ac"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "5-ISH (@5_ish)"
 msgstr "5시쯤 (@5시쯤)"
 
@@ -12531,25 +12756,250 @@ msgctxt "ui"
 msgid "50 for two hits, 200 for five. Clean Glow. Price has gone up with the raid."
 msgstr "두 번 타면 50, 다섯 번 타면 200이야. 깨끗한 글로우지. 습격 때문에 가격이 올랐어."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "511ba6d0d2e72624bb3ee587b48e0fe7"
+msgstr "511ba6d0d2e72624bb3ee587b48e0fe7"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "513d5eefc12bbd74484895b9fcce3c9e"
+msgstr "513d5eefc12bbd74484895b9fcce3c9e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "51a39c4abe630ca4f88ddaade7105a36"
+msgstr "51a39c4abe630ca4f88ddaade7105a36"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5467a2b70abd5644787bf1af7a8c8ee4"
+msgstr "5467a2b70abd5644787bf1af7a8c8ee4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "58d04552198a7af4983a7dc4315fad9a"
+msgstr "58d04552198a7af4983a7dc4315fad9a"
+
 #. src: us
 msgctxt "ui"
 msgid "5: Enter the 'Local IP' from the app into the game's 'Local IP' setting."
 msgstr "앱에서 'Local IP'를 가져와 게임의 'Local IP' 설정에 입력하세요."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5b313c4515a106641bf598630a60b835"
+msgstr "5b313c4515a106641bf598630a60b835"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5b8eee4919dd8914a9045b5364866c43"
+msgstr "5b8eee4919dd8914a9045b5364866c43"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5b95ea6d98353904c8a1b4cb69fa6c0a"
+msgstr "5b95ea6d98353904c8a1b4cb69fa6c0a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5bf3eecb9ef7b3641aa6a492414ba586"
+msgstr "5bf3eecb9ef7b3641aa6a492414ba586"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "5f74db994f58ea74a97079f8632f942f"
+msgstr "5f74db994f58ea74a97079f8632f942f"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "61e4704f6b04a134ba9909303075dce1"
+msgstr "61e4704f6b04a134ba9909303075dce1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6220ff8207c53b54cbd6c3a6d3327b48"
+msgstr "6220ff8207c53b54cbd6c3a6d3327b48"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "62bc1356ce335e844a27355d359e1796"
+msgstr "62bc1356ce335e844a27355d359e1796"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "635eac0d739e7684eabdb27fd4eeaa87"
+msgstr "635eac0d739e7684eabdb27fd4eeaa87"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "650d0194fedc1eb4bae2a2505ae5afb8"
+msgstr "650d0194fedc1eb4bae2a2505ae5afb8"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "67029862b554609409072f734c52b7e2"
+msgstr "67029862b554609409072f734c52b7e2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "678caba42e11c1b46a9f8dd103575a03"
+msgstr "678caba42e11c1b46a9f8dd103575a03"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "67f0ef1c767df4341a0448a5f416d189"
+msgstr "67f0ef1c767df4341a0448a5f416d189"
 
 #. src: us
 msgctxt "ui"
 msgid "6: Enter the 'SSL Port' from the app into the game's 'Port' setting."
 msgstr "앱의 'SSL 포트'를 게임의 '포트' 설정에 입력하세요."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6aa39543527b4d748b5e612ec0eacf88"
+msgstr "6aa39543527b4d748b5e612ec0eacf88"
+
+#. src: bundle
+msgctxt "ui"
+msgid "6b16c28f75fb1ee4bbf02a398d734ec9"
+msgstr "6b16c28f75fb1ee4bbf02a398d734ec9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6bbdf45a33f79b342b8750238f576ba4"
+msgstr "6bbdf45a33f79b342b8750238f576ba4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6ead37fbc46a60d4d95b94d40db84720"
+msgstr "6ead37fbc46a60d4d95b94d40db84720"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6f76c71c19aa2694c9c0eb0b13bbbd41"
+msgstr "6f76c71c19aa2694c9c0eb0b13bbbd41"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "6fd3537348369cb49b0d3818613fcd64"
+msgstr "6fd3537348369cb49b0d3818613fcd64"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "755f269a194a6d8408df3083026723f0"
+msgstr "755f269a194a6d8408df3083026723f0"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "79ee40029cc6d2744a3bd0bd4edbb4a3"
+msgstr "79ee40029cc6d2744a3bd0bd4edbb4a3"
+
 #. src: us
 msgctxt "ui"
 msgid "7: Enable the 'Enabled' setting in the game."
 msgstr "게임에서 '활성화' 설정을 켜주세요."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "7a4bfe37fcad8c0499d1d6ede5482eec"
+msgstr "7a4bfe37fcad8c0499d1d6ede5482eec"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "7f29451dac119614d887098aaa63ddfe"
+msgstr "7f29451dac119614d887098aaa63ddfe"
+
 #. src: dialog
 msgctxt "speaker:Zoey"
 msgid "800 is a bit too much right now..."
 msgstr "지금 800은 좀 너무 많은 것 같은데..."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8343659083dc14d46bc2012121392b9f"
+msgstr "8343659083dc14d46bc2012121392b9f"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8531f31ad86b06744a49808e15616483"
+msgstr "8531f31ad86b06744a49808e15616483"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "856c893c7111f7046af961d7ad0f85bf"
+msgstr "856c893c7111f7046af961d7ad0f85bf"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "858a709bec5020e4daee0832dd988aa1"
+msgstr "858a709bec5020e4daee0832dd988aa1"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8851306f5c8c1cb4490e0dabc1f4a393"
+msgstr "8851306f5c8c1cb4490e0dabc1f4a393"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "89bc55d0ebb3d4e42abc19118c313d95"
+msgstr "89bc55d0ebb3d4e42abc19118c313d95"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8bb6ec7ab663f6d4a8702e7973620cd9"
+msgstr "8bb6ec7ab663f6d4a8702e7973620cd9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8c1d1ecd1aeada849b4b71907de9ca22"
+msgstr "8c1d1ecd1aeada849b4b71907de9ca22"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8e159eb916a761847bad77258348c285"
+msgstr "8e159eb916a761847bad77258348c285"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "8ec74a39c2375c541bc7996471e710db"
+msgstr "8ec74a39c2375c541bc7996471e710db"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "90258a4c63306314cbd45d5067ed7363"
+msgstr "90258a4c63306314cbd45d5067ed7363"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "90f97bf5737d26a45bbada92e9cb3d42"
+msgstr "90f97bf5737d26a45bbada92e9cb3d42"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "913be8947d919bf4a89e5edd4e3e33ea"
+msgstr "913be8947d919bf4a89e5edd4e3e33ea"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "966157d0b6cf2f740b4c721bcc291dd4"
+msgstr "966157d0b6cf2f740b4c721bcc291dd4"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "9a48679d2d5737e4d9db1df1b41a2d0f"
+msgstr "9a48679d2d5737e4d9db1df1b41a2d0f"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "9b5b2a8766b44e5499b495311547c0b6"
+msgstr "9b5b2a8766b44e5499b495311547c0b6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "9e1557290bce9de48b88c23b2cc21a16"
+msgstr "9e1557290bce9de48b88c23b2cc21a16"
 
 #. src: us
 msgctxt "ui"
@@ -13805,8 +14255,8 @@ msgstr "위압적인 존재감"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "A Moment in Timer"
-msgstr "타이머 속의 한 순간"
+msgid "A Moment in Time"
+msgstr "시간 속의 한 순간"
 
 #. src: dialog
 msgctxt "ui"
@@ -14394,6 +14844,21 @@ msgstr "ANResourceHelper: 소스 스프라이트가 '에 있습니다."
 msgctxt "ui"
 msgid "ANResourceSprite: Source sprite at '"
 msgstr "ANResourceSprite: 소스 스프라이트는 '에 있습니다."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ANToolkit.Controllers.GetDirectionToPosition"
+msgstr "ANToolkit.Controllers.GetDirectionToPosition"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent"
+msgstr "ANToolkit.PlayMakerExtension.GetComponentInChildrenFromComponent"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ANToolkit.Utility.DynamicTableGetInt"
+msgstr "ANToolkit.Utility.DynamicTableGetInt"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -16867,7 +17332,7 @@ msgstr "대안적인 조이"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "An Arousing Taskz"
+msgid "An Arousing Task"
 msgstr "흥분되는 임무"
 
 #. src: raw:MonoBehaviour
@@ -17759,6 +18224,11 @@ msgctxt "ui"
 msgid "Annoyed / Angry"
 msgstr "짜증 난/분노한: \"뭐—? 너 지금 진심이야?!\""
 
+#. src: dialog
+msgctxt "ui"
+msgid "Annoyed."
+msgstr "짜증이 났어."
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Anonymous"
@@ -17776,8 +18246,8 @@ msgstr "또 한 명의 사망자."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Another tentacle7"
-msgstr "또 다른 촉수7"
+msgid "Another tentacle"
+msgstr "또 다른 촉수"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -18761,11 +19231,6 @@ msgctxt "ui"
 msgid "Ask for Upstairs"
 msgstr "위층으로 가달라고 해."
 
-#. src: bundle
-msgctxt "ui"
-msgid "Ask for Upstairs-"
-msgstr "위층으로 올라가자고 요청해."
-
 #. src: dialog
 msgctxt "ui"
 msgid "Ask for Work"
@@ -18978,8 +19443,43 @@ msgstr "조수"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Asuna.CharManagement.ForceStatBarVisible"
+msgstr "Asuna.CharManagement.ForceStatBarVisible"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.CharManagement.GetCharacterFromHandler"
+msgstr "Asuna.CharManagement.GetCharacterFromHandler"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.CharManagement.StowCharacterWeapon"
+msgstr "Asuna.CharManagement.StowCharacterWeapon"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Asuna.Dialogues.Bark"
 msgstr "아스나의 대사: 짖음"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.Journal.RemoveJournalEntry"
+msgstr "Asuna.Journal.RemoveJournalEntry"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.NewMissions.GetDataFromMission"
+msgstr "Asuna.NewMissions.GetDataFromMission"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.NewMissions.GetMission"
+msgstr "Asuna.NewMissions.GetMission"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Asuna.NewMissions.GetTaskFromMission"
+msgstr "Asuna.NewMissions.GetTaskFromMission"
 
 #. src: us
 msgctxt "ui"
@@ -19415,6 +19915,11 @@ msgctxt "ui"
 msgid "Axel M."
 msgstr "액슬 M."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Axis"
+msgstr "축"
+
 #. src: dialog
 msgctxt "speaker:Trov"
 msgid "Ay, waitress! I want 'nather drinkh!"
@@ -19560,8 +20065,8 @@ msgstr "배경"
 
 #. src: bundle
 msgctxt "ui"
-msgid "Backroom Cleanup("
-msgstr "뒷방 청소("
+msgid "Backroom Cleanup"
+msgstr "뒷방 청소"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -20155,7 +20660,7 @@ msgstr "창밖으로 떨어지는 시작 컷신 타임라인"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Begins rubbing her pussy\""
+msgid "Begins rubbing her pussy"
 msgstr "그녀의 보지를 문지르기 시작한다.”"
 
 #. src: us
@@ -20585,6 +21090,11 @@ msgstr "바디라이팅 - 허벅지 뒤쪽의 태리마크"
 msgctxt "ui"
 msgid "Bodywriting - Tallymark Front Thigh"
 msgstr "바디라이팅 - 대퇴부 앞쪽의 태리마크"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Bold"
+msgstr "굵게"
 
 #. src: dialog
 msgctxt "ui"
@@ -21545,7 +22055,7 @@ msgstr "카르텔 남자"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "CG 1 - fingering cum\""
+msgid "CG 1 - fingering cum"
 msgstr "CG 1 - 손가락으로 자극하며 사정”"
 
 #. src: us
@@ -21737,11 +22247,6 @@ msgstr "칼리아흐의 제안"
 msgctxt "ui"
 msgid "Calliach's card"
 msgstr "칼리아흐의 카드"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Calliach_1_Intro_1_Intro#"
-msgstr "콜리아흐_1_인트로_1_인트로#"
 
 #. src: dialog
 msgctxt "speaker:Enforcer"
@@ -23054,6 +23559,11 @@ msgctxt "ui"
 msgid "ClearQueueSources currentlyplaying:"
 msgstr "ClearQueueSources 현재 재생 중:"
 
+#. src: bundle
+msgctxt "ui"
+msgid "ClearSpineCharacterAnimation"
+msgstr "ClearSpineCharacterAnimation"
+
 #. src: us
 msgctxt "ui"
 msgid "ClearSpineCharacterAnimation has no SkeletonAnimation on FSM:"
@@ -23191,8 +23701,8 @@ msgstr "탭 메뉴 닫기"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Close to cumming="
-msgstr "거의 오르가즘에 가까워졌어="
+msgid "Close to cumming"
+msgstr "거의 오르가즘에 가까워졌어"
 
 #. src: dialog
 msgctxt "speaker:Leona"
@@ -24542,11 +25052,6 @@ msgctxt "ui"
 msgid "Cypher waits"
 msgstr "사이퍼가 기다린다."
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Cypher waitsT"
-msgstr "사이퍼가 기다린다."
-
 #. src: field:ItemName
 msgctxt "ui"
 msgid "Cypher's Hat"
@@ -25394,7 +25899,7 @@ msgstr "데님 스커트"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Denying that her boobs are too small would mean she was staring at them, fumbling around7"
+msgid "Denying that her boobs are too small would mean she was staring at them, fumbling around"
 msgstr "자기 가슴이 너무 작다는 걸 부정하는 건, 그녀가 가슴을 뚫어지게 쳐다보며 더듬거렸다는 뜻이 될 테니까."
 
 #. src: raw:MonoBehaviour
@@ -25838,16 +26343,6 @@ msgstr "노바가 조이를 더듬었나요?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Did Nova grope Zoey?5"
-msgstr "노바가 조이를 더듬었나?"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did Nova grope Zoey?9"
-msgstr "노바가 조이를 더듬었나?"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "Did Nova route"
 msgstr "노바 루트였나요?"
 
@@ -26075,11 +26570,6 @@ msgstr "플레이어는 아직 노바와 대화한 적이 있나요?"
 msgctxt "ui"
 msgid "Did rat out?"
 msgstr "신고했어?"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did rat out?)"
-msgstr "(고자질했나?)"
 
 #. src: bundle
 msgctxt "ui"
@@ -26490,11 +26980,6 @@ msgstr "사진 찍었어?"
 msgctxt "ui"
 msgid "Did we talk to the lady?"
 msgstr "그 여자와 얘기했어?"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Did we talk to the lady?!"
-msgstr "그 여자와 얘기했었나?!"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -28849,7 +29334,7 @@ msgstr "힘껏 쓰다듬어줘"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Effort of thrusting rosies boobs0"
+msgid "Effort of thrusting rosies boobs"
 msgstr "로지 가슴을 밀어 넣는 노력"
 
 #. src: dialog
@@ -28959,8 +29444,8 @@ msgctxt "speaker:Customer"
 msgid "Eheh... Whatever ya sayyy..."
 msgstr "에헤헤... 네 말이 다 맞지..."
 
-#. src: bundle
-msgctxt "ui"
+#. src: dialog
+msgctxt "speaker:Zoey"
 msgid "Eheh... With every lie you tell yourself, it consumes you more."
 msgstr "에헤... 스스로에게 거짓말을 할 때마다, 그게 널 더 집어삼키고 있어."
 
@@ -29661,7 +30146,7 @@ msgstr "즐겨, 언니, 테헤헤!"
 #. src: dialog
 msgctxt "speaker:Lio"
 msgid "Enjoy the Redlight District!"
-msgstr "레드라이트 디스트릭트를 즐겨보세요!"
+msgstr "레드라이트 지구를 즐겨보세요!"
 
 #. src: dialog
 msgctxt "ui"
@@ -30128,6 +30613,11 @@ msgstr "모든 게 괜찮아질 거야. 클라우디아는 항상 방법을 찾�
 
 #. src: bundle
 msgctxt "ui"
+msgid "Evil"
+msgstr "악랄하다고"
+
+#. src: bundle
+msgctxt "ui"
 msgid "Evil Zoey Dialogue Presets"
 msgstr "사악한 조이의 대화 프리셋"
 
@@ -30145,11 +30635,6 @@ msgstr "사악하게, 조이가 촉수에 덮이는 걸 보며 자위하기"
 msgctxt "ui"
 msgid "Evil, losing composure, too excited, giggling evily"
 msgstr "사악하게, 평정심을 잃고, 너무 흥분한 채, 사악하게 낄낄거리며"
-
-#. src: dialog
-msgctxt "ui"
-msgid "Evil?"
-msgstr "악랄하다고?"
 
 #. src: dialog
 msgctxt "speaker:Salesman"
@@ -31744,7 +32229,7 @@ msgstr "위층으로 올라갈 방법을 찾아봐."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Find access hatch 'F04' outside in the Res District."
-msgstr "레지스트 구역 밖에서 접근 해치 'F04'를 찾아보세요."
+msgstr "주거 지역 밖에서 접근 해치 'F04'를 찾아보세요."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -31804,7 +32289,7 @@ msgstr "도시 곳곳에서 호박을 찾아보세요."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Find pumpkins in the Lower Redlight District"
-msgstr "하부 레드라이트 지구에서 호박을 찾아보세요."
+msgstr "하층 레드라이트 지구에서 호박을 찾아보세요."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -31829,7 +32314,7 @@ msgstr "아파트를 찾아봐요."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Find the broken Andro in the north east of the residential district and follow the ensuing mission."
-msgstr "주거 구역 북동쪽에서 고장 난 안드로를 찾아내고, 그 후 이어지는 임무를 따르세요."
+msgstr "주거 지역 북동쪽에서 고장 난 안드로를 찾아내고, 그 후 이어지는 임무를 따르세요."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -32278,13 +32763,8 @@ msgstr "칭찬에 얼굴이 붉어지며”"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Flustered. Hot milf.B"
+msgid "Flustered. Hot milf."
 msgstr "당황한 채로. 섹시한 미lf."
-
-#. src: dialog
-msgctxt "ui"
-msgid "Flustered. Hot milf.o"
-msgstr "얼굴이 붉어진다. 섹시한 미프."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -33255,7 +33735,7 @@ msgstr "GPU: 그래픽 카드 이름"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "GRANTED!"
-msgstr "GRANTED!"
+msgstr "허가!"
 
 #. src: us
 msgctxt "ui"
@@ -33758,7 +34238,7 @@ msgstr "기차의 마지막 칸으로 가자."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Get to the south-west corner of the residential district."
-msgstr "주택가 남서쪽 구석으로 가자."
+msgstr "주거 지역 남서쪽 구석으로 가자."
 
 #. src: dialog
 msgctxt "ui"
@@ -34035,11 +34515,6 @@ msgctxt "ui"
 msgid "Girls' Night Out"
 msgstr "소녀들의 밤 외출"
 
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Girls' Night Outs"
-msgstr "소녀들의 밤 외출"
-
 #. src: bundle
 msgctxt "ui"
 msgid "Give Item"
@@ -34299,7 +34774,7 @@ msgstr "빛나는 구멍 201 엿보기 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Glowing Hole 201 Peeking 3 Horny'"
+msgid "Glowing Hole 201 Peeking 3 Horny"
 msgstr "빛나는 구멍 201 엿보기 3 흥분"
 
 #. src: raw:MonoBehaviour
@@ -34527,7 +35002,7 @@ msgstr "네일 살롱으로 가자."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Go to the Upper Redlight District (NOT IMPLEMENTED YET)"
-msgstr "상부 홍등가로 가자 (아직 구현되지 않음)"
+msgstr "상부 레드라이트 지구로 가자 (아직 구현되지 않음)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -35626,8 +36101,8 @@ msgstr "HVD 코믹 세리프 프로"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "HVDComicSerifPro SDFFg"
-msgstr "HVDComicSerifPro SDFFg"
+msgid "HVDComicSerifPro SDF"
+msgstr "HVDComicSerifPro SDF"
 
 #. src: bundle
 msgctxt "ui"
@@ -36039,7 +36514,7 @@ msgstr "반나체 남자"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Half of her is trying to answer with \"no\", the other half is trying to stop her.;"
+msgid "Half of her is trying to answer with \"no\", the other half is trying to stop her."
 msgstr "그녀의 절반은 \"아니\"라고 대답하려 하고, 다른 절반은 그녀를 막으려 하고 있어."
 
 #. src: raw:MonoBehaviour
@@ -36086,11 +36561,6 @@ msgstr "핸드잡 컷신"
 msgctxt "ui"
 msgid "Handjob Down"
 msgstr "핸드잡 다운"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Handjob Down2"
-msgstr "핸드잡 다운2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -36513,7 +36983,7 @@ msgstr "그는 조이를 더듬기 시작한다."
 
 #. src: dialog
 msgctxt "ui"
-msgid "He begins to grope Zoeys breasts,"
+msgid "He begins to grope Zoeys breasts"
 msgstr "그는 조이의 가슴을 더듬기 시작한다."
 
 #. src: raw:MonoBehaviour
@@ -37270,7 +37740,7 @@ msgstr "그녀"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Her dad's the mayor of Neon City, which means she gets a free pass to the upper-class life of Sector 1. That doesn't stop her from helping me out with bills for my place in the Res District of Sector 2. Some people might think she's just a rich daddy's girl, but I know the true caring person under that bubbly and fashionable exterior."
-msgstr "그녀의 아버지는 네온 시티의 시장이라, 그녀는 섹터 1의 상류층 삶을 누릴 수 있어. 하지만 그렇다고 해서 그녀가 섹터 2 레스 지구에 있는 내 집 월세를 도와주는 걸 막지는 못하지. 어떤 사람들은 그녀를 그저 부잣집 도련님 딸이라고 생각할지도 모르지만, 나는 그 밝고 패셔너블한 외모 아래 숨겨진 진심으로 배려하는 사람을 알고 있어."
+msgstr "그녀의 아버지는 네온 시티의 시장이라, 그녀는 섹터 1의 상류층 삶을 누릴 수 있어. 하지만 그렇다고 해서 그녀가 섹터 2 주거 지역에 있는 내 집 월세를 도와주는 걸 막지는 못하지. 어떤 사람들은 그녀를 그저 부잣집 도련님 딸이라고 생각할지도 모르지만, 나는 그 밝고 패셔너블한 외모 아래 숨겨진 진심으로 배려하는 사람을 알고 있어."
 
 #. src: dialog
 msgctxt "ui"
@@ -39508,8 +39978,23 @@ msgstr "어서 해, 안 그러면 집행관한테 들켜버릴 거야."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "HutongGames.PlayMaker.Actions.ConvertIntToString"
+msgstr "HutongGames.PlayMaker.Actions.ConvertIntToString"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "HutongGames.PlayMaker.Actions.GetFsmBool"
+msgstr "HutongGames.PlayMaker.Actions.GetFsmBool"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Hyperion"
 msgstr "하이페리온"
+
+#. src: dialog
+msgctxt "ui"
+msgid "H̷e̵'̸s̷ ̵m̴i̶n̴e̸.̴"
+msgstr "그는 내 거야."
 
 #. src: dialog
 #. rich_text: <i>I KNOW YOU'RE READING THIS, MADISON! GET ME MY DAMN FUCKBUCKS OR YOUR ASS IS OUT OF THAT APARTMENT!</i>
@@ -40308,7 +40793,7 @@ msgstr "결정을 내렸는데, 그게 옳은 선택이었을까?"
 #. src: dialog
 msgctxt "ui"
 msgid "I mean close by, you animal. I'm at the nail salon in the Res."
-msgstr "내 말은, 바로 근처라는 뜻이야, 이 짐승 같은 놈아. 난 지금 살림집에 있는 네일 살롱에 있어."
+msgstr "내 말은, 바로 근처라는 뜻이야, 이 짐승 같은 놈아. 난 지금 주거 지역에 있는 네일 살롱에 있어."
 
 #. src: dialog
 msgctxt "speaker:Zoey"
@@ -40416,7 +40901,7 @@ msgstr "가짜 차단자를 준비하고 카르텔의 추격을 피하려면 레
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "I need to head up to the Upper Redlight District to find the materials I need to create the blocker duplicate."
-msgstr "차단기 복제품을 만들려면 필요한 재료를 구하러 상부 적신구로 올라가야 해."
+msgstr "차단기 복제품을 만들려면 필요한 재료를 구하러 상부 레드라이트 지구로 올라가야 해."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -40820,7 +41305,7 @@ msgstr "GAG에 대해 물어본 건데-"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "I was hired to fix a power outage in the Soaring Nidus building in the Residential District. I should talk to the client in his flat for more details."
-msgstr "저는 주거 구역에 있는 소어링 니두스 빌딩의 정전 문제를 해결하라는 의뢰를 받았습니다. 자세한 내용은 그의 아파트에서 의뢰인과 이야기해야겠네요."
+msgstr "저는 주거 지역에 있는 소어링 니두스 빌딩의 정전 문제를 해결하라는 의뢰를 받았습니다. 자세한 내용은 그의 아파트에서 의뢰인과 이야기해야겠네요."
 
 #. src: dialog
 msgctxt "ui"
@@ -40871,8 +41356,8 @@ msgstr "[REDACTED]이 제안한 대로, 테스트 구역에서 [REDACTED]를 사
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "I wish that were me.)"
-msgstr "그게 나였으면 좋겠는데.)"
+msgid "I wish that were me."
+msgstr "그게 나였으면 좋겠는데."
 
 #. src: dialog
 msgctxt "speaker:Enforcer"
@@ -43040,7 +43525,7 @@ msgstr "노바를 미친 듯이 빠는 동안 내 위에 사정당할까 봐 불
 
 #. src: dialog
 msgctxt "ui"
-msgid "Insecure, maybe even whispering?#"
+msgid "Insecure, maybe even whispering?"
 msgstr "불안하게, 어쩌면 속삭이듯?"
 
 #. src: us
@@ -43197,11 +43682,6 @@ msgstr "제3장에서 조이의 아파트에 있는 조이와 사라의 사진�
 msgctxt "ui"
 msgid "Interactable"
 msgstr "상호작용 가능"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Interactable\""
-msgstr "상호작용 가능”"
 
 #. src: us
 msgctxt "ui"
@@ -44095,11 +44575,6 @@ msgstr "조이는 알몸인가요?"
 msgctxt "ui"
 msgid "IsBunny: Character is null!"
 msgstr "캐릭터가 null입니다!"
-
-#. src: bundle
-msgctxt "ui"
-msgid "IsCancelBind*"
-msgstr "취소 바인딩 해제*"
 
 #. src: us
 msgctxt "ui"
@@ -45890,7 +46365,7 @@ msgstr "조이의 손에 있는 열쇠"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Key pieces found"
-msgstr "주요 아이템 발견됨"
+msgstr "키 조각"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -45931,6 +46406,11 @@ msgstr "키카드 (방 204)"
 msgctxt "ui"
 msgid "KeyItem - Fake Blocker Parts for Lio"
 msgstr "키 아이템 - 리오용 가짜 차단 부품"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Keyboard"
+msgstr "키보드"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -47996,8 +48476,8 @@ msgstr "마치 애완동물을 부르는 것처럼."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Like you're talking to your cat.?"
-msgstr "마치 고양이랑 대화하는 것처럼 말하고 있잖아?"
+msgid "Like you're talking to your cat."
+msgstr "마치 고양이랑 대화하는 것처럼 말하고 있잖아"
 
 #. src: dialog
 msgctxt "ui"
@@ -48051,11 +48531,6 @@ msgstr "사지 효과 \""
 msgctxt "ui"
 msgid "Limb Effects"
 msgstr "사지 효과"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Limb EffectsZ"
-msgstr "사지 효과Z"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -48878,7 +49353,7 @@ msgstr "상층구의 피상적인 화려함 대신 하층구에서 제대로 된
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Looking for or found Salon Backroom?w"
+msgid "Looking for or found Salon Backroom?"
 msgstr "살롱 백룸을 찾고 있거나 찾았나요?"
 
 #. src: dialog
@@ -49251,17 +49726,17 @@ msgstr "하부 구역"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District"
-msgstr "레드라이트 디스트릭트 아래층"
+msgstr "하층 레드라이트 지구"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 1"
-msgstr "레드라이트 디스트릭트 하부 - 소녀들의 노출 - 1"
+msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 2"
-msgstr "로우어 레드라이트 디스트릭트 - 소녀들의 플래싱 - 2"
+msgstr "하층 레드라이트 지구 - 소녀들의 플래싱 - 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49286,7 +49761,7 @@ msgstr "하층 레드라이트 지구 - 소녀들의 플래시 - 3 - 경고하�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 3 - Warn them - 1"
-msgstr "하부 적색등 지구 - 소녀들의 노출 - 3 - 그들에게 경고하기 - 1"
+msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 3 - 그들에게 경고하기 - 1"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49301,7 +49776,7 @@ msgstr "하층 레드라이트 지구 - 소녀들의 플래시 - 4 - 클라우�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Decline"
-msgstr "레드라이트 지구의 아래층 - 소녀들의 노출 - 4 - 클라우디아와 대화하기 - 거절하기"
+msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 4 - 클라우디아와 대화하기 - 거절하기"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49331,7 +49806,7 @@ msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 4 - 클라우디�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 4 - Talk to Klaudia - Lie - 2_line_13-FSM"
-msgstr "레드라이트 디스트릭트 하부 - 소녀들의 플래시 - 4 - 클라우디아와 대화하기 - 거짓말 - 2_line_13-FSM"
+msgstr "하층 레드라이트 지구 - 소녀들의 플래시 - 4 - 클라우디아와 대화하기 - 거짓말 - 2_line_13-FSM"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49351,7 +49826,7 @@ msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 4 - 클라우디�
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 5 - Talk to Klaudia"
-msgstr "레드라이트 디스트릭트 하부 - 소녀들의 플래싱 - 5 - 클라우디아와 대화하기"
+msgstr "하층 레드라이트 지구 - 소녀들의 플래싱 - 5 - 클라우디아와 대화하기"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49361,7 +49836,7 @@ msgstr "하층 레드라이트 지구 - 여자들의 노출 - 6 - 마커 제공 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Lower Redlight District - Girls Flashing - 6 - Give Marker - 1 - Didnt Clean - 2"
-msgstr "하부 적색등 지구 - 소녀들의 노출 - 6 - 마커 제공 - 1 - 청소되지 않음 - 2"
+msgstr "하층 레드라이트 지구 - 소녀들의 노출 - 6 - 마커 제공 - 1 - 청소되지 않음 - 2"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -49894,7 +50369,7 @@ msgstr "남자가 조이의 스커트를 위로 잡아당기기 시작한다."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Man cums between her thighs with the cum squirting on her thighs3"
+msgid "Man cums between her thighs with the cum squirting on her thighs"
 msgstr "남자가 그녀의 허벅지 사이로 사정하며, 정액이 그녀의 허벅지에 뿜어진다."
 
 #. src: dialog
@@ -53222,10 +53697,10 @@ msgstr "너무 시끄럽지 않게... 제발... 누가... 듣게 되면 어떡�
 
 #. src: dialog
 #. rich_text: <i>N69News reporter Katy Barnes reporting with breaking news in Neon City's Redlight District where a strange break-in has occurred.</i>
-#. rich_translation: <i>N69News의 기자 케이티 바언스가 네온 시티의 적신구에서 발생한 기이한 침입 사건에 대한 속보를 전해드립니다.</i>
+#. rich_translation: <i>N69News의 기자 케이티 바언스가 네온 시티의 레드라이트 지구에서 발생한 기이한 침입 사건에 대한 속보를 전해드립니다.</i>
 msgctxt "ui"
 msgid "N69News reporter Katy Barnes reporting with breaking news in Neon City's Redlight District where a strange break-in has occurred."
-msgstr "N69News의 기자 케이티 바언스가 네온 시티의 적신구에서 발생한 기이한 침입 사건에 대한 속보를 전해드립니다."
+msgstr "N69News의 기자 케이티 바언스가 네온 시티의 레드라이트 지구에서 발생한 기이한 침입 사건에 대한 속보를 전해드립니다."
 
 #. src: dialog
 #. rich_text: <color=yellow>N69News:</color> Glowing Hole Robbery
@@ -53554,7 +54029,7 @@ msgstr "도움이 필요한 고객들"
 #. src: dialog
 msgctxt "ui"
 msgid "Negative. This one is chasing a path towards independance. There is a suitable discreet location in the Redlight District where this one will take residence."
-msgstr "아니. 이 캐릭터는 독립을 향한 길을 걷고 있어. 레드라이트 디스트릭트에는 이 캐릭터가 머물 만한 적절하고 은밀한 장소가 있어."
+msgstr "아니. 이 캐릭터는 독립을 향한 길을 걷고 있어. 레드라이트 지구에는 이 캐릭터가 머물 만한 적절하고 은밀한 장소가 있어."
 
 #. src: bundle
 msgctxt "speaker-name"
@@ -53650,6 +54125,11 @@ msgstr "네온 라이즈, 로비"
 msgctxt "ui"
 msgid "Neon-Trust Reserve"
 msgstr "네온-트러스트 예약"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "NeonNights.Masturbation.ResetMasturbationCharges"
+msgstr "NeonNights.Masturbation.ResetMasturbationCharges"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -54119,6 +54599,11 @@ msgstr "악몽?"
 msgctxt "speaker:Man"
 msgid "Niiice, hehehe. Not only are your tits organic. They're so fucking hot."
 msgstr "좋았어, 헤헤헤. 네 가슴이 자연산일 뿐만 아니라, 진짜 존나 섹시하잖아. (남자)"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "Nine"
+msgstr "구"
 
 #. src: field:ItemName
 msgctxt "ui"
@@ -54882,7 +55367,7 @@ msgstr "죽지 않았다는 뜻이야?"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Not enjoying the word \"sweeties\", only using it because Klaudia used it.#"
+msgid "Not enjoying the word \"sweeties\", only using it because Klaudia used it."
 msgstr "'sweeties'라는 단어를 좋아하지 않지만, 클라우디아가 사용했기 때문에 그대로 사용했다."
 
 #. src: us
@@ -55155,8 +55640,8 @@ msgstr "NotoSerifSC 초굵은 흰색"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "NotoSerifSC UI Black Outline::A"
-msgstr "NotoSerifSC UI 블랙 아웃라인::A"
+msgid "NotoSerifSC UI Black Outline"
+msgstr "NotoSerifSC UI 블랙 아웃라인"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -55969,8 +56454,8 @@ msgstr "아아아아...! 사-사정해...!!"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Obedient CitizenC"
-msgstr "복종하는 시민C"
+msgid "Obedient Citizen"
+msgstr "복종하는 시민"
 
 #. src: us
 msgctxt "ui"
@@ -56635,7 +57120,7 @@ msgstr "어! 확인해 볼게요!"
 #. src: dialog
 msgctxt "ui"
 msgid "Oh! Must be one of the strays. There's lots of 'em here in the Res."
-msgstr "오! 길고양이 중 하나겠지. 이 구역에 많거든."
+msgstr "오! 길고양이 중 하나겠지. 이 주거 지역에 많거든."
 
 #. src: dialog
 msgctxt "ui"
@@ -58178,6 +58663,11 @@ msgctxt "ui"
 msgid "Open your inventory to drink the cocktail!"
 msgstr "인벤토리를 열어 칵테일을 마셔!"
 
+#. src: bundle
+msgctxt "ui"
+msgid "OpenRemoteCamera"
+msgstr "OpenRemoteCamera"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Opened"
@@ -58291,11 +58781,6 @@ msgstr "오비트론 슈퍼볼드 블랙 1"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Orbitron Superbold White"
-msgstr "오비트론 슈퍼볼드 화이트"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Orbitron Superbold Whiter"
 msgstr "오비트론 슈퍼볼드 화이트"
 
 #. src: raw:MonoBehaviour
@@ -58763,7 +59248,7 @@ msgstr "패널 제목"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Panic and trauma setting in.p"
+msgid "Panic and trauma setting in."
 msgstr "공황과 트라우마가 밀려온다."
 
 #. src: raw:MonoBehaviour
@@ -59012,7 +59497,7 @@ msgstr "지불하세요."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Pay 50fBT"
+msgid "Pay 50fB"
 msgstr "50fBT를 지불하세요."
 
 #. src: dialog
@@ -60067,11 +60552,6 @@ msgstr "대화를 재생하고 플레이어를 강제로 되돌립니다."
 msgctxt "ui"
 msgid "Play Dialogue before Klaudia Interaction"
 msgstr "클라우디아와의 상호작용 전 대화 재생"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Play Dialogue before Klaudia Interaction+"
-msgstr "클라우디아와의 상호작용 전에 대화 재생하기+"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -61177,11 +61657,6 @@ msgstr "대담하게 플레이하세요."
 msgctxt "ui"
 msgid "Play-Regular SDF"
 msgstr "일반 플레이 SDF"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Play-Regular SDFBg"
-msgstr "일반 플레이 SDFBg"
 
 #. src: us
 msgctxt "ui"
@@ -62611,7 +63086,7 @@ msgstr "RECEIPT:"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "REDLIGHT DISTRICT"
-msgstr "레드라이트"
+msgstr "레드라이트 지구"
 
 #. src: us
 msgctxt "ui"
@@ -62892,7 +63367,7 @@ msgstr "자신이 분노의 순간에 고객을 때렸다는 것을 깨닫는다
 
 #. src: dialog
 msgctxt "ui"
-msgid "Realizing she's a bunny herself.9"
+msgid "Realizing she's a bunny herself."
 msgstr "자신이 토끼라는 걸 깨달으며."
 
 #. src: raw:MonoBehaviour
@@ -63893,7 +64368,7 @@ msgstr "거주칩"
 #. src: bundle
 msgctxt "ui"
 msgid "Residential"
-msgstr "주거지"
+msgstr "주거 지역"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -63979,11 +64454,6 @@ msgstr "복구하기"
 msgctxt "ui"
 msgid "Restore after lights"
 msgstr "불이 켜지면 복원해."
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Restore after lightsT"
-msgstr "조명 복구 후 계속하기"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -65611,7 +66081,7 @@ msgstr "사라의 대화 파트 3"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Sarah wants to go out to a nail salon near my place while I wait for the lockdown to lift in the Redlight District."
-msgstr "사라가 내 집 근처 네일 살롱에 가고 싶어 하는데, 나는 레드라이트 디스트릭트에서 봉쇄가 풀리길 기다리고 있어."
+msgstr "사라가 내 집 근처 네일 살롱에 가고 싶어 하는데, 나는 레드라이트 지구에서 봉쇄가 풀리길 기다리고 있어."
 
 #. src: dialog
 #. rich_text: <b>Sarah!</b>
@@ -65686,7 +66156,7 @@ msgstr "사라? 괜찮아?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Sarahs Nightlifea"
+msgid "Sarahs Nightlife"
 msgstr "사라의 나이트라이프"
 
 #. src: raw:MonoBehaviour
@@ -66278,7 +66748,7 @@ msgstr "감시자 유형 - BigNoodleToo SDF"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Sentinel Type - BigNoodleToo SDF With ShadowY"
+msgid "Sentinel Type - BigNoodleToo SDF With Shadow"
 msgstr "센티넬 유형 - BigNoodleToo SDF, ShadowY 포함"
 
 #. src: raw:MonoBehaviour
@@ -67059,7 +67529,7 @@ msgstr "레드라이트로 설정하기"
 #. src: bundle
 msgctxt "ui"
 msgid "Set to Residential"
-msgstr "거주지로 설정"
+msgstr "주거 지역으로 설정"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -69169,7 +69639,7 @@ msgstr "정신 차려요."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Snapping out of her horny tranceK"
+msgid "Snapping out of her horny trance"
 msgstr "흥분 상태에서 깨어나며"
 
 #. src: dialog
@@ -69687,7 +70157,7 @@ msgstr "당신 같은 사람이라면 약간의 추가 격려가 필요하겠죠
 
 #. src: dialog
 msgctxt "ui"
-msgid "Someone's noticed you talking on the phone, and you're talking to them first before talking to Zoey.A"
+msgid "Someone's noticed you talking on the phone, and you're talking to them first before talking to Zoey."
 msgstr "누군가 당신이 전화 통화하는 걸 봤는데, 조이와 통화하기 전에 먼저 그 사람에게 말을 걸게 됩니다."
 
 #. src: raw:MonoBehaviour
@@ -70946,7 +71416,7 @@ msgstr "시작 룸 레이아웃 생성을 시작합니다!"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Starting to get distraught over the idea of losing your cat.F"
+msgid "Starting to get distraught over the idea of losing your cat."
 msgstr "고양이를 잃게 될지도 모른다는 생각에 점점 불안해지기 시작했다."
 
 #. src: us
@@ -71206,7 +71676,7 @@ msgstr "아직도 연기하고 있네, 응?"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Still want to go to the red-light district?"
-msgstr "아직도 홍등가에 가고 싶니?"
+msgstr "아직도 레드라이트 지구에 가고 싶니?"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -71499,7 +71969,7 @@ msgstr "비틀거리기 컷신"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Stumbling over her own wordsY"
+msgid "Stumbling over her own words"
 msgstr "자신의 말에 스스로 걸려 넘어지며"
 
 #. src: dialog
@@ -71686,11 +72156,6 @@ msgstr "캐리어 배드 엔드 - 최종 섹스 장면"
 msgctxt "ui"
 msgid "Suitcase Bad End Final"
 msgstr "캐리어 배드 엔드 최종"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Suitcase Bad End]"
-msgstr "캐리어 배드 엔드]"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -72981,7 +73446,7 @@ msgstr "천천히... 음음! ... 시간을 가지세요."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Taken by surprise by the reaction of the customer. Didn't think about *why* the customer would want to see her tits until now. Realizing it's because she's hot, which she can't accept but makes her feel good.'"
+msgid "Taken by surprise by the reaction of the customer. Didn't think about *why* the customer would want to see her tits until now. Realizing it's because she's hot, which she can't accept but makes her feel good."
 msgstr "고객의 반응에 놀라 버렸다. 그가 왜 내 가슴을 보고 싶어 하는지 그 순간까지는 생각하지 못했다. 내가 섹시해서 그런 거라는 걸 깨닫자, 받아들이긴 어렵지만 기분이 좋아지는 것도 사실이었다."
 
 #. src: dialog
@@ -73462,7 +73927,7 @@ msgstr "촉수가 그녀의 엉덩이를 관통한다"
 
 #. src: dialog
 msgctxt "ui"
-msgid "Tentacle thrusts into her pussy.'"
+msgid "Tentacle thrusts into her pussy."
 msgstr "촉수가 그녀의 보지 속으로 깊숙이 파고든다."
 
 #. src: bundle
@@ -74466,7 +74931,7 @@ msgstr "\"흐...\"는 그녀가 스스로를 추스르기 위해 내쉬는 짧�
 
 #. src: dialog
 msgctxt "ui"
-msgid "The \"What?!\" is not a question, but an exclamation. Calling out Zoeyk"
+msgid "The \"What?!\" is not a question, but an exclamation. Calling out Zoey"
 msgstr "“뭐라고?!”는 질문이 아니라 감탄사야. 조이를 불러내는 거지."
 
 #. src: raw:MonoBehaviour
@@ -74501,7 +74966,7 @@ msgstr "카르텔? 산? 하지만—"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "The Cougar's Denp"
+msgid "The Cougar's Den"
 msgstr "쿠거의 소굴"
 
 #. src: raw:MonoBehaviour
@@ -74527,7 +74992,7 @@ msgstr "광대"
 #. src: dialog
 msgctxt "ui"
 msgid "The NCU aren't just locking down the Redlight District are they?"
-msgstr "NCU가 그냥 레드라이트 디스트릭트만 봉쇄하는 건 아니지?"
+msgstr "NCU가 그냥 레드라이트 지구만 봉쇄하는 건 아니지?"
 
 #. src: dialog
 msgctxt "ui"
@@ -74723,8 +75188,8 @@ msgstr "우리가 이 계약을 거의 마무리하려는 상황에서 네가 �
 
 #. src: dialog
 msgctxt "ui"
-msgid "The lewd gas has taken her over.."
-msgstr "음란한 기운이 그녀를 집어삼켰어.."
+msgid "The lewd gas has taken her over."
+msgstr "음란한 기운이 그녀를 집어삼켰어."
 
 #. src: dialog
 #. rich_text: The life of a mercenary didn't exactly pan out for you. Why not dip your toes into a different line of... <b>work</b>, hm?
@@ -76405,6 +76870,11 @@ msgstr "한참 걸렸네."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "Tool"
+msgstr "도구"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "Tool Pickup"
 msgstr "도구 집기"
 
@@ -76671,12 +77141,12 @@ msgstr "쓰레기라고? 젠장. 그거 참 안 좋네. 미안해, 내 친구야
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Travel to the Redlight District."
-msgstr "적신구로 가자."
+msgstr "레드라이트 지구로 가자."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Travel to the Upper Redlight District. (NOT IMPLEMENTED)"
-msgstr "상부 적색등 지구로 여행하세요. (구현되지 않음)"
+msgstr "상부 레드라이트 지구로 여행하세요. (구현되지 않음)"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -76885,7 +77355,7 @@ msgstr "조용히 하려고 해."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Trying so hard to remain quiet as she comes up to an orgasm.="
+msgid "Trying so hard to remain quiet as she comes up to an orgasm."
 msgstr "그녀가 오르가즘에 이르도록 조용히 있으려고 애쓰고 있다."
 
 #. src: dialog
@@ -76945,7 +77415,7 @@ msgstr "스스로가 무너지는 것을 막으려고 애쓰는 중."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Trying to think of the blocker but overwhelmed with the lewd gasC"
+msgid "Trying to think of the blocker but overwhelmed with the lewd gas"
 msgstr "막는 요인이 뭔지 생각하려 했지만, 음란한 기운에 압도당해버렸어…"
 
 #. src: bundle
@@ -79988,6 +80458,11 @@ msgstr "경고: FPS를 평소보다 낮게 설정하면 게임이 플레이 불�
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "WASD"
+msgstr "WASD"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "WATCH YOUR STEP"
 msgstr "발밑 조심해."
 
@@ -80190,11 +80665,6 @@ msgstr "몇 초간 기다리세요"
 msgctxt "ui"
 msgid "Wait a frame"
 msgstr "잠깐만"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "Wait a frame6"
-msgstr "잠시만요."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -80424,7 +80894,7 @@ msgstr "대기 중..."
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Wait for Lios Drone at the Upper Redlight entrance"
-msgstr "윗 레드라이트 입구에서 리오의 드론을 기다려."
+msgstr "상부 레드라이트 입구에서 리오의 드론을 기다려."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -81837,11 +82307,6 @@ msgstr "따뜻한 포옹"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Warm EmbraceI"
-msgstr "따뜻한 포옹"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "Warme H"
 msgstr "따뜻한 H"
 
@@ -82458,7 +82923,7 @@ msgstr "자, 그럼. 내가 보기에, 당신에게는 두 가지 선택지가 �
 #. src: dialog
 msgctxt "ui"
 msgid "Well there's a bunch more kitties here in the Res District that you can pet."
-msgstr "레스 지구에는 네가 쓰다듬을 수 있는 고양이들이 훨씬 더 많거든."
+msgstr "주거 지역에는 네가 쓰다듬을 수 있는 고양이들이 훨씬 더 많거든."
 
 #. src: dialog
 msgctxt "ui"
@@ -83832,6 +84297,11 @@ msgstr "우리가 고른 방은 어디지?"
 
 #. src: dialog
 msgctxt "ui"
+msgid "While making out"
+msgstr "키스하는 동안"
+
+#. src: dialog
+msgctxt "ui"
 msgid "While making out (each word in between kisses)"
 msgstr "키스하는 동안 (키스 사이사이의 모든 단어)"
 
@@ -83857,7 +84327,7 @@ msgstr "속삭임."
 
 #. src: dialog
 msgctxt "ui"
-msgid "Whispers into Zoeys ear.B"
+msgid "Whispers into Zoeys ear."
 msgstr "조이의 귓가에 속삭인다."
 
 #. src: raw:MonoBehaviour
@@ -85437,8 +85907,8 @@ msgctxt "ui"
 msgid "Yeah, you got it Boss. See you then."
 msgstr "네, 알겠습니다, 보스. 그때 봐요."
 
-#. src: dialog
-msgctxt "speaker:Zoey"
+#. src: bundle
+msgctxt "ui"
 msgid "Yeah, you got me real good. Now about my pay..."
 msgstr "그래, 제대로 걸렸네. 이제 내 보수를 얘기해 보자고..."
 
@@ -87242,7 +87712,7 @@ msgstr "실망했지만, 전화가 끊기는 바람에 말을 잇지 못한다."
 
 #. src: dialog
 msgctxt "ui"
-msgid "You're disappointed.C"
+msgid "You're disappointed."
 msgstr "실망했구나."
 
 #. src: dialog
@@ -87980,8 +88450,8 @@ msgstr "ZenDots-Regular SDF"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "Zero\""
-msgstr "제로\""
+msgid "Zero"
+msgstr "제로"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88226,7 +88696,7 @@ msgstr "조이가 혀를 내밀었다"
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "Zoey ventures to the Lower Redlight District in order to return to the Glowing Hole."
-msgstr "조이는 빛나는 구멍으로 돌아가기 위해 하부 적신등가로 들어간다."
+msgstr "조이는 빛나는 구멍으로 돌아가기 위해 하층 레드라이트 지구로 들어간다."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88611,6 +89081,26 @@ msgstr "_ayz"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "a686154a046ce194d8c65aa862401ee2"
+msgstr "a686154a046ce194d8c65aa862401ee2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "a6cd44ed1ec956b468bc1534cb639ec8"
+msgstr "a6cd44ed1ec956b468bc1534cb639ec8"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "a7c66972460069549a6f77b45c3406ab"
+msgstr "a7c66972460069549a6f77b45c3406ab"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "a807f6a2128f8244599104498da5a7d2"
+msgstr "a807f6a2128f8244599104498da5a7d2"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "aaa"
 msgstr "아아아"
 
@@ -88634,6 +89124,16 @@ msgstr "레버를 작동시켜."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "ad66b27fe7faf7042ae9160e080be662"
+msgstr "ad66b27fe7faf7042ae9160e080be662"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ad8facfe25ff83145adece8a9f1a1ed3"
+msgstr "ad8facfe25ff83145adece8a9f1a1ed3"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "add limb effect"
 msgstr "사지 효과 추가"
 
@@ -88641,6 +89141,16 @@ msgstr "사지 효과 추가"
 msgctxt "ui"
 msgid "add perversion"
 msgstr "변태성을 추가하세요."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ade12c1667fae294a89e6ecef16e7b04"
+msgstr "ade12c1667fae294a89e6ecef16e7b04"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "af81d263b1d37ab478744945de2c4ab8"
+msgstr "af81d263b1d37ab478744945de2c4ab8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -88715,6 +89225,11 @@ msgctxt "ui"
 msgid "art"
 msgstr "아트"
 
+#. src: bundle
+msgctxt "ui"
+msgid "asmr"
+msgstr "ASMR"
+
 #. src: dialog
 msgctxt "ui"
 msgid "asmr whispering"
@@ -88745,6 +89260,41 @@ msgctxt "ui"
 msgid "awdawdawd"
 msgstr "아다다다다"
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "b0c443210337dba45b15d9f161ff3431"
+msgstr "b0c443210337dba45b15d9f161ff3431"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "b0d839e3e02a1ee41a542e1326bcc659"
+msgstr "b0d839e3e02a1ee41a542e1326bcc659"
+
+#. src: bundle
+msgctxt "ui"
+msgid "b1853cb15d1615748bf018922b3d7caf"
+msgstr "b1853cb15d1615748bf018922b3d7caf"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "b3bb8646fc3a40347a7fdbde4ea1fbca"
+msgstr "b3bb8646fc3a40347a7fdbde4ea1fbca"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "b3faa251114d4714b9488caa48ab7851"
+msgstr "b3faa251114d4714b9488caa48ab7851"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "b569e91d53ab62e4ca7c5432fd4ef9bd"
+msgstr "b569e91d53ab62e4ca7c5432fd4ef9bd"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ba66403c1858ae54195b370e407c2021"
+msgstr "ba66403c1858ae54195b370e407c2021"
+
 #. src: dialog
 msgctxt "ui"
 msgid "baby voice. kibby."
@@ -88757,7 +89307,22 @@ msgstr "짖는 소리 끝났어."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "bearcore\""
+msgid "bcf8067d0caeba4499aa989b9d411d9e"
+msgstr "bcf8067d0caeba4499aa989b9d411d9e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "bd791db6f42a6954dbe352019ef85265"
+msgstr "bd791db6f42a6954dbe352019ef85265"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "be492f9f719a98042a7e8285b7e3c3f0"
+msgstr "be492f9f719a98042a7e8285b7e3c3f0"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "bearcore"
 msgstr "베어코어”"
 
 #. src: raw:MonoBehaviour
@@ -88870,6 +89435,66 @@ msgctxt "ui"
 msgid "buy it"
 msgstr "사세요."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c0386d44ea54d52438c47f0645c083d9"
+msgstr "c0386d44ea54d52438c47f0645c083d9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c12d9f37cfebe8b48b799f838a6dfb23"
+msgstr "c12d9f37cfebe8b48b799f838a6dfb23"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c1c34e3452a152442830ecd9e155be92"
+msgstr "c1c34e3452a152442830ecd9e155be92"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c30a64a855f1493478eb8e8679ed2206"
+msgstr "c30a64a855f1493478eb8e8679ed2206"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c36aaf0f6fa79d249971886301198460"
+msgstr "c36aaf0f6fa79d249971886301198460"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c466e89299a9a2546b08aa8c037449cd"
+msgstr "c466e89299a9a2546b08aa8c037449cd"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c54c76cb201470c4e9a3c01498eb1bc6"
+msgstr "c54c76cb201470c4e9a3c01498eb1bc6"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c60e50e8dca560345adbd72ef42e1a23"
+msgstr "c60e50e8dca560345adbd72ef42e1a23"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c91335131f847a9418da9bcd72a52e43"
+msgstr "c91335131f847a9418da9bcd72a52e43"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "c9ff6642cae20814aad47b46a1f7f18e"
+msgstr "c9ff6642cae20814aad47b46a1f7f18e"
+
+#. src: field:m_Dependencies
+msgctxt "ui"
+msgid "cab-9d4f0e53e15b91894aa005da775f9775"
+msgstr "cab-9d4f0e53e15b91894aa005da775f9775"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "caf2321817956464b898ea06d73ec2a1"
+msgstr "caf2321817956464b898ea06d73ec2a1"
+
 #. src: bundle
 msgctxt "ui"
 msgid "can't afford"
@@ -88884,6 +89509,21 @@ msgstr "취소"
 msgctxt "ui"
 msgid "cdman"
 msgstr "cdman"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ce08578083a6cee48b4f5235db4c75c0"
+msgstr "ce08578083a6cee48b4f5235db4c75c0"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ce1d43ddfcc52574081a9779dd030ce0"
+msgstr "ce1d43ddfcc52574081a9779dd030ce0"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "cf47eeb44e8317340bb8fdc935945384"
+msgstr "cf47eeb44e8317340bb8fdc935945384"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89032,8 +89672,83 @@ msgstr "d Med Fl"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
+msgid "d1877939f98d3ef4e8adbc0926511d8e"
+msgstr "d1877939f98d3ef4e8adbc0926511d8e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d24133ccac359fa45b6bb7114e1bc743"
+msgstr "d24133ccac359fa45b6bb7114e1bc743"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d31d6a35b4d1d754ebc006cd55b2a53f"
+msgstr "d31d6a35b4d1d754ebc006cd55b2a53f"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d352ffe51eac0fd458f381411e696e1a"
+msgstr "d352ffe51eac0fd458f381411e696e1a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d3aa37f8-30c1-454f-b4f5-e846ce924b48"
+msgstr "d3aa37f8-30c1-454f-b4f5-e846ce924b48"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d435ff81ac57cc344a350f6e90f1b681"
+msgstr "d435ff81ac57cc344a350f6e90f1b681"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d5d5d963cb8b27a4c872c47046a40687"
+msgstr "d5d5d963cb8b27a4c872c47046a40687"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d6690a930cca03049bafe27fd0125dd9"
+msgstr "d6690a930cca03049bafe27fd0125dd9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d7240d9336e9bc6448ebf692453c5f29"
+msgstr "d7240d9336e9bc6448ebf692453c5f29"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d734bce3031a0874e94a05bf2d79bf89"
+msgstr "d734bce3031a0874e94a05bf2d79bf89"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d8203b0b2041d5d47b96b124e1db2a56"
+msgstr "d8203b0b2041d5d47b96b124e1db2a56"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d89b92c428bdfa9488c4bf95c2b3ef9e"
+msgstr "d89b92c428bdfa9488c4bf95c2b3ef9e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "d944824ad11732144b0975443f990eae"
+msgstr "d944824ad11732144b0975443f990eae"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
 msgid "dan"
 msgstr "단"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "db9b612e015822b4da0ee7631e04fb6e"
+msgstr "db9b612e015822b4da0ee7631e04fb6e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ddeb36d84e7777c4dab7bca8a8f5d6ee"
+msgstr "ddeb36d84e7777c4dab7bca8a8f5d6ee"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89049,6 +89764,11 @@ msgstr "기본값"
 msgctxt "ui"
 msgid "delay"
 msgstr "지연"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "df60c19c8cc7e86419b69e205f1846de"
+msgstr "df60c19c8cc7e86419b69e205f1846de"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89097,6 +89817,11 @@ msgstr "lineId가 없습니다."
 
 #. src: bundle
 msgctxt "ui"
+msgid "dominant"
+msgstr "지배적"
+
+#. src: bundle
+msgctxt "ui"
 msgid "done"
 msgstr "완료되었습니다."
 
@@ -89119,6 +89844,11 @@ msgstr "보지 마."
 msgctxt "ui"
 msgid "doubting"
 msgstr "의심하며"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "down"
+msgstr "아래"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89145,6 +89875,21 @@ msgctxt "ui"
 msgid "dylan l."
 msgstr "딜런 L."
 
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "e096e2473b8df6745b0e3e72dc7f2bca"
+msgstr "e096e2473b8df6745b0e3e72dc7f2bca"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "e10d03d62e555ad45889921b97f32343"
+msgstr "e10d03d62e555ad45889921b97f32343"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "e1a39d14789ccb44f90b8fb90e7a91c6"
+msgstr "e1a39d14789ccb44f90b8fb90e7a91c6"
+
 #. src: field:m_AssetBundleName
 msgctxt "ui"
 msgid "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
@@ -89152,8 +89897,33 @@ msgstr "e8ddbbe6f1d52ff8c5508fb017c1711c.bundle"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "egv"
-msgstr "egv"
+msgid "e92329cde53a1d243a86de2e64374507"
+msgstr "e92329cde53a1d243a86de2e64374507"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ea195db44c3c1cf4d9ac39d87aa18a14"
+msgstr "ea195db44c3c1cf4d9ac39d87aa18a14"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "eb60e8f5a7023df47949031288e4b9e9"
+msgstr "eb60e8f5a7023df47949031288e4b9e9"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ebcf116ec6d96e640bb6457a552b996e"
+msgstr "ebcf116ec6d96e640bb6457a552b996e"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "ef9da6baf8ac4e641b765b1221c6d085"
+msgstr "ef9da6baf8ac4e641b765b1221c6d085"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "efbf6a679ccb1d24bb312d281d4582eb"
+msgstr "efbf6a679ccb1d24bb312d281d4582eb"
 
 #. src: bundle
 msgctxt "ui"
@@ -89254,6 +90024,56 @@ msgstr "이벤트"
 msgctxt "ui"
 msgid "exited"
 msgstr "나갔다."
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f02fd816598c75447bf860b0b109addc"
+msgstr "f02fd816598c75447bf860b0b109addc"
+
+#. src: bundle
+msgctxt "ui"
+msgid "f1b0845e9ab99e14a9784df1cd1b1006"
+msgstr "f1b0845e9ab99e14a9784df1cd1b1006"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f53899bb5f9b33242b36e5c4d6c021ea"
+msgstr "f53899bb5f9b33242b36e5c4d6c021ea"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f5468d0e229070244a92e9b1ff737b47"
+msgstr "f5468d0e229070244a92e9b1ff737b47"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f57710486d2445143926bd881929944d"
+msgstr "f57710486d2445143926bd881929944d"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f79c6dc8d54aff440a4ae2e2fa5accdc"
+msgstr "f79c6dc8d54aff440a4ae2e2fa5accdc"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f7b0ba8e534b6b74791d74f0bc1d1091"
+msgstr "f7b0ba8e534b6b74791d74f0bc1d1091"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f820bc74b8402974b889b9822b6d566a"
+msgstr "f820bc74b8402974b889b9822b6d566a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f8cd98426b6b5644985aad5dd414b91a"
+msgstr "f8cd98426b6b5644985aad5dd414b91a"
+
+#. src: raw:MonoBehaviour
+msgctxt "ui"
+msgid "f92ccd90660aa3649ae81f75bd040aa8"
+msgstr "f92ccd90660aa3649ae81f75bd040aa8"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -89710,6 +90530,11 @@ msgctxt "ui"
 msgid "index"
 msgstr "인덱스"
 
+#. src: bundle
+msgctxt "ui"
+msgid "insecure"
+msgstr "불안"
+
 #. src: raw:MonoBehaviour
 msgctxt "ui"
 msgid "interactable"
@@ -89808,11 +90633,6 @@ msgstr "그 자체."
 msgctxt "ui"
 msgid "jaffal"
 msgstr "자발적으로"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "jffff"
-msgstr "jffff"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -90088,11 +90908,6 @@ msgstr "매튜 D."
 msgctxt "ui"
 msgid "max"
 msgstr "최대치"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
-msgid "mdt"
-msgstr "mdt"
 
 #. src: bundle
 #. rich_text: menu! Select an option...</i>
@@ -90654,11 +91469,6 @@ msgstr "으으으으으"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
-msgid "pyd"
-msgstr "pyd"
-
-#. src: raw:MonoBehaviour
-msgctxt "ui"
 msgid "qrrbrbirbel"
 msgstr "qrrbrbirbel"
 
@@ -90908,6 +91718,11 @@ msgstr "힌트 보기"
 msgctxt "ui"
 msgid "shy and polite. catching on to what max is implying now."
 msgstr "수줍게, 정중하게. 맥스가 지금 암시하는 것을 이제야 깨닫으며."
+
+#. src: bundle
+msgctxt "ui"
+msgid "sinister"
+msgstr "사악"
 
 #. src: bundle
 msgctxt "ui"
@@ -91421,13 +92236,8 @@ msgstr "수직 슬라이더 스러스트"
 
 #. src: dialog
 msgctxt "ui"
-msgid "vibrator still going)"
-msgstr "진동기 아직 돌아가는데...）"
-
-#. src: dialog
-msgctxt "ui"
-msgid "vibrator still going-"
-msgstr "바이브레이터가 계속 작동 중이야…"
+msgid "vibrator still going"
+msgstr "진동기 아직 돌아가는데..."
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -91561,8 +92371,8 @@ msgstr "뭐라고?"
 
 #. src: dialog
 msgctxt "ui"
-msgid "while making out#"
-msgstr "키스하는 중에#"
+msgid "while making out"
+msgstr "키스하는 중에"
 
 #. src: raw:MonoBehaviour
 msgctxt "ui"
@@ -91699,7 +92509,7 @@ msgstr "네."
 
 #. src: dialog
 msgctxt "ui"
-msgid "you just watched someone die because you couldn't save them.\""
+msgid "you just watched someone die because you couldn't save them."
 msgstr "넌 방금 누군가 죽는 걸 지켜봤어, 그들을 구할 수 없었기 때문에.”"
 
 #. src: dialog

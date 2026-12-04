@@ -54,3 +54,15 @@ Spanish specifics:
 
 - Одна строка — одна реплика, без переносов.
 - Не оставлять английские слова, кроме брендов (`Smutgram`, `Pocket Pussy`, `CUM`).
+
+## 6. Consistencia (topónimos)
+
+| Original                | Traducción              | Nota                |
+| ----------------------- | ----------------------- | ------------------- |
+| `Res District`          | `Distrito Residencial`  | no «Distrito Res»   |
+| `the Res`               | `el Residencial`        | el mismo distrito   |
+| `Residential District`  | `Distrito Residencial`  |                     |
+| `Neon Rise`             | `Neon Rise`             | sin traducir        |
+| `Neon City`             | `Ciudad Neón`           | con tilde en «Neón» |
+| `Sector 1` / `Sector 2` | `Sector 1` / `Sector 2` |                     |
+| `Redlight District`     | `Distrito Rojo`         |                     |

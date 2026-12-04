@@ -39,3 +39,15 @@ Portuguese specifics (Brazilian Portuguese by default):
 ## 3. Типографика
 
 Одна строка = одна реплика; без переносов; бренды латиницей (`Smutgram`, `CUM`).
+
+## 4. Consistência (topônimos)
+
+| Original                | Tradução                   | Nota               |
+| ----------------------- | -------------------------- | ------------------ |
+| `Res District`          | `Distrito Residencial`     | não «Distrito Res» |
+| `the Res`               | `o Residencial`            | o mesmo distrito   |
+| `Residential District`  | `Distrito Residencial`     |                    |
+| `Neon Rise`             | `Neon Rise`                | sem traduzir       |
+| `Neon City`             | `Cidade Neon`              |                    |
+| `Sector 1` / `Sector 2` | `Setor 1` / `Setor 2`      |                    |
+| `Redlight District`     | `Distrito da Luz Vermelha` |                    |
