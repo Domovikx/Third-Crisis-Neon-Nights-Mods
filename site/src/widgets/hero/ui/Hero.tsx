@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { LINKS, SITE } from "@/shared/config";
+import { LINKS, SITE, downloadUrl } from "@/shared/config";
 import { assetSize, fetchAssetSizes, formatSize, type AssetSizes } from "@/shared/lib";
 import { Container, cx } from "@/shared/ui";
 
@@ -36,7 +36,7 @@ export const Hero = () => {
         </p>
         <div className={cx(styles.badges)} data-testid={`${ROOT}--badges`}>
           <span className={cx(styles.badge, styles.accent)} data-testid={`${ROOT}--badge-langs`}>
-            {t("{langs} languages · 100% of the text", { langs: String(SITE.langs) })}
+            {t("{langs} languages · all translatable text", { langs: String(SITE.langs) })}
           </span>
           <span className={cx(styles.badge)} data-testid={`${ROOT}--badge-free`}>
             {t("Free")}
@@ -46,11 +46,19 @@ export const Hero = () => {
           </span>
         </div>
         <div className={cx(styles.cta)} data-testid={`${ROOT}--cta`}>
-          <a className={cx(styles.primary)} href={LINKS.releases} data-testid={`${ROOT}--manager`}>
+          <a
+            className={cx(styles.primary)}
+            href={downloadUrl("manager")}
+            data-testid={`${ROOT}--manager`}
+          >
             {t("Download for Windows")}
             {manager ? ` — ${manager}` : ""}
           </a>
-          <a className={cx(styles.ghost)} href={LINKS.releases} data-testid={`${ROOT}--manual`}>
+          <a
+            className={cx(styles.ghost)}
+            href={downloadUrl("manual")}
+            data-testid={`${ROOT}--manual`}
+          >
             {t("No .exe? Manual archive")}
             {archive ? ` (${archive})` : ""}
           </a>

@@ -62,6 +62,16 @@ export const MOD_FOLDER = "NeonTranslatorDX";
 /** Имя рантайм-сборки внутри папки мода. */
 export const RUNTIME_DLL = "NeonTranslatorDX.dll";
 
+/** Настройки пользователя (обводки/кегли): удаление их НЕ трогает. */
+export const USER_CONFIG = "user-config.json";
+
+/**
+ * Имена внутри папки мода, которые остались от прежних версий пакета и не
+ * попадают в текущий манифест. Удаляем их при uninstall вместе со своим.
+ * Список точечный: чужие файлы (заметки, моды пользователя) не трогаются.
+ */
+export const LEGACY_MOD_FILES = ["fonts/Rubik-Medium.ttf", "fonts/RobotoCondensed-Regular.ttf"];
+
 /** Прежние папки установки в корне игры — только для `--migrate`. */
 export const LEGACY_MOD_FOLDERS = ["NeonTranslatorDX", "NeonTranslator"];
 
@@ -608,6 +618,13 @@ export function planUninstall(gameDir: string): UninstallPlan {
   for (const name of safeReaddir(target)) {
     if (/^patch_[a-z]{2}\.dat$/i.test(name)) addOwn(join(target, name));
   }
+  // Файлы прежних версий: в манифест они уже не входят, но это наши файлы.
+  for (const name of LEGACY_MOD_FILES) addOwn(join(target, ...name.split("/")));
+  if (existsSync(join(target, USER_CONFIG))) {
+    warnings.push(
+      `настройки пользователя сохраняются: ${MODS_FOLDER}/${MOD_FOLDER}/${USER_CONFIG}`,
+    );
+  }
   return {
     game: gameDir,
     modDir: target,
@@ -671,7 +688,32 @@ export function executeUninstall(plan: UninstallPlan): UninstallResult {
     }
   }
 
+  // Если папка мода осталась, показываем, что именно её держит: настройки —
+  // осознанно («настройки сохранены»), всё остальное — список для человека.
+  if (existsSync(plan.modDir)) {
+    for (const rel of remainingFiles(plan.modDir, plan.modDir)) {
+      const path = `${MODS_FOLDER}/${MOD_FOLDER}/${rel}`;
+      if (!kept.includes(path)) kept.push(path);
+      if (rel === USER_CONFIG) {
+        console.log(`  · настройки сохранены: ${path}`);
+      } else {
+        console.log(`  · остался файл: ${path}`);
+      }
+    }
+  }
+
   return { deleted, kept, removedDirs, manifestDeleted };
+}
+
+/** Файлы внутри папки (рекурсивно), относительные пути с `/`, сортировка. */
+function remainingFiles(dir: string, base: string): string[] {
+  const out: string[] = [];
+  for (const entry of safeReaddir(dir)) {
+    const abs = join(dir, entry);
+    if (statSync(abs).isDirectory()) out.push(...remainingFiles(abs, base));
+    else out.push(relative(base, abs).replaceAll("\\", "/"));
+  }
+  return out.sort();
 }
 
 // ---------------------------------------------------------------------------
@@ -885,7 +927,8 @@ const USAGE = `Установка/удаление рантайм-перевод
   --dry-run      показать план, ничего не писать
   --rebuild      перед деплоем собрать runtime/NeonTranslatorDX.dll
   --proxy        перед деплоем собрать dwmapi.dll (нужен MSVC)
-  --uninstall    удалить ровно поставленное (файлы из манифеста + пустые папки)
+  --uninstall    удалить поставленное, известные файлы прежних версий и пустые
+                 папки; user-config.json (настройки) остаётся осознанно
   --migrate      после установки убрать артефакты прежней раскладки (Managed/, старые папки)
   --help, -h     эта справка
 

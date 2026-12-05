@@ -63,6 +63,7 @@ const base = {
   op: null,
   progress: null,
   result: null,
+  uninstall: null,
   verify: null,
   installLang: "ru",
   error: null,
@@ -127,7 +128,23 @@ describe("Status — одно окно", () => {
     expect(markup).toContain('data-testid="GameCard--verify"');
     expect(markup).not.toContain("Доступно обновление");
     expect(markup).not.toContain("Целостность: ok");
-    expect(markup).toContain("F9");
+    expect(markup).toContain("плашку языка");
+  });
+
+  it("S6: удаление с сохранёнными настройками сообщает об этом", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        uninstall={{
+          deleted: [],
+          kept: ["mods/NeonTranslatorDX/user-config.json"],
+          removedDirs: [],
+          manifestDeleted: true,
+        }}
+      />,
+    );
+    expect(markup).toContain("Настройки сохранены");
   });
 
   it("S4: есть обновление — та же кнопка стала «Обновить до»", () => {

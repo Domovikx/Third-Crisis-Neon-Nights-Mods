@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { LINKS } from "@/shared/config";
+import { LINKS, downloadUrl } from "@/shared/config";
 import { Section, cx } from "@/shared/ui";
 
 import { styles } from "./Install.styles";
@@ -27,6 +27,13 @@ export const Install = () => {
                 "Finds the Steam copy, installs all ten dictionaries, verifies integrity, updates and removes the mod without leftovers.",
               )}
             </p>
+            <a
+              className={cx(styles.link)}
+              href={downloadUrl("manager")}
+              data-testid={`${ROOT}--manager-download`}
+            >
+              {t("Download the manager")}
+            </a>
           </article>
           <article className={cx(styles.card)} data-testid={`${ROOT}--manual`}>
             <h3 className={cx(styles.cardTitle)}>{t("Manual archive (7z)")}</h3>
@@ -35,7 +42,11 @@ export const Install = () => {
                 "Unpack the archive into the game folder — that's the whole install. Nothing to run. Useful when antivirus blocks executables.",
               )}
             </p>
-            <a className={cx(styles.link)} href={LINKS.releases} data-testid={`${ROOT}--archive`}>
+            <a
+              className={cx(styles.link)}
+              href={downloadUrl("manual")}
+              data-testid={`${ROOT}--archive`}
+            >
               {t("Download the archive")}
             </a>
           </article>
@@ -45,9 +56,11 @@ export const Install = () => {
           <img
             className={cx(styles.shotImage)}
             src={`${import.meta.env.BASE_URL}shots/manager.jpg`}
-            alt={t("Manager")}
+            srcSet={`${import.meta.env.BASE_URL}shots/manager@360.jpg 360w, ${import.meta.env.BASE_URL}shots/manager@720.jpg 720w, ${import.meta.env.BASE_URL}shots/manager.jpg 1193w`}
+            sizes="(max-width: 760px) 100vw, 760px"
+            alt={t("Manager window: the game is found and the translation is ready.")}
             width={1193}
-            height={947}
+            height={918}
             loading="lazy"
             decoding="async"
           />
@@ -62,7 +75,7 @@ export const Install = () => {
         </p>
         <ol className={cx(styles.steps)} data-testid={`${ROOT}--steps`}>
           <li>{t("Download and run the manager — it finds the game itself.")}</li>
-          <li>{t("Start the game and press F9 to pick a language.")}</li>
+          <li>{t("Start the game and click the language chip in the bottom-right corner.")}</li>
         </ol>
 
         <p className={cx(styles.note)}>

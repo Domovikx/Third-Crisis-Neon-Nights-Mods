@@ -1,6 +1,6 @@
 # BUG-0050 — Кнопки загрузки на лендинге ведут в список релизов, а не на файл
 
-- **Статус:** NEW
+- **Статус:** FIXED
 - **Серьёзность:** major
 - **Приоритет:** P1
 - **Область:** Сайт / конверсия
@@ -22,16 +22,25 @@
   `07-github-full.png`, `08-download-bubble.png`.
 - Отчёт тестировщика: «три клика и два перехода вместо обещанного одного».
 
-## План
+## Правка
 
-1. Строить прямые ссылки на ассеты от `SITE_VERSION`:
-   `…/releases/download/v<V>/NeonTranslatorDXManager-<V>-x64-setup.exe` и
-   `…/NeonTranslatorDX-v<V>-manual.7z`.
-2. Primary-кнопка → `setup.exe`, ghost → `manual.7z`; в тексте — «берёте .exe;
-   .7z — если антивирус блокирует exe».
-3. Тест (`site/e2e`): href содержит имя ассета и версию, а не `/releases`.
-4. Проверка: клик скачивает файл сразу (без страницы релиза).
+Файлы:
+
+- `site/src/shared/config/constants.ts` — `downloadUrl("manager" | "manual")`
+  строит прямую ссылку от `SITE.version`:
+  `…/releases/download/v<V>/NeonTranslatorDXManager-<V>-x64-setup.exe` и
+  `…/releases/download/v<V>/NeonTranslatorDX-v<V>-manual.7z`.
+- `site/src/shared/config/index.ts` — экспорт `downloadUrl`.
+- `site/src/widgets/hero/ui/Hero.tsx` — primary → manager, ghost → manual.
+  Ссылка «v{version} — see what changed» по-прежнему ведёт на страницу релиза
+  (там changelog), это осознанно.
+- `site/e2e/page.spec.ts` — тест: href обеих кнопок содержит имя ассета и
+  версию, а не `/releases`; в секции установки ровно одна ссылка на `.exe` и
+  одна на `.7z`.
+
+Проверка: `npm run test:site` (Playwright) — зелёный.
 
 ## История
 
 - 2026-12-05 — заведён по отчёту тестировщика.
+- 2026-12-05 — исправлено: прямые ссылки на ассеты, тест закрепляет имена.

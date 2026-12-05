@@ -29,7 +29,7 @@ RU-версия ниже остаётся заготовкой: для неё н
 ## Скриншоты (SFW, 16:9)
 
 1. Меню игры с русским переводом — `tmp/shots/landing/menu-ru.png` (кроп 16:9).
-2. Панель языков по F9 — `tmp/shots/landing/language-panel-ru.png`.
+2. Панель языков по плашке в правом нижнем углу — `tmp/shots/landing/language-panel-ru.png`.
 3. Менеджер, экран «Установить» — `tmp/shots/redesign/r5-install.png` / `rel-installed.png`.
 4. Менеджер, экран «Играть / Удалить» — `tmp/shots/redesign/r6-live.png`.
 5. Лендинг — `tmp/shots/redesign/live-landing.png`.
@@ -61,9 +61,9 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Switch language in game**
 >
-> Press F9 in game and pick a language in the panel. The game restarts with the
-> new text. All ten translations are installed at once — nothing extra to
-> download.
+> Click the language chip in the bottom-right corner of the game and pick a
+> language in the panel. The game restarts with the new text. All ten
+> translations are installed at once — nothing extra to download.
 >
 > **Remove**
 >
@@ -115,8 +115,9 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Как включить язык**
 >
-> В игре нажмите F9 и выберите язык в панели. Игра перезапустится с новым
-> текстом. Все десять переводов уже внутри — докачивать ничего не нужно.
+> В игре нажмите плашку языка в правом нижнем углу и выберите язык в панели.
+> Игра перезапустится с новым текстом. Все десять переводов уже внутри —
+> докачивать ничего не нужно.
 >
 > **Удаление**
 >

@@ -5,6 +5,7 @@ import type {
   ModOperation,
   PayloadStatus,
   StatusResult,
+  UninstallResult,
   VerifyResult,
 } from "@/core/types";
 import type { Locale } from "@/i18n";
@@ -38,6 +39,7 @@ export function GameCard(props: {
   progress: InstallProgress | null;
   verify: VerifyResult | null;
   result: InstallResult | null;
+  uninstall: UninstallResult | null;
   langs: Locale[];
   installLang: string;
   error: string | null;
@@ -179,6 +181,10 @@ export function GameCard(props: {
 
         {!props.busy && props.result ? (
           <Note tone="ok">{tr("opDoneLine", { copied: props.result.copied })}</Note>
+        ) : null}
+
+        {!props.busy && props.uninstall?.kept.some((path) => path.endsWith("user-config.json")) ? (
+          <Note tone="ok">{tr("uninstallSettingsKept")}</Note>
         ) : null}
 
         <div className={cx(styles.actions)}>

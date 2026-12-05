@@ -91,7 +91,7 @@ export function localeFromSystem(system: string): Locale {
 /**
  * Язык, на котором запустится игра после установки: язык интерфейса, если он
  * есть в пакете; иначе оригинал (`en`). Отдельного выбора нет — все переводы
- * уже внутри, смена в игре по F9 (R-3).
+ * уже внутри, смена — плашкой языка в правом нижнем углу игры (R-3).
  */
 export function startLang(locale: Locale, langs: readonly string[]): string {
   if (locale !== "en" && langs.includes(locale)) return locale;

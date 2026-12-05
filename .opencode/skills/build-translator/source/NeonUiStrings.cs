@@ -9,21 +9,21 @@ namespace NeonTranslatorDX
     // (available in all 10 po files) via TranslatorPlugin.Translate.
     internal static class NeonUiStrings
     {
-        // lang -> { hint (F9 ...), apply, close }
+        // lang -> { hint (Esc + chip), apply, close, corner-chip tooltip }
         private static readonly Dictionary<string, string[]> Table =
             new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "en", new[] { "F9 — close  ·  click to switch", "Apply", "Close" } },
-            { "ru", new[] { "F9 — закрыть  ·  нажмите, чтобы переключить", "Применить", "Закрыть" } },
-            { "zh", new[] { "F9 — 关闭  ·  点击切换", "应用", "关闭" } },
-            { "ja", new[] { "F9 — 閉じる  ·  クリックで切替", "適用", "閉じる" } },
-            { "ko", new[] { "F9 — 닫기  ·  클릭하여 전환", "적용", "닫기" } },
-            { "de", new[] { "F9 — schließen  ·  klicken zum Wechseln", "Anwenden", "Schließen" } },
-            { "es", new[] { "F9 — cerrar  ·  clic para cambiar", "Aplicar", "Cerrar" } },
-            { "fr", new[] { "F9 — fermer  ·  cliquer pour changer", "Appliquer", "Fermer" } },
-            { "it", new[] { "F9 — chiudi  ·  clic per cambiare", "Applica", "Chiudi" } },
-            { "pl", new[] { "F9 — zamknij  ·  kliknij, aby zmienić", "Zastosuj", "Zamknij" } },
-            { "pt", new[] { "F9 — fechar  ·  clique para trocar", "Aplicar", "Fechar" } },
+            { "en", new[] { "Esc — close  ·  click the chip to switch", "Apply", "Close", "Language — click to switch" } },
+            { "ru", new[] { "Esc — закрыть  ·  клик по плашке — сменить язык", "Применить", "Закрыть", "Язык — нажмите, чтобы сменить" } },
+            { "zh", new[] { "Esc — 关闭  ·  点击角标切换", "应用", "关闭", "语言 — 点击切换" } },
+            { "ja", new[] { "Esc — 閉じる  ·  チップをクリックで切替", "適用", "閉じる", "言語 — クリックで切替" } },
+            { "ko", new[] { "Esc — 닫기  ·  칩을 클릭해 전환", "적용", "닫기", "언어 — 클릭하여 전환" } },
+            { "de", new[] { "Esc — schließen  ·  Klick auf die Plakette wechselt", "Anwenden", "Schließen", "Sprache — klicken zum Wechseln" } },
+            { "es", new[] { "Esc — cerrar  ·  clic en la placa para cambiar", "Aplicar", "Cerrar", "Idioma — clic para cambiar" } },
+            { "fr", new[] { "Esc — fermer  ·  clic sur la pastille pour changer", "Appliquer", "Fermer", "Langue — cliquer pour changer" } },
+            { "it", new[] { "Esc — chiudi  ·  clic sulla targhetta per cambiare", "Applica", "Chiudi", "Lingua — clic per cambiare" } },
+            { "pl", new[] { "Esc — zamknij  ·  kliknij plakietkę, aby zmienić", "Zastosuj", "Zamknij", "Język — kliknij, aby zmienić" } },
+            { "pt", new[] { "Esc — fechar  ·  clique na placa para trocar", "Aplicar", "Fechar", "Idioma — clique para trocar" } },
         };
 
         private static string[] Row(string lang)
@@ -36,6 +36,7 @@ namespace NeonTranslatorDX
         internal static string Hint(string lang) { return Row(lang)[0]; }
         internal static string Apply(string lang) { return Row(lang)[1]; }
         internal static string Close(string lang) { return Row(lang)[2]; }
+        internal static string ChipTooltip(string lang) { return Row(lang)[3]; }
 
         // Full-screen page texts (thanks + footer actions).
         private static readonly Dictionary<string, string[]> Page =

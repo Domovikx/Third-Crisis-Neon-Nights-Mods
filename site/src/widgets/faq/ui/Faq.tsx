@@ -27,7 +27,7 @@ const ITEMS = [
   ],
   [
     "How do I change the language?",
-    "Press F9 in game to open the language panel. The game remembers your choice after a restart. English is the original with no dictionary.",
+    "Click the language chip in the bottom-right corner to open the language panel. The game remembers your choice after a restart. English is the original with no dictionary.",
   ],
   [
     "Where are the logs?",

@@ -91,7 +91,7 @@ export const syncDocumentMeta = (): void => {
     description.setAttribute(
       "content",
       tPhrase(
-        "Unofficial text translation of Third Crisis: Neon Nights into ten languages. Game files stay untouched, and the language is picked with F9 in game.",
+        "Unofficial text translation of Third Crisis: Neon Nights into ten languages. Game files stay untouched, and the language is picked with the language chip in the bottom-right corner of the game.",
       ),
     );
   }

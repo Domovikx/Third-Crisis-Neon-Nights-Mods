@@ -91,6 +91,15 @@ test.describe("локали: механическая перепроверка",
     expect(missing, "ключ не используется в коде").toEqual([]);
   });
 
+  test("в пользовательских текстах нет F9 (хоткей удалён)", () => {
+    for (const [key, dict] of leaves) {
+      expect(key, `ключ с F9: ${key}`).not.toMatch(/\bF9\b/);
+      for (const lang of NON_EN) {
+        expect(dict[lang], `${key.slice(0, 30)}… / ${lang}`).not.toMatch(/\bF9\b/);
+      }
+    }
+  });
+
   test("localize отдаёт строку для каждого языка и ключа", () => {
     for (const lang of LANGS) {
       const messages = localize(CATALOGUE, lang) as unknown as Record<string, string>;

@@ -92,6 +92,7 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           op={state.op}
           progress={state.progress}
           result={state.result}
+          uninstall={state.uninstall}
           verify={state.verify}
           installLang={manager.installLang}
           error={state.error}

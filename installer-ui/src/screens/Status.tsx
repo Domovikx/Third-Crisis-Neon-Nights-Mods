@@ -5,6 +5,7 @@ import type {
   ModOperation,
   PayloadStatus,
   StatusResult,
+  UninstallResult,
   VerifyResult,
 } from "@/core/types";
 import type { GameInfo } from "@/core/types";
@@ -36,6 +37,7 @@ export function Status(props: {
   op: ModOperation | null;
   progress: InstallProgress | null;
   result: InstallResult | null;
+  uninstall: UninstallResult | null;
   verify: VerifyResult | null;
   installLang: string;
   error: string | null;
@@ -127,6 +129,7 @@ export function Status(props: {
           op={props.op}
           progress={props.progress}
           result={props.result}
+          uninstall={props.uninstall}
           verify={props.verify}
           langs={langs.length ? langs : translateLangs([status?.lang ?? ""])}
           installLang={props.installLang}

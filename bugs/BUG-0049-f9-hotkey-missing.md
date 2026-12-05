@@ -1,6 +1,6 @@
 # BUG-0049 — Везде написано «нажмите F9», но хоткей удалён
 
-- **Статус:** NEW
+- **Статус:** FIXED
 - **Серьёзность:** major
 - **Приоритет:** P0
 - **Область:** UI / документация
@@ -40,15 +40,49 @@
 Дизайн-решение «только клик по чипу» не довели до текстов и не сделали чип
 самоочевидным.
 
-## План
+## Правка
 
-1. Оставить pointer-only (решение 2026-11-28), **обновить все тексты**:
-   «нажмите плашку языка в правом нижнем углу» — лендинг (10 языков),
-   менеджер, README, Steam-гайд, подсказки панели (`NeonUiStrings`).
-2. Сделать чип понятным: подпись/иконка языка и подсказка при наведении
-   («Сменить язык — клик»), не ломая текущий вид.
-3. Гейт: `grep -rn "F9"` по пользовательским текстам = 0 (кроме истории).
+F9 **не возвращён** (решение 2026-11-28 остаётся): исправлены все
+пользовательские тексты и усилена сама плашка.
+
+Файлы и тексты:
+
+- `site/src/shared/config/i18n.locales.ts` — 6 фраз про F9 переписаны на
+  «плашку языка в правом нижнем углу» (10 языков), в т.ч. фичи, список языков,
+  шаг установки, FAQ, подпись в футере, meta-description. Пример:
+  EN «Click the language chip in the bottom-right corner and pick a language…»,
+  RU «Нажмите плашку языка в правом нижнем углу и выберите язык…».
+- `site/src/widgets/{features,languages,faq,footer,install}/ui/*.tsx`,
+  `site/src/shared/config/i18n.ts` — те же ключи в коде.
+- `installer-ui/src/i18n.locales.ts` — `inGameHint`, `inGameTileCaption`,
+  `startLangAuto` (11 языков). Пример:
+  RU «Чтобы сменить язык, нажмите плашку языка в правом нижнем углу игры».
+- `installer-ui/src/components/GameTile.tsx`, `LanguageList.tsx`,
+  `core/flow.ts` — комментарии без F9.
+- `README.md`, `installer-ui/README.md` — «плашка языка в правом нижнем углу».
+- `.opencode/skills/build-translator/source/NeonUiStrings.cs` — подсказка
+  панели: EN «Esc — close · click the chip to switch», RU «Esc — закрыть ·
+  клик по плашке — сменить язык» (10 языков) + tooltip плашки.
+- `.opencode/skills/build-translator/source/NeonLanguageSwitcher.cs` — плашка
+  показывает `RU ›` (стрелка есть в Rubik; `▾` в шрифте нет) и при наведении
+  подсказку «Язык — нажмите, чтобы сменить» (10 языков). Подсказка висит над
+  плашкой и не перекрывает кнопки.
+- `.opencode/skills/build-translator/source/NeonPointerClick.cs` — события
+  hover enter/exit для показа/скрытия подсказки.
+- `docs/steam-guide-draft.md`, `docs/site-copy.md` — гайд и копирайт без F9.
+
+Гейты:
+
+- `grep -rn "F9" site/src site/e2e installer-ui/src README.md README-INSTALL.md
+installer-ui/README.md .opencode/skills/build-translator/source/NeonUiStrings.cs`
+  — 0 совпадений.
+- `site/e2e/locales.spec.ts` и `installer-ui/src/i18n.test.ts` — новые тесты
+  «в пользовательских текстах нет F9».
+- `npm run build` (C#) — OK.
+- `npm run test:site:static`, `cd installer-ui && npm test` — зелёные.
 
 ## История
 
 - 2026-12-05 — заведён по отчёту независимого тестировщика.
+- 2026-12-05 — исправлено: F9 убран из текстов, плашка получила видимую
+  стрелку и hover-подсказку, добавлен тест-гейт.

@@ -8,7 +8,7 @@ export const ROOT = "GameTile";
 
 /**
  * Как выглядит панель языков в игре: реальный скриншот из игры (не рисунок),
- * чтобы человек узнал её, когда нажмёт F9. Скриншот — `public/game-language-panel.jpg`.
+ * чтобы человек узнал её, когда нажмёт плашку языка. Скриншот — `public/game-language-panel.jpg`.
  */
 export function GameTile(props: { locale: Locale; lang?: string | null }) {
   return (

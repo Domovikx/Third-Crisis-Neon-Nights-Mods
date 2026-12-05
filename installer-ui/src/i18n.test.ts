@@ -22,6 +22,14 @@ describe("i18n: 11 языков", () => {
     }
   });
 
+  it("в текстах нет F9: панель открывается плашкой языка", () => {
+    for (const [key, row] of Object.entries(MESSAGES)) {
+      for (const locale of LOCALES) {
+        expect(row[locale], `${key}.${locale}`).not.toMatch(/\bF9\b/);
+      }
+    }
+  });
+
   it("плейсхолдеры английского сохранены во всех переводах", () => {
     const tokens = (text: string): string[] =>
       [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!).sort();

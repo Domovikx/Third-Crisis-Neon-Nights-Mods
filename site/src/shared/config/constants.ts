@@ -1,3 +1,5 @@
+import { SITE } from "./site.generated";
+
 /** Ключи localStorage сайта. */
 export const STORAGE_KEYS = {
   lang: "tcnn-lang",
@@ -13,6 +15,20 @@ export const LINKS = {
   boosty: "https://boosty.to/domovikx",
   patreon: "https://www.patreon.com/c/domovikx",
 } as const;
+
+/**
+ * Прямые ссылки на ассеты последнего релиза: клик скачивает файл, а не
+ * открывает страницу со списком. Имена совпадают с тем, что кладёт
+ * `npm run release` (проверяется тестом `site/e2e/page.spec.ts`).
+ */
+export const downloadUrl = (kind: "manager" | "manual"): string => {
+  const tag = `v${SITE.version}`;
+  const asset =
+    kind === "manager"
+      ? `NeonTranslatorDXManager-${SITE.version}-x64-setup.exe`
+      : `NeonTranslatorDX-v${SITE.version}-manual.7z`;
+  return `${LINKS.github}/releases/download/${tag}/${asset}`;
+};
 
 /** Каталог мода и лоадер — для секции установки. */
 export const MOD = {

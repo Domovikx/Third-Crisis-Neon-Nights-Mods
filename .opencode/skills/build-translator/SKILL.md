@@ -46,7 +46,8 @@ source/dwmapi_proxy.c ──cl.exe──▶ <игра>/dwmapi.dll + <игра>/m
   (`CloneGameFace`), fallback-цепочка, preload по объединению cmap цепочки.
 - `NeonTypography.cs` — читает `fonts/typography.json` (кегль/интерлиньяж по языкам).
 - `NeonFit.cs` — CJK-масштаб + авто-подгонка кегля (пол 60 %) для подписей.
-- `NeonLanguageSwitcher.cs` — панель языка (F9), метрики — `docs/ui-kit.md`.
+- `NeonLanguageSwitcher.cs` — панель языка (плашка в правом нижнем углу),
+  метрики — `docs/ui-kit.md`.
 - `NeonUiKit.cs` — процедурные скругления/тени/палитра.
 - `NeonFontDebug.cs` — скрытая страница `Ctrl+F12` (Font specimen; вкладка Compare —
   кандидаты шрифтов, применение только на сессию) и флаг `fontdebug.txt`.

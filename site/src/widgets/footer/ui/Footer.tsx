@@ -41,7 +41,7 @@ export const Footer = () => {
               {t("Steam guide — how to install")}
             </a>
             <span className={cx(styles.note)}>
-              {t("Screenshots, the F9 panel and removal — all in one page.")}
+              {t("Screenshots, the language panel and removal — all in one page.")}
             </span>
           </li>
           <li className={cx(styles.item)}>

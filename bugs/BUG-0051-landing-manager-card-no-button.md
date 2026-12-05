@@ -1,6 +1,6 @@
 # BUG-0051 — В карточке «Manager» на лендинге нет кнопки скачивания
 
-- **Статус:** NEW
+- **Статус:** FIXED
 - **Серьёзность:** minor
 - **Приоритет:** P1
 - **Область:** Сайт / конверсия
@@ -19,12 +19,22 @@
   (`ROOT--archive`), у менеджера ссылки нет.
 - Скриншот: `tmp/e2e/user-journey/04b-landing-install-section.png`.
 
-## План
+## Правка
 
-1. Кнопка «Download the manager» в карточке — та же прямая ссылка, что в hero
-   (см. BUG-0050).
-2. Тест: в секции Installation две ссылки — на `.exe` и на `.7z`.
+Файлы:
+
+- `site/src/widgets/install/ui/Install.tsx` — в карточке Manager добавлена
+  ссылка «Download the manager» (`Install--manager-download`) с той же прямой
+  ссылкой, что в hero (`downloadUrl("manager")`); у карточки архива осталась
+  своя ссылка («Download the archive»).
+- `site/src/shared/config/i18n.locales.ts` — ключ «Download the manager» на
+  10 языков.
+- `site/e2e/page.spec.ts` — в секции Installation ровно две ссылки на ассеты:
+  одна `-x64-setup.exe`, одна `-manual.7z`; href совпадает с hero.
+
+Проверка: `npm run test:site` — зелёный.
 
 ## История
 
 - 2026-12-05 — заведён по отчёту тестировщика.
+- 2026-12-05 — исправлено: кнопка скачивания менеджера в карточке.

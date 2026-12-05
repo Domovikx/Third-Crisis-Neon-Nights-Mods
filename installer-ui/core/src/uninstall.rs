@@ -15,6 +15,15 @@ use crate::error::{CoreError, ErrorCode};
 use crate::manifest;
 use crate::{fsutil, mod_dir, rel_path, FONT_SUBDIR, MODS_FOLDER, RUNTIME_ARTIFACTS};
 
+/// Настройки пользователя: uninstall их не удаляет, а сообщает, что сохранил.
+pub const USER_CONFIG: &str = "user-config.json";
+
+/// Файлы прежних версий пакета: в текущем манифесте их нет, но это наши файлы.
+pub const LEGACY_MOD_FILES: [&str; 2] = [
+    "fonts/Rubik-Medium.ttf",
+    "fonts/RobotoCondensed-Regular.ttf",
+];
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UninstallTarget {
@@ -115,6 +124,27 @@ pub fn plan_uninstall(game: &Path) -> Result<UninstallPlan, CoreError> {
             matches: true,
         });
     }
+    // Известные остатки прежних пакетов (в манифест уже не попадают).
+    for name in LEGACY_MOD_FILES {
+        let abs = mod_path.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
+        if seen.iter().any(|p| p == &abs) || !abs.is_file() {
+            continue;
+        }
+        seen.push(abs.clone());
+        targets.push(UninstallTarget {
+            path: rel_path(abs.strip_prefix(game).unwrap_or(&abs)),
+            size: fs::metadata(&abs).map(|m| m.len()).unwrap_or(0),
+            sha256: String::new(),
+            exists: true,
+            matches: true,
+        });
+    }
+    if mod_path.join(USER_CONFIG).is_file() {
+        warnings.push(format!(
+            "настройки пользователя сохраняются: {MODS_FOLDER}/{}/{USER_CONFIG}",
+            crate::MOD_FOLDER
+        ));
+    }
 
     Ok(UninstallPlan {
         game: game.display().to_string(),
@@ -174,12 +204,39 @@ pub fn uninstall(game: &Path) -> Result<UninstallResult, CoreError> {
         }
     }
 
+    // Папка могла остаться из-за настроек или чужих файлов — перечисляем их:
+    // настройки сохраняются осознанно, остальное человек увидит списком.
+    let mod_path = mod_dir(game);
+    let mut leftovers = Vec::new();
+    collect_files(&mod_path, &mod_path, &mut leftovers);
+    leftovers.sort();
+    for rel in leftovers {
+        let path = format!("{}/{}/{}", MODS_FOLDER, crate::MOD_FOLDER, rel);
+        if !kept.contains(&path) {
+            kept.push(path);
+        }
+    }
+
     Ok(UninstallResult {
         deleted,
         kept,
         removed_dirs,
         manifest_deleted,
     })
+}
+
+fn collect_files(dir: &Path, base: &Path, out: &mut Vec<String>) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            collect_files(&path, base, out);
+        } else if let Ok(rel) = path.strip_prefix(base) {
+            out.push(rel_path(rel));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -240,6 +297,42 @@ mod tests {
         assert!(
             mod_dir(&game).is_dir(),
             "папка с чужим файлом должна остаться"
+        );
+    }
+
+    #[test]
+    fn uninstall_removes_legacy_fonts_and_keeps_user_config() {
+        let tmp = TempDir::new("uninstall-legacy");
+        let (game, _payload, _) = installed(&tmp);
+        let mod_path = mod_dir(&game);
+        for name in LEGACY_MOD_FILES {
+            let abs = mod_path.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
+            if let Some(parent) = abs.parent() {
+                fs::create_dir_all(parent).unwrap();
+            }
+            fs::write(&abs, "old font").unwrap();
+        }
+        let settings = mod_path.join(USER_CONFIG);
+        fs::write(&settings, "{\"nameScale\":1.6}").unwrap();
+
+        let plan = plan_uninstall(&game).unwrap();
+        assert!(
+            plan.warnings.iter().any(|w| w.contains(USER_CONFIG)),
+            "{:?}",
+            plan.warnings
+        );
+        let done = uninstall(&game).unwrap();
+
+        for name in LEGACY_MOD_FILES {
+            let abs = mod_path.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
+            assert!(!abs.exists(), "{name} должен быть удалён");
+        }
+        assert_eq!(fs::read_to_string(&settings).unwrap(), "{\"nameScale\":1.6}");
+        assert!(!mod_path.join(FONT_SUBDIR).exists(), "пустая fonts/ удалена");
+        assert!(
+            done.kept.iter().any(|p| p.ends_with(USER_CONFIG)),
+            "{:?}",
+            done.kept
         );
     }
 

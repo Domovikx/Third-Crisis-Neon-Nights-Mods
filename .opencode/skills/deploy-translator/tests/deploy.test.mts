@@ -19,18 +19,21 @@ import {
   writeFileSync,
 } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 import { GAME_DATA_FOLDER } from "../../../../scripts/game_dir.mts";
 import { l10nBinary } from "../../../../scripts/text_cli.mts";
 import {
   CJK_FONTS,
+  FONT_SUBDIR,
+  LEGACY_MOD_FILES,
   LEGACY_MOD_FOLDERS,
   MAIN_FONT,
   MANIFEST_NAME,
   MOD_FOLDER,
   MODS_FOLDER,
   RUNTIME_DLL,
+  USER_CONFIG,
   copyAtomic,
   executeDeploy,
   executeMigrate,
@@ -455,6 +458,53 @@ test("uninstall: словари других языков тоже удаляю�
     existsSync(join(game, MODS_FOLDER, MOD_FOLDER)),
     false,
     "папка мода удалена целиком",
+  );
+});
+
+test("uninstall: legacy-шрифты удаляются, настройки сохраняются осознанно", () => {
+  const game = fakeGame("unin-legacy");
+  const repo = fakeRepo("unin-legacy-repo");
+  executeDeploy(planDeploy(game, "ru", repo), repo);
+
+  const mod = join(game, MODS_FOLDER, MOD_FOLDER);
+  for (const name of LEGACY_MOD_FILES) {
+    const abs = join(mod, ...name.split("/"));
+    mkdirSync(dirname(abs), { recursive: true });
+    writeFileSync(abs, "old font");
+  }
+  writeFileSync(join(mod, USER_CONFIG), '{"nameScale":1.6}');
+
+  const plan = planUninstall(game);
+  assert.ok(
+    plan.warnings.some((w) => w.includes(USER_CONFIG) && w.includes("сохраня")),
+    plan.warnings.join(" | "),
+  );
+  const result = executeUninstall(plan);
+
+  for (const name of LEGACY_MOD_FILES) {
+    assert.equal(existsSync(join(mod, ...name.split("/"))), false, `${name} удалён`);
+  }
+  assert.equal(existsSync(join(mod, FONT_SUBDIR)), false, "пустая fonts/ удалена");
+  assert.equal(readFileSync(join(mod, USER_CONFIG), "utf8"), '{"nameScale":1.6}');
+  assert.ok(
+    result.kept.some((p) => p.endsWith(USER_CONFIG)),
+    `настройки в списке сохранённого: ${result.kept.join(", ")}`,
+  );
+});
+
+test("uninstall: чужой файл остаётся и перечисляется в результате", () => {
+  const game = fakeGame("unin-unknown");
+  const repo = fakeRepo("unin-unknown-repo");
+  executeDeploy(planDeploy(game, "ru", repo), repo);
+
+  const mod = join(game, MODS_FOLDER, MOD_FOLDER);
+  writeFileSync(join(mod, "user-note.txt"), "mine");
+
+  const result = executeUninstall(planUninstall(game));
+  assert.ok(existsSync(join(mod, "user-note.txt")));
+  assert.ok(
+    result.kept.some((p) => p.endsWith("user-note.txt")),
+    `чужой файл в списке: ${result.kept.join(", ")}`,
   );
 });
 

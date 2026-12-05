@@ -39,7 +39,7 @@ const CARDS = [
   [
     RefreshIcon,
     "Switch language whenever you want",
-    "Press F9 in game and pick a language in the panel — the game remembers it after a restart, and English is always one click away.",
+    "Click the language chip in the bottom-right corner and pick a language — the game remembers it after a restart, and English is always one click away.",
   ],
   [
     ShieldIcon,

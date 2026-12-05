@@ -62,7 +62,7 @@ pub fn fake_payload(tmp: &TempDir, langs: &[&str]) -> PathBuf {
     fs::write(payload.join(crate::LOADER), b"loader-bytes").expect("loader");
     fs::write(mod_path.join(crate::RUNTIME_DLL), b"runtime-bytes").expect("runtime");
     fs::write(
-        mod_path.join("fonts").join("RobotoCondensed-Regular.ttf"),
+        mod_path.join("fonts").join("Rubik-Regular.ttf"),
         b"font",
     )
     .expect("font");

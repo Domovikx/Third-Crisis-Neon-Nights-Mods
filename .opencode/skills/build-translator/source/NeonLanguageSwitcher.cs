@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace NeonTranslatorDX
 {
-    // In-game language switcher (F9 / the mini-button in the corner).
+    // In-game language switcher (the mini-button in the corner; BUG-0049).
     //
     // Layout (2026-11-25 redesign): a rounded neon card docked to the BOTTOM
     // RIGHT corner, two columns of language rows, native names only, current
@@ -50,6 +50,8 @@ namespace NeonTranslatorDX
         private NeonLanguagePage _page;
         private Text _miniLabel;
         private RectTransform _miniRoot;
+        private RectTransform _chipHintRoot;
+        private Text _chipHint;
         private Canvas _pauseCanvas, _menuCanvas;
         private int _visFrame = -999;
         private Font _font;
@@ -75,7 +77,7 @@ namespace NeonTranslatorDX
                 RefreshHighlight();
                 TranslatorPlugin.Log("Switcher: ready (" + string.Join(",", _available.ToArray()) + ")");
                 // Debug/screenshot flag: `langpanel.txt` next to the DLL opens
-                // the panel at start (normal play keeps it closed until F9).
+                // the panel at start (normal play keeps it closed until a click).
                 try
                 {
                     string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
@@ -327,9 +329,37 @@ namespace NeonTranslatorDX
             click.OnClick = TogglePanel;
             _miniRoot = rt;
 
-            _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU", 16,
+            // «RU ›» — видимый признак, что плашка кликабельна. Стрелка выбрана
+            // из символов, которые точно есть в Rubik (U+25BE в шрифте нет).
+            _miniLabel = NeonUiKit.Label("MiniLabel", rt, "RU  \u203A", 16,
                 new Color(0.95f, 0.97f, 1f, 0.95f), TextAnchor.MiddleCenter, _font, false);
             NeonUiKit.Fill(_miniLabel.rectTransform);
+
+            BuildChipHint(canvasGo, click);
+        }
+
+        /// <summary>
+        /// Подсказка чипа при наведении: «Язык — нажмите, чтобы сменить».
+        /// Висит над плашкой, кнопок не перекрывает (снизу справа отступ 24 px).
+        /// </summary>
+        private void BuildChipHint(GameObject canvasGo, NeonPointerClick click)
+        {
+            _chipHintRoot = NeonUiKit.Node("MiniHint", canvasGo.transform);
+            NeonUiKit.Place(_chipHintRoot, 1f, 0f, -Margin, Margin + MiniH + 8f, 230f, 22f);
+            var bg = _chipHintRoot.gameObject.AddComponent<Image>();
+            bg.sprite = NeonUiKit.Rounded(4, 64);
+            bg.type = Image.Type.Sliced;
+            bg.color = new Color(0.03f, 0.035f, 0.05f, 0.72f);
+            bg.raycastTarget = false;
+
+            _chipHint = NeonUiKit.Label("MiniHintLabel", _chipHintRoot,
+                NeonUiStrings.ChipTooltip(TranslatorPlugin.CurrentLanguage), 12,
+                new Color(0.95f, 0.97f, 1f, 0.95f), TextAnchor.MiddleCenter, _font, false);
+            NeonUiKit.Fill(_chipHint.rectTransform);
+            _chipHintRoot.gameObject.SetActive(false);
+
+            click.OnEnter = delegate { if (_chipHintRoot != null) _chipHintRoot.gameObject.SetActive(true); };
+            click.OnExit = delegate { if (_chipHintRoot != null) _chipHintRoot.gameObject.SetActive(false); };
         }
 
         private void TogglePanel()
@@ -354,7 +384,8 @@ namespace NeonTranslatorDX
             try
             {
                 string cur = TranslatorPlugin.CurrentLanguage ?? "en";
-                if (_miniLabel != null) _miniLabel.text = cur.ToUpperInvariant();
+                if (_miniLabel != null) _miniLabel.text = cur.ToUpperInvariant() + "  \u203A";
+                if (_chipHint != null) _chipHint.text = NeonUiStrings.ChipTooltip(cur);
                 if (_page != null) _page.Refresh();
             }
             catch { }

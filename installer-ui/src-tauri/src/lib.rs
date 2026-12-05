@@ -453,6 +453,12 @@ pub fn cli_status(game: &str) -> i32 {
 pub fn cli_uninstall(game: &str) -> i32 {
     match uninstall::uninstall(Path::new(game)) {
         Ok(result) => {
+            // user-config.json — осознанно сохранённые настройки, не ошибка.
+            let leftovers: Vec<&String> = result
+                .kept
+                .iter()
+                .filter(|p| !p.ends_with("user-config.json"))
+                .collect();
             println!(
                 "удалено {}, оставлено {}, папок {}, манифест удалён: {}",
                 result.deleted.len(),
@@ -460,12 +466,16 @@ pub fn cli_uninstall(game: &str) -> i32 {
                 result.removed_dirs.len(),
                 result.manifest_deleted
             );
-            if result.kept.is_empty() {
-                0
-            } else {
-                for path in &result.kept {
+            for path in &result.kept {
+                if path.ends_with("user-config.json") {
+                    println!("  настройки сохранены: {path}");
+                } else {
                     println!("  оставлено: {path}");
                 }
+            }
+            if leftovers.is_empty() {
+                0
+            } else {
                 2
             }
         }
