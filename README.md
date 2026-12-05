@@ -202,9 +202,9 @@ npm run verify                   # полный локальный гейт: т�
 
 - **Сайт (опубликован):** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/ — 11 языков
   (en + 10 переводов).
-- **Релиз:** https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/tag/v2026.12.04
-  - `NeonTranslatorDXManager-2026.12.04-x64-setup.exe` — менеджер со словарями внутри;
-  - `NeonTranslatorDX-v2026.12.04-manual.7z` — ручная установка без исполняемых файлов.
+- **Релиз:** https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/tag/v2026.12.05
+  - `NeonTranslatorDXManager-2026.12.05-x64-setup.exe` — менеджер со словарями внутри;
+  - `NeonTranslatorDX-v2026.12.05-manual.7z` — ручная установка без исполняемых файлов.
 - **Менеджер локально:** `cd installer-ui && npm install && npm run tauri dev`; сборка exe —
   `npm run tauri build` (`target/release/NeonTranslatorDXManager.exe`). Браузерный мок без
   Tauri: `cd installer-ui && npm run dev`.
