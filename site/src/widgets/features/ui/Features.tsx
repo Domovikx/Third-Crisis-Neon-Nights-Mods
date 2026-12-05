@@ -1,6 +1,15 @@
 import { useTranslation } from "react-i18next";
 
-import { BookIcon, GlobeIcon, LayoutIcon, RefreshIcon, Section, ShieldIcon, TypeIcon, cx } from "@/shared/ui";
+import {
+  BookIcon,
+  GlobeIcon,
+  LayoutIcon,
+  RefreshIcon,
+  Section,
+  ShieldIcon,
+  TypeIcon,
+  cx,
+} from "@/shared/ui";
 
 import { styles } from "./Features.styles";
 

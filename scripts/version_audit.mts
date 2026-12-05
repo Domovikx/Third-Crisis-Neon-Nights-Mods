@@ -130,6 +130,15 @@ export function problems(sources: VersionSource[]): string[] {
   return out;
 }
 
+/** Расхождения с ожидаемой версией — включая лендинг и README.
+ *  Раньше их пропускали (`strict: false`), из-за чего 2026-12-03 на сайте
+ *  осталась старая версия при новых ассетах. */
+export function expectProblems(sources: VersionSource[], expected: string): string[] {
+  return sources
+    .filter((s) => s.value && normalize(s.value) !== normalize(expected))
+    .map((s) => `${s.file}: ${s.value} ≠ ${expected}`);
+}
+
 if (true) {
   const args = process.argv.slice(2);
   const json = args.includes("--json");
@@ -152,12 +161,7 @@ if (true) {
     console.log("\ndist/:");
     if (artifacts.length === 0) console.log("  (пусто — релиз ещё не собран)");
     for (const a of artifacts) console.log(`  ${a}`);
-    if (expected) {
-      const wrong = sources.filter(
-        (s) => s.strict && s.value && normalize(s.value) !== normalize(expected),
-      );
-      for (const s of wrong) issues.push(`${s.file}: ${s.value} ≠ ${expected}`);
-    }
+    if (expected) issues.push(...expectProblems(sources, expected));
     console.log("");
     if (issues.length === 0) console.log("Версии согласованы.");
     else {
