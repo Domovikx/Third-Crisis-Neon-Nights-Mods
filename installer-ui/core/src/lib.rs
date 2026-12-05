@@ -22,6 +22,7 @@ pub mod detect;
 pub mod error;
 pub mod fsutil;
 pub mod install;
+pub mod legacy;
 pub mod manifest;
 pub mod status;
 pub mod uninstall;

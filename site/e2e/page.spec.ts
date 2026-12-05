@@ -24,6 +24,8 @@ test.describe("лендинг", () => {
       page.getByText(String(SITE.lines).replace(/\B(?=(\d{3})+(?!\d))/g, " ")).first(),
     ).toBeVisible();
     await expect(page.getByTestId("Hero--badge-langs")).not.toContainText("100%");
+    // Размер подтягивается из релиза; без сети — fallback, но цифра обязана быть.
+    await expect(page.getByTestId("Hero--manager")).toContainText("MB");
     await expect(page.getByTestId("Languages--grid").getByRole("listitem")).toHaveCount(10);
     await expect(page.getByTestId("Screenshots--0")).toBeVisible();
     await expect(page.getByTestId("Install--manager")).toContainText("Manager");

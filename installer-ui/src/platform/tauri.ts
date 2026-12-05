@@ -11,6 +11,9 @@ import type {
   InstallProgress,
   InstallResult,
   InstallerPlatform,
+  LegacyManagerStatus,
+  LegacyRemoveResult,
+  ManagerCopyStatus,
   PayloadProgress,
   PayloadStatus,
   ProbeResult,
@@ -73,5 +76,8 @@ export const tauriPlatform: InstallerPlatform = {
       unlisten?.();
     };
   },
+  managerCopy: () => invoke<ManagerCopyStatus>("ensure_manager_copy"),
+  legacyManager: () => invoke<LegacyManagerStatus>("legacy_manager_status"),
+  removeLegacyManager: () => invoke<LegacyRemoveResult>("remove_legacy_manager"),
   createShortcut: () => invoke<string>("create_shortcut"),
 };

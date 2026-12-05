@@ -3,12 +3,15 @@
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter};
 
 use neon_manager_core::detect::{self, GameCheck, GameInfo};
+use neon_manager_core::fsutil;
 use neon_manager_core::install::{self, InstallProgress, InstallResult};
+use neon_manager_core::legacy;
 use neon_manager_core::status::{self, StatusResult};
 use neon_manager_core::uninstall::{self, UninstallResult};
 use neon_manager_core::verify::{self, VerifyResult};
@@ -40,6 +43,328 @@ fn exe_dir() -> PathBuf {
         .ok()
         .and_then(|p| p.parent().map(|p| p.to_path_buf()))
         .unwrap_or_else(|| PathBuf::from("."))
+}
+
+/// Куда портативный exe копирует себя: `%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe`.
+/// Ярлык указывает на копию, поэтому чистка `Downloads` его не ломает.
+fn manager_copy_path() -> PathBuf {
+    payload::cache_base().join("Manager.exe")
+}
+
+/// Одинаковый ли это файл (Windows: без учёта регистра; сравнение канонических
+/// путей, чтобы `C:\X` и `c:\x` считались одним).
+fn same_file(a: &Path, b: &Path) -> bool {
+    if a == b {
+        return true;
+    }
+    match (fs::canonicalize(a), fs::canonicalize(b)) {
+        (Ok(left), Ok(right)) => {
+            let norm = |path: &Path| path.to_string_lossy().to_lowercase();
+            norm(&left) == norm(&right)
+        }
+        _ => false,
+    }
+}
+
+/// Результат самокопирования (UI показывает одну строку без модалок).
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ManagerCopyStatus {
+    /// Куда сохранена копия (или куда пытались сохранить).
+    pub path: String,
+    /// Копия только что создана/обновлена.
+    pub copied: bool,
+    /// Копия уже была и совпадает по sha256.
+    pub up_to_date: bool,
+    /// Текст ошибки, если скопировать не удалось.
+    pub error: Option<String>,
+}
+
+/// Переписать уже существующий ярлык на рабочем столе так, чтобы он вёл на
+/// копию. Мёртвый ярлык из `Downloads` чинится сам; новый не создаётся.
+fn repair_existing_shortcut(exe: &Path) {
+    #[cfg(not(target_os = "windows"))]
+    let _ = exe;
+    #[cfg(target_os = "windows")]
+    {
+        let Some(workdir) = exe.parent() else {
+            return;
+        };
+        let script = format!(
+            concat!(
+                "$ws = New-Object -ComObject WScript.Shell;\n",
+                "$desktop = [Environment]::GetFolderPath('Desktop');\n",
+                "$path = Join-Path $desktop 'NeonTranslatorDX Manager.lnk';\n",
+                "if (Test-Path -LiteralPath $path) {{\n",
+                "  $lnk = $ws.CreateShortcut($path);\n",
+                "  $lnk.TargetPath = {exe};\n",
+                "  $lnk.WorkingDirectory = {workdir};\n",
+                "  $lnk.IconLocation = {exe};\n",
+                "  $lnk.Save();\n",
+                "  Write-Output $path;\n",
+                "}}\n"
+            ),
+            exe = ps_quote(&exe.display().to_string()),
+            workdir = ps_quote(&workdir.display().to_string()),
+        );
+        let output = std::process::Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                &script,
+            ])
+            .output();
+        if let Ok(output) = output {
+            let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
+            if !path.is_empty() {
+                log(&format!("shortcut repaired: {path}"));
+            }
+        }
+    }
+}
+
+/// Скопировать текущий exe в `%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe`
+/// (atomic: `.part` → rename). Запуск из самой копии и одинаковый sha256 —
+/// без работы. Ошибка не валит менеджер: UI предупредит «не удаляйте exe».
+fn install_manager_copy() -> ManagerCopyStatus {
+    let target = manager_copy_path();
+    let target_text = target.display().to_string();
+    let Ok(current) = std::env::current_exe() else {
+        return ManagerCopyStatus {
+            path: target_text,
+            copied: false,
+            up_to_date: false,
+            error: Some("не удалось определить путь текущего exe".to_string()),
+        };
+    };
+    if same_file(&current, &target) {
+        return ManagerCopyStatus {
+            path: target_text,
+            copied: false,
+            up_to_date: true,
+            error: None,
+        };
+    }
+    let same_bytes = match (fsutil::sha256_file(&current), fsutil::sha256_file(&target)) {
+        (Ok(left), Ok(right)) => left == right,
+        _ => false,
+    };
+    if same_bytes {
+        repair_existing_shortcut(&target);
+        return ManagerCopyStatus {
+            path: target_text,
+            copied: false,
+            up_to_date: true,
+            error: None,
+        };
+    }
+    match fsutil::copy_atomic(&current, &target) {
+        Ok(()) => {
+            log(&format!("manager copy: {}", target.display()));
+            repair_existing_shortcut(&target);
+            ManagerCopyStatus {
+                path: target_text,
+                copied: true,
+                up_to_date: false,
+                error: None,
+            }
+        }
+        Err(error) => {
+            log(&format!(
+                "manager copy FAILED {}: {error}",
+                target.display()
+            ));
+            ManagerCopyStatus {
+                path: target_text,
+                copied: false,
+                up_to_date: false,
+                error: Some(error.to_string()),
+            }
+        }
+    }
+}
+
+/// Создать (или обновить) копию себя при старте.
+#[tauri::command]
+fn ensure_manager_copy() -> ManagerCopyStatus {
+    install_manager_copy()
+}
+
+/// Старая установка NSIS: каталог, uninstaller, ярлык «Пуск», реестр.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LegacyManagerStatus {
+    pub present: bool,
+    pub dir: String,
+    pub uninstaller: Option<String>,
+}
+
+/// Итог удаления старого менеджера.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LegacyRemoveResult {
+    pub removed: Vec<String>,
+    pub failed: Vec<String>,
+    pub uninstaller_started: bool,
+}
+
+fn local_appdata() -> PathBuf {
+    std::env::var_os("LOCALAPPDATA")
+        .map(PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir)
+}
+
+fn appdata() -> PathBuf {
+    std::env::var_os("APPDATA")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| local_appdata().join("Roaming"))
+}
+
+fn legacy_paths() -> (PathBuf, Vec<PathBuf>) {
+    (
+        legacy::legacy_dir(&local_appdata()),
+        legacy::start_menu_shortcuts(&appdata()),
+    )
+}
+
+#[cfg(windows)]
+fn legacy_registry_key() -> Option<winreg::RegKey> {
+    use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+    use winreg::RegKey;
+    const KEY: &str =
+        "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NeonTranslatorDX Manager";
+    for hive in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
+        if let Ok(key) = RegKey::predef(hive).open_subkey(KEY) {
+            return Some(key);
+        }
+    }
+    None
+}
+
+#[cfg(not(windows))]
+fn legacy_registry_key() -> Option<()> {
+    None
+}
+
+/// Удалить запись старого менеджера из списка приложений (HKCU; HKLM — если
+/// прав хватит). Возвращает число удалённых ключей.
+#[cfg(windows)]
+fn delete_legacy_registry() -> usize {
+    use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+    use winreg::RegKey;
+    const KEY: &str =
+        "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NeonTranslatorDX Manager";
+    let mut removed = 0;
+    for hive in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
+        if RegKey::predef(hive).delete_subkey_all(KEY).is_ok() {
+            removed += 1;
+        }
+    }
+    removed
+}
+
+#[cfg(not(windows))]
+fn delete_legacy_registry() -> usize {
+    0
+}
+
+/// Найти старую установку при старте (ничего не удаляем — только сообщаем).
+#[tauri::command]
+fn legacy_manager_status() -> LegacyManagerStatus {
+    let (dir, shortcuts) = legacy_paths();
+    let found = legacy::detect(&dir, &shortcuts);
+    let present = found.present || legacy_registry_key().is_some();
+    if present {
+        log(&format!("legacy manager found: {}", dir.display()));
+    }
+    LegacyManagerStatus {
+        present,
+        dir: dir.display().to_string(),
+        uninstaller: found
+            .uninstaller
+            .as_ref()
+            .map(|path| path.display().to_string()),
+    }
+}
+
+/// Тихий запуск `uninstall.exe /S` и ожидание до 60 с (NSIS может работать
+/// из временной копии, поэтому после выхода процесса ждём исчезновения папки).
+fn run_legacy_uninstaller(exe: &Path) -> Result<(), String> {
+    let mut child = std::process::Command::new(exe)
+        .arg("/S")
+        .current_dir(exe.parent().unwrap_or_else(|| Path::new(".")))
+        .spawn()
+        .map_err(|error| format!("{}: {error}", exe.display()))?;
+    let wait_until = Instant::now() + Duration::from_secs(60);
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if Instant::now() < wait_until => {
+                std::thread::sleep(Duration::from_millis(200));
+            }
+            Ok(None) => {
+                let _ = child.kill();
+                break;
+            }
+            Err(_) => break,
+        }
+    }
+    // NSIS uninstaller удаляет себя в конце; даём ему несколько секунд.
+    let dir = exe.parent().unwrap_or_else(|| Path::new("."));
+    let vanish_until = Instant::now() + Duration::from_secs(30);
+    while dir.exists() && Instant::now() < vanish_until {
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    Ok(())
+}
+
+/// Убрать старый менеджер: uninstaller `/S`, затем остатки каталога и ярлыков,
+/// запись в списке приложений и старое распакованное `payload/` версии до
+/// портативного менеджера. Молча не удаляем — команду зовёт только кнопка UI.
+#[tauri::command]
+fn remove_legacy_manager() -> LegacyRemoveResult {
+    let (dir, shortcuts) = legacy_paths();
+    let found = legacy::detect(&dir, &shortcuts);
+    let mut result = LegacyRemoveResult {
+        removed: Vec::new(),
+        failed: Vec::new(),
+        uninstaller_started: false,
+    };
+    if let Some(uninstaller) = found.uninstaller.as_deref() {
+        result.uninstaller_started = true;
+        if let Err(error) = run_legacy_uninstaller(uninstaller) {
+            result.failed.push(error);
+        }
+    }
+    let cleaned = legacy::cleanup(&dir, &shortcuts);
+    result.removed.extend(cleaned.removed);
+    result.failed.extend(cleaned.failed);
+    let registry_removed = delete_legacy_registry();
+    if registry_removed > 0 {
+        result
+            .removed
+            .push("реестр: NeonTranslatorDX Manager".to_string());
+    }
+    // До версионного кэша старый бандл мог оставить `\NeonTranslatorDX\payload`.
+    let old_cache_payload = payload::cache_base().join("payload");
+    if old_cache_payload.exists() {
+        match fs::remove_dir_all(&old_cache_payload) {
+            Ok(()) => result.removed.push(old_cache_payload.display().to_string()),
+            Err(error) => result
+                .failed
+                .push(format!("{}: {error}", old_cache_payload.display())),
+        }
+    }
+    log(&format!(
+        "legacy remove: removed={} failed={} uninstaller={}",
+        result.removed.len(),
+        result.failed.len(),
+        result.uninstaller_started
+    ));
+    result
 }
 
 /// Порядок поиска: явный путь → папка рядом с exe (офлайн/dev) → кэш.
@@ -380,10 +705,20 @@ fn shortcut_script(exe: &Path, workdir: &Path) -> String {
     )
 }
 
-/// Создать ярлык на рабочем столе, указывающий на текущий exe.
+/// Куда должен вести ярлык: сохранённая копия в профиле (её не унесёт чистка
+/// `Downloads`), а если копии нет — текущий exe.
+fn shortcut_target() -> PathBuf {
+    let copy = manager_copy_path();
+    if copy.is_file() {
+        return copy;
+    }
+    std::env::current_exe().unwrap_or(copy)
+}
+
+/// Создать ярлык на рабочем столе, указывающий на копию в профиле (BUG-0055).
 #[tauri::command]
 fn create_shortcut() -> Result<String, String> {
-    let exe = std::env::current_exe().map_err(|e| format!("не удалось найти exe: {e}"))?;
+    let exe = shortcut_target();
     let workdir = exe
         .parent()
         .map(Path::to_path_buf)
@@ -428,6 +763,9 @@ pub fn run() {
             probe_game,
             payload_status,
             ensure_payload,
+            ensure_manager_copy,
+            legacy_manager_status,
+            remove_legacy_manager,
             create_shortcut,
             status_mod,
             install_mod,
@@ -593,6 +931,65 @@ pub fn cli_uninstall(game: &str) -> i32 {
             eprintln!("ОШИБКА: {error}");
             1
         }
+    }
+}
+
+/// `--manager-copy`: скопировать exe в профиль (та же команда, что при старте).
+pub fn cli_manager_copy() -> i32 {
+    let status = install_manager_copy();
+    if let Some(error) = status.error {
+        eprintln!("ОШИБКА копирования: {error}");
+        return 1;
+    }
+    println!(
+        "менеджер: {}{}",
+        status.path,
+        if status.copied {
+            " (скопирован)"
+        } else {
+            " (актуален)"
+        }
+    );
+    0
+}
+
+/// `--legacy-status`: есть ли старый NSIS-менеджер (для E2E/поддержки).
+pub fn cli_legacy_status() -> i32 {
+    let status = legacy_manager_status();
+    println!(
+        "старый менеджер: {}{}",
+        if status.present {
+            "найден"
+        } else {
+            "не найден"
+        },
+        status
+            .uninstaller
+            .as_deref()
+            .map(|path| format!(" ({path})"))
+            .unwrap_or_default()
+    );
+    if status.present {
+        2
+    } else {
+        0
+    }
+}
+
+/// `--remove-old-manager`: тихо снести старый NSIS-менеджер (для E2E/поддержки).
+pub fn cli_remove_legacy_manager() -> i32 {
+    let result = remove_legacy_manager();
+    for path in &result.removed {
+        println!("удалено: {path}");
+    }
+    for error in &result.failed {
+        eprintln!("не удалось: {error}");
+    }
+    if result.failed.is_empty() {
+        println!("старый менеджер удалён");
+        0
+    } else {
+        2
     }
 }
 

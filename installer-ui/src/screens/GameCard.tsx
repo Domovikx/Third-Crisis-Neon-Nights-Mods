@@ -73,13 +73,24 @@ export function GameCard(props: {
   const percent = installPercent(props.progress);
   const needUpdate = installed && (hasUpdate || unknownVersion);
   const updateVersion = props.payload?.version ?? null;
+  const payloadPercent =
+    props.payloadProgress?.total && props.payloadProgress.total > 0
+      ? Math.round((props.payloadProgress.downloaded / props.payloadProgress.total) * 100)
+      : 0;
+  // BUG-0058.1: «Устанавливаю…» — только на распаковке и записи файлов.
+  const downloading = props.busy && props.payloadProgress?.phase === "download";
+  const extracting = props.busy && props.payloadProgress?.phase === "extract";
 
   const primaryLabel = props.error
     ? tr("retry")
     : props.busy
-      ? props.op === "update"
-        ? tr("actionUpdating", { percent })
-        : tr("actionInstalling", { percent })
+      ? downloading
+        ? tr("actionDownloading", { percent: payloadPercent })
+        : extracting
+          ? tr("actionExtracting")
+          : props.op === "update"
+            ? tr("actionUpdating", { percent })
+            : tr("actionInstalling", { percent })
       : !installed
         ? payloadExists
           ? tr("actionInstall")
@@ -89,10 +100,6 @@ export function GameCard(props: {
           : tr("actionPlay");
 
   const primaryDisabled = props.busy || (!installed && !payloadExists && !canDownload);
-  const payloadPercent =
-    props.payloadProgress?.total && props.payloadProgress.total > 0
-      ? Math.round((props.payloadProgress.downloaded / props.payloadProgress.total) * 100)
-      : 0;
   const mb = (bytes: number) => (bytes / 1_048_576).toFixed(1);
   const primaryAction = props.error
     ? props.onRetry
@@ -166,7 +173,7 @@ export function GameCard(props: {
           </button>
         ) : null}
 
-        {!installed && !payloadExists && canDownload ? (
+        {!installed && !payloadExists && canDownload && !props.busy ? (
           <p className={cx(styles.muted)} data-testid={`${ROOT}--package-note`}>
             {tr("payloadMissing")}
           </p>

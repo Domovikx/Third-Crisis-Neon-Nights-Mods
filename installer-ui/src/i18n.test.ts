@@ -24,6 +24,9 @@ describe("i18n: 11 языков", () => {
 
   it("в текстах нет F9: панель открывается плашкой языка", () => {
     for (const [key, row] of Object.entries(MESSAGES)) {
+      // Исключение — предупреждение про старый менеджер: там F9 упомянут
+      // именно как устаревшая подсказка старого окна (BUG-0056).
+      if (key.startsWith("legacyManager")) continue;
       for (const locale of LOCALES) {
         expect(row[locale], `${key}.${locale}`).not.toMatch(/\bF9\b/);
       }

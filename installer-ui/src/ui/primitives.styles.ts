@@ -25,17 +25,38 @@ export const styles = stylex.create({
   panelWarn: { borderColor: "var(--danger-line)" },
   panelDanger: { borderColor: "var(--danger-line)" },
 
-  /* --- Плита: наклон на кнопке, подпись с контр-наклоном ----------------- */
-  button: {
+  /* --- Плита: наклон на внутреннем span, клик — по прямоугольнику -------- */
+  // Внешний <button> не трансформируется: его hit-area — обычный
+  // прямоугольник, поэтому клик по краю срабатывает всегда (BUG-0058.6).
+  hit: {
     appearance: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 4,
+    marginRight: 4,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    fontFamily: "inherit",
+    cursor: "pointer",
+    ":focus-visible": {
+      outlineWidth: 2,
+      outlineStyle: "solid",
+      outlineColor: "var(--accent)",
+      outlineOffset: 5,
+    },
+  },
+  plate: {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     minHeight: 48,
     minWidth: 132,
-    marginLeft: 4,
-    marginRight: 4,
     borderWidth: 2,
     borderStyle: "solid",
     borderColor: "#000000",
@@ -49,7 +70,6 @@ export const styles = stylex.create({
     fontWeight: 600,
     lineHeight: 1.2,
     textAlign: "center",
-    cursor: "pointer",
     backgroundColor: "var(--paper)",
     color: "var(--ink)",
     transform: "skewX(-8.1deg)",
@@ -58,21 +78,17 @@ export const styles = stylex.create({
     transitionDuration: "100ms",
     ":hover": { backgroundColor: "var(--paper-hover)" },
     ":active": { backgroundColor: "var(--paper-press)", boxShadow: "0 1px 0 rgba(0,0,0,0.85)" },
-    ":focus-visible": {
-      outlineWidth: 2,
-      outlineStyle: "solid",
-      outlineColor: "var(--accent)",
-      outlineOffset: 5,
-    },
-    ":disabled": {
-      backgroundColor: "var(--disabled-bg)",
-      borderWidth: 1,
-      borderStyle: "dashed",
-      borderColor: "var(--disabled-line)",
-      color: "var(--muted-2)",
-      boxShadow: "none",
-      cursor: "not-allowed",
-    },
+  },
+  plateDisabled: {
+    backgroundColor: "var(--disabled-bg)",
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderColor: "var(--disabled-line)",
+    color: "var(--muted-2)",
+    boxShadow: "none",
+    cursor: "not-allowed",
+    ":hover": { backgroundColor: "var(--disabled-bg)" },
+    ":active": { backgroundColor: "var(--disabled-bg)", boxShadow: "none" },
   },
   primary: {},
   danger: {

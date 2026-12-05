@@ -61,6 +61,22 @@ export function useManager(platform: InstallerPlatform) {
     void refresh();
   }, [refresh]);
 
+  // BUG-0055: копия exe в профиле — до первого клика по ярлыку.
+  useEffect(() => {
+    void platform
+      .managerCopy()
+      .then((copy) => dispatch({ type: "managerCopy", copy }))
+      .catch(() => undefined);
+  }, [platform]);
+
+  // BUG-0056: предложить удалить старый NSIS-менеджер (молча не трогаем).
+  useEffect(() => {
+    void platform
+      .legacyManager()
+      .then((legacy) => dispatch({ type: "legacy", legacy }))
+      .catch(() => undefined);
+  }, [platform]);
+
   useEffect(
     () => platform.onProgress((progress) => dispatch({ type: "progress", progress })),
     [platform],
@@ -190,6 +206,21 @@ export function useManager(platform: InstallerPlatform) {
     }
   }, [platform]);
 
+  const removeLegacyManager = useCallback(async () => {
+    dispatch({ type: "legacyRemoveStart" });
+    try {
+      const result = await platform.removeLegacyManager();
+      dispatch({ type: "legacyRemoveDone", result });
+    } catch (error) {
+      dispatch({
+        type: "legacyRemoveDone",
+        result: { removed: [], failed: [errorMessage(error)], uninstallerStarted: false },
+      });
+    }
+  }, [platform]);
+
+  const dismissLegacy = useCallback(() => dispatch({ type: "legacyDismiss" }), []);
+
   const clearError = useCallback(() => {
     dispatch({ type: "clearError" });
   }, []);
@@ -209,6 +240,8 @@ export function useManager(platform: InstallerPlatform) {
     launchGame,
     openFolder,
     createShortcut,
+    removeLegacyManager,
+    dismissLegacy,
     clearError,
   };
 }

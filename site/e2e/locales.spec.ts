@@ -93,6 +93,9 @@ test.describe("локали: механическая перепроверка",
 
   test("в пользовательских текстах нет F9 (хоткей удалён)", () => {
     for (const [key, dict] of leaves) {
+      // Старый менеджер — единственное место, где F9 упомянут намеренно:
+      // это предупреждение, что старый ярлык всё ещё про него пишет.
+      if (key.includes("older manager")) continue;
       expect(key, `ключ с F9: ${key}`).not.toMatch(/\bF9\b/);
       for (const lang of NON_EN) {
         expect(dict[lang], `${key.slice(0, 30)}… / ${lang}`).not.toMatch(/\bF9\b/);

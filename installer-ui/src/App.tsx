@@ -97,6 +97,11 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           verify={state.verify}
           shortcut={state.shortcut}
           shortcutError={state.shortcutError}
+          managerCopy={state.managerCopy}
+          legacy={state.legacy}
+          legacyDismissed={state.legacyDismissed}
+          legacyRemoving={state.legacyRemoving}
+          legacyResult={state.legacyResult}
           installLang={manager.installLang}
           error={state.error}
           diagnostics={diagnostics}
@@ -115,6 +120,8 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           onOpenReleases={open(RELEASES_URL)}
           onOpenSteam={open(STEAM_URL)}
           onCreateShortcut={manager.createShortcut}
+          onRemoveLegacy={manager.removeLegacyManager}
+          onDismissLegacy={manager.dismissLegacy}
           onReport={open(FEEDBACK_URL)}
         />
       </main>

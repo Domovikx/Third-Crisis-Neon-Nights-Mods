@@ -25,25 +25,38 @@ export function Button(props: {
     title,
     buttonRef,
   } = props;
+  // Плита наклонена (`skew`), но кликабельная область остаётся ПРЯМОУГОЛЬНОЙ:
+  // трансформация живёт на внутреннем `span`, а не на `<button>`. Иначе в
+  // WebView2 клик по краю наклонной плиты не попадает в цель (BUG-0058.6).
+  const plate = variant !== "ghost";
   return (
     <button
       type="button"
-      className={cx(
-        variant === "ghost" ? styles.ghost : styles.button,
-        variant === "danger" && styles.danger,
-        variant === "confirm" && styles.confirm,
-        variant === "default" && styles.ghost,
-      )}
+      className={cx(plate ? styles.hit : styles.ghost)}
       ref={buttonRef}
       onClick={onClick}
       disabled={disabled}
       title={title}
       data-testid={testId}
     >
-      {icon}
-      <span className={cx(variant === "ghost" ? styles.ghostLabel : styles.buttonLabel)}>
-        {children}
-      </span>
+      {plate ? (
+        <span
+          className={cx(
+            styles.plate,
+            variant === "danger" && styles.danger,
+            variant === "confirm" && styles.confirm,
+            disabled && styles.plateDisabled,
+          )}
+        >
+          {icon}
+          <span className={cx(styles.buttonLabel)}>{children}</span>
+        </span>
+      ) : (
+        <>
+          {icon}
+          <span className={cx(styles.ghostLabel)}>{children}</span>
+        </>
+      )}
     </button>
   );
 }

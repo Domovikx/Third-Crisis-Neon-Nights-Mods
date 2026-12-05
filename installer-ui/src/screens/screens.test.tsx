@@ -69,6 +69,11 @@ const base = {
   verify: null,
   shortcut: null,
   shortcutError: null,
+  managerCopy: null,
+  legacy: null,
+  legacyDismissed: false,
+  legacyRemoving: false,
+  legacyResult: null,
   installLang: "ru",
   error: null,
   diagnostics: "app 2026.12.1",
@@ -87,6 +92,8 @@ const base = {
   onOpenReleases: noop,
   onOpenSteam: noop,
   onCreateShortcut: noop,
+  onRemoveLegacy: noop,
+  onDismissLegacy: noop,
   onReport: noop,
 };
 
@@ -295,5 +302,126 @@ describe("Status — одно окно", () => {
     const markup = html(<Status {...base} locale="en" status={installed} />);
     expect(markup).toContain("Translation installed");
     expect(markup).toContain("Update to 2026.12.01");
+  });
+
+  it("BUG-0055: копия менеджера — одна строка, без модалки", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        managerCopy={{
+          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+          copied: true,
+          upToDate: false,
+          error: null,
+        }}
+      />,
+    );
+    expect(markup).toContain('data-testid="Status--manager-copy"');
+    expect(markup).toContain("Менеджер сохранён в");
+    expect(markup).toContain("Manager.exe");
+  });
+
+  it("BUG-0055: копирование не удалось — предупреждение не удалять exe", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        managerCopy={{
+          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+          copied: false,
+          upToDate: false,
+          error: "access denied",
+        }}
+      />,
+    );
+    expect(markup).toContain('data-testid="Status--manager-copy-failed"');
+    expect(markup).toContain("Не удаляйте exe");
+  });
+
+  it("BUG-0056: старый менеджер — предложение удалить и напоминание про F9", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        legacy={{
+          present: true,
+          dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager",
+          uninstaller: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager\\uninstall.exe",
+        }}
+      />,
+    );
+    expect(markup).toContain('data-testid="Status--legacy"');
+    expect(markup).toContain("Удалить старый менеджер");
+    expect(markup).toContain("F9");
+
+    const dismissed = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        legacy={{
+          present: true,
+          dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager",
+          uninstaller: null,
+        }}
+        legacyDismissed={true}
+      />,
+    );
+    expect(dismissed).toContain('data-testid="Status--legacy-reminder"');
+    expect(dismissed).toContain("F9");
+  });
+
+  it("BUG-0058: во время скачивания кнопка «Скачиваю… N%», заметка скрыта", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        busy={true}
+        op="install"
+        payload={{ ...payload, exists: false, langs: [] }}
+        payloadProgress={{
+          phase: "download",
+          downloaded: 2_500_000,
+          total: 5_000_000,
+          path: "payload-2026.12.01.7z",
+        }}
+      />,
+    );
+    expect(markup).toContain("Скачиваю… 50%");
+    expect(markup).not.toContain("Устанавливаю… 0%");
+    expect(markup).not.toContain('data-testid="GameCard--package-note"');
+  });
+
+  it("BUG-0058: на распаковке кнопка «Устанавливаю…» без процентов", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        busy={true}
+        op="install"
+        payload={{ ...payload, exists: false, langs: [] }}
+        payloadProgress={{
+          phase: "extract",
+          downloaded: 5_000_000,
+          total: 5_000_000,
+          path: "payload-2026.12.01.7z",
+        }}
+      />,
+    );
+    expect(markup).toContain("Устанавливаю…");
+    expect(markup).not.toContain("Устанавливаю… 0%");
+  });
+
+  it("BUG-0058: исчезнувший пакет — понятный текст без сырого пути", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={installed}
+        error="payload-missing: C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\payload"
+      />,
+    );
+    expect(markup).toContain("Пакет не найден");
+    expect(markup).not.toContain("payload-missing:");
+    expect(markup).toContain('data-testid="ErrorCard--retry"');
   });
 });

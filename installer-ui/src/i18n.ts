@@ -90,6 +90,12 @@ export function parseError(raw: string): { code: string; detail: string } {
   return { code: raw.slice(0, index), detail: raw.slice(index + 2) };
 }
 
+/** Код ошибки известен словарю (сырой `код: подробность` показывать не нужно). */
+export function isKnownError(raw: string): boolean {
+  const { code } = parseError(raw);
+  return code in ERROR_KEYS || (code === "io" && /denied|access|отказано|доступ|запрещ/i.test(raw));
+}
+
 /** Локализованный текст ошибки по коду. */
 export function errorText(locale: Locale, raw: string): string {
   const { code, detail } = parseError(raw);

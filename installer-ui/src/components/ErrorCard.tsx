@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Locale } from "@/i18n";
-import { errorText, t } from "@/i18n";
+import { errorText, isKnownError, t } from "@/i18n";
 import { cx } from "@/ui/cx";
 import { CopyIcon, ExternalIcon, WarningIcon } from "@/ui/icons";
 
@@ -34,6 +34,9 @@ export function ErrorCard(props: {
   const tr = (key: Parameters<typeof t>[1]) => t(props.locale, key);
   const [copied, setCopied] = useState(false);
   const io = props.error.startsWith("io");
+  // Сырой `payload-missing: C:\…` — только для неизвестных кодов: понятный
+  // текст уже показан, путь в ошибке ничего не даёт человеку (BUG-0058.3).
+  const rawDetails = isKnownError(props.error) ? null : props.error;
   return (
     <div className={cx(styles.root)} data-testid={ROOT} role="alert">
       <div className={cx(styles.head)}>
@@ -45,6 +48,14 @@ export function ErrorCard(props: {
       <p className={cx(styles.message)}>{errorText(props.locale, props.error)}</p>
       {io ? <p className={cx(styles.hint)}>{tr("errIoHint")}</p> : null}
       <div className={cx(styles.actions)}>
+        <button
+          type="button"
+          className={cx(styles.link)}
+          onClick={props.onRetry}
+          data-testid={`${ROOT}--retry`}
+        >
+          <span>{tr("retry")}</span>
+        </button>
         <button
           type="button"
           className={cx(styles.link)}
@@ -66,9 +77,11 @@ export function ErrorCard(props: {
           <ExternalIcon size={12} />
         </button>
       </div>
-      <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
-        {props.error}
-      </pre>
+      {rawDetails ? (
+        <pre className={cx(styles.code)} data-testid={`${ROOT}--details`}>
+          {rawDetails}
+        </pre>
+      ) : null}
     </div>
   );
 }

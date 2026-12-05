@@ -12,6 +12,9 @@ import type {
   GameInfo,
   InstallProgress,
   InstallResult,
+  LegacyManagerStatus,
+  LegacyRemoveResult,
+  ManagerCopyStatus,
   ModOperation,
   PayloadProgress,
   PayloadStatus,
@@ -48,6 +51,16 @@ export interface ManagerState {
   shortcut: string | null;
   /** Ошибка создания ярлыка (не путать с ошибкой установки). */
   shortcutError: string | null;
+  /** Копия менеджера в профиле (стартовая строка вместо модалки). */
+  managerCopy: ManagerCopyStatus | null;
+  /** Найденный старый NSIS-менеджер (BUG-0056). */
+  legacy: LegacyManagerStatus | null;
+  /** Человек отложил удаление: показываем напоминание про F9. */
+  legacyDismissed: boolean;
+  /** Идёт удаление старого менеджера. */
+  legacyRemoving: boolean;
+  /** Итог удаления старого менеджера. */
+  legacyResult: LegacyRemoveResult | null;
 }
 
 export type ManagerAction =
@@ -68,6 +81,11 @@ export type ManagerAction =
   | { type: "shortcutStart" }
   | { type: "shortcutDone"; path: string }
   | { type: "shortcutFail"; code: string }
+  | { type: "managerCopy"; copy: ManagerCopyStatus }
+  | { type: "legacy"; legacy: LegacyManagerStatus }
+  | { type: "legacyDismiss" }
+  | { type: "legacyRemoveStart" }
+  | { type: "legacyRemoveDone"; result: LegacyRemoveResult }
   | { type: "fail"; code: string }
   | { type: "clearError" };
 
@@ -93,6 +111,11 @@ export function initialState(locale: Locale = "en"): ManagerState {
     verify: null,
     shortcut: null,
     shortcutError: null,
+    managerCopy: null,
+    legacy: null,
+    legacyDismissed: false,
+    legacyRemoving: false,
+    legacyResult: null,
   };
 }
 
@@ -233,6 +256,26 @@ export function reduce(state: ManagerState, action: ManagerAction): ManagerState
       return { ...state, shortcut: action.path, shortcutError: null };
     case "shortcutFail":
       return { ...state, shortcut: null, shortcutError: action.code };
+    case "managerCopy":
+      return { ...state, managerCopy: action.copy };
+    case "legacy":
+      return { ...state, legacy: action.legacy };
+    case "legacyDismiss":
+      return { ...state, legacyDismissed: true };
+    case "legacyRemoveStart":
+      return { ...state, legacyRemoving: true, legacyResult: null };
+    case "legacyRemoveDone":
+      return {
+        ...state,
+        legacyRemoving: false,
+        legacyResult: action.result,
+        // Успешное удаление убирает предложение; ошибки оставляем с напоминанием.
+        legacy:
+          action.result.failed.length === 0 && state.legacy
+            ? { ...state.legacy, present: false }
+            : state.legacy,
+        legacyDismissed: action.result.failed.length === 0 ? state.legacyDismissed : true,
+      };
     case "fail":
       return {
         ...state,

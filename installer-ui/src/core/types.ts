@@ -110,6 +110,31 @@ export interface PayloadProgress {
   path: string;
 }
 
+/** Копия менеджера в профиле (для ярлыка; BUG-0055). */
+export interface ManagerCopyStatus {
+  path: string;
+  /** Копия только что создана/обновлена. */
+  copied: boolean;
+  /** Копия уже была и совпадает по sha256. */
+  upToDate: boolean;
+  /** Ошибка копирования; UI предупреждает «не удаляйте exe». */
+  error: string | null;
+}
+
+/** Старый NSIS-менеджер (BUG-0056): каталог + uninstaller. */
+export interface LegacyManagerStatus {
+  present: boolean;
+  dir: string;
+  uninstaller: string | null;
+}
+
+/** Итог удаления старого менеджера. */
+export interface LegacyRemoveResult {
+  removed: string[];
+  failed: string[];
+  uninstallerStarted: boolean;
+}
+
 /** Операция, которая пишет файлы: свежая установка или обновление поверх. */
 export type ModOperation = "install" | "update";
 
@@ -138,6 +163,12 @@ export interface InstallerPlatform {
   onProgress(callback: (progress: InstallProgress) => void): () => void;
   /** Подписка на скачивание/распаковку пакета. */
   onPayloadProgress(callback: (progress: PayloadProgress) => void): () => void;
-  /** Ярлык на рабочем столе на текущий exe; возвращает путь к `.lnk`. */
+  /** Скопировать exe в профиль при старте (ярлык ведёт на копию). */
+  managerCopy(): Promise<ManagerCopyStatus>;
+  /** Найти старый NSIS-менеджер; ничего не удаляет. */
+  legacyManager(): Promise<LegacyManagerStatus>;
+  /** Удалить старый NSIS-менеджер (uninstaller `/S` + остатки). */
+  removeLegacyManager(): Promise<LegacyRemoveResult>;
+  /** Ярлык на рабочем столе на копию в профиле; возвращает путь к `.lnk`. */
   createShortcut(): Promise<string>;
 }

@@ -2,6 +2,9 @@ import { cx } from "@/ui/cx";
 import type {
   InstallProgress,
   InstallResult,
+  LegacyManagerStatus,
+  LegacyRemoveResult,
+  ManagerCopyStatus,
   ModOperation,
   PayloadProgress,
   PayloadStatus,
@@ -12,7 +15,7 @@ import type {
 import type { GameInfo } from "@/core/types";
 import type { Locale } from "@/i18n";
 import { translateLangs, t, type MessageKey } from "@/i18n";
-import { Button, Panel, Skeleton } from "@/ui/primitives";
+import { Button, Note, Panel, Skeleton } from "@/ui/primitives";
 import { RefreshIcon } from "@/ui/icons";
 import { ErrorCard } from "@/components/ErrorCard";
 import { LicensePanel } from "@/components/License";
@@ -43,6 +46,11 @@ export function Status(props: {
   verify: VerifyResult | null;
   shortcut: string | null;
   shortcutError: string | null;
+  managerCopy: ManagerCopyStatus | null;
+  legacy: LegacyManagerStatus | null;
+  legacyDismissed: boolean;
+  legacyRemoving: boolean;
+  legacyResult: LegacyRemoveResult | null;
   installLang: string;
   error: string | null;
   diagnostics: string;
@@ -61,6 +69,8 @@ export function Status(props: {
   onOpenReleases: () => void;
   onOpenSteam: () => void;
   onCreateShortcut: () => void;
+  onRemoveLegacy: () => void;
+  onDismissLegacy: () => void;
   onReport: () => void;
 }) {
   const { locale, game, status, payload } = props;
@@ -95,6 +105,55 @@ export function Status(props: {
           {tr("refresh")}
         </Button>
       </div>
+
+      {props.managerCopy?.copied ? (
+        <Note tone="ok">
+          <span data-testid={`${ROOT}--manager-copy`}>
+            {tr("managerCopySaved", { path: props.managerCopy.path })}
+          </span>
+        </Note>
+      ) : null}
+      {props.managerCopy?.error ? (
+        <Note tone="warn">
+          <span data-testid={`${ROOT}--manager-copy-failed`}>{tr("managerCopyFailed")}</span>
+        </Note>
+      ) : null}
+
+      {props.legacy?.present && !props.legacyDismissed ? (
+        <Note
+          tone="warn"
+          title={tr("legacyManagerTitle")}
+          action={
+            <Button
+              variant="danger"
+              disabled={props.legacyRemoving}
+              onClick={props.onRemoveLegacy}
+              testId={`${ROOT}--legacy-remove`}
+            >
+              {props.legacyRemoving ? tr("legacyManagerRemoving") : tr("legacyManagerRemove")}
+            </Button>
+          }
+        >
+          <div data-testid={`${ROOT}--legacy`}>{tr("legacyManagerBody")}</div>
+          <Button variant="ghost" onClick={props.onDismissLegacy} testId={`${ROOT}--legacy-later`}>
+            {tr("legacyManagerLater")}
+          </Button>
+        </Note>
+      ) : null}
+      {props.legacy?.present && props.legacyDismissed ? (
+        <Note tone="warn">
+          <span data-testid={`${ROOT}--legacy-reminder`}>{tr("legacyManagerReminder")}</span>
+        </Note>
+      ) : null}
+      {props.legacyResult ? (
+        <Note tone={props.legacyResult.failed.length ? "warn" : "ok"}>
+          <span data-testid={`${ROOT}--legacy-result`}>
+            {props.legacyResult.failed.length
+              ? tr("legacyManagerRemoveFailed")
+              : tr("legacyManagerRemoved")}
+          </span>
+        </Note>
+      ) : null}
 
       {props.error && !game ? (
         <ErrorCard

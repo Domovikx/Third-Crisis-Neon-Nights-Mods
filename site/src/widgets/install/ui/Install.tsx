@@ -92,7 +92,15 @@ export const Install = () => {
           <h3 className={cx(styles.cardTitle)}>{t("Windows blocked the manager?")}</h3>
           <p className={cx(styles.text)}>
             {t(
-              "SmartScreen warns about unsigned programs: click “More info” → “Run anyway”. The manager needs no installation and no administrator rights. If antivirus deleted files, use the 7z archive above.",
+              "Windows may warn about an unsigned program: in the “Security Warning — Open file” window click Run; if SmartScreen appears instead, click More info → Run anyway. To avoid the prompt every time, untick “Always ask before opening this file” or move the exe to a permanent folder — the manager keeps a copy in your user profile and the shortcut points there. If antivirus deleted files, use the 7z archive above.",
+            )}
+          </p>
+        </div>
+
+        <div className={cx(styles.callout)} data-testid={`${ROOT}--legacy`}>
+          <p className={cx(styles.text)}>
+            {t(
+              "If you used an older manager (2026.12.04 or earlier), remove it: the portable manager offers this on first launch. The old shortcut still mentions F9.",
             )}
           </p>
         </div>

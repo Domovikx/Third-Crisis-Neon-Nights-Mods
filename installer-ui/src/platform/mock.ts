@@ -33,6 +33,10 @@ export interface MockOptions {
   installed?: boolean;
   /** Версия установленного мода (по умолчанию dev-версия пакета). */
   installedVersion?: string | null;
+  /** Показать предложение удалить старый NSIS-менеджер. */
+  legacy?: boolean;
+  /** Копия в профиле: показать строку «менеджер сохранён». */
+  copied?: boolean;
 }
 
 export function createMockPlatform(options: MockOptions = {}): InstallerPlatform {
@@ -194,6 +198,24 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
         payloadListeners = payloadListeners.filter((cb) => cb !== callback);
       };
     },
+    managerCopy: async () => ({
+      path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+      copied: options.copied ?? false,
+      upToDate: !options.copied,
+      error: null,
+    }),
+    legacyManager: async () => ({
+      present: options.legacy ?? false,
+      dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager",
+      uninstaller: options.legacy
+        ? "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager\\uninstall.exe"
+        : null,
+    }),
+    removeLegacyManager: async () => ({
+      removed: ["C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX Manager"],
+      failed: [],
+      uninstallerStarted: true,
+    }),
     createShortcut: async () => "C:\\Users\\demo\\Desktop\\NeonTranslatorDX Manager.lnk",
   };
 }

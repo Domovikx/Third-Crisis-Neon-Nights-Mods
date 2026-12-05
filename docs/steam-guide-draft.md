@@ -54,9 +54,13 @@ RU-версия ниже остаётся заготовкой: для неё н
 > **Install (two ways)**
 >
 > 1. Download the portable manager (~6 MB, no installer, no admin rights) and
->    run it. Windows may warn about an unsigned program — More info → Run anyway.
->    The manager finds the game in Steam itself; the first Install downloads the
->    language pack (~5 MB), then installs it.
+>    run it. Windows may warn about an unsigned program: in the “Security
+>    Warning — Open file” window press **Run**; if SmartScreen appears instead,
+>    press **More info → Run anyway**. The manager finds the game in Steam
+>    itself; the first Install downloads the language pack (~5 MB), then
+>    installs it. To stop the warning every time, untick “Always ask before
+>    opening this file” or keep the exe in a permanent folder — the manager
+>    copies itself to your profile and the shortcut points there.
 > 2. No .exe: download the 7z archive and unpack it into the game folder.
 >    Same result, nothing to run.
 >
@@ -111,9 +115,13 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > 1. Скачайте портативный менеджер (~6 МБ, без установщика и без прав
 >    администратора) и запустите. Windows может предупредить о неподписанной
->    программе — «Подробнее» → «Выполнить в любом случае». Менеджер сам найдёт
->    игру в Steam; при первом «Установить» он скачает пак словарей (~5 МБ) и
->    поставит их.
+>    программе: в окне «Открыть файл — предупреждение системы безопасности»
+>    нажмите **«Запустить»**; если вместо него SmartScreen — **«Подробнее» →
+>    «Выполнить в любом случае»**. Менеджер сам найдёт игру в Steam; при первом
+>    «Установить» он скачает пак словарей (~5 МБ) и поставит их. Чтобы окно не
+>    повторялось, снимите галочку «Всегда спрашивать при открытии этого файла»
+>    или держите exe в постоянной папке — менеджер копирует себя в профиль, и
+>    ярлык ведёт туда.
 > 2. Без .exe: скачайте архив 7z и распакуйте в папку игры. Результат тот же,
 >    запускать ничего не нужно.
 >

@@ -11,6 +11,9 @@ fn main() {
     //   --verify <game>          сверка установки с манифестом — без сети
     //   --uninstall <game>       удалить ровно поставленное — без сети
     //   --shortcut               создать ярлык на рабочем столе
+    //   --manager-copy           скопировать exe в %LOCALAPPDATA% (для ярлыка)
+    //   --legacy-status          есть ли старый NSIS-менеджер
+    //   --remove-old-manager     тихо удалить старый NSIS-менеджер
     //   --payload <dir>          явный payload для --install/--update/--selftest
     let args: Vec<String> = std::env::args().collect();
     let payload_arg = args
@@ -20,6 +23,15 @@ fn main() {
         .filter(|value| !value.is_empty());
     if args.iter().any(|a| a == "--shortcut") {
         std::process::exit(neon_manager_lib::cli_shortcut());
+    }
+    if args.iter().any(|a| a == "--manager-copy") {
+        std::process::exit(neon_manager_lib::cli_manager_copy());
+    }
+    if args.iter().any(|a| a == "--legacy-status") {
+        std::process::exit(neon_manager_lib::cli_legacy_status());
+    }
+    if args.iter().any(|a| a == "--remove-old-manager") {
+        std::process::exit(neon_manager_lib::cli_remove_legacy_manager());
     }
     if let Some(i) = args.iter().position(|a| a == "--selftest") {
         // `--selftest` без значения берёт `--payload` или качает пакет.

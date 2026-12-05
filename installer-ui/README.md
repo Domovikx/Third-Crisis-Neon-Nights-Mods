@@ -94,6 +94,9 @@ CLI собранного exe (поддержка/E2E, без явного пут
 ./target/debug/NeonTranslatorDXManager.exe --update "<папка игры>"
 ./target/debug/NeonTranslatorDXManager.exe --uninstall "<папка игры>"
 ./target/debug/NeonTranslatorDXManager.exe --shortcut
+./target/debug/NeonTranslatorDXManager.exe --manager-copy
+./target/debug/NeonTranslatorDXManager.exe --legacy-status
+./target/debug/NeonTranslatorDXManager.exe --remove-old-manager
 ./target/debug/NeonTranslatorDXManager.exe --selftest [payload]
 ```
 
@@ -290,8 +293,13 @@ $MGR = "installer-ui\target\release\NeonTranslatorDXManager.exe"
 
 ## Сертификата нет (неподписанный exe)
 
-Подписи сейчас **нет**: exe портативный и неподписанный, SmartScreen может
-показать «Windows protected your PC» → «More info» → «Run anyway». Админ-прав
+Подписи сейчас **нет**: exe портативный и неподписанный. Windows может показать
+«Открыть файл — предупреждение системы безопасности» («Не удается проверить
+издателя») → нажмите **«Запустить»**; в варианте SmartScreen — «Windows protected
+your PC» → **More info → Run anyway**. Чтобы предупреждение не повторялось,
+снимите галочку «Всегда спрашивать при открытии этого файла» или держите exe в
+постоянной папке: менеджер сам копирует себя в
+`%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe`, и ярлык ведёт на копию. Админ-прав
 менеджер не просит (манифест `asInvoker`, UAC нет) и ничего не ставит в систему.
 Когда появится сертификат — подписывать **exe менеджера** (NSIS больше не нужен):
 

@@ -8,6 +8,13 @@ const RELEASE_API =
 
 export type AssetSizes = Record<string, number>;
 
+/**
+ * Размер портативного менеджера последнего выпуска. Показывается, только если
+ * GitHub API недоступен (офлайн, лимит запросов): иначе цифру даёт релиз.
+ * Обновлять вместе с `SITE_VERSION`, иначе при офлайне страница соврёт.
+ */
+const MANAGER_FALLBACK_BYTES = 6_424_576;
+
 let cache: Promise<AssetSizes> | null = null;
 
 export const fetchAssetSizes = (): Promise<AssetSizes> => {
@@ -26,7 +33,8 @@ export const assetSize = (sizes: AssetSizes, kind: "manager" | "archive"): numbe
   const entry = Object.entries(sizes).find(([name]) =>
     kind === "manager" ? /manager.*\.exe$/i.test(name) : /manual\.7z$/i.test(name),
   );
-  return entry?.[1];
+  if (entry) return entry[1];
+  return kind === "manager" ? MANAGER_FALLBACK_BYTES : undefined;
 };
 
 /** Байты → «6.3 MB» (десятичная точка по языку страницы). */
