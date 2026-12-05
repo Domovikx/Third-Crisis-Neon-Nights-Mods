@@ -91,9 +91,12 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           busy={state.busy}
           op={state.op}
           progress={state.progress}
+          payloadProgress={state.payloadProgress}
           result={state.result}
           uninstall={state.uninstall}
           verify={state.verify}
+          shortcut={state.shortcut}
+          shortcutError={state.shortcutError}
           installLang={manager.installLang}
           error={state.error}
           diagnostics={diagnostics}
@@ -111,6 +114,7 @@ export function App({ platform = defaultPlatform }: { platform?: InstallerPlatfo
           onOpenSource={open(SOURCE_URL)}
           onOpenReleases={open(RELEASES_URL)}
           onOpenSteam={open(STEAM_URL)}
+          onCreateShortcut={manager.createShortcut}
           onReport={open(FEEDBACK_URL)}
         />
       </main>

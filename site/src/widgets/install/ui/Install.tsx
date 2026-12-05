@@ -24,7 +24,7 @@ export const Install = () => {
             <h3 className={cx(styles.cardTitle)}>{t("Manager")}</h3>
             <p className={cx(styles.text)}>
               {t(
-                "Finds the Steam copy, installs all ten dictionaries, verifies integrity, updates and removes the mod without leftovers.",
+                "A portable exe (about 6 MB). It finds the Steam copy, downloads the 5 MB language pack on first install, verifies integrity, updates and removes the mod without leftovers.",
               )}
             </p>
             <a
@@ -74,7 +74,11 @@ export const Install = () => {
           </a>
         </p>
         <ol className={cx(styles.steps)} data-testid={`${ROOT}--steps`}>
-          <li>{t("Download and run the manager — it finds the game itself.")}</li>
+          <li>
+            {t(
+              "Download and run the portable manager — no installation; it finds the game itself.",
+            )}
+          </li>
           <li>{t("Start the game and click the language chip in the bottom-right corner.")}</li>
         </ol>
 
@@ -88,7 +92,7 @@ export const Install = () => {
           <h3 className={cx(styles.cardTitle)}>{t("Windows blocked the manager?")}</h3>
           <p className={cx(styles.text)}>
             {t(
-              "SmartScreen warns about unsigned programs: click “More info” → “Run anyway”. If antivirus deleted files, use the 7z archive above.",
+              "SmartScreen warns about unsigned programs: click “More info” → “Run anyway”. The manager needs no installation and no administrator rights. If antivirus deleted files, use the 7z archive above.",
             )}
           </p>
         </div>

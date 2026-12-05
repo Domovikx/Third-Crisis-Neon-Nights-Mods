@@ -65,7 +65,7 @@ export const Hero = () => {
         </div>
         <p className={cx(styles.note)} data-testid={`${ROOT}--note`}>
           {t(
-            "Finds your Steam copy, installs in one click, uninstalls without leftovers. Your saves stay where they are.",
+            "A small portable exe: finds your Steam copy, downloads the language pack on first install and removes without leftovers. Your saves stay where they are.",
           )}
         </p>
         <p className={cx(styles.version)}>

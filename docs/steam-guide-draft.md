@@ -53,9 +53,10 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Install (two ways)**
 >
-> 1. Download the manager and run it. Windows may warn about an unsigned program
->    — More info → Run anyway. The manager finds the game in Steam itself, then
->    press Install.
+> 1. Download the portable manager (~6 MB, no installer, no admin rights) and
+>    run it. Windows may warn about an unsigned program — More info → Run anyway.
+>    The manager finds the game in Steam itself; the first Install downloads the
+>    language pack (~5 MB), then installs it.
 > 2. No .exe: download the 7z archive and unpack it into the game folder.
 >    Same result, nothing to run.
 >
@@ -63,7 +64,8 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > Click the language chip in the bottom-right corner of the game and pick a
 > language in the panel. The game restarts with the new text. All ten
-> translations are installed at once — nothing extra to download.
+> translations arrive with the pack; it is downloaded once on first install and
+> kept in `%LOCALAPPDATA%\NeonTranslatorDX`, so later installs are offline.
 >
 > **Remove**
 >
@@ -107,17 +109,20 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Установка (два способа)**
 >
-> 1. Скачайте менеджер и запустите. Windows может предупредить о неподписанной
+> 1. Скачайте портативный менеджер (~6 МБ, без установщика и без прав
+>    администратора) и запустите. Windows может предупредить о неподписанной
 >    программе — «Подробнее» → «Выполнить в любом случае». Менеджер сам найдёт
->    игру в Steam, нажмите «Установить».
+>    игру в Steam; при первом «Установить» он скачает пак словарей (~5 МБ) и
+>    поставит их.
 > 2. Без .exe: скачайте архив 7z и распакуйте в папку игры. Результат тот же,
 >    запускать ничего не нужно.
 >
 > **Как включить язык**
 >
 > В игре нажмите плашку языка в правом нижнем углу и выберите язык в панели.
-> Игра перезапустится с новым текстом. Все десять переводов уже внутри —
-> докачивать ничего не нужно.
+> Игра перезапустится с новым текстом. Все десять переводов приходят одним
+> пакетом: он скачивается один раз при первой установке и лежит в
+> `%LOCALAPPDATA%\NeonTranslatorDX`, дальше установка идёт без сети.
 >
 > **Удаление**
 >

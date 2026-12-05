@@ -98,6 +98,16 @@ export interface PayloadStatus {
   exists: boolean;
   version: string | null;
   langs: string[];
+  /** Пакет можно скачать с GitHub Releases (иначе — только офлайн-папка). */
+  canDownload: boolean;
+}
+
+/** Прогресс скачивания/распаковки пакета (`payload-progress`). */
+export interface PayloadProgress {
+  phase: "download" | "extract";
+  downloaded: number;
+  total: number | null;
+  path: string;
 }
 
 /** Операция, которая пишет файлы: свежая установка или обновление поверх. */
@@ -111,6 +121,8 @@ export interface InstallerPlatform {
   probeGame(path: string): Promise<ProbeResult>;
   chooseFolder(): Promise<string | null>;
   payloadStatus(): Promise<PayloadStatus>;
+  /** Скачать и распаковать пакет, если его нет (прогресс — `onPayloadProgress`). */
+  ensurePayload(): Promise<PayloadStatus>;
   statusMod(gameDir: string): Promise<StatusResult>;
   install(args: { gameDir: string; lang: string }): Promise<InstallResult>;
   updateMod(gameDir: string): Promise<InstallResult>;
@@ -124,4 +136,8 @@ export interface InstallerPlatform {
   openExternal(url: string): Promise<void>;
   /** Подписка на прогресс установки/обновления; возвращает функцию отписки. */
   onProgress(callback: (progress: InstallProgress) => void): () => void;
+  /** Подписка на скачивание/распаковку пакета. */
+  onPayloadProgress(callback: (progress: PayloadProgress) => void): () => void;
+  /** Ярлык на рабочем столе на текущий exe; возвращает путь к `.lnk`. */
+  createShortcut(): Promise<string>;
 }

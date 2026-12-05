@@ -35,7 +35,7 @@ test.describe("лендинг", () => {
     await page.goto(BASE);
     await expect(page.getByTestId("Hero--manager")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}-x64-setup.exe`,
+      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}.exe`,
     );
     await expect(page.getByTestId("Hero--manual")).toHaveAttribute(
       "href",
@@ -43,11 +43,13 @@ test.describe("лендинг", () => {
     );
 
     const install = page.getByTestId("Install--section");
-    await expect(install.locator('a[href$="-x64-setup.exe"]')).toHaveCount(1);
+    await expect(install.locator(`a[href$="NeonTranslatorDXManager-${version}.exe"]`)).toHaveCount(
+      1,
+    );
     await expect(install.locator('a[href$="-manual.7z"]')).toHaveCount(1);
     await expect(page.getByTestId("Install--manager-download")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}-x64-setup.exe`,
+      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}.exe`,
     );
     await expect(page.getByTestId("Install--archive")).toHaveAttribute(
       "href",

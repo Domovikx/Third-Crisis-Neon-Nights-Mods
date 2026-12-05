@@ -47,13 +47,23 @@
 
 - **`release`/`manual:archive` НЕ пересобирают словари и DLL.** Они копируют
   `runtime/*.dat` и `runtime/NeonTranslatorDX.dll` как есть. Порядок обязателен:
-  `npm run build` → цикл `po2dat` → `npm run payload` → `tauri build` →
-  `npm run release -- --reuse`. Иначе «новый» архив везёт старый текст
+  `npm run build` → цикл `po2dat` → `npm run manager:portable -- --version V`
+  → `npm run release -- --reuse`. Иначе «новый» архив/пакет везёт старый текст
   (проверено 2026-12-04).
-- **`manual:e2e --manager` — это бинарник приложения**
-  (`installer-ui/target/release/NeonTranslatorDXManager.exe`), а не NSIS-setup
-  из `dist/`. Со setup-ом скрипт запускает установщик, тот открывает GUI и
-  висит (30+ минут, в логе — тишина). Проверено 2026-12-04.
+- **Менеджер — портативный exe, NSIS больше нет.** `tauri.conf.json`:
+  `bundle.active=false`, `targets=[]`, без `resources`. Сборка —
+  `npm run manager:portable` (внутри `tauri build --no-bundle`). Если вернуться
+  к `tauri build` без `--no-bundle`, Tauri может собрать установщик, которого
+  в релизе быть не должно.
+- **Пак словарей — отдельный ассет.** Exe вшивает только версию и sha256,
+  `payload-<V>.7z` (~4.7 МБ) публикуется рядом. Забыть пак в релизе = у
+  пользователя «Скачать пакет и установить» упадёт на 404.
+- **Версия для имени пака — `YYYY.MM.DD`.** В Cargo/Tauri `2026.12.5`, в
+  ассетах/теге/`payload.json` `2026.12.05`; `payload.rs` нормализует
+  `CARGO_PKG_VERSION` (день двузначный).
+- **`manual:e2e --manager`** теперь можно указывать `dist/NeonTranslatorDXManager-<V>.exe`:
+  это обычное приложение, а не установщик. `--verify/--status/--uninstall` в
+  нём работают без payload и без сети.
 - **`--reuse` не сверяет `payload.json.version` с `--version`.** Имя архива
   может сказать `2026.12.05`, а внутри лежит payload `2026.12.04` — манифест
   установки получит неверную версию, «Обновить» начнёт врать.

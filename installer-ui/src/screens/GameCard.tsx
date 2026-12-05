@@ -3,6 +3,7 @@ import type {
   InstallProgress,
   InstallResult,
   ModOperation,
+  PayloadProgress,
   PayloadStatus,
   StatusResult,
   UninstallResult,
@@ -37,6 +38,7 @@ export function GameCard(props: {
   busy: boolean;
   op: ModOperation | null;
   progress: InstallProgress | null;
+  payloadProgress: PayloadProgress | null;
   verify: VerifyResult | null;
   result: InstallResult | null;
   uninstall: UninstallResult | null;
@@ -44,6 +46,8 @@ export function GameCard(props: {
   installLang: string;
   error: string | null;
   diagnostics: string;
+  shortcut: string | null;
+  shortcutError: string | null;
   onInstall: () => void;
   onUpdate: () => void;
   onPlay: () => void;
@@ -53,11 +57,14 @@ export function GameCard(props: {
   onOpenReleases: () => void;
   onOpenFolder: () => void;
   onOpenSource: () => void;
+  onCreateShortcut: () => void;
   onReport: () => void;
 }) {
   const tr = (key: Parameters<typeof t>[1], vars?: Record<string, string | number>) =>
     t(props.locale, key, vars);
   const installed = Boolean(props.status?.installed);
+  const payloadExists = Boolean(props.payload?.exists);
+  const canDownload = props.payload?.canDownload ?? false;
   const hasUpdate = updateAvailable({ status: props.status, payload: props.payload });
   const unknownVersion = Boolean(installed && props.payload?.exists && !props.status?.version);
   const version = props.status?.version ?? null;
@@ -74,12 +81,19 @@ export function GameCard(props: {
         ? tr("actionUpdating", { percent })
         : tr("actionInstalling", { percent })
       : !installed
-        ? tr("actionInstall")
+        ? payloadExists
+          ? tr("actionInstall")
+          : tr("actionInstallDownload")
         : needUpdate && updateVersion
           ? tr("actionUpdateTo", { version: updateVersion })
           : tr("actionPlay");
 
-  const primaryDisabled = props.busy || (!installed && !props.payload?.exists);
+  const primaryDisabled = props.busy || (!installed && !payloadExists && !canDownload);
+  const payloadPercent =
+    props.payloadProgress?.total && props.payloadProgress.total > 0
+      ? Math.round((props.payloadProgress.downloaded / props.payloadProgress.total) * 100)
+      : 0;
+  const mb = (bytes: number) => (bytes / 1_048_576).toFixed(1);
   const primaryAction = props.error
     ? props.onRetry
     : !installed
@@ -140,7 +154,7 @@ export function GameCard(props: {
           />
         ) : null}
 
-        {!props.payload?.exists ? (
+        {!payloadExists && !canDownload ? (
           <button
             type="button"
             className={cx(styles.link)}
@@ -152,7 +166,13 @@ export function GameCard(props: {
           </button>
         ) : null}
 
-        {!installed && props.payload?.exists ? (
+        {!installed && !payloadExists && canDownload ? (
+          <p className={cx(styles.muted)} data-testid={`${ROOT}--package-note`}>
+            {tr("payloadMissing")}
+          </p>
+        ) : null}
+
+        {!installed && payloadExists ? (
           <>
             <p className={cx(styles.lead)}>{tr("installWhatHappens")}</p>
             <p className={cx(styles.muted)}>
@@ -161,7 +181,33 @@ export function GameCard(props: {
           </>
         ) : null}
 
-        {props.busy ? (
+        {props.busy && props.payloadProgress ? (
+          <div className={cx(styles.progress)} data-testid={`${ROOT}--package-progress`}>
+            {props.payloadProgress.phase === "download" ? (
+              <ProgressBar value={payloadPercent} />
+            ) : null}
+            <div className={cx(styles.progressLine)}>
+              <span className={cx(styles.muted)}>
+                {props.payloadProgress.phase === "download"
+                  ? props.payloadProgress.total
+                    ? tr("payloadDownloading", {
+                        done: mb(props.payloadProgress.downloaded),
+                        total: mb(props.payloadProgress.total),
+                        percent: payloadPercent,
+                      })
+                    : tr("payloadDownloadingUnknown", {
+                        done: mb(props.payloadProgress.downloaded),
+                      })
+                  : tr("payloadExtracting")}
+              </span>
+              {props.payloadProgress.phase === "download" ? (
+                <span className={cx(styles.muted)}>{payloadPercent}%</span>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+
+        {props.busy && !props.payloadProgress ? (
           <div className={cx(styles.progress)} data-testid={`${ROOT}--progress`}>
             <ProgressBar value={percent} />
             <div className={cx(styles.progressLine)}>
@@ -191,7 +237,7 @@ export function GameCard(props: {
           <Button
             variant="primary"
             disabled={primaryDisabled}
-            title={!props.payload?.exists ? tr("whyNoPackage") : undefined}
+            title={!payloadExists && !canDownload ? tr("whyNoPackage") : undefined}
             onClick={primaryAction}
             testId={`${ROOT}--primary`}
           >
@@ -216,7 +262,7 @@ export function GameCard(props: {
 
         <TrustStrip locale={props.locale} onOpen={props.onOpenSource} />
 
-        {props.payload?.exists ? (
+        {payloadExists ? (
           <>
             <h3 className={cx(styles.section)}>{tr("langPickLabel")}</h3>
             <LanguageList codes={props.langs} />
@@ -274,6 +320,17 @@ export function GameCard(props: {
             ) : null
           }
         />
+        <div className={cx(styles.shortcut)} data-testid={`${ROOT}--shortcut-block`}>
+          <Button variant="ghost" onClick={props.onCreateShortcut} testId={`${ROOT}--shortcut`}>
+            {tr("actionCreateShortcut")}
+          </Button>
+          {props.shortcut ? <Note tone="ok">{tr("shortcutCreated")}</Note> : null}
+          {props.shortcutError ? (
+            <Note tone="warn">
+              <span title={props.shortcutError}>{tr("shortcutFailed")}</span>
+            </Note>
+          ) : null}
+        </div>
       </Panel>
     </div>
   );

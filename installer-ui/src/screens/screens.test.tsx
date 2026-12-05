@@ -27,6 +27,7 @@ const payload: PayloadStatus = {
   exists: true,
   version: "2026.12.01",
   langs: ["de", "en", "ru"],
+  canDownload: true,
 };
 
 const installed: StatusResult = {
@@ -62,9 +63,12 @@ const base = {
   busy: false,
   op: null,
   progress: null,
+  payloadProgress: null,
   result: null,
   uninstall: null,
   verify: null,
+  shortcut: null,
+  shortcutError: null,
   installLang: "ru",
   error: null,
   diagnostics: "app 2026.12.1",
@@ -82,6 +86,7 @@ const base = {
   onOpenSource: noop,
   onOpenReleases: noop,
   onOpenSteam: noop,
+  onCreateShortcut: noop,
   onReport: noop,
 };
 
@@ -220,15 +225,62 @@ describe("Status — одно окно", () => {
     expect(markup).not.toContain("NotFoundCard");
   });
 
-  it("S6: нет пакета — плиты на месте и disabled, скачивание ссылкой", () => {
+  it("S6: нет пакета и скачать неоткуда — плиты disabled, ссылка на загрузку", () => {
     const markup = html(
-      <Status {...base} status={notInstalled} payload={{ ...payload, exists: false, langs: [] }} />,
+      <Status
+        {...base}
+        status={notInstalled}
+        payload={{ ...payload, exists: false, langs: [], canDownload: false }}
+      />,
     );
     expect(markup).toContain("Пакет установки не найден");
     // R-2.2/§4.11: главная плита на месте, но недоступна, причина в title.
     expect(markup).toMatch(/disabled[^>]*data-testid="GameCard--primary"/);
     expect(markup).toMatch(/disabled[^>]*data-testid="GameCard--uninstall"/);
     expect(markup).toContain('data-testid="GameCard--downloads"');
+  });
+
+  it("S6b: пакета нет, но он скачивается — «Скачать пакет и установить»", () => {
+    const markup = html(
+      <Status {...base} status={notInstalled} payload={{ ...payload, exists: false, langs: [] }} />,
+    );
+    expect(markup).toContain("Скачать пакет и установить");
+    expect(markup).toContain('data-testid="GameCard--package-note"');
+    expect(markup).not.toMatch(/disabled[^>]*data-testid="GameCard--primary"/);
+    expect(markup).not.toContain('data-testid="GameCard--downloads"');
+  });
+
+  it("прогресс скачивания пакета — МБ и проценты", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        busy={true}
+        op="install"
+        payload={{ ...payload, exists: false, langs: [] }}
+        payloadProgress={{
+          phase: "download",
+          downloaded: 2_500_000,
+          total: 5_000_000,
+          path: "payload-2026.12.01.7z",
+        }}
+      />,
+    );
+    expect(markup).toContain("Скачиваю пакет… 2.4 из 4.8 МБ (50%)");
+    expect(markup).toContain('data-testid="GameCard--package-progress"');
+  });
+
+  it("кнопка ярлыка на рабочем столе и результат", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={installed}
+        shortcut="C:\\Users\\demo\\Desktop\\NeonTranslatorDX Manager.lnk"
+      />,
+    );
+    expect(markup).toContain('data-testid="GameCard--shortcut"');
+    expect(markup).toContain("Создать ярлык на рабочем столе");
+    expect(markup).toContain("Ярлык на рабочем столе создан.");
   });
 
   it("S7: ошибка — причина, лечение, диагностика", () => {

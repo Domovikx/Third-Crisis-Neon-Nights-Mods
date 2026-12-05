@@ -33,10 +33,10 @@ description: >-
 | --- | ---------------------------------- | --------------------------------------------------------- | --------------------------- |
 | 1   | Лендинг (то, что видит посетитель) | `scripts/site_data.mts` → `SITE_VERSION`                  | с пакетом                   |
 | 2   | Подвал менеджера `v…`              | `installer-ui/package.json` → `version`                   | с менеджером                |
-| 3   | Метаданные установщика             | `installer-ui/src-tauri/tauri.conf.json` → `version`      | с менеджером                |
-| 4   | Rust-крейт установщика             | `installer-ui/src-tauri/Cargo.toml` → `[package] version` | с менеджером                |
+| 3   | Метаданные приложения              | `installer-ui/src-tauri/tauri.conf.json` → `version`      | с менеджером                |
+| 4   | Rust-крейт менеджера               | `installer-ui/src-tauri/Cargo.toml` → `[package] version` | с менеджером                |
 | 5   | README, раздел «Релиз»             | `README.md` (ссылка на тег + имена ассетов)               | с пакетом                   |
-| 6   | GitHub Release                     | тег `v<пакет>`, заметки EN, два ассета                    | с пакетом                   |
+| 6   | GitHub Release                     | тег `v<пакет>`, заметки EN, три ассета                    | с пакетом                   |
 | 7   | Руководство Steam                  | заголовок `[0.5.8+] …` и «game 0.5.8» в описании          | с **версией игры**, не мода |
 | 8   | Nexus (если публикуем)             | версия файла на странице мода                             | с пакетом                   |
 | 9   | Посты Boosty/Patreon               | «вышел <версия>» в тексте                                 | с пакетом                   |
@@ -85,14 +85,16 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
    npm run payload
    ```
 
-4. **Менеджер (NSIS, в него вшит пейлоад)**:
+4. **Портативный менеджер + пак словарей** (NSIS не собираем):
 
    ```bash
-   cd installer-ui && npm run tauri build
+   npm run manager:portable -- --version YYYY.MM.DD
    ```
 
-   Готовый exe копируется в `dist/` под именем
-   `NeonTranslatorDXManager-<менеджер>-x64-setup.exe`.
+   Итог: `dist/NeonTranslatorDXManager-<V>.exe` (~6 МБ, без установщика) и
+   `dist/payload-<V>.7z` + `.sha256` (~4.7 МБ, solid `-mx=9 -m0=lzma2`).
+   Проверка после сборки автоматическая: `--status` из временной папки (без
+   payload и сети) и отсутствие `requireAdministrator` в exe.
 
 5. **Ручной архив** (без exe/скриптов):
 
@@ -112,10 +114,13 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
    Коммит + пуш → GitHub Pages пересобирается сам.
 
 7. **Проверка ассетов**: `sha256` и размеры, `7z t` (внутри сборки уже
-   прогоняется), что в архиве нет `.exe/.cmd/.ps1` (Nexus-чистота).
+   прогоняется), что в ручном архиве нет `.exe/.cmd/.ps1` (Nexus-чистота).
+   `payload-<V>.7z.sha256` обязан совпадать с опубликованным паком.
 
 8. **Публикация релиза**: тег `vYYYY.MM.DD`, заметки на английском, ссылка на
-   лендинг, два ассета. После публикации — обновить README (п. 5).
+   лендинг, три ассета: `NeonTranslatorDXManager-<V>.exe`, `payload-<V>.7z`
+   (+ `.sha256`), `NeonTranslatorDX-v<V>-manual.7z`. После публикации —
+   обновить README (п. 5).
 
 9. **Внешние места**: руководство Steam (версия игры!), Nexus, Boosty/Patreon.
 
@@ -124,6 +129,7 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
 - `node scripts/version_audit.mts --expect YYYY.MM.DD` — зелёный.
 - Лендинг показывает новую версию (`site.generated.ts` → `SITE_VERSION`).
 - В менеджере подвал `vYYYY.MM.N`.
+- Exe ~6 МБ, без NSIS/элевации; `payload-<V>.7z` ~4.7 МБ, sha256 сходится.
 - В архиве 10 языков + шрифты, запускается установка/удаление.
 - Руководство Steam: заголовок с версией игры, ссылка на лендинг живая.
 

@@ -18,14 +18,14 @@ export const LINKS = {
 
 /**
  * Прямые ссылки на ассеты последнего релиза: клик скачивает файл, а не
- * открывает страницу со списком. Имена совпадают с тем, что кладёт
- * `npm run release` (проверяется тестом `site/e2e/page.spec.ts`).
+ * открывает страницу со списком. Менеджер кладёт `npm run manager:portable`,
+ * ручной архив — `npm run release` (проверяется `site/e2e/page.spec.ts`).
  */
 export const downloadUrl = (kind: "manager" | "manual"): string => {
   const tag = `v${SITE.version}`;
   const asset =
     kind === "manager"
-      ? `NeonTranslatorDXManager-${SITE.version}-x64-setup.exe`
+      ? `NeonTranslatorDXManager-${SITE.version}.exe`
       : `NeonTranslatorDX-v${SITE.version}-manual.7z`;
   return `${LINKS.github}/releases/download/${tag}/${asset}`;
 };

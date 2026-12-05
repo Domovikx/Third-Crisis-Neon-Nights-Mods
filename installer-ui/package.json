@@ -14,7 +14,9 @@
     "payload": "node scripts/build_payload.mts",
     "manual": "node scripts/build_manual_archive.mts",
     "test:archive": "node --test scripts/build_manual_archive.test.mts",
+    "test:payload-archive": "node --test scripts/build_payload_archive.test.mts",
     "manual:e2e": "node scripts/manual_e2e.mts",
+    "package:portable": "node scripts/package_manager.mts",
     "icons": "node scripts/make_icons.mts",
     "test:icons": "node --test scripts/make_icons.test.mts"
   },

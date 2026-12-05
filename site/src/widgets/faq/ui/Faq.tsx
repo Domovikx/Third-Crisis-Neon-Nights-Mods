@@ -12,7 +12,10 @@ const ITEMS = [
     "Will it break my saves?",
     "No. Saves live outside the mod folder and are never touched. The mod does not modify game files.",
   ],
-  ["How big is the download?", "The manager is about 6 MB, the manual archive about 5 MB."],
+  [
+    "How big is the download?",
+    "The manager is about 6 MB and downloads the language pack (about 5 MB) on first install. The manual archive is about 5 MB.",
+  ],
   [
     "What happens when the game updates?",
     "Install the latest build from the releases page — it brings the new text with it.",

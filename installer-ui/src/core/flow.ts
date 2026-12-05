@@ -13,6 +13,7 @@ import type {
   InstallProgress,
   InstallResult,
   ModOperation,
+  PayloadProgress,
   PayloadStatus,
   StatusResult,
   UninstallResult,
@@ -38,9 +39,15 @@ export interface ManagerState {
   /** Какая операция идёт/шла последней. */
   op: ModOperation | null;
   progress: InstallProgress | null;
+  /** Скачивание/распаковка пакета перед установкой. */
+  payloadProgress: PayloadProgress | null;
   result: InstallResult | null;
   uninstall: UninstallResult | null;
   verify: VerifyResult | null;
+  /** Путь к созданному ярлыку (null — ещё не создавали). */
+  shortcut: string | null;
+  /** Ошибка создания ярлыка (не путать с ошибкой установки). */
+  shortcutError: string | null;
 }
 
 export type ManagerAction =
@@ -52,11 +59,15 @@ export type ManagerAction =
   | { type: "probeFailed"; code: string; missing: string[] }
   | { type: "opStart"; op: ModOperation }
   | { type: "progress"; progress: InstallProgress }
+  | { type: "payloadProgress"; progress: PayloadProgress }
   | { type: "opDone"; op: ModOperation; result: InstallResult }
   | { type: "uninstallStart" }
   | { type: "uninstallDone"; result: UninstallResult }
   | { type: "verifyStart" }
   | { type: "verifyDone"; result: VerifyResult }
+  | { type: "shortcutStart" }
+  | { type: "shortcutDone"; path: string }
+  | { type: "shortcutFail"; code: string }
   | { type: "fail"; code: string }
   | { type: "clearError" };
 
@@ -76,9 +87,12 @@ export function initialState(locale: Locale = "en"): ManagerState {
     error: null,
     op: null,
     progress: null,
+    payloadProgress: null,
     result: null,
     uninstall: null,
     verify: null,
+    shortcut: null,
+    shortcutError: null,
   };
 }
 
@@ -159,16 +173,23 @@ export function reduce(state: ManagerState, action: ManagerAction): ManagerState
         error: null,
         op: action.op,
         progress: null,
+        payloadProgress: null,
         result: null,
         verify: null,
+        shortcut: null,
+        shortcutError: null,
       };
     case "progress":
-      return { ...state, progress: action.progress };
+      // Первый файл установки = пакет распакован: показываем файлы, не «unpacking».
+      return { ...state, progress: action.progress, payloadProgress: null };
+    case "payloadProgress":
+      return { ...state, payloadProgress: action.progress };
     case "opDone":
       return {
         ...state,
         busy: false,
         progress: null,
+        payloadProgress: null,
         op: action.op,
         result: action.result,
         status: statusAfterInstall(state.status, action.result),
@@ -206,8 +227,20 @@ export function reduce(state: ManagerState, action: ManagerAction): ManagerState
       return { ...state, busy: true, error: null, verify: null };
     case "verifyDone":
       return { ...state, busy: false, verify: action.result };
+    case "shortcutStart":
+      return { ...state, shortcut: null, shortcutError: null };
+    case "shortcutDone":
+      return { ...state, shortcut: action.path, shortcutError: null };
+    case "shortcutFail":
+      return { ...state, shortcut: null, shortcutError: action.code };
     case "fail":
-      return { ...state, busy: false, detecting: false, error: action.code };
+      return {
+        ...state,
+        busy: false,
+        detecting: false,
+        error: action.code,
+        payloadProgress: null,
+      };
     case "clearError":
       return { ...state, error: null, folderError: null, folderMissing: [] };
     default:

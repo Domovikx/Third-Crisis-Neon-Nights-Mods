@@ -25,6 +25,7 @@ const payload: PayloadStatus = {
   exists: true,
   version: "2026.12.01",
   langs: ["de", "en", "ru"],
+  canDownload: true,
 };
 
 const installed: StatusResult = {
@@ -86,8 +87,14 @@ describe("reducer менеджера", () => {
     state = reduce(state, { type: "opStart", op: "install" });
     expect(state.busy).toBe(true);
     expect(state.op).toBe("install");
+    state = reduce(state, {
+      type: "payloadProgress",
+      progress: { phase: "extract", downloaded: 5, total: 5, path: "payload.7z" },
+    });
+    expect(state.payloadProgress?.phase).toBe("extract");
     state = reduce(state, { type: "progress", progress: { done: 3, total: 10, path: "a" } });
     expect(installPercent(state.progress)).toBe(30);
+    expect(state.payloadProgress).toBeNull();
     state = reduce(state, { type: "opDone", op: "install", result: installResult });
     expect(state.busy).toBe(false);
     expect(state.progress).toBeNull();

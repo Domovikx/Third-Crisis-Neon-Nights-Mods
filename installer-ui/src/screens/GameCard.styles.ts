@@ -86,6 +86,13 @@ export const styles = stylex.create({
   },
   progress: { display: "flex", flexDirection: "column", gap: 6 },
   progressLine: { display: "flex", justifyContent: "space-between", gap: 10 },
+  shortcut: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: 8,
+    marginTop: 12,
+  },
   actions: {
     display: "flex",
     flexWrap: "wrap",

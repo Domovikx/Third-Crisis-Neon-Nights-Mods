@@ -7,6 +7,7 @@ import type {
   GameInfo,
   InstallerPlatform,
   InstallProgress,
+  PayloadProgress,
   PayloadStatus,
   StatusResult,
 } from "@/core/types";
@@ -44,12 +45,14 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
       : options.installedVersion
     : null;
   let progressListeners: Array<(progress: InstallProgress) => void> = [];
+  let payloadListeners: Array<(progress: PayloadProgress) => void> = [];
 
   const payload: PayloadStatus = {
-    dir: "C:\\Tools\\NeonTranslatorDX Manager\\payload",
+    dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\payload-2026.11.29",
     exists: options.payloadExists ?? true,
     version: MOCK_VERSION,
     langs: ["de", "en", "fr", "it", "ko", "ru", "zh"],
+    canDownload: true,
   };
 
   const game = (): GameInfo => ({
@@ -80,6 +83,10 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
 
   const emit = (progress: InstallProgress) => {
     for (const listener of progressListeners) listener(progress);
+  };
+
+  const emitPayload = (progress: PayloadProgress) => {
+    for (const listener of payloadListeners) listener(progress);
   };
 
   const simulate = async (copied: number) => {
@@ -116,6 +123,22 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
     }),
     chooseFolder: async () => MOCK_GAME_PATH,
     payloadStatus: async () => payload,
+    ensurePayload: async () => {
+      if (payload.exists) return payload;
+      const total = 5_100_000;
+      for (let i = 1; i <= 10; i++) {
+        emitPayload({
+          phase: "download",
+          downloaded: Math.round((total * i) / 10),
+          total,
+          path: "payload-2026.11.29.7z",
+        });
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      emitPayload({ phase: "extract", downloaded: total, total, path: "payload-2026.11.29.7z" });
+      payload.exists = true;
+      return payload;
+    },
     statusMod: async () => status(),
     install: async ({ lang }) => {
       installed = true;
@@ -165,5 +188,12 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
         progressListeners = progressListeners.filter((cb) => cb !== callback);
       };
     },
+    onPayloadProgress: (callback) => {
+      payloadListeners.push(callback);
+      return () => {
+        payloadListeners = payloadListeners.filter((cb) => cb !== callback);
+      };
+    },
+    createShortcut: async () => "C:\\Users\\demo\\Desktop\\NeonTranslatorDX Manager.lnk",
   };
 }

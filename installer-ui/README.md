@@ -93,6 +93,7 @@ CLI собранного exe (поддержка/E2E, без явного пут
 ./target/debug/NeonTranslatorDXManager.exe --install "<папка игры>" [lang]
 ./target/debug/NeonTranslatorDXManager.exe --update "<папка игры>"
 ./target/debug/NeonTranslatorDXManager.exe --uninstall "<папка игры>"
+./target/debug/NeonTranslatorDXManager.exe --shortcut
 ./target/debug/NeonTranslatorDXManager.exe --selftest [payload]
 ```
 
@@ -141,30 +142,32 @@ npm install
 npm run payload                  # installer-ui/payload: лоадер + DLL + 10 словарей + шрифты
 npm run icons                    # иконки из арта: src-tauri/icons/{icon.ico, *.png}
 npm run tauri dev                # окно с hot-reload (или npm run dev — браузер на моке)
-npm run tauri build              # NeonTranslatorDXManager.exe + NSIS в target/release/bundle
+
+# Из корня репозитория — портативный релиз:
+npm run manager:portable -- --version 2026.12.05
+# → dist/NeonTranslatorDXManager-2026.12.05.exe (~6 МБ)
+# → dist/payload-2026.12.05.7z (~4.7 МБ) + .sha256
 ```
+
+`npm run manager:portable` собирает payload, пакует solid `.7z` (`-mx=9 -m0=lzma2
+-ms=on`, проверка `7z t`), запускает `tauri build --no-bundle` и **не** делает
+NSIS. Версия и sha256 пакета вшиваются в exe как строки — сам payload не вшит.
 
 `npm run build` (tsc + vite) проверяет типы и собирает `dist/`, который Tauri
 вшивает в бандл; `src-tauri/build.rs` следит за `dist/`, поэтому UI-правка
 пересобирает exe (без этого cargo оставлял старый фронтенд — поймано 2026-11-25).
 
-### Payload внутри бандла
+### Пакет словарей — отдельно, по требованию
 
-Payload — **ресурс бандла**, а не папка «принеси с собой»:
+`tauri.conf.json` больше не содержит `bundle.resources`: exe не несёт 26 файлов.
 
-```jsonc
-// src-tauri/tauri.conf.json
-"resources": { "../payload/": "payload/" }
-```
-
-- `tauri build` копирует `installer-ui/payload/` в `target/release/payload/`, а
-  NSIS-инсталлятор кладёт `payload\…` в папку установки. Пользователь получает exe
-  и пакет одним установщиком.
-- Рантайм ищет payload в порядке: `<resource_dir>/payload` → `<exe_dir>/payload`
-  → `resources/payload` → до 4 уровней вверх → `./payload`. Поэтому `cargo run`
-  и `tauri dev` находят пакет без ручных копирований.
-- Для переносимой раздачи без инсталлятора: положить `payload/` рядом с exe
-  (fallback). Если payload не найден, UI честно пишет, что его нет.
+- При первом «Установить» менеджер скачивает `payload-<V>.7z` с GitHub Releases
+  (`releases/download/v<V>/…`), сверяет sha256 из `.sha256` (или вшитого значения)
+  и распаковывает в `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\` (temp → rename).
+- Источники: явный `--payload <dir>` → папка `payload/` рядом с exe (dev/офлайн) →
+  кэш `%LOCALAPPDATA%` → скачивание. Скачивание с докачкой по Range и прогрессом.
+- `--status/--verify/--uninstall` сеть не трогают и пакет не требуют.
+- `npm run payload:archive -- --version <V>` собирает только `.7z` + `.sha256`.
 
 ### Иконки
 
@@ -198,10 +201,9 @@ npm run manual -- --version 2026.12.01 --reuse
 # → dist/NeonTranslatorDX-v2026.12.01-manual.7z
 ```
 
-`--reuse` берёт уже собранный `installer-ui/payload` (важно, когда exe уже
-вшил пакет той же версии: без `--reuse` payload перезапишется версией архива).
-Внутри архива версия — дата релиза (`2026.12.01`), версия менеджера —
-`2026.12.1`.
+`--reuse` берёт уже собранный `installer-ui/payload` (без него payload
+перезапишется версией из архива). Внутри архива версия — дата релиза
+(`2026.12.01`), версия менеджера — `2026.12.1`.
 
 Состав: `dwmapi.dll` + `mods/NeonTranslatorDX/…` (включая `active_lang.txt=ru`)
 
@@ -231,8 +233,8 @@ sha256 самой DLL в манифесте устарел, и пересобе�
    `2026.12.01`; версия менеджера в `package.json`/`tauri.conf.json` —
    `2026.12.1`).
 3. Проверить отчёт: число файлов, список языков (все 10), размер.
-4. `npm run tauri build` — payload уедет в exe-бандл как ресурс. Для ручной
-   раздачи без инсталлятора дополнительно положить `payload/` рядом с exe.
+4. `npm run manager:portable -- --version <YYYY.MM.DD>` (из корня) — exe + пак
+   `payload-<V>.7z` + `.sha256`. NSIS не собирается.
 5. `npm run manual -- --version <YYYY.MM.DD> --reuse` — ручной Nexus-clean `.7z`.
 6. Прогнать тесты и E2E (ниже): обновление обязано пережить меньший пакет и
    повторный запуск.
@@ -249,9 +251,15 @@ cargo clippy --all-targets       # линт Rust (0 предупреждений
 npm test                         # vitest: reducer, локали, экран статуса, App
 npm run build                    # tsc + vite (типы и StyleX)
 node --test scripts/build_manual_archive.test.mts   # состав архива, запрещённые типы, FOMOD
+node --test scripts/build_payload_archive.test.mts  # solid .7z, sha256, распаковка
 node --test scripts/make_icons.test.mts             # контейнер .ico, BMP-запись
 node scripts/manual_e2e.mts      # распаковка → манифест рантайма → verify/update/uninstall
 ```
+
+Rust-тесты `payload`: нормализация версии, `.sha256`, распаковка архива в кэш
+(temp → rename, повторный прогон заменяет), отказ на архиве без payload,
+офлайн-папка `payload/` побеждает сеть. `NTDX_SOLID_ARCHIVE=<путь> cargo test`
+дополнительно проверяет реальный solid-архив релиза.
 
 Rust-тесты `update_mod`: замена/добавление/удаление файла и сходимость
 состояния, повторный прогон (0 записей), докат после «обрыва» (файл уже
@@ -280,9 +288,12 @@ $MGR = "installer-ui\target\release\NeonTranslatorDXManager.exe"
 `--verify`, `--uninstall` и повторный `--status` (мод не установлен). Файлы игры
 не должны измениться.
 
-## Что подписывать
+## Сертификата нет (неподписанный exe)
 
-Подписывается **exe менеджера** (и NSIS-инсталлятор, если он распространяется):
+Подписи сейчас **нет**: exe портативный и неподписанный, SmartScreen может
+показать «Windows protected your PC» → «More info» → «Run anyway». Админ-прав
+менеджер не просит (манифест `asInvoker`, UAC нет) и ничего не ставит в систему.
+Когда появится сертификат — подписывать **exe менеджера** (NSIS больше не нужен):
 
 ```powershell
 signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 `
@@ -300,9 +311,9 @@ signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 `
 
 ## Что осталось
 
-- **Подпись exe/инсталлятора** (сертификат OV/EV) и проверка антивирусами —
-  см. «Что подписывать». Без подписи SmartScreen предупреждает о новом издателе.
-- Обновление «по кнопке» из сети (сейчас — новый установщик/пакет).
+- **Подпись exe** (сертификат OV/EV) и проверка антивирусами — см. «Что
+  подписывать». Без подписи SmartScreen предупреждает о новом издателе.
+- Обновление «по кнопке» из сети (сейчас — новый exe + пак).
 - `--migrate` со старых раскладок (`Managed/`, `NeonTranslator/`).
 - Портативный режим (папка мода вне игры) — по отзывам.
 

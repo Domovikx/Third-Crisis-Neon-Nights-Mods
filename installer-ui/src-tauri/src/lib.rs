@@ -13,7 +13,9 @@ use neon_manager_core::status::{self, StatusResult};
 use neon_manager_core::uninstall::{self, UninstallResult};
 use neon_manager_core::verify::{self, VerifyResult};
 
-/// Состояние payload'а рядом с exe (UI показывает версию и набор языков).
+mod payload;
+
+/// Состояние payload'а (UI показывает версию, набор языков и возможность скачать).
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PayloadStatus {
@@ -21,6 +23,8 @@ pub struct PayloadStatus {
     pub exists: bool,
     pub version: Option<String>,
     pub langs: Vec<String>,
+    /// Пакет можно скачать с GitHub Releases (иначе — только офлайн-папка).
+    pub can_download: bool,
 }
 
 /// Проверка вручную выбранной папки: что не так и (если всё в порядке) info.
@@ -38,27 +42,32 @@ fn exe_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// Payload, вшитый в бандл через `bundle.resources` (`resource_dir()/payload`).
-fn bundled_payload(app: &AppHandle) -> Option<PathBuf> {
-    use tauri::Manager;
-    app.path()
-        .resource_dir()
-        .ok()
-        .map(|dir| dir.join("payload"))
-        .filter(|dir| dir.is_dir())
+/// Порядок поиска: явный путь → папка рядом с exe (офлайн/dev) → кэш.
+/// Сеть здесь не нужна: скачивание — отдельная команда `ensure_payload`.
+fn resolve_payload(explicit: Option<&str>) -> Result<PathBuf, String> {
+    payload::resolve(&exe_dir(), explicit)
 }
 
-/// Порядок поиска: явный путь → ресурс бандла → рядом с exe / dev-дерево.
-fn resolve_payload(app: Option<&AppHandle>, explicit: Option<String>) -> PathBuf {
-    if let Some(dir) = explicit {
-        return PathBuf::from(dir);
+/// Статус пакета без скачивания (для старта окна и CLI `--status`).
+fn payload_state(explicit: Option<&str>) -> PayloadStatus {
+    let dir = match resolve_payload(explicit) {
+        Ok(dir) => dir,
+        Err(_) => payload::cache_payload_dir(),
+    };
+    let exists = dir.is_dir();
+    let info = install::read_payload_info(&dir);
+    let langs = if exists {
+        install::available_langs(&dir)
+    } else {
+        Vec::new()
+    };
+    PayloadStatus {
+        dir: dir.display().to_string(),
+        exists,
+        version: info.version.or_else(|| Some(payload::payload_version())),
+        langs,
+        can_download: true,
     }
-    if let Some(app) = app {
-        if let Some(dir) = bundled_payload(app) {
-            return dir;
-        }
-    }
-    install::find_payload(&exe_dir())
 }
 
 /// Журнал менеджера: рядом с exe, а если папка только для чтения — в `%TEMP%`.
@@ -127,24 +136,23 @@ fn probe_game(path: String) -> ProbeResult {
     ProbeResult { check, game }
 }
 
-/// Payload: есть ли, какая версия, какие языки. Сначала ресурс бандла,
-/// затем папка рядом с exe (dev).
+/// Payload: есть ли, какая версия, какие языки. Папка рядом с exe (dev/офлайн)
+/// или скачанный кэш. Сеть не трогаем — для этого есть `ensure_payload`.
 #[tauri::command]
-fn payload_status(app: AppHandle) -> PayloadStatus {
-    let dir = resolve_payload(Some(&app), None);
-    let exists = dir.is_dir();
-    let info = install::read_payload_info(&dir);
-    let langs = if exists {
-        install::available_langs(&dir)
-    } else {
-        Vec::new()
-    };
-    PayloadStatus {
-        dir: dir.display().to_string(),
-        exists,
-        version: info.version,
-        langs,
-    }
+fn payload_status() -> PayloadStatus {
+    payload_state(None)
+}
+
+/// Скачать и распаковать пакет словарей (прогресс — событием `payload-progress`).
+/// Уже валидный кэш той же версии не перекачивается.
+#[tauri::command]
+async fn ensure_payload(app: AppHandle) -> Result<PayloadStatus, String> {
+    let dir = payload::ensure(&exe_dir(), None, |progress| {
+        let _ = app.emit("payload-progress", progress);
+    })
+    .await?;
+    log(&format!("payload ready: {}", dir.display()));
+    Ok(payload_state(None))
 }
 
 /// Статус мода: установлен, версия, язык, число файлов, целостность.
@@ -174,7 +182,7 @@ fn install_mod(
     lang: String,
     payload_dir: Option<String>,
 ) -> Result<InstallResult, String> {
-    let payload = resolve_payload(Some(&app), payload_dir);
+    let payload = resolve_payload(payload_dir.as_deref())?;
     let game = PathBuf::from(&game_dir);
     let result =
         install::install_with_progress(&game, &payload, &lang, &mut |progress: InstallProgress| {
@@ -205,7 +213,7 @@ fn update_mod(
     game_dir: String,
     payload_dir: Option<String>,
 ) -> Result<InstallResult, String> {
-    let payload = resolve_payload(Some(&app), payload_dir);
+    let payload = resolve_payload(payload_dir.as_deref())?;
     let game = PathBuf::from(&game_dir);
     let result =
         install::update_with_progress(&game, &payload, &mut |progress: InstallProgress| {
@@ -347,6 +355,69 @@ fn open_url(url: String) -> Result<(), String> {
     Err("открытие ссылок поддерживается только на Windows".to_string())
 }
 
+/// Строка в одинарных кавычках PowerShell (апостроф удваивается).
+fn ps_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "''"))
+}
+
+/// Скрипт ярлыка: цель — текущий exe, рабочая папка — его папка, иконка — exe.
+fn shortcut_script(exe: &Path, workdir: &Path) -> String {
+    format!(
+        concat!(
+            "$ws = New-Object -ComObject WScript.Shell;\n",
+            "$desktop = [Environment]::GetFolderPath('Desktop');\n",
+            "$path = Join-Path $desktop 'NeonTranslatorDX Manager.lnk';\n",
+            "$lnk = $ws.CreateShortcut($path);\n",
+            "$lnk.TargetPath = {exe};\n",
+            "$lnk.WorkingDirectory = {workdir};\n",
+            "$lnk.IconLocation = {exe};\n",
+            "$lnk.Description = 'NeonTranslatorDX Manager';\n",
+            "$lnk.Save();\n",
+            "Write-Output $path\n"
+        ),
+        exe = ps_quote(&exe.display().to_string()),
+        workdir = ps_quote(&workdir.display().to_string()),
+    )
+}
+
+/// Создать ярлык на рабочем столе, указывающий на текущий exe.
+#[tauri::command]
+fn create_shortcut() -> Result<String, String> {
+    let exe = std::env::current_exe().map_err(|e| format!("не удалось найти exe: {e}"))?;
+    let workdir = exe
+        .parent()
+        .map(Path::to_path_buf)
+        .ok_or_else(|| "у exe нет папки".to_string())?;
+    log(&format!("shortcut exe={}", exe.display()));
+    #[cfg(target_os = "windows")]
+    {
+        let script = shortcut_script(&exe, &workdir);
+        let output = std::process::Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                &script,
+            ])
+            .output()
+            .map_err(|e| format!("powershell: {e}"))?;
+        if !output.status.success() {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            return Err(format!("powershell: {}", stderr.trim()));
+        }
+        let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        if path.is_empty() || !Path::new(&path).is_file() {
+            return Err(format!("ярлык не появился: {path}"));
+        }
+        log(&format!("shortcut created: {path}"));
+        return Ok(path);
+    }
+    #[allow(unreachable_code)]
+    Err("ярлыки поддерживаются только на Windows".to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -356,6 +427,8 @@ pub fn run() {
             detect_game,
             probe_game,
             payload_status,
+            ensure_payload,
+            create_shortcut,
             status_mod,
             install_mod,
             update_mod,
@@ -373,10 +446,42 @@ pub fn run() {
 // CLI: поддержка и E2E (в реальную игру без явного пути не ходит)
 // ---------------------------------------------------------------------------
 
+/// Payload для CLI: явный `--payload`, папка рядом с exe или скачивание в кэш.
+/// `--status/--verify/--uninstall` сюда не ходят — им сеть не нужна.
+fn cli_ensure_payload(explicit: Option<&str>) -> Result<PathBuf, String> {
+    let mut last = String::new();
+    let dir = tauri::async_runtime::block_on(payload::ensure(&exe_dir(), explicit, |progress| {
+        let phase = progress.phase.clone();
+        if phase == "extract" {
+            if last != phase {
+                eprintln!("распаковка пакета…");
+                last = phase;
+            }
+        } else if let Some(total) = progress.total {
+            let percent = progress.downloaded * 100 / total.max(1);
+            if percent % 10 == 0 && last != format!("download {percent}") {
+                eprintln!(
+                    "скачивание: {} / {} МБ ({percent}%)",
+                    progress.downloaded / 1_048_576,
+                    total / 1_048_576
+                );
+                last = format!("download {percent}");
+            }
+        }
+    }))?;
+    println!("payload: {}", dir.display());
+    Ok(dir)
+}
+
 /// `--install <game> [lang]`: поставить мод из payload (по умолчанию `ru`).
-pub fn cli_install(game: &str, lang: &str) -> i32 {
-    let payload = install::find_payload(&exe_dir());
-    println!("payload: {}", payload.display());
+pub fn cli_install(game: &str, lang: &str, payload_arg: Option<String>) -> i32 {
+    let payload = match cli_ensure_payload(payload_arg.as_deref()) {
+        Ok(dir) => dir,
+        Err(error) => {
+            eprintln!("ОШИБКА: {error}");
+            return 1;
+        }
+    };
     match install::install(Path::new(game), &payload, lang) {
         Ok(result) => {
             println!(
@@ -396,10 +501,15 @@ pub fn cli_install(game: &str, lang: &str) -> i32 {
     }
 }
 
-/// `--update <game>`: обновить установленное из payload бандла.
-pub fn cli_update(game: &str) -> i32 {
-    let payload = install::find_payload(&exe_dir());
-    println!("payload: {}", payload.display());
+/// `--update <game>`: обновить установленное из payload (кэш/рядом с exe).
+pub fn cli_update(game: &str, payload_arg: Option<String>) -> i32 {
+    let payload = match cli_ensure_payload(payload_arg.as_deref()) {
+        Ok(dir) => dir,
+        Err(error) => {
+            eprintln!("ОШИБКА: {error}");
+            return 1;
+        }
+    };
     match install::update(Path::new(game), &payload) {
         Ok(result) => {
             println!(
@@ -486,6 +596,20 @@ pub fn cli_uninstall(game: &str) -> i32 {
     }
 }
 
+/// `--shortcut`: создать ярлык на рабочем столе (та же команда, что кнопка UI).
+pub fn cli_shortcut() -> i32 {
+    match create_shortcut() {
+        Ok(path) => {
+            println!("ярлык: {path}");
+            0
+        }
+        Err(error) => {
+            eprintln!("ОШИБКА: {error}");
+            1
+        }
+    }
+}
+
 /// `--verify <game>`: сверить установку с манифестом из CLI.
 pub fn cli_verify(game: &str) -> i32 {
     match verify::verify(Path::new(game)) {
@@ -536,9 +660,13 @@ fn copy_tree(from: &Path, to: &Path) -> std::io::Result<()> {
 /// install → status(ok) → update меньшим payload (лишний файл удалён) →
 /// verify(ok) → uninstall(пусто). Реальную игру не трогает.
 pub fn selftest(payload_arg: Option<String>) -> i32 {
-    let payload = payload_arg
-        .map(PathBuf::from)
-        .unwrap_or_else(|| install::find_payload(&exe_dir()));
+    let payload = match cli_ensure_payload(payload_arg.as_deref()) {
+        Ok(dir) => dir,
+        Err(error) => {
+            eprintln!("SELFTEST FAIL: payload: {error}");
+            return 1;
+        }
+    };
     if let Err(e) = install::validate_payload(&payload) {
         eprintln!("SELFTEST FAIL: payload: {e}");
         return 1;
@@ -740,4 +868,27 @@ pub fn selftest(payload_arg: Option<String>) -> i32 {
     }
     println!("SELFTEST PASS: после удаления пусто, файлы игры целы");
     0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn powershell_quotes_apostrophes() {
+        assert_eq!(ps_quote(r"C:\Games\O'Brien"), r"'C:\Games\O''Brien'");
+    }
+
+    #[test]
+    fn shortcut_script_points_at_current_exe() {
+        let exe = Path::new(r"C:\Users\demo\Downloads\NeonTranslatorDXManager-2026.12.05.exe");
+        let dir = Path::new(r"C:\Users\demo\Downloads");
+        let script = shortcut_script(exe, dir);
+        assert!(script.contains(
+            r"$lnk.TargetPath = 'C:\Users\demo\Downloads\NeonTranslatorDXManager-2026.12.05.exe';"
+        ));
+        assert!(script.contains(r"$lnk.WorkingDirectory = 'C:\Users\demo\Downloads';"));
+        assert!(script.contains("$lnk.Save();"));
+        assert!(script.contains("NeonTranslatorDX Manager.lnk"));
+    }
 }

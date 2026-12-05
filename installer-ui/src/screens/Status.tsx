@@ -3,6 +3,7 @@ import type {
   InstallProgress,
   InstallResult,
   ModOperation,
+  PayloadProgress,
   PayloadStatus,
   StatusResult,
   UninstallResult,
@@ -36,9 +37,12 @@ export function Status(props: {
   busy: boolean;
   op: ModOperation | null;
   progress: InstallProgress | null;
+  payloadProgress: PayloadProgress | null;
   result: InstallResult | null;
   uninstall: UninstallResult | null;
   verify: VerifyResult | null;
+  shortcut: string | null;
+  shortcutError: string | null;
   installLang: string;
   error: string | null;
   diagnostics: string;
@@ -56,12 +60,14 @@ export function Status(props: {
   onOpenSource: () => void;
   onOpenReleases: () => void;
   onOpenSteam: () => void;
+  onCreateShortcut: () => void;
   onReport: () => void;
 }) {
   const { locale, game, status, payload } = props;
   const tr = (key: MessageKey, vars?: Record<string, string | number>) => t(locale, key, vars);
   const installed = Boolean(status?.installed);
   const payloadMissing = Boolean(payload && !payload.exists);
+  const payloadUnavailable = payloadMissing && payload?.canDownload === false;
   const langs = translateLangs(payload?.langs ?? []);
   const showSkeleton = props.detecting && !game;
 
@@ -71,7 +77,7 @@ export function Status(props: {
       ? tr("gameNotFound")
       : installed
         ? tr("installedTitle")
-        : payloadMissing
+        : payloadUnavailable
           ? tr("payloadMissingTitle")
           : tr("installTitle");
 
@@ -113,7 +119,7 @@ export function Status(props: {
           busy={props.busy}
           folderError={props.folderError}
           folderMissing={props.folderMissing}
-          payloadMissing={payloadMissing}
+          payloadMissing={payloadUnavailable}
           onChooseFolder={props.onChooseFolder}
           onOpenSteam={props.onOpenSteam}
         />
@@ -124,10 +130,11 @@ export function Status(props: {
           locale={locale}
           game={game}
           status={status}
-          payload={payload?.exists ? payload : null}
+          payload={payload}
           busy={props.busy}
           op={props.op}
           progress={props.progress}
+          payloadProgress={props.payloadProgress}
           result={props.result}
           uninstall={props.uninstall}
           verify={props.verify}
@@ -144,6 +151,9 @@ export function Status(props: {
           onOpenFolder={props.onOpenFolder}
           onOpenSource={props.onOpenSource}
           onOpenReleases={props.onOpenReleases}
+          shortcut={props.shortcut}
+          shortcutError={props.shortcutError}
+          onCreateShortcut={props.onCreateShortcut}
           onReport={props.onReport}
         />
       ) : null}

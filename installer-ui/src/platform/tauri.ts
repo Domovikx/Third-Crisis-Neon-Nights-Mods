@@ -11,6 +11,7 @@ import type {
   InstallProgress,
   InstallResult,
   InstallerPlatform,
+  PayloadProgress,
   PayloadStatus,
   ProbeResult,
   StatusResult,
@@ -37,6 +38,7 @@ export const tauriPlatform: InstallerPlatform = {
     return typeof picked === "string" ? picked : null;
   },
   payloadStatus: () => invoke<PayloadStatus>("payload_status"),
+  ensurePayload: () => invoke<PayloadStatus>("ensure_payload"),
   statusMod: (gameDir) => invoke<StatusResult>("status_mod", { gameDir }),
   install: ({ gameDir, lang }) => invoke<InstallResult>("install_mod", { gameDir, lang }),
   updateMod: (gameDir) => invoke<InstallResult>("update_mod", { gameDir }),
@@ -57,4 +59,19 @@ export const tauriPlatform: InstallerPlatform = {
       unlisten?.();
     };
   },
+  onPayloadProgress: (callback) => {
+    let unlisten: (() => void) | null = null;
+    let disposed = false;
+    void listen<PayloadProgress>("payload-progress", (event) => callback(event.payload)).then(
+      (fn) => {
+        if (disposed) fn();
+        else unlisten = fn;
+      },
+    );
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  },
+  createShortcut: () => invoke<string>("create_shortcut"),
 };

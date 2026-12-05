@@ -66,4 +66,15 @@ describe("i18n: 11 языков", () => {
     expect(errorText("en", "io: disk")).toBe("File system error.");
     expect(errorText("ru", "weird: подробность")).toBe("Неизвестная ошибка: подробность");
   });
+
+  it("Access denied объясняет права без обещания админа", () => {
+    const text = errorText("ru", "io: C:\\Game: Access is denied. (os error 5)");
+    expect(text).toContain("Папка игры защищена");
+    expect(text).toContain("не запрашивает права администратора");
+  });
+
+  it("ошибки скачивания и распаковки пака переводятся", () => {
+    expect(errorText("ru", "payload-download: HTTP 404")).toContain("Не удалось скачать пакет");
+    expect(errorText("ru", "payload-extract: bad")).toContain("Не удалось распаковать");
+  });
 });

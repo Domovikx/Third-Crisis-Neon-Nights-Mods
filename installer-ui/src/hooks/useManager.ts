@@ -66,6 +66,11 @@ export function useManager(platform: InstallerPlatform) {
     [platform],
   );
 
+  useEffect(
+    () => platform.onPayloadProgress((progress) => dispatch({ type: "payloadProgress", progress })),
+    [platform],
+  );
+
   /** Язык, на котором запустится игра: язык интерфейса, если он есть в пакете. */
   const installLang = startLang(state.locale, state.payload?.langs ?? []);
 
@@ -73,28 +78,40 @@ export function useManager(platform: InstallerPlatform) {
     if (!state.game?.path) return;
     dispatch({ type: "opStart", op: "install" });
     try {
+      // Пакета может не быть (exe ~5 МБ): сначала скачиваем и распаковываем,
+      // прогресс идёт событием `payload-progress`, затем обычная установка.
+      let payload = state.payload;
+      if (!payload?.exists) {
+        payload = await platform.ensurePayload();
+        dispatch({ type: "payload", payload });
+      }
       const result = await platform.install({
         gameDir: state.game.path,
-        lang: installLang,
+        lang: startLang(state.locale, payload?.langs ?? []),
       });
       dispatch({ type: "opDone", op: "install", result });
       void refresh();
     } catch (error) {
       dispatch({ type: "fail", code: errorMessage(error) });
     }
-  }, [platform, refresh, state.game?.path, installLang]);
+  }, [platform, refresh, state.game?.path, state.locale, state.payload]);
 
   const update = useCallback(async () => {
     if (!state.game?.path) return;
     dispatch({ type: "opStart", op: "update" });
     try {
+      // Кэш могли почистить после установки — пакет нужен и для обновления.
+      if (!state.payload?.exists) {
+        const payload = await platform.ensurePayload();
+        dispatch({ type: "payload", payload });
+      }
       const result = await platform.updateMod(state.game.path);
       dispatch({ type: "opDone", op: "update", result });
       void refresh();
     } catch (error) {
       dispatch({ type: "fail", code: errorMessage(error) });
     }
-  }, [platform, refresh, state.game?.path]);
+  }, [platform, refresh, state.game?.path, state.payload?.exists]);
 
   const retry = useCallback(() => {
     if (state.op === "update") void update();
@@ -163,6 +180,16 @@ export function useManager(platform: InstallerPlatform) {
     }
   }, [platform, state.game?.path]);
 
+  const createShortcut = useCallback(async () => {
+    dispatch({ type: "shortcutStart" });
+    try {
+      const path = await platform.createShortcut();
+      dispatch({ type: "shortcutDone", path });
+    } catch (error) {
+      dispatch({ type: "shortcutFail", code: errorMessage(error) });
+    }
+  }, [platform]);
+
   const clearError = useCallback(() => {
     dispatch({ type: "clearError" });
   }, []);
@@ -181,6 +208,7 @@ export function useManager(platform: InstallerPlatform) {
     setLocale,
     launchGame,
     openFolder,
+    createShortcut,
     clearError,
   };
 }

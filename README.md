@@ -128,20 +128,25 @@ npm run verify                   # полный локальный гейт: т�
   Публикация — workflow `pages` (собирает `site/dist`).
 - **Менеджер (exe).** `installer-ui/` — `NeonTranslatorDX Manager` на Tauri 2
   (Rust + React 19 + StyleX): находит игру по Steam, показывает состояние мода и
-  работает в **одном окне**: главная кнопка меняет смысл («Установить» → «Обновить
-  до X» → «Играть»), рядом «Удалить», проверка файлов — ссылкой. Языки — статичный
-  список всех 10 переводов; игра стартует на языке интерфейса (если он есть в пакете),
-  иначе на оригинале, смена — плашкой языка в правом нижнем углу игры. Манифест `install-manifest.json`
+  работает в **одном окне**: главная кнопка меняет смысл («Скачать пакет и
+  установить» → «Установить» → «Обновить до X» → «Играть»), рядом «Удалить»,
+  проверка файлов — ссылкой. Языки — статичный список всех 10 переводов; игра
+  стартует на языке интерфейса (если он есть в пакете), иначе на оригинале,
+  смена — плашкой языка в правом нижнем углу игры. Манифест `install-manifest.json`
   (sha256 + версия пакета) — общий с ручным `.7z` (там манифест создаёт рантайм при
-  первом запуске), поэтому удаление одинаковое. Payload (`payload/`) собирается
-  `npm run payload` и **вшивается в бандл** как ресурс (`bundle.resources`): NSIS
-  кладёт его в папку установки, fallback — папка `payload/` рядом с exe. Иконка —
-  гибрид `game-hybrid`: родная из игры для 48+ (`assets/icon-game.png`), отдельные
-  16/24/32 в `assets/icon-small/` (команда сборки — в `installer-ui/README.md`).
-  Требования к окну —
-  `docs/manager-requirements.md`, метрики игрового UI — `docs/ui-kit.md`. Ручной
-  архив (`npm run manual`) — без `.exe/.cmd/.ps1`, FOMOD для Vortex. См.
-  `installer-ui/README.md`.
+  первом запуске), поэтому удаление одинаковое.
+  **Менеджер — портативный exe (~6 МБ), без установщика**: никакого NSIS, UAC и
+  записи в Program Files/реестр. Словари не вшиты: при первом «Установить»
+  менеджер скачивает `payload-<V>.7z` (~5 МБ) с GitHub Releases, сверяет sha256 и
+  распаковывает в `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\`. Повторно пакет
+  не качается; новая версия — новый пакет. Если рядом с exe лежит папка
+  `payload/`, сеть не нужна (dev/офлайн). Иконка — гибрид `game-hybrid`: родная
+  из игры для 48+ (`assets/icon-game.png`), отдельные 16/24/32 в
+  `assets/icon-small/` (команда сборки — в `installer-ui/README.md`). Требования к
+  окну — `docs/manager-requirements.md`, метрики игрового UI — `docs/ui-kit.md`.
+  Сборка релиза — `npm run manager:portable`; `--verify/--status/--uninstall`
+  работают офлайн. Ручной архив (`npm run manual`) — без `.exe/.cmd/.ps1`, FOMOD
+  для Vortex. См. `installer-ui/README.md`.
 - **CLI-план.** `installer/install.mts`: находит игру, сверяет язык с
   приоритетом, показывает план раскладки (`--apply` выполняет через `deploy.mts`;
   отдельной второй реализации копирования нет).
@@ -204,9 +209,14 @@ npm run verify                   # полный локальный гейт: т�
 - **Сайт (опубликован):** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/ — 11 языков
   (en + 10 переводов).
 - **Релиз:** https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/tag/v2026.12.05
-  - `NeonTranslatorDXManager-2026.12.05-x64-setup.exe` — менеджер со словарями внутри;
+  - `NeonTranslatorDXManager-2026.12.05.exe` — портативный менеджер (~6 МБ, без установщика);
+  - `payload-2026.12.05.7z` (+ `.sha256`) — пак словарей (~5 МБ), скачивается менеджером;
   - `NeonTranslatorDX-v2026.12.05-manual.7z` — ручная установка без исполняемых файлов.
-- **Менеджер локально:** `cd installer-ui && npm install && npm run tauri dev`; сборка exe —
-  `npm run tauri build` (`target/release/NeonTranslatorDXManager.exe`). Браузерный мок без
-  Tauri: `cd installer-ui && npm run dev`.
+- **Неподписанный exe.** Сертификата нет: Windows SmartScreen может показать
+  «Windows protected your PC» — «More info» → «Run anyway». Админ-прав менеджер не
+  просит (манифест `asInvoker`, UAC нет), пишет только в папку игры и
+  `%LOCALAPPDATA%\NeonTranslatorDX\`.
+- **Менеджер локально:** `cd installer-ui && npm install && npm run tauri dev`; портативный
+  exe — `npm run manager:portable` из корня (`dist/NeonTranslatorDXManager-<V>.exe`).
+  Браузерный мок без Tauri: `cd installer-ui && npm run dev`.
 - **Рефы озвучки:** `voice-refs/` — архив подготовки (озвучка отложена, в релиз не входит).

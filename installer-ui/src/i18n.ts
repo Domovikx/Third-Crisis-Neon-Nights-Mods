@@ -73,6 +73,8 @@ export function t(locale: Locale, key: MessageKey, vars: Vars = {}): string {
 /** Коды ошибок Rust (`CoreError::wire`) → ключи словаря. */
 const ERROR_KEYS: Record<string, MessageKey> = {
   "payload-missing": "errPayloadMissing",
+  "payload-download": "errPayloadDownload",
+  "payload-extract": "errPayloadExtract",
   "lang-unavailable": "errLangUnavailable",
   "game-invalid": "errGameInvalid",
   "manifest-missing": "errManifestMissing",
@@ -91,6 +93,11 @@ export function parseError(raw: string): { code: string; detail: string } {
 /** Локализованный текст ошибки по коду. */
 export function errorText(locale: Locale, raw: string): string {
   const { code, detail } = parseError(raw);
+  // Access denied — отдельное объяснение: менеджер никогда не просит прав
+  // администратора, поэтому подсказываем закрыть игру и проверить папку.
+  if (code === "io" && /denied|access|отказано|доступ|запрещ/i.test(detail)) {
+    return t(locale, "errIoDenied");
+  }
   const key = ERROR_KEYS[code];
   if (key) return t(locale, key);
   return t(locale, "errUnknown", { detail: detail || code });
