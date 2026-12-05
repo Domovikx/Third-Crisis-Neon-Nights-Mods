@@ -301,6 +301,9 @@ npm --prefix site run test:e2e          # playwright (лендинг)
   признак дробления, а не аккуратности: историю потом не читают.
 - Проверяй сохранённый `.mts` сразу: `npx oxlint --fix <файл>` + `npx prettier --write <файл>`,
   сомнения в типах — `npm run typecheck`.
+- **`npm run format:check` на Windows ругается на CRLF** (prettier ждёт LF), хотя те же
+  файлы в CI проходят. Локальный оракул — `npx prettier --check --end-of-line auto .`;
+  CI остаётся строгим (проверено 2026-12-05: 11 «нарушений» были только CRLF).
 - Тесты — `node --test` рядом с кодом (`*.test.mts`), не pytest (pytest остался только у
   python-острова и C#-сборки).
 - **Данные не форматируем:** `po/`, `fonts/`, `runtime/` под prettier не попадают (`.prettierignore`).
