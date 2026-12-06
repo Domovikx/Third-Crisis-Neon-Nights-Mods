@@ -1,7 +1,7 @@
 {
   "name": "neontranslatordx-manager",
   "private": true,
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "type": "module",
   "description": "NeonTranslatorDX Manager — Tauri 2 + React 19 + StyleX",
   "scripts": {
@@ -12,9 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "payload": "node scripts/build_payload.mts",
-    "manual": "node scripts/build_manual_archive.mts",
-    "test:archive": "node --test scripts/build_manual_archive.test.mts",
-    "test:payload-archive": "node --test scripts/build_payload_archive.test.mts",
+    "full": "node scripts/build_full_archive.mts",
+    "test:archive": "node --test scripts/build_full_archive.test.mts",
     "manual:e2e": "node scripts/manual_e2e.mts",
     "package:portable": "node scripts/package_manager.mts",
     "icons": "node scripts/make_icons.mts",

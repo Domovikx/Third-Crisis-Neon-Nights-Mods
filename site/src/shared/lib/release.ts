@@ -29,9 +29,9 @@ export const fetchAssetSizes = (): Promise<AssetSizes> => {
 };
 
 /** Имя менеджера/архива в релизе → размер в байтах. */
-export const assetSize = (sizes: AssetSizes, kind: "manager" | "archive"): number | undefined => {
+export const assetSize = (sizes: AssetSizes, kind: "manager" | "full"): number | undefined => {
   const entry = Object.entries(sizes).find(([name]) =>
-    kind === "manager" ? /manager.*\.exe$/i.test(name) : /manual\.7z$/i.test(name),
+    kind === "manager" ? /manager.*\.exe$/i.test(name) : /full.*\.7z$/i.test(name),
   );
   if (entry) return entry[1];
   return kind === "manager" ? MANAGER_FALLBACK_BYTES : undefined;

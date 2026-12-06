@@ -1,9 +1,14 @@
-//! Пакет словарей (`payload-<V>.7z`) — скачивание по требованию и кэш.
+//! Единый пакет релиза (`NeonTranslatorDX-Full-v<V>.7z`) — скачивание по
+//! требованию и кэш.
 //!
 //! Exe менеджера остаётся маленьким: словари не вшиты. При первом
 //! «Установить» пакет скачивается с GitHub Releases (докачка по Range,
 //! прогресс в UI), сверяется по sha256 и распаковывается в
 //! `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\` (temp → rename).
+//!
+//! Тот же архив ставится руками: в корне `dwmapi.dll`, `mods/NeonTranslatorDX/`,
+//! `payload.json`, `README-INSTALL.md`, `fomod/`. Установка в игру копирует
+//! только лоадер и папку мода (`install::should_install`).
 //!
 //! Источники по приоритету:
 //!   1. явный `--payload <dir>` / `payload_dir` из UI;
@@ -66,9 +71,9 @@ pub fn payload_version() -> String {
     }
 }
 
-/// Имя ассета: `payload-2026.12.05.7z`.
+/// Имя ассета: `NeonTranslatorDX-Full-v2026.12.06.7z` (публичное имя релиза).
 pub fn payload_asset(version: &str) -> String {
-    format!("payload-{version}.7z")
+    format!("NeonTranslatorDX-Full-v{version}.7z")
 }
 
 /// База ссылки: env (тесты/локальный сервер) → собранная константа → GitHub.
@@ -444,7 +449,7 @@ mod tests {
         assert_eq!(normalize_version("2026.1.9"), "2026.01.09");
         assert_eq!(normalize_version("2026.12.05"), "2026.12.05");
         assert_eq!(normalize_version("garbage"), "garbage");
-        assert_eq!(payload_asset("2026.12.05"), "payload-2026.12.05.7z");
+        assert_eq!(payload_asset("2026.12.05"), "NeonTranslatorDX-Full-v2026.12.05.7z");
     }
 
     #[test]
@@ -461,7 +466,7 @@ mod tests {
         let hex = "a".repeat(64);
         assert_eq!(parse_sha256(&hex).unwrap(), hex);
         assert_eq!(
-            parse_sha256(&format!("{hex}  payload-2026.12.05.7z\n")).unwrap(),
+            parse_sha256(&format!("{hex}  NeonTranslatorDX-Full-v2026.12.05.7z\n")).unwrap(),
             hex
         );
         assert!(parse_sha256("not-a-hash").is_err());

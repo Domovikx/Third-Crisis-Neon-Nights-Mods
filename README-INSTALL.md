@@ -4,21 +4,26 @@
 
 > **СТРОГО 18+.** Игра содержит откровенный контент; перевод передаёт его без цензуры.
 
+Этот же `.7z` скачивает и менеджер (`NeonTranslatorDX-Full-v{{VERSION}}.7z`):
+менеджер ставит из него только `dwmapi.dll` и `mods/NeonTranslatorDX/`, а
+`payload.json`, `README-INSTALL.md` и `fomod/` остаются в его кэше.
+
 В архиве **нет** `.exe`, `.cmd` и `.ps1` — только данные, шрифты, DLL перевода и
 лоадер. Ничего запускать не нужно: установка — это распаковка. Этот же файл
 лежит внутри архива (`README-INSTALL.md`).
 
 ## Что в архиве
 
-| Путь                                         | Куда попадает                     |
-| -------------------------------------------- | --------------------------------- |
-| `dwmapi.dll`                                 | корень игры (лоадер)              |
-| `mods/NeonTranslatorDX/NeonTranslatorDX.dll` | переводчик                        |
-| `mods/NeonTranslatorDX/patch_<lang>.dat`     | словари всех языков (10 файлов)   |
-| `mods/NeonTranslatorDX/fonts/`               | шрифты (латиница, кириллица, CJK) |
-| `mods/NeonTranslatorDX/active_lang.txt`      | стартовый язык (`ru`)             |
-| `README-INSTALL.md`                          | этот файл                         |
-| `fomod/`                                     | для Vortex; вручную не нужен      |
+| Путь                                         | Куда попадает                                                |
+| -------------------------------------------- | ------------------------------------------------------------ |
+| `dwmapi.dll`                                 | корень игры (лоадер)                                         |
+| `mods/NeonTranslatorDX/NeonTranslatorDX.dll` | переводчик                                                   |
+| `mods/NeonTranslatorDX/patch_<lang>.dat`     | словари всех языков (10 файлов)                              |
+| `mods/NeonTranslatorDX/fonts/`               | шрифты (латиница, кириллица, CJK)                            |
+| `mods/NeonTranslatorDX/active_lang.txt`      | стартовый язык (`ru`)                                        |
+| `payload.json`                               | описание пакета для менеджера; при ручной установке не нужен |
+| `README-INSTALL.md`                          | этот файл                                                    |
+| `fomod/`                                     | для Vortex; вручную не нужен                                 |
 
 ## Установка (3 шага)
 
@@ -31,7 +36,8 @@
 3. Язык переключается в меню мода в игре.
 
 Мод целиком лежит в `mods\NeonTranslatorDX\`. В корне игры — только лоадер
-`dwmapi.dll` и служебные файлы архива (`README-INSTALL.md`, `fomod\`).
+`dwmapi.dll` и служебные файлы архива (`README-INSTALL.md`, `fomod\`,
+`payload.json`; последние два вручную не нужны).
 
 ## Обновление
 
@@ -46,8 +52,8 @@
 - `<игра>\dwmapi.dll`
 - папку `<игра>\mods\NeonTranslatorDX\` целиком (пустая `mods\` тоже удаляется)
 
-Файлы `README-INSTALL.md` и `fomod\` в корне игры — из архива, их можно удалить.
-Сохранения и файлы игры не затрагиваются.
+Файлы `README-INSTALL.md`, `payload.json` и `fomod\` в корне игры — из архива,
+их можно удалить. Сохранения и файлы игры не затрагиваются.
 
 Если установлен **NeonTranslatorDX Manager**, удаление проще: «Удалить» в окне
 менеджера (он читает `install-manifest.json` и удаляет только своё). Если

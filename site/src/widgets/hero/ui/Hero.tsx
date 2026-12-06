@@ -18,7 +18,7 @@ export const Hero = () => {
   }, []);
 
   const manager = formatSize(assetSize(sizes, "manager"), i18n.language);
-  const archive = formatSize(assetSize(sizes, "archive"), i18n.language);
+  const full = formatSize(assetSize(sizes, "full"), i18n.language);
 
   return (
     <section className={cx(styles.hero)} data-testid={ROOT}>
@@ -54,13 +54,9 @@ export const Hero = () => {
             {t("Download for Windows")}
             {manager ? ` — ${manager}` : ""}
           </a>
-          <a
-            className={cx(styles.ghost)}
-            href={downloadUrl("manual")}
-            data-testid={`${ROOT}--manual`}
-          >
-            {t("No .exe? Manual archive")}
-            {archive ? ` (${archive})` : ""}
+          <a className={cx(styles.ghost)} href={downloadUrl("full")} data-testid={`${ROOT}--full`}>
+            {t("No .exe? Full package")}
+            {full ? ` (${full})` : ""}
           </a>
         </div>
         <p className={cx(styles.note)} data-testid={`${ROOT}--note`}>

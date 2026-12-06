@@ -269,7 +269,7 @@ describe("Status — одно окно", () => {
           phase: "download",
           downloaded: 2_500_000,
           total: 5_000_000,
-          path: "payload-2026.12.01.7z",
+          path: "NeonTranslatorDX-Full-v2026.12.06.7z",
         }}
       />,
     );
@@ -383,7 +383,7 @@ describe("Status — одно окно", () => {
           phase: "download",
           downloaded: 2_500_000,
           total: 5_000_000,
-          path: "payload-2026.12.01.7z",
+          path: "NeonTranslatorDX-Full-v2026.12.06.7z",
         }}
       />,
     );
@@ -404,7 +404,7 @@ describe("Status — одно окно", () => {
           phase: "extract",
           downloaded: 5_000_000,
           total: 5_000_000,
-          path: "payload-2026.12.01.7z",
+          path: "NeonTranslatorDX-Full-v2026.12.06.7z",
         }}
       />,
     );

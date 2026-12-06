@@ -1,13 +1,13 @@
 /**
- * Тесты обёртки релиза: старый CLI принимается, но всё собирает новый
- * ручной путь (7z без скриптов). Реальная упаковка — в
+ * Тесты обёртки релиза: старый CLI принимается, но всё собирает единый
+ * пакет (7z без скриптов). Реальная упаковка — в
  * `installer-ui/scripts/manual_e2e.mts` (нужен 7-Zip и payload).
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import * as releaseModule from "./package_release.mts";
-import { parseArgs, toManualArgs } from "./package_release.mts";
+import { parseArgs, toFullArgs } from "./package_release.mts";
 
 test("parseArgs: значения по умолчанию", () => {
   const args = parseArgs([]);
@@ -28,16 +28,16 @@ test("parseArgs: старые --lang/--format принимаются, но иг�
   const args = parseArgs(["--lang", "ru", "--format", "zip"]);
   assert.equal(args.ignored.length, 2);
   assert.equal(args.version, null);
-  assert.ok(!toManualArgs(args).includes("--lang"));
-  assert.ok(!toManualArgs(args).includes("--format"));
+  assert.ok(!toFullArgs(args).includes("--lang"));
+  assert.ok(!toFullArgs(args).includes("--format"));
 });
 
 test("parseArgs: неизвестная опция — ошибка", () => {
   assert.throws(() => parseArgs(["--nope"]), /неизвестная опция/);
 });
 
-test("toManualArgs: только новые ключи", () => {
-  const argv = toManualArgs(parseArgs(["--version=1.2.3", "--out", "dist"]));
+test("toFullArgs: только новые ключи", () => {
+  const argv = toFullArgs(parseArgs(["--version=1.2.3", "--out", "dist"]));
   assert.deepEqual(argv, ["--out", parseArgs(["--out", "dist"]).out, "--version", "1.2.3"]);
 });
 

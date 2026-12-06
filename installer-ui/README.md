@@ -3,9 +3,10 @@
 Один exe для Windows 10/11 (Tauri 2: Rust-бэкенд + React 19 + StyleX) — это
 **менеджер мода**, а не «инсталлятор + удалятор». Он находит игру в Steam,
 показывает состояние мода и работает в **одном окне**: главная кнопка меняет
-смысл («Установить» → «Обновить до X» → «Играть»), рядом «Удалить». Ручной путь —
-`.7z` с той же раскладкой, **без exe и скриптов**; манифест создаёт сам рантайм
-при первом запуске игры, поэтому оба способа удаляются одинаково.
+смысл («Установить» → «Обновить до X» → «Играть»), рядом «Удалить». Второй
+путь — тот же единый `.7z` (`NeonTranslatorDX-Full-v<V>.7z`) без exe и скриптов:
+манифест создаёт сам рантайм при первом запуске игры, поэтому оба способа
+удаляются одинаково.
 
 Требования владельца к окну — `docs/manager-requirements.md`; метрики игрового
 UI, к которым приводим менеджер, — `docs/ui-kit.md`; дизайн-спека (часть
@@ -48,9 +49,9 @@ UI, к которым приводим менеджер, — `docs/ui-kit.md`; �
 Файлы игры не изменяются и не удаляются: `uninstall` трогает только пути из
 манифеста (`dwmapi.dll`, `mods/NeonTranslatorDX/**`) и только при совпадении
 sha256, плюс собственные файлы рантайма в папке мода (`NeonTranslatorDX.log`,
-`dump_GUIDictionary.json`, `nolog.txt`, `dwmapi_real.dll`). `README-INSTALL.md` и
-`fomod/` из ручного архива в корне игры менеджер не удаляет — это файлы архива,
-не установки.
+`dump_GUIDictionary.json`, `nolog.txt`, `dwmapi_real.dll`). `README-INSTALL.md`,
+`payload.json` и `fomod/` из архива в корне игры менеджер не удаляет — это файлы
+архива, не установки.
 
 Манифест (контракт v1, общий для менеджера и рантайма):
 
@@ -125,7 +126,8 @@ installer-ui/
     ui/                            primitives (Button, Panel, Note, Badge, Chip, Skeleton, Row), icons, cx
   scripts/
     build_payload.mts              payload/ из артефактов репозитория или из архива
-    build_manual_archive.mts       ручной .7z + README-INSTALL.md + fomod/ (без скриптов)
+    build_full_archive.mts         единый NeonTranslatorDX-Full-v<V>.7z (README + fomod + payload.json)
+    package_manager.mts            релиз: пакет + портативный exe (sha256 вшит)
     make_icons.mts                 исходный арт → icons/{icon.ico, *.png} + мелкие 16/24/32
     manual_e2e.mts                 E2E: распаковка → манифест рантайма → verify/uninstall
     manifest_harness.cs            консольный harness для реального ModManifest.cs
@@ -137,7 +139,7 @@ installer-ui/
 ## Сборка
 
 Требования: Node 22+, Rust stable (MSVC), MSVC Build Tools, WebView2 Runtime,
-7-Zip (только для payload из архива и для ручного `.7z`).
+7-Zip (только для payload из архива и для `.7z`).
 
 ```bash
 cd installer-ui
@@ -147,30 +149,32 @@ npm run icons                    # иконки из арта: src-tauri/icons/{
 npm run tauri dev                # окно с hot-reload (или npm run dev — браузер на моке)
 
 # Из корня репозитория — портативный релиз:
-npm run manager:portable -- --version 2026.12.05
-# → dist/NeonTranslatorDXManager-2026.12.05.exe (~6 МБ)
-# → dist/payload-2026.12.05.7z (~4.7 МБ) + .sha256
+npm run package -- --version 2026.12.06
+# → dist/NeonTranslatorDX-Manager-v2026.12.06.exe (~6 МБ)
+# → dist/NeonTranslatorDX-Full-v2026.12.06.7z (~5 МБ) + .sha256
 ```
 
-`npm run manager:portable` собирает payload, пакует solid `.7z` (`-mx=9 -m0=lzma2
--ms=on`, проверка `7z t`), запускает `tauri build --no-bundle` и **не** делает
-NSIS. Версия и sha256 пакета вшиваются в exe как строки — сам payload не вшит.
+`npm run package` собирает payload, пакует solid `.7z` (`-mx=9 -m0=lzma2 -ms=on`,
+проверка `7z t`), запускает `tauri build --no-bundle` и **не** делает NSIS.
+Версия и sha256 пакета вшиваются в exe как строки — сам payload не вшит.
 
 `npm run build` (tsc + vite) проверяет типы и собирает `dist/`, который Tauri
 вшивает в бандл; `src-tauri/build.rs` следит за `dist/`, поэтому UI-правка
 пересобирает exe (без этого cargo оставлял старый фронтенд — поймано 2026-11-25).
 
-### Пакет словарей — отдельно, по требованию
+### Единый пакет — отдельно, по требованию
 
 `tauri.conf.json` больше не содержит `bundle.resources`: exe не несёт 26 файлов.
 
-- При первом «Установить» менеджер скачивает `payload-<V>.7z` с GitHub Releases
-  (`releases/download/v<V>/…`), сверяет sha256 из `.sha256` (или вшитого значения)
-  и распаковывает в `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\` (temp → rename).
+- При первом «Установить» менеджер скачивает `NeonTranslatorDX-Full-v<V>.7z` с
+  GitHub Releases (`releases/download/v<V>/…`), сверяет sha256 из `.sha256` (или
+  вшитого значения) и распаковывает в
+  `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\` (temp → rename). В игру из него
+  копируются только `dwmapi.dll` и `mods/NeonTranslatorDX/`.
 - Источники: явный `--payload <dir>` → папка `payload/` рядом с exe (dev/офлайн) →
   кэш `%LOCALAPPDATA%` → скачивание. Скачивание с докачкой по Range и прогрессом.
 - `--status/--verify/--uninstall` сеть не трогают и пакет не требуют.
-- `npm run payload:archive -- --version <V>` собирает только `.7z` + `.sha256`.
+- `npm run package:archive -- --version <V>` собирает только `.7z` + `.sha256`.
 
 ### Иконки
 
@@ -191,17 +195,17 @@ npm run icons -- --src assets/icon-game.png --small-dir assets/icon-small
 ### Payload из архива
 
 ```bash
-npm run payload -- --from ../dist/NeonTranslatorDX-v2026.12.01-manual.7z --version 2026.12.01
+npm run payload -- --from ../dist/NeonTranslatorDX-Full-v2026.12.01.7z --version 2026.12.01
 ```
 
-Из архива берутся только `dwmapi.dll` и `mods/NeonTranslatorDX/`; README и
-`fomod/` игнорируются (у менеджера свой манифест).
+Из архива берутся только `dwmapi.dll` и `mods/NeonTranslatorDX/`; README,
+`fomod/` и `payload.json` игнорируются (у менеджера свой манифест).
 
-### Ручной архив (Nexus-clean, без скриптов)
+### Единый пакет (Nexus-clean, без скриптов)
 
 ```bash
-npm run manual -- --version 2026.12.01 --reuse
-# → dist/NeonTranslatorDX-v2026.12.01-manual.7z
+npm run package:archive -- --version 2026.12.01 --reuse
+# → dist/NeonTranslatorDX-Full-v2026.12.01.7z (+ .sha256)
 ```
 
 `--reuse` берёт уже собранный `installer-ui/payload` (без него payload
@@ -210,9 +214,15 @@ npm run manual -- --version 2026.12.01 --reuse
 
 Состав: `dwmapi.dll` + `mods/NeonTranslatorDX/…` (включая `active_lang.txt=ru`)
 
-- `README-INSTALL.md` + `fomod/info.xml` + `fomod/ModuleConfig.xml`. **Ни одного**
-  `.exe/.cmd/.ps1` — сканер Nexus такие архивы отправляет в карантин; состав
-  проверяется до упаковки (`forbiddenEntries`), архив — `7z t`.
+- `payload.json` + `README-INSTALL.md` + `fomod/info.xml` +
+  `fomod/ModuleConfig.xml`. **Ни одного** `.exe/.cmd/.ps1` — сканер Nexus такие
+  архивы отправляет в карантин; состав проверяется до упаковки
+  (`forbiddenEntries`), архив — `7z t`.
+
+Гейт расхождений: sha256 `NeonTranslatorDX.dll` **внутри архива** обязан
+совпасть с `runtime/NeonTranslatorDX.dll`, а `payload.json` — называть ту же
+версию, что `--version`. Проверка идёт после упаковки и повторяется в
+`npm run package -- --reuse` (инцидент 2026-12-05: ручной архив вёз старую DLL).
 
 Установка = распаковать в папку игры. Манифест создаёт **сам рантайм**
 (`ModManifest.cs`) при первом запуске: перечисляет файлы папки мода и лоадер с
@@ -236,10 +246,9 @@ sha256 самой DLL в манифесте устарел, и пересобе�
    `2026.12.01`; версия менеджера в `package.json`/`tauri.conf.json` —
    `2026.12.1`).
 3. Проверить отчёт: число файлов, список языков (все 10), размер.
-4. `npm run manager:portable -- --version <YYYY.MM.DD>` (из корня) — exe + пак
-   `payload-<V>.7z` + `.sha256`. NSIS не собирается.
-5. `npm run manual -- --version <YYYY.MM.DD> --reuse` — ручной Nexus-clean `.7z`.
-6. Прогнать тесты и E2E (ниже): обновление обязано пережить меньший пакет и
+4. `npm run package -- --version <YYYY.MM.DD>` (из корня) — exe + единый пакет
+   `NeonTranslatorDX-Full-v<V>.7z` + `.sha256`. NSIS не собирается.
+5. Прогнать тесты и E2E (ниже): обновление обязано пережить меньший пакет и
    повторный запуск.
 
 `payload.json` фиксирует версию, языки и дату сборки; статус сравнивает его
@@ -253,8 +262,7 @@ cargo test                       # Rust: detect/status/install/update/uninstall/
 cargo clippy --all-targets       # линт Rust (0 предупреждений)
 npm test                         # vitest: reducer, локали, экран статуса, App
 npm run build                    # tsc + vite (типы и StyleX)
-node --test scripts/build_manual_archive.test.mts   # состав архива, запрещённые типы, FOMOD
-node --test scripts/build_payload_archive.test.mts  # solid .7z, sha256, распаковка
+npm run test:archive             # единый .7z: раскладка, payload.json, гейт DLL/версии
 node --test scripts/make_icons.test.mts             # контейнер .ico, BMP-запись
 node scripts/manual_e2e.mts      # распаковка → манифест рантайма → verify/update/uninstall
 ```

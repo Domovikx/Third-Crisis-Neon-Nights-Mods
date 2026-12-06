@@ -14,7 +14,7 @@ const ITEMS = [
   ],
   [
     "How big is the download?",
-    "The manager is about 6 MB and downloads the language pack (about 5 MB) on first install. The manual archive is about 5 MB.",
+    "The manager is about 6 MB and downloads the full package (about 5 MB) on first install. The full package alone is about 5 MB.",
   ],
   [
     "What happens when the game updates?",
@@ -37,8 +37,8 @@ const ITEMS = [
     "In the mod folder: NeonTranslatorDX.log. Attach it when reporting a bug.",
   ],
   [
-    "Manager or manual archive?",
-    "The file set is identical. The manager finds the game, verifies files, updates and removes the mod. The archive does the same by extraction, for portable setups or locked-down antivirus.",
+    "Manager or full package?",
+    "The file set is identical. The manager finds the game, verifies files, updates and removes the mod. The full package does the same by extraction, for portable setups or locked-down antivirus.",
   ],
 ] as const;
 

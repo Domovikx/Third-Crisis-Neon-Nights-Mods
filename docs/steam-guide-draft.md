@@ -47,7 +47,7 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Download and quick start:** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
 >
-> Everything is on the landing page: the manager, the manual archive, language
+> Everything is on the landing page: the manager, the full package, language
 > list and FAQ. Steam shows English; the translation lives next to the game and
 > does not touch Steam files, saves or achievements.
 >
@@ -57,12 +57,12 @@ RU-версия ниже остаётся заготовкой: для неё н
 >    run it. Windows may warn about an unsigned program: in the “Security
 >    Warning — Open file” window press **Run**; if SmartScreen appears instead,
 >    press **More info → Run anyway**. The manager finds the game in Steam
->    itself; the first Install downloads the language pack (~5 MB), then
+>    itself; the first Install downloads the full package (~5 MB), then
 >    installs it. To stop the warning every time, untick “Always ask before
 >    opening this file” or keep the exe in a permanent folder — the manager
 >    copies itself to your profile and the shortcut points there.
-> 2. No .exe: download the 7z archive and unpack it into the game folder.
->    Same result, nothing to run.
+> 2. No .exe: download the same full package (7z) and unpack it into the game
+>    folder. Same result, nothing to run.
 >
 > **Switch language in game**
 >
@@ -107,7 +107,7 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Скачать и начать:** https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
 >
-> На лендинге — менеджер, архив, список языков и FAQ. Steam остаётся на
+> На лендинге — менеджер, полный пакет, список языков и FAQ. Steam остаётся на
 > английском: перевод лежит рядом с игрой и не трогает файлы Steam, сохранения
 > и достижения.
 >
@@ -118,12 +118,12 @@ RU-версия ниже остаётся заготовкой: для неё н
 >    программе: в окне «Открыть файл — предупреждение системы безопасности»
 >    нажмите **«Запустить»**; если вместо него SmartScreen — **«Подробнее» →
 >    «Выполнить в любом случае»**. Менеджер сам найдёт игру в Steam; при первом
->    «Установить» он скачает пак словарей (~5 МБ) и поставит их. Чтобы окно не
+>    «Установить» он скачает полный пакет (~5 МБ) и поставит его. Чтобы окно не
 >    повторялось, снимите галочку «Всегда спрашивать при открытии этого файла»
 >    или держите exe в постоянной папке — менеджер копирует себя в профиль, и
 >    ярлык ведёт туда.
-> 2. Без .exe: скачайте архив 7z и распакуйте в папку игры. Результат тот же,
->    запускать ничего не нужно.
+> 2. Без .exe: скачайте тот же полный пакет (7z) и распакуйте в папку игры.
+>    Результат тот же, запускать ничего не нужно.
 >
 > **Как включить язык**
 >

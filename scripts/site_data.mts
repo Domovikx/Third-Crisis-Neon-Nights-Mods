@@ -16,7 +16,7 @@ import { REPO_ROOT, loadLanguagePriority } from "./languages.mts";
 import { parsePo } from "../.opencode/skills/extract-text/scripts/po_file.mts";
 
 /** Версия страницы = версия релиза (обновляется вместе с `npm run release`). */
-export const SITE_VERSION = "2026.12.05";
+export const SITE_VERSION = "2026.12.06";
 
 export interface SiteRow {
   code: string;

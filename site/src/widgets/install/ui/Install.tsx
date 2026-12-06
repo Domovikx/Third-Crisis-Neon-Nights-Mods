@@ -15,7 +15,7 @@ export const Install = () => {
       <Section id="install" title={t("Installation")} testId={`${ROOT}--section`}>
         <p className={cx(styles.lead)} data-testid={`${ROOT}--lead`}>
           {t(
-            "Two ways: the manager and the manual archive. Both produce the same layout, install over an existing copy and leave nothing behind.",
+            "Two ways: the manager and the full package. Both produce the same layout, install over an existing copy and leave nothing behind.",
           )}
         </p>
 
@@ -35,8 +35,8 @@ export const Install = () => {
               {t("Download the manager")}
             </a>
           </article>
-          <article className={cx(styles.card)} data-testid={`${ROOT}--manual`}>
-            <h3 className={cx(styles.cardTitle)}>{t("Manual archive (7z)")}</h3>
+          <article className={cx(styles.card)} data-testid={`${ROOT}--full`}>
+            <h3 className={cx(styles.cardTitle)}>{t("Full package (7z)")}</h3>
             <p className={cx(styles.text)}>
               {t(
                 "Unpack the archive into the game folder — that's the whole install. Nothing to run. Useful when antivirus blocks executables.",
@@ -44,10 +44,10 @@ export const Install = () => {
             </p>
             <a
               className={cx(styles.link)}
-              href={downloadUrl("manual")}
+              href={downloadUrl("full")}
               data-testid={`${ROOT}--archive`}
             >
-              {t("Download the archive")}
+              {t("Download the full package")}
             </a>
           </article>
         </div>

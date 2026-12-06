@@ -37,25 +37,25 @@ test.describe("лендинг", () => {
     await page.goto(BASE);
     await expect(page.getByTestId("Hero--manager")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}.exe`,
+      `${github}/releases/download/v${version}/NeonTranslatorDX-Manager-v${version}.exe`,
     );
-    await expect(page.getByTestId("Hero--manual")).toHaveAttribute(
+    await expect(page.getByTestId("Hero--full")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDX-v${version}-manual.7z`,
+      `${github}/releases/download/v${version}/NeonTranslatorDX-Full-v${version}.7z`,
     );
 
     const install = page.getByTestId("Install--section");
-    await expect(install.locator(`a[href$="NeonTranslatorDXManager-${version}.exe"]`)).toHaveCount(
-      1,
-    );
-    await expect(install.locator('a[href$="-manual.7z"]')).toHaveCount(1);
+    await expect(
+      install.locator(`a[href$="NeonTranslatorDX-Manager-v${version}.exe"]`),
+    ).toHaveCount(1);
+    await expect(install.locator(`a[href$="NeonTranslatorDX-Full-v${version}.7z"]`)).toHaveCount(1);
     await expect(page.getByTestId("Install--manager-download")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDXManager-${version}.exe`,
+      `${github}/releases/download/v${version}/NeonTranslatorDX-Manager-v${version}.exe`,
     );
     await expect(page.getByTestId("Install--archive")).toHaveAttribute(
       "href",
-      `${github}/releases/download/v${version}/NeonTranslatorDX-v${version}-manual.7z`,
+      `${github}/releases/download/v${version}/NeonTranslatorDX-Full-v${version}.7z`,
     );
   });
 

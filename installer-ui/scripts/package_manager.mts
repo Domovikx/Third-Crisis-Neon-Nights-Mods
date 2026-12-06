@@ -1,14 +1,17 @@
 /**
- * package_manager.mts — портативный менеджер + пак словарей для релиза.
+ * package_manager.mts — портативный менеджер + единый пакет для релиза.
  *
- * 1. Собирает payload (`installer-ui/payload`, 26 файлов) — как раньше.
- * 2. Пакует `dist/payload-<V>.7z` (LZMA2 -mx=9 solid) + `.sha256`.
+ * 1. Собирает payload (`installer-ui/payload`, 26 файлов).
+ * 2. Пакует `dist/NeonTranslatorDX-Full-v<V>.7z` (LZMA2 -mx=9 solid) + `.sha256`
+ *    через `build_full_archive.mts` — тот же архив ставится и руками.
+ *    Гейт: sha256 DLL внутри архива == `runtime/NeonTranslatorDX.dll`,
+ *    `payload.json` в корне и называет ту же версию.
  * 3. Собирает exe БЕЗ установщика (`tauri build --no-bundle`), вшивая в него
- *    только имя ассета и sha256 пакета (сам payload не вшивается — exe ~5 МБ).
- * 4. Кладёт `dist/NeonTranslatorDXManager-<V>.exe`, проверяет `--status` из
+ *    только имя ассета и sha256 пакета (сам payload не вшивается — exe ~6 МБ).
+ * 4. Кладёт `dist/NeonTranslatorDX-Manager-v<V>.exe`, проверяет `--status` из
  *    временной папки (без payload и без сети) и отсутствие элевации.
  *
- *   npm run manager:portable
+ *   npm run package
  *   node installer-ui/scripts/package_manager.mts [--version V] [--out dist]
  *        [--payload-dir <dir>] [--reuse] [--skip-build]
  */
@@ -20,10 +23,17 @@ import process from "node:process";
 import {
   DEFAULT_OUT as DEFAULT_PAYLOAD,
   buildPayload,
+  find7z,
   parseArgs as parsePayloadArgs,
   todayVersion,
 } from "./build_payload.mts";
-import { buildPayloadArchive, sha256File } from "./build_payload_archive.mts";
+import {
+  DEFAULT_REFERENCE_DLL,
+  buildFullArchive,
+  fullArchiveName,
+  sha256File,
+  verifyArchive,
+} from "./build_full_archive.mts";
 
 export const REPO_ROOT = resolve(import.meta.dirname, "../..");
 export const INSTALLER_DIR = resolve(import.meta.dirname, "..");
@@ -41,15 +51,15 @@ export interface ManagerArgs {
 export interface ManagerReport {
   exe: string;
   exeBytes: number;
-  payloadArchive: string;
-  payloadSha: string;
-  payloadBytes: number;
+  fullArchive: string;
+  fullSha: string;
+  fullBytes: number;
   version: string;
 }
 
-const USAGE = `Портативный менеджер NeonTranslatorDX + пак словарей
+const USAGE = `Портативный менеджер NeonTranslatorDX + единый пакет
 
-  npm run manager:portable
+  npm run package
   node installer-ui/scripts/package_manager.mts [--version V] [--out <dir>]
        [--payload-dir <dir>] [--reuse] [--skip-build]
 
@@ -59,7 +69,7 @@ const USAGE = `Портативный менеджер NeonTranslatorDX + пак
   --reuse        не пересобирать payload и архив, взять существующие
   --skip-build   не запускать cargo/tauri (собрать только пакет)
 
-Итог: NeonTranslatorDXManager-<V>.exe + payload-<V>.7z + .sha256.
+Итог: NeonTranslatorDX-Manager-v<V>.exe + NeonTranslatorDX-Full-v<V>.7z + .sha256.
 NSIS не собирается: exe портативный, без установки и без админ-прав.
 `;
 
@@ -98,8 +108,9 @@ export function toSemver(version: string): string {
     .join(".");
 }
 
+/** Публичное имя exe в релизе: `NeonTranslatorDX-Manager-v<V>.exe`. */
 export function managerName(version: string): string {
-  return `NeonTranslatorDXManager-${version}.exe`;
+  return `NeonTranslatorDX-Manager-v${version}.exe`;
 }
 
 function run(command: string, args: string[], cwd: string, env?: NodeJS.ProcessEnv): string {
@@ -150,32 +161,44 @@ export function packageManager(args: ManagerArgs): ManagerReport {
   const out = args.out;
   mkdirSync(out, { recursive: true });
 
-  const payloadArchive = join(out, `payload-${args.version}.7z`);
-  let payloadSha: string;
-  let payloadBytes: number;
-  if (args.reuse && existsSync(payloadArchive)) {
-    payloadSha = sha256File(payloadArchive);
-    payloadBytes = readFileSync(payloadArchive).byteLength;
-    const sidecar = `${payloadArchive}.sha256`;
-    if (!existsSync(sidecar)) {
-      writeFileSync(sidecar, `${payloadSha}  payload-${args.version}.7z\n`, "utf8");
+  const fullArchive = join(out, fullArchiveName(args.version));
+  let fullSha: string;
+  let fullBytes: number;
+  if (args.reuse && existsSync(fullArchive)) {
+    // Переиспользование не отменяет гейт: архив обязан быть собран из того же
+    // рантайма и называть ту же версию (иначе «Обновить» врёт).
+    const sevenZip = find7z();
+    if (!sevenZip) throw new Error("нужен 7-Zip (7z.exe) для проверки архива");
+    verifyArchive({
+      sevenZip,
+      archive: fullArchive,
+      version: args.version,
+      dll: DEFAULT_REFERENCE_DLL,
+    });
+    fullSha = sha256File(fullArchive);
+    fullBytes = readFileSync(fullArchive).byteLength;
+    const sidecar = `${fullArchive}.sha256`;
+    if (!existsSync(sidecar) || !readFileSync(sidecar, "utf8").startsWith(fullSha)) {
+      writeFileSync(sidecar, `${fullSha}  ${fullArchiveName(args.version)}\n`, "utf8");
     }
-    console.log(`==> пакет: переиспользую ${payloadArchive}`);
+    console.log(`==> пакет: переиспользую ${fullArchive}`);
   } else {
     const payload = buildPayload(
       parsePayloadArgs(["--version", args.version, "--out", args.payloadDir]),
     );
     console.log(`==> payload: ${payload.files} файлов, ${(payload.bytes / 1048576).toFixed(2)} MB`);
-    const archive = buildPayloadArchive({
+    const archive = buildFullArchive({
       version: args.version,
       payload: args.payloadDir,
+      dll: DEFAULT_REFERENCE_DLL,
       out,
+      reuse: true,
       help: false,
     });
-    payloadSha = archive.sha256;
-    payloadBytes = archive.archiveBytes;
+    fullSha = archive.sha256;
+    fullBytes = archive.archiveBytes;
     console.log(
-      `==> пакет: ${archive.archive} (${(payloadBytes / 1048576).toFixed(2)} MB, solid: ${archive.solid ? "да" : "нет"})`,
+      `==> пакет: ${archive.archive} (${(fullBytes / 1048576).toFixed(2)} MB, solid: ${archive.solid ? "да" : "нет"})`,
     );
   }
 
@@ -192,7 +215,7 @@ export function packageManager(args: ManagerArgs): ManagerReport {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       TCNN_PAYLOAD_VERSION: args.version,
-      TCNN_PAYLOAD_SHA256: payloadSha,
+      TCNN_PAYLOAD_SHA256: fullSha,
     };
     delete env.TCNN_PAYLOAD_BASE_URL;
     console.log(`==> сборка exe (версия ${args.version}, ${toSemver(args.version)})`);
@@ -220,9 +243,9 @@ export function packageManager(args: ManagerArgs): ManagerReport {
   return {
     exe,
     exeBytes: bytes.byteLength,
-    payloadArchive,
-    payloadSha,
-    payloadBytes,
+    fullArchive,
+    fullSha,
+    fullBytes,
     version: args.version,
   };
 }
@@ -244,11 +267,9 @@ function main(argv: string[]): number {
     const report = packageManager(args);
     console.log(`==> exe: ${report.exe}`);
     console.log(`    ${(report.exeBytes / 1048576).toFixed(2)} MB, элевации нет`);
-    console.log(`==> пакет: ${report.payloadArchive}`);
-    console.log(
-      `    ${(report.payloadBytes / 1048576).toFixed(2)} MB, sha256 ${report.payloadSha}`,
-    );
-    console.log("    NSIS не собирался; ручной .7z — отдельной командой npm run release.");
+    console.log(`==> пакет: ${report.fullArchive}`);
+    console.log(`    ${(report.fullBytes / 1048576).toFixed(2)} MB, sha256 ${report.fullSha}`);
+    console.log("    NSIS не собирался; этот же .7z ставится руками.");
     return 0;
   } catch (error) {
     console.error(`ОШИБКА: ${error instanceof Error ? error.message : String(error)}`);

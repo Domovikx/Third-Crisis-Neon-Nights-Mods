@@ -52,7 +52,7 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
   let payloadListeners: Array<(progress: PayloadProgress) => void> = [];
 
   const payload: PayloadStatus = {
-    dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\payload-2026.11.29",
+    dir: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\payload-2026.12.06",
     exists: options.payloadExists ?? true,
     version: MOCK_VERSION,
     langs: ["de", "en", "fr", "it", "ko", "ru", "zh"],
@@ -135,11 +135,16 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
           phase: "download",
           downloaded: Math.round((total * i) / 10),
           total,
-          path: "payload-2026.11.29.7z",
+          path: "NeonTranslatorDX-Full-v2026.12.06.7z",
         });
         await new Promise((resolve) => setTimeout(resolve, 25));
       }
-      emitPayload({ phase: "extract", downloaded: total, total, path: "payload-2026.11.29.7z" });
+      emitPayload({
+        phase: "extract",
+        downloaded: total,
+        total,
+        path: "NeonTranslatorDX-Full-v2026.12.06.7z",
+      });
       payload.exists = true;
       return payload;
     },

@@ -1,10 +1,10 @@
 /**
- * package_release.mts — DEPRECATED-обёртка над новым сборщиком релиза.
+ * package_release.mts — DEPRECATED-обёртка над единым сборщиком пакета.
  *
- * Старый путь собирал single-lang zip и генерировал `install.ps1` (скриптовая
- * установка). Решение владельца 2026-11-25: ручной путь — только распаковка,
- * без `.exe/.cmd/.ps1`, манифест создаёт рантайм. Поэтому вся сборка живёт в
- * `installer-ui/scripts/build_manual_archive.mts` (все 10 языков, 7z, FOMOD).
+ * Старый путь собирал single-lang zip и `install.ps1`, затем отдельный «ручной»
+ * архив. Решение 2026-12-06: один пакет `NeonTranslatorDX-Full-v<V>.7z` годится
+ * и менеджеру, и ручной установке; сборка живёт в
+ * `installer-ui/scripts/build_full_archive.mts`.
  *
  * Файл оставлен, чтобы `npm run release` продолжал работать; он ничего своего
  * не собирает. `--lang` и `--format` принимаются только для совместимости и
@@ -12,17 +12,17 @@
  *
  * CLI:
  *   npm run release
- *   node scripts/package_release.mts [--version 2026.11.25] [--out dist] [--reuse]
+ *   node scripts/package_release.mts [--version 2026.12.06] [--out dist] [--reuse]
  */
 import { join, resolve } from "node:path";
 import process from "node:process";
 
 import {
-  type ArchiveReport,
+  type FullArchiveReport,
   REPO_ROOT,
-  buildArchive,
-  parseArgs as parseManualArgs,
-} from "../installer-ui/scripts/build_manual_archive.mts";
+  buildFullArchive,
+  parseArgs as parseFullArgs,
+} from "../installer-ui/scripts/build_full_archive.mts";
 
 export { REPO_ROOT };
 
@@ -35,7 +35,7 @@ export interface ReleaseArgs {
   ignored: string[];
 }
 
-const USAGE = `Сборка релиза NeonTranslatorDX (обёртка над ручным 7z-архивом)
+const USAGE = `Сборка релиза NeonTranslatorDX (обёртка над единым пакетом)
 
   npm run release
   node scripts/package_release.mts [--version <V>] [--out <папка>] [--reuse]
@@ -78,17 +78,17 @@ export function parseArgs(argv: string[]): ReleaseArgs {
   return out;
 }
 
-/** Аргументы нового сборщика (без устаревших опций). */
-export function toManualArgs(args: ReleaseArgs): string[] {
+/** Аргументы единого сборщика (без устаревших опций). */
+export function toFullArgs(args: ReleaseArgs): string[] {
   const argv = ["--out", args.out];
   if (args.version) argv.push("--version", args.version);
   if (args.reuse) argv.push("--reuse");
   return argv;
 }
 
-/** Собрать релиз новым путём. */
-export function release(args: ReleaseArgs): ArchiveReport {
-  return buildArchive(parseManualArgs(toManualArgs(args)));
+/** Собрать пакет единым путём. */
+export function release(args: ReleaseArgs): FullArchiveReport {
+  return buildFullArchive(parseFullArgs(toFullArgs(args)));
 }
 
 function main(argv: string[]): number {

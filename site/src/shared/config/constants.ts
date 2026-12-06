@@ -18,15 +18,15 @@ export const LINKS = {
 
 /**
  * Прямые ссылки на ассеты последнего релиза: клик скачивает файл, а не
- * открывает страницу со списком. Менеджер кладёт `npm run manager:portable`,
- * ручной архив — `npm run release` (проверяется `site/e2e/page.spec.ts`).
+ * открывает страницу со списком. Оба ассета собирает `npm run package`
+ * (проверяется `site/e2e/page.spec.ts`).
  */
-export const downloadUrl = (kind: "manager" | "manual"): string => {
+export const downloadUrl = (kind: "manager" | "full"): string => {
   const tag = `v${SITE.version}`;
   const asset =
     kind === "manager"
-      ? `NeonTranslatorDXManager-${SITE.version}.exe`
-      : `NeonTranslatorDX-v${SITE.version}-manual.7z`;
+      ? `NeonTranslatorDX-Manager-v${SITE.version}.exe`
+      : `NeonTranslatorDX-Full-v${SITE.version}.7z`;
   return `${LINKS.github}/releases/download/${tag}/${asset}`;
 };
 

@@ -27,18 +27,18 @@ import process from "node:process";
 
 import {
   FORBIDDEN_EXTENSIONS,
-  buildArchive,
+  buildFullArchive,
   forbiddenEntries,
-  parseArgs as parseManualArgs,
-} from "./build_manual_archive.mts";
-import { DEFAULT_OUT as DEFAULT_PAYLOAD, find7z } from "./build_payload.mts";
+  parseArgs as parseFullArgs,
+} from "./build_full_archive.mts";
+import { DEFAULT_OUT as DEFAULT_PAYLOAD, find7z, todayVersion } from "./build_payload.mts";
 import { cscCandidates } from "../../.opencode/skills/build-translator/scripts/build.mts";
 
 export const REPO_ROOT = resolve(import.meta.dirname, "../..");
 export const SOURCE_DIR = join(REPO_ROOT, ".opencode", "skills", "build-translator", "source");
 export const WORK = join(REPO_ROOT, "installer-ui", "tmp", "manual-e2e");
 
-const PATCH_DEFAULT = "2026.11.25";
+const PATCH_DEFAULT = todayVersion();
 
 /** Все файлы дерева с `/` (для проверок состава). */
 function listFiles(dir: string, base: string = dir): string[] {
@@ -102,9 +102,9 @@ function main(argv: string[]): number {
   writeFileSync(join(game, "Third Crisis Neon Nights.exe"), "fake");
   writeFileSync(join(data, "Assembly-CSharp.dll"), "fake");
 
-  // 1. Архив из того же payload, что у менеджера.
-  const report = buildArchive(
-    parseManualArgs([
+  // 1. Единый архив из того же payload, что у менеджера.
+  const report = buildFullArchive(
+    parseFullArgs([
       "--version",
       version,
       "--out",
@@ -176,6 +176,9 @@ function main(argv: string[]): number {
   if (paths.some((path) => path.includes("README") || path.startsWith("fomod/"))) {
     throw new Error("в манифест попали файлы архива (README/fomod)");
   }
+  if (paths.includes("payload.json")) {
+    throw new Error("в манифест попал payload.json — описание пакета, не установка");
+  }
   for (const file of manifest.files) {
     const abs = join(game, file.path.split("/").join(sep));
     if (!existsSync(abs)) throw new Error(`манифест ссылается на отсутствующий ${file.path}`);
@@ -200,7 +203,7 @@ function main(argv: string[]): number {
   }
   const withVersion = before.replace(
     '"version": 1,',
-    `"version": 1,\n  "payloadVersion": "2026.11.25",`,
+    `"version": 1,\n  "payloadVersion": "${PATCH_DEFAULT}",`,
   );
   writeFileSync(manifestPath, withVersion, "utf8");
   const managerManifest = readFileSync(manifestPath, "utf8");
@@ -247,6 +250,9 @@ function main(argv: string[]): number {
   }
   if (!existsSync(join(game, "README-INSTALL.md"))) {
     throw new Error("README-INSTALL.md из архива не должен удаляться менеджером");
+  }
+  if (!existsSync(join(game, "payload.json"))) {
+    throw new Error("payload.json из архива не должен удаляться менеджером");
   }
   console.log(`==> удаление: ${removed.out.trim()}`);
 

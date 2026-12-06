@@ -271,9 +271,11 @@ fn apply(
 
     // Что из прошлой установки больше не входит в пакет — убрать (только своё
     // и только при совпадении sha256: правленый руками файл не трогаем).
+    // `active_lang.txt` менеджер пишет сам по выбору языка — из пакета он не
+    // копируется (иначе ручная установка навязывала бы свой стартовый язык).
     let payload_files: Vec<String> = fsutil::list_files(payload)?
         .into_iter()
-        .filter(|rel| should_install(rel))
+        .filter(|rel| should_install(rel) && !crate::is_runtime_mutable(rel))
         .collect();
     let removed_stale = remove_stale(game, &payload_files)?;
 
@@ -432,6 +434,39 @@ mod tests {
         let paths: Vec<&str> = manifest.files.iter().map(|f| f.path.as_str()).collect();
         assert!(paths.contains(&"dwmapi.dll"));
         assert!(paths.contains(&"mods/NeonTranslatorDX/active_lang.txt"));
+    }
+
+    #[test]
+    fn installs_from_full_package_and_ignores_archive_files() {
+        // Единый пакет несёт README, fomod/, payload.json и свой active_lang.txt.
+        // В игру идут только лоадер и папка мода; язык выбирает менеджер.
+        let tmp = TempDir::new("install-full");
+        let game = fake_game(&tmp);
+        let payload = fake_payload(&tmp, &["ru", "de"]);
+        fs::write(payload.join("README-INSTALL.md"), b"readme").unwrap();
+        fs::create_dir_all(payload.join("fomod")).unwrap();
+        fs::write(payload.join("fomod/info.xml"), b"fomod").unwrap();
+        fs::write(mod_dir(&payload).join(ACTIVE_LANG), b"ru").unwrap();
+
+        let result = install(&game, &payload, "de").unwrap();
+
+        // Лоадер + DLL + шрифт + 2 словаря + active_lang — ровно 6, без дублей.
+        assert_eq!(result.files.len(), 6);
+        let mut paths: Vec<&str> = result.files.iter().map(|f| f.path.as_str()).collect();
+        paths.sort();
+        paths.dedup();
+        assert_eq!(paths.len(), result.files.len(), "в манифесте дубли путей");
+        assert_eq!(
+            fs::read_to_string(mod_dir(&game).join(ACTIVE_LANG)).unwrap(),
+            "de",
+            "менеджер пишет свой язык, а не active_lang из пакета"
+        );
+        for outside in [PAYLOAD_INFO, "README-INSTALL.md", "fomod/info.xml"] {
+            assert!(
+                !game.join(outside).exists(),
+                "{outside} не должен попадать в игру"
+            );
+        }
     }
 
     #[test]

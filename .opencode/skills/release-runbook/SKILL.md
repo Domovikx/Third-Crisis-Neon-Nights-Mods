@@ -85,26 +85,21 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
    npm run payload
    ```
 
-4. **Портативный менеджер + пак словарей** (NSIS не собираем):
+4. **Портативный менеджер + единый пакет** (NSIS не собираем):
 
    ```bash
-   npm run manager:portable -- --version YYYY.MM.DD
+   npm run package -- --version YYYY.MM.DD
    ```
 
-   Итог: `dist/NeonTranslatorDXManager-<V>.exe` (~6 МБ, без установщика) и
-   `dist/payload-<V>.7z` + `.sha256` (~4.7 МБ, solid `-mx=9 -m0=lzma2`).
+   Итог: `dist/NeonTranslatorDX-Manager-v<V>.exe` (~6 МБ, без установщика) и
+   `dist/NeonTranslatorDX-Full-v<V>.7z` + `.sha256` (~4.9 МБ, solid `-mx=9
+-m0=lzma2`). Один архив ставится и менеджером, и руками.
    Проверка после сборки автоматическая: `--status` из временной папки (без
-   payload и сети) и отсутствие `requireAdministrator` в exe.
+   payload и сети), отсутствие `requireAdministrator` в exe и гейт расхождений
+   (sha256 DLL внутри архива == `runtime/NeonTranslatorDX.dll`, `payload.json`
+   в корне называет ту же версию).
 
-5. **Ручной архив** (без exe/скриптов):
-
-   ```bash
-   npm run release -- --version YYYY.MM.DD
-   ```
-
-   Итог: `dist/NeonTranslatorDX-vYYYY.MM.DD-manual.7z` (+ `7z t` внутри).
-
-6. **Лендинг**:
+5. **Лендинг**:
 
    ```bash
    npm run build:site          # regen site.generated.ts + сборка
@@ -113,23 +108,25 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
 
    Коммит + пуш → GitHub Pages пересобирается сам.
 
-7. **Проверка ассетов**: `sha256` и размеры, `7z t` (внутри сборки уже
-   прогоняется), что в ручном архиве нет `.exe/.cmd/.ps1` (Nexus-чистота).
-   `payload-<V>.7z.sha256` обязан совпадать с опубликованным паком.
+6. **Проверка ассетов**: `sha256` и размеры, `7z t` (внутри сборки уже
+   прогоняется), что в архиве нет `.exe/.cmd/.ps1` (Nexus-чистота).
+   `NeonTranslatorDX-Full-v<V>.7z.sha256` обязан совпадать с опубликованным
+   пакетом.
 
-8. **Публикация релиза**: тег `vYYYY.MM.DD`, заметки на английском, ссылка на
-   лендинг, три ассета: `NeonTranslatorDXManager-<V>.exe`, `payload-<V>.7z`
-   (+ `.sha256`), `NeonTranslatorDX-v<V>-manual.7z`. После публикации —
-   обновить README (п. 5).
+7. **Публикация релиза**: тег `vYYYY.MM.DD`, заметки на английском, ссылка на
+   лендинг, ровно три ассета: `NeonTranslatorDX-Manager-v<V>.exe`,
+   `NeonTranslatorDX-Full-v<V>.7z`, `NeonTranslatorDX-Full-v<V>.7z.sha256`.
+   После публикации — обновить README (п. 5).
 
-9. **Внешние места**: руководство Steam (версия игры!), Nexus, Boosty/Patreon.
+8. **Внешние места**: руководство Steam (версия игры!), Nexus, Boosty/Patreon.
 
 ## Приёмка
 
 - `node scripts/version_audit.mts --expect YYYY.MM.DD` — зелёный.
 - Лендинг показывает новую версию (`site.generated.ts` → `SITE_VERSION`).
-- В менеджере подвал `vYYYY.MM.N`.
-- Exe ~6 МБ, без NSIS/элевации; `payload-<V>.7z` ~4.7 МБ, sha256 сходится.
+- В менеджере подвал `vYYYY.MM.D`.
+- Exe ~6 МБ, без NSIS/элевации; `NeonTranslatorDX-Full-v<V>.7z` ~4.9 МБ,
+  sha256 сходится, DLL внутри архива == `runtime/NeonTranslatorDX.dll`.
 - В архиве 10 языков + шрифты, запускается установка/удаление.
 - Руководство Steam: заголовок с версией игры, ссылка на лендинг живая.
 
