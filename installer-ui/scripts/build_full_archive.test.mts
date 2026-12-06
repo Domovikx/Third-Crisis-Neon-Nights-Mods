@@ -69,11 +69,6 @@ test("единый пакет: раскладка ручной установк�
 
     const unpackedSha = createHash("sha256").update(readFileSync(report.archive)).digest("hex");
     assert.equal(report.sha256, unpackedSha);
-    assert.equal(
-      readFileSync(report.sha256Path, "utf8"),
-      `${unpackedSha}  NeonTranslatorDX-Full-v2026.12.06.7z\n`,
-    );
-
     // Архив без корневой папки: и менеджер, и ручная распаковка берут корень.
     const unpacked = join(work, "unpacked");
     const unpack = spawnSync(sevenZip!, ["x", report.archive, `-o${unpacked}`, "-y"], {

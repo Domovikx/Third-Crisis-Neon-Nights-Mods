@@ -91,7 +91,6 @@ export interface FullArchiveArgs {
 
 export interface FullArchiveReport {
   archive: string;
-  sha256Path: string;
   sha256: string;
   version: string;
   files: number;
@@ -142,7 +141,9 @@ const USAGE = `Единый пакет NeonTranslatorDX (для менеджер
              (по умолчанию runtime/NeonTranslatorDX.dll)
   --reuse    не пересобирать payload, взять существующий
 
-Итог: NeonTranslatorDX-Full-v<V>.7z (+ .sha256), LZMA2 -mx=9 solid, 7z t.
+Итог: NeonTranslatorDX-Full-v<V>.7z, LZMA2 -mx=9 solid, 7z t.
+Хэш никуда рядом не пишем: он вшивается в менеджер при сборке exe и
+проверяется по option_env!; публиковать .sha256 в релиз не нужно.
 `;
 
 export function fullArchiveName(version: string): string {
@@ -361,14 +362,14 @@ export function buildFullArchive(args: FullArchiveArgs): FullArchiveReport {
   });
   const solid = parseSolidListing(run(sevenZip, ["l", "-slt", archive]));
 
+  // Хэш никуда рядом не пишем: он вшивается в менеджер при сборке exe
+  // (TCNN_PAYLOAD_SHA256) и проверяется по option_env!. Публиковать
+  // .sha256 в релиз — инфо-шум для игрока (решение владельца 2026-12-06).
   const sha256 = sha256File(archive);
-  const sha256Path = `${archive}.sha256`;
-  writeFileSync(sha256Path, `${sha256}  ${basename(archive)}\n`, "utf8");
 
   rmSync(stage, { recursive: true, force: true });
   return {
     archive,
-    sha256Path,
     sha256,
     version: args.version,
     files,
@@ -408,7 +409,7 @@ function main(argv: string[]): number {
     );
     console.log(`    sha256: ${report.sha256}`);
     console.log(`    DLL в архиве: ${report.dllSha256} (совпала с эталоном)`);
-    console.log(`    подпись: ${report.sha256Path}`);
+    console.log(`    sha256: ${report.sha256}`);
     return 0;
   } catch (error) {
     console.error(`ОШИБКА: ${error instanceof Error ? error.message : String(error)}`);

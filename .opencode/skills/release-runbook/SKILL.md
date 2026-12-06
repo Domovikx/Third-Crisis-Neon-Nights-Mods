@@ -92,7 +92,7 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
    ```
 
    Итог: `dist/NeonTranslatorDX-Manager-v<V>.exe` (~6 МБ, без установщика) и
-   `dist/NeonTranslatorDX-Full-v<V>.7z` + `.sha256` (~4.9 МБ, solid `-mx=9
+   `dist/NeonTranslatorDX-Full-v<V>.7z` (~4.9 МБ, solid `-mx=9`
 -m0=lzma2`). Один архив ставится и менеджером, и руками.
    Проверка после сборки автоматическая: `--status` из временной папки (без
    payload и сети), отсутствие `requireAdministrator` в exe и гейт расхождений
@@ -110,12 +110,12 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
 
 6. **Проверка ассетов**: `sha256` и размеры, `7z t` (внутри сборки уже
    прогоняется), что в архиве нет `.exe/.cmd/.ps1` (Nexus-чистота).
-   `NeonTranslatorDX-Full-v<V>.7z.sha256` обязан совпадать с опубликованным
+   `sha256` архива обязан совпадать с тем, что вшит в exe (`TCNN_PAYLOAD_SHA256`)
    пакетом.
 
 7. **Публикация релиза**: тег `vYYYY.MM.DD`, заметки на английском, ссылка на
    лендинг, ровно три ассета: `NeonTranslatorDX-Manager-v<V>.exe`,
-   `NeonTranslatorDX-Full-v<V>.7z`, `NeonTranslatorDX-Full-v<V>.7z.sha256`.
+   `NeonTranslatorDX-Full-v<V>.7z` (без `.sha256`: хэш вшит в exe).
    После публикации — обновить README (п. 5).
 
 8. **Внешние места**: руководство Steam (версия игры!), Nexus, Boosty/Patreon.

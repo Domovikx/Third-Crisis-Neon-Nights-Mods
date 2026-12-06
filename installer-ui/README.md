@@ -151,7 +151,7 @@ npm run tauri dev                # окно с hot-reload (или npm run dev �
 # Из корня репозитория — портативный релиз:
 npm run package -- --version 2026.12.06
 # → dist/NeonTranslatorDX-Manager-v2026.12.06.exe (~6 МБ)
-# → dist/NeonTranslatorDX-Full-v2026.12.06.7z (~5 МБ) + .sha256
+# → dist/NeonTranslatorDX-Full-v2026.12.06.7z (~5 МБ)
 ```
 
 `npm run package` собирает payload, пакует solid `.7z` (`-mx=9 -m0=lzma2 -ms=on`,
@@ -167,14 +167,14 @@ npm run package -- --version 2026.12.06
 `tauri.conf.json` больше не содержит `bundle.resources`: exe не несёт 26 файлов.
 
 - При первом «Установить» менеджер скачивает `NeonTranslatorDX-Full-v<V>.7z` с
-  GitHub Releases (`releases/download/v<V>/…`), сверяет sha256 из `.sha256` (или
+  GitHub Releases (`releases/download/v<V>/…`), сверяет sha256, вшитый в exe (или
   вшитого значения) и распаковывает в
   `%LOCALAPPDATA%\NeonTranslatorDX\payload-<V>\` (temp → rename). В игру из него
   копируются только `dwmapi.dll` и `mods/NeonTranslatorDX/`.
 - Источники: явный `--payload <dir>` → папка `payload/` рядом с exe (dev/офлайн) →
   кэш `%LOCALAPPDATA%` → скачивание. Скачивание с докачкой по Range и прогрессом.
 - `--status/--verify/--uninstall` сеть не трогают и пакет не требуют.
-- `npm run package:archive -- --version <V>` собирает только `.7z` + `.sha256`.
+- `npm run package:archive -- --version <V>` собирает только `.7z` (хэш печатается, в релиз не кладём).
 
 ### Иконки
 
@@ -247,7 +247,7 @@ sha256 самой DLL в манифесте устарел, и пересобе�
    `2026.12.1`).
 3. Проверить отчёт: число файлов, список языков (все 10), размер.
 4. `npm run package -- --version <YYYY.MM.DD>` (из корня) — exe + единый пакет
-   `NeonTranslatorDX-Full-v<V>.7z` + `.sha256`. NSIS не собирается.
+   `NeonTranslatorDX-Full-v<V>.7z`. NSIS не собирается, `.sha256` в релиз не публикуем.
 5. Прогнать тесты и E2E (ниже): обновление обязано пережить меньший пакет и
    повторный запуск.
 
@@ -267,7 +267,7 @@ node --test scripts/make_icons.test.mts             # контейнер .ico, B
 node scripts/manual_e2e.mts      # распаковка → манифест рантайма → verify/update/uninstall
 ```
 
-Rust-тесты `payload`: нормализация версии, `.sha256`, распаковка архива в кэш
+Rust-тесты `payload`: нормализация версии, проверка sha256, распаковка архива в кэш
 (temp → rename, повторный прогон заменяет), отказ на архиве без payload,
 офлайн-папка `payload/` побеждает сеть. `NTDX_SOLID_ARCHIVE=<путь> cargo test`
 дополнительно проверяет реальный solid-архив релиза.
