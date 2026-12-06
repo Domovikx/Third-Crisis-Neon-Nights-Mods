@@ -27,6 +27,13 @@ description: >-
 `scripts/version_audit.mts` сравнивает версии с нормализацией (`2026.12.4` ≡
 `2026.12.04`), поэтому расхождением это не считается.
 
+## Карта каналов
+
+Полный список внешних мест (лендинг, GitHub Release, README, Steam-руководство
+и обсуждение, Nexus, Boosty, Patreon) — что там живёт, что обновляется само,
+что руками и как проверить: **`docs/channels.md`**. При релизе сверяйся с его
+чек-листом, а не с памятью.
+
 ## Места, где версия обязана обновиться
 
 | #   | Место                              | Файл                                                      | Обязательно совпадает       |
@@ -93,10 +100,10 @@ node .opencode/skills/extract-text/scripts/runtime_gap_audit.mts    # строк
 
    Итог: `dist/NeonTranslatorDX-Manager-v<V>.exe` (~6 МБ, без установщика) и
    `dist/NeonTranslatorDX-Full-v<V>.7z` (~4.9 МБ, solid `-mx=9`
--m0=lzma2`). Один архив ставится и менеджером, и руками.
-   Проверка после сборки автоматическая: `--status` из временной папки (без
-   payload и сети), отсутствие `requireAdministrator` в exe и гейт расхождений
-   (sha256 DLL внутри архива == `runtime/NeonTranslatorDX.dll`, `payload.json`
+   -m0=lzma2`). Один архив ставится и менеджером, и руками.
+Проверка после сборки автоматическая: `--status`из временной папки (без
+payload и сети), отсутствие`requireAdministrator`в exe и гейт расхождений
+(sha256 DLL внутри архива ==`runtime/NeonTranslatorDX.dll`, `payload.json`
    в корне называет ту же версию).
 
 5. **Лендинг**:
