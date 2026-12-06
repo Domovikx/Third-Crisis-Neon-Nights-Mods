@@ -24,6 +24,15 @@
 | **Patreon**                                                             | посты, описание страницы                                                            | `patreon-ops`: так же                                                                                                                             | при релизе/анонсе                    |
 | **Установка в игре** (`mods/NeonTranslatorDX`)                          | DLL, DAT, шрифты, манифест                                                          | `npm run deploy`                                                                                                                                  | при проверке в игре                  |
 
+## Доступ к каналам
+
+- **Patreon из РФ открывается только через VPN.** Без него браузер отдаёт
+  `ERR_CONNECTION_CLOSED` (проверено 2026-12-06). Владелец включает VPN по
+  просьбе; проверить доступ: открыть `https://www.patreon.com/c/DomovikX` —
+  должен появиться заголовок «DomovikX | Game translations and AI voice-over |
+  Patreon». Если снова `ERR_CONNECTION_CLOSED` — это VPN, а не сайт.
+- Steam Community, Boosty, GitHub, лендинг — доступны без VPN.
+
 ## Что обязательно на каждый релиз
 
 1. `version:audit --expect <V>` — версии в 5 местах (лендинг, package, tauri,
