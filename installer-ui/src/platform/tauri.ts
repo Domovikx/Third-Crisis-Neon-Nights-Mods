@@ -79,5 +79,6 @@ export const tauriPlatform: InstallerPlatform = {
   managerCopy: () => invoke<ManagerCopyStatus>("ensure_manager_copy"),
   legacyManager: () => invoke<LegacyManagerStatus>("legacy_manager_status"),
   removeLegacyManager: () => invoke<LegacyRemoveResult>("remove_legacy_manager"),
+  shortcutStatus: () => invoke<string | null>("shortcut_status"),
   createShortcut: () => invoke<string>("create_shortcut"),
 };

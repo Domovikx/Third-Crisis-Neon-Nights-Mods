@@ -715,6 +715,45 @@ fn shortcut_target() -> PathBuf {
     std::env::current_exe().unwrap_or(copy)
 }
 
+/// Путь уже существующего ярлыка на рабочем столе (None — нет или не Windows).
+/// Нужен, чтобы UI после перезапуска показывал «Ярлык создан», а не кнопку.
+fn existing_shortcut() -> Option<String> {
+    #[cfg(not(target_os = "windows"))]
+    {
+        None
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let output = std::process::Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                concat!(
+                    "$desktop = [Environment]::GetFolderPath('Desktop');\n",
+                    "$path = Join-Path $desktop 'NeonTranslatorDX Manager.lnk';\n",
+                    "if (Test-Path -LiteralPath $path) { Write-Output $path }\n"
+                ),
+            ])
+            .output()
+            .ok()?;
+        let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        if path.is_empty() {
+            None
+        } else {
+            Some(path)
+        }
+    }
+}
+
+/// `shortcut_status`: путь существующего ярлыка (или null).
+#[tauri::command]
+fn shortcut_status() -> Option<String> {
+    existing_shortcut()
+}
+
 /// Создать ярлык на рабочем столе, указывающий на копию в профиле (BUG-0055).
 #[tauri::command]
 fn create_shortcut() -> Result<String, String> {
@@ -767,6 +806,7 @@ pub fn run() {
             legacy_manager_status,
             remove_legacy_manager,
             create_shortcut,
+            shortcut_status,
             status_mod,
             install_mod,
             update_mod,
@@ -901,12 +941,11 @@ pub fn cli_status(game: &str) -> i32 {
 pub fn cli_uninstall(game: &str) -> i32 {
     match uninstall::uninstall(Path::new(game)) {
         Ok(result) => {
-            // user-config.json — осознанно сохранённые настройки, не ошибка.
-            let leftovers: Vec<&String> = result
-                .kept
-                .iter()
-                .filter(|p| !p.ends_with("user-config.json"))
-                .collect();
+            if result.deleted.is_empty() && result.removed_dirs.is_empty() && result.kept.is_empty()
+            {
+                println!("нечего удалять: мод не установлен и остатков нет");
+                return 0;
+            }
             println!(
                 "удалено {}, оставлено {}, папок {}, манифест удалён: {}",
                 result.deleted.len(),
@@ -915,13 +954,9 @@ pub fn cli_uninstall(game: &str) -> i32 {
                 result.manifest_deleted
             );
             for path in &result.kept {
-                if path.ends_with("user-config.json") {
-                    println!("  настройки сохранены: {path}");
-                } else {
-                    println!("  оставлено: {path}");
-                }
+                println!("  оставлено: {path}");
             }
-            if leftovers.is_empty() {
+            if result.kept.is_empty() {
                 0
             } else {
                 2

@@ -69,6 +69,16 @@ export function useManager(platform: InstallerPlatform) {
       .catch(() => undefined);
   }, [platform]);
 
+  // BUG-0059: ярлык, созданный раньше, — состояние «ярлык создан», не кнопка.
+  useEffect(() => {
+    void platform
+      .shortcutStatus()
+      .then((path) => {
+        if (path) dispatch({ type: "shortcutDone", path });
+      })
+      .catch(() => undefined);
+  }, [platform]);
+
   // BUG-0056: предложить удалить старый NSIS-менеджер (молча не трогаем).
   useEffect(() => {
     void platform

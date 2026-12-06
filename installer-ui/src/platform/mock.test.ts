@@ -19,4 +19,11 @@ describe("mock-платформа", () => {
     const platform = createMockPlatform();
     await expect(platform.createShortcut()).resolves.toMatch(/Desktop.*\.lnk$/);
   });
+
+  it("shortcutStatus: ярлык есть только когда он создан", async () => {
+    await expect(createMockPlatform().shortcutStatus()).resolves.toBeNull();
+    await expect(createMockPlatform({ shortcut: true }).shortcutStatus()).resolves.toMatch(
+      /Desktop.*\.lnk$/,
+    );
+  });
 });

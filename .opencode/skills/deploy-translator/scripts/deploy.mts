@@ -62,7 +62,10 @@ export const MOD_FOLDER = "NeonTranslatorDX";
 /** Имя рантайм-сборки внутри папки мода. */
 export const RUNTIME_DLL = "NeonTranslatorDX.dll";
 
-/** Настройки пользователя (обводки/кегли): удаление их НЕ трогает. */
+/**
+ * Настройки пользователя (обводки/кегли). Создаются при игре и удаляются
+ * вместе с модом: удаление значит удаление (BUG-0061, отменяет BUG-0048).
+ */
 export const USER_CONFIG = "user-config.json";
 
 /**
@@ -620,11 +623,8 @@ export function planUninstall(gameDir: string): UninstallPlan {
   }
   // Файлы прежних версий: в манифест они уже не входят, но это наши файлы.
   for (const name of LEGACY_MOD_FILES) addOwn(join(target, ...name.split("/")));
-  if (existsSync(join(target, USER_CONFIG))) {
-    warnings.push(
-      `настройки пользователя сохраняются: ${MODS_FOLDER}/${MOD_FOLDER}/${USER_CONFIG}`,
-    );
-  }
+  // Настройки пользователя — наши: удаляются вместе с модом (BUG-0061).
+  addOwn(join(target, USER_CONFIG));
   return {
     game: gameDir,
     modDir: target,
@@ -688,17 +688,12 @@ export function executeUninstall(plan: UninstallPlan): UninstallResult {
     }
   }
 
-  // Если папка мода осталась, показываем, что именно её держит: настройки —
-  // осознанно («настройки сохранены»), всё остальное — список для человека.
+  // Если папка мода осталась, показываем, что именно её держит (чужие файлы).
   if (existsSync(plan.modDir)) {
     for (const rel of remainingFiles(plan.modDir, plan.modDir)) {
       const path = `${MODS_FOLDER}/${MOD_FOLDER}/${rel}`;
       if (!kept.includes(path)) kept.push(path);
-      if (rel === USER_CONFIG) {
-        console.log(`  · настройки сохранены: ${path}`);
-      } else {
-        console.log(`  · остался файл: ${path}`);
-      }
+      console.log(`  · остался файл: ${path}`);
     }
   }
 
@@ -927,8 +922,8 @@ const USAGE = `Установка/удаление рантайм-перевод
   --dry-run      показать план, ничего не писать
   --rebuild      перед деплоем собрать runtime/NeonTranslatorDX.dll
   --proxy        перед деплоем собрать dwmapi.dll (нужен MSVC)
-  --uninstall    удалить поставленное, известные файлы прежних версий и пустые
-                 папки; user-config.json (настройки) остаётся осознанно
+  --uninstall    удалить поставленное целиком: файлы прежних версий, настройки
+                 (user-config.json) и опустевшие папки
   --migrate      после установки убрать артефакты прежней раскладки (Managed/, старые папки)
   --help, -h     эта справка
 

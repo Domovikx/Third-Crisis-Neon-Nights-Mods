@@ -143,20 +143,33 @@ describe("Status — одно окно", () => {
     expect(markup).toContain("плашку языка");
   });
 
-  it("S6: удаление с сохранёнными настройками сообщает об этом", () => {
+  it("BUG-0060: после удаления — текст об удалении и кнопка установки", () => {
     const markup = html(
       <Status
         {...base}
         status={notInstalled}
         uninstall={{
-          deleted: [],
-          kept: ["mods/NeonTranslatorDX/user-config.json"],
-          removedDirs: [],
+          deleted: ["dwmapi.dll", "mods/NeonTranslatorDX/NeonTranslatorDX.dll"],
+          kept: [],
+          removedDirs: ["mods/NeonTranslatorDX", "mods"],
           manifestDeleted: true,
         }}
       />,
     );
-    expect(markup).toContain("Настройки сохранены");
+    expect(markup).toContain('data-testid="GameCard--removed-note"');
+    expect(markup).toContain("Перевод удалён");
+    expect(markup).toContain("Игра и сохранения не тронуты");
+    expect(markup).toContain('data-testid="GameCard--primary"');
+    expect(markup).toContain(">Установить<");
+    expect(markup).not.toContain("Настройки сохранены");
+    expect(markup).not.toContain("user-config.json");
+  });
+
+  it("BUG-0060: «никогда не ставили» — игра на месте, установка займёт минуту", () => {
+    const markup = html(<Status {...base} status={notInstalled} />);
+    expect(markup).toContain('data-testid="GameCard--not-installed-note"');
+    expect(markup).toContain("Перевод не установлен");
+    expect(markup).toContain("Игра на месте");
   });
 
   it("S4: есть обновление — та же кнопка стала «Обновить до»", () => {
@@ -277,7 +290,20 @@ describe("Status — одно окно", () => {
     expect(markup).toContain('data-testid="GameCard--package-progress"');
   });
 
-  it("кнопка ярлыка на рабочем столе и результат", () => {
+  it("BUG-0059: кнопка ярлыка — в блоке действий, подпись про мод-менеджер", () => {
+    const markup = html(<Status {...base} status={installed} />);
+    const actions = markup.slice(
+      markup.indexOf('data-testid="GameCard--actions"'),
+      markup.indexOf('data-testid="GameCard--aside"'),
+    );
+    expect(actions).toContain('data-testid="GameCard--primary"');
+    expect(actions).toContain('data-testid="GameCard--uninstall"');
+    expect(actions).toContain('data-testid="GameCard--shortcut"');
+    expect(markup).toContain("Создать ярлык мод-менеджера на рабочем столе");
+    expect(markup).not.toContain('data-testid="GameCard--shortcut-block"');
+  });
+
+  it("BUG-0059: ярлык создан — состояние вместо кнопки, без дубля", () => {
     const markup = html(
       <Status
         {...base}
@@ -286,8 +312,8 @@ describe("Status — одно окно", () => {
       />,
     );
     expect(markup).toContain('data-testid="GameCard--shortcut"');
-    expect(markup).toContain("Создать ярлык на рабочем столе");
     expect(markup).toContain("Ярлык на рабочем столе создан.");
+    expect(markup).not.toContain("Создать ярлык мод-менеджера на рабочем столе");
   });
 
   it("S7: ошибка — причина, лечение, диагностика", () => {

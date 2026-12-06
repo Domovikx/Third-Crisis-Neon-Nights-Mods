@@ -11,17 +11,33 @@ use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 
-use crate::error::{CoreError, ErrorCode};
+use crate::error::CoreError;
 use crate::manifest;
 use crate::{fsutil, mod_dir, rel_path, FONT_SUBDIR, MODS_FOLDER, RUNTIME_ARTIFACTS};
 
-/// Настройки пользователя: uninstall их не удаляет, а сообщает, что сохранил.
+/// Настройки пользователя: создаются при установке/игре, удаляются вместе с
+/// модом — «удаление значит удаление» (BUG-0061, отменяет BUG-0048).
 pub const USER_CONFIG: &str = "user-config.json";
 
 /// Файлы прежних версий пакета: в текущем манифесте их нет, но это наши файлы.
 pub const LEGACY_MOD_FILES: [&str; 2] = [
     "fonts/Rubik-Medium.ttf",
     "fonts/RobotoCondensed-Regular.ttf",
+];
+
+/// Известные наши файлы в папке мода. Нужны, когда манифеста уже нет
+/// (остатки прежних версий/тестов): удаление не должно отказывать.
+/// `patch_*.dat` и содержимое `fonts/` собираются отдельно.
+pub const FALLBACK_MOD_FILES: [&str; 9] = [
+    crate::RUNTIME_DLL,
+    "0Harmony.dll",
+    "dwmapi_real.dll",
+    crate::ACTIVE_LANG,
+    USER_CONFIG,
+    crate::MANIFEST_NAME,
+    "NeonTranslatorDX.log",
+    "dump_GUIDictionary.json",
+    "nolog.txt",
 ];
 
 #[derive(Debug, Clone, Serialize)]
@@ -54,17 +70,93 @@ pub struct UninstallResult {
     pub manifest_deleted: bool,
 }
 
-/// Что будет удалено. Ошибка, если манифеста нет или он битый.
+/// Файл — наш словарь языка (`patch_<lang>.dat`, без учёта регистра).
+fn is_patch_dat(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    lower.starts_with("patch_") && lower.ends_with(".dat")
+}
+
+/// Цель удаления для существующего файла (хэш не сверяем: манифеста нет).
+fn own_target(game: &Path, abs: &Path) -> Option<UninstallTarget> {
+    if !abs.is_file() {
+        return None;
+    }
+    Some(UninstallTarget {
+        path: rel_path(abs.strip_prefix(game).unwrap_or(abs)),
+        size: fs::metadata(abs).map(|m| m.len()).unwrap_or(0),
+        sha256: String::new(),
+        exists: true,
+        matches: true,
+    })
+}
+
+fn push_target(targets: &mut Vec<UninstallTarget>, game: &Path, abs: &Path) {
+    let path = rel_path(abs.strip_prefix(game).unwrap_or(abs));
+    if targets.iter().any(|t| t.path == path) {
+        return;
+    }
+    if let Some(target) = own_target(game, abs) {
+        targets.push(target);
+    }
+}
+
+/// Все файлы `fonts/` рекурсивно: подпапка целиком наша (шрифты, лицензии,
+/// `typography.json`). Верхний уровень папки мода чужие файлы не трогает.
+fn push_font_files(targets: &mut Vec<UninstallTarget>, game: &Path, dir: &Path) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            push_font_files(targets, game, &path);
+        } else {
+            push_target(targets, game, &path);
+        }
+    }
+}
+
+/// План без манифеста: только известные наши файлы в папке мода.
+fn plan_fallback(game: &Path) -> UninstallPlan {
+    let mod_path = mod_dir(game);
+    let mut targets = Vec::new();
+    for name in FALLBACK_MOD_FILES {
+        push_target(&mut targets, game, &mod_path.join(name));
+    }
+    if let Ok(entries) = fs::read_dir(&mod_path) {
+        let mut patches: Vec<PathBuf> = entries
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| {
+                path.is_file()
+                    && path
+                        .file_name()
+                        .map(|name| is_patch_dat(&name.to_string_lossy()))
+                        .unwrap_or(false)
+            })
+            .collect();
+        patches.sort();
+        for path in patches {
+            push_target(&mut targets, game, &path);
+        }
+    }
+    push_font_files(&mut targets, game, &mod_path.join(FONT_SUBDIR));
+
+    UninstallPlan {
+        game: game.display().to_string(),
+        manifest: crate::manifest_path(game).display().to_string(),
+        lang: None,
+        targets,
+        warnings: Vec::new(),
+    }
+}
+
+/// Что будет удалено. Без манифеста — известные наши файлы (остатки);
+/// битый манифест по-прежнему ошибка.
 pub fn plan_uninstall(game: &Path) -> Result<UninstallPlan, CoreError> {
     let path = crate::manifest_path(game);
     let Some(manifest) = manifest::read(game)? else {
-        return Err(CoreError::new(
-            ErrorCode::ManifestMissing,
-            format!(
-                "манифест не найден: {} — поставьте мод заново или удалите вручную",
-                path.display()
-            ),
-        ));
+        return Ok(plan_fallback(game));
     };
 
     let mut warnings = Vec::new();
@@ -105,12 +197,14 @@ pub fn plan_uninstall(game: &Path) -> Result<UninstallPlan, CoreError> {
     }
 
     // Рантайм создаёт эти файлы сам; они наши по имени в нашей папке.
+    // `user-config.json` — тоже наш: удаляем вместе с модом.
     let mod_path = mod_dir(game);
     let mut own = Vec::new();
     for name in RUNTIME_ARTIFACTS {
         own.push(mod_path.join(name));
     }
     own.push(mod_path.join("dwmapi_real.dll"));
+    own.push(mod_path.join(USER_CONFIG));
     for abs in own {
         if seen.iter().any(|p| p == &abs) || !abs.is_file() {
             continue;
@@ -139,13 +233,6 @@ pub fn plan_uninstall(game: &Path) -> Result<UninstallPlan, CoreError> {
             matches: true,
         });
     }
-    if mod_path.join(USER_CONFIG).is_file() {
-        warnings.push(format!(
-            "настройки пользователя сохраняются: {MODS_FOLDER}/{}/{USER_CONFIG}",
-            crate::MOD_FOLDER
-        ));
-    }
-
     Ok(UninstallPlan {
         game: game.display().to_string(),
         manifest: path.display().to_string(),
@@ -204,8 +291,7 @@ pub fn uninstall(game: &Path) -> Result<UninstallResult, CoreError> {
         }
     }
 
-    // Папка могла остаться из-за настроек или чужих файлов — перечисляем их:
-    // настройки сохраняются осознанно, остальное человек увидит списком.
+    // Папка могла остаться только из-за чужих файлов — перечисляем их списком.
     let mod_path = mod_dir(game);
     let mut leftovers = Vec::new();
     collect_files(&mod_path, &mod_path, &mut leftovers);
@@ -301,7 +387,7 @@ mod tests {
     }
 
     #[test]
-    fn uninstall_removes_legacy_fonts_and_keeps_user_config() {
+    fn uninstall_removes_legacy_fonts_and_user_config() {
         let tmp = TempDir::new("uninstall-legacy");
         let (game, _payload, _) = installed(&tmp);
         let mod_path = mod_dir(&game);
@@ -316,24 +402,21 @@ mod tests {
         fs::write(&settings, "{\"nameScale\":1.6}").unwrap();
 
         let plan = plan_uninstall(&game).unwrap();
-        assert!(
-            plan.warnings.iter().any(|w| w.contains(USER_CONFIG)),
-            "{:?}",
-            plan.warnings
-        );
+        assert!(plan.warnings.is_empty(), "{:?}", plan.warnings);
         let done = uninstall(&game).unwrap();
 
         for name in LEGACY_MOD_FILES {
             let abs = mod_path.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
             assert!(!abs.exists(), "{name} должен быть удалён");
         }
-        assert_eq!(fs::read_to_string(&settings).unwrap(), "{\"nameScale\":1.6}");
-        assert!(!mod_path.join(FONT_SUBDIR).exists(), "пустая fonts/ удалена");
+        assert!(!settings.exists(), "user-config.json удалён вместе с модом");
         assert!(
-            done.kept.iter().any(|p| p.ends_with(USER_CONFIG)),
-            "{:?}",
-            done.kept
+            !mod_path.join(FONT_SUBDIR).exists(),
+            "пустая fonts/ удалена"
         );
+        assert!(!mod_path.exists(), "папки мода не остаётся");
+        assert!(!game.join(MODS_FOLDER).exists(), "пустой mods/ удалён");
+        assert!(done.kept.is_empty(), "{:?}", done.kept);
     }
 
     #[test]
@@ -349,11 +432,63 @@ mod tests {
     }
 
     #[test]
-    fn uninstall_without_manifest_errors_and_touches_nothing() {
-        let tmp = TempDir::new("uninstall-nomanifest");
+    fn uninstall_without_manifest_removes_known_files_and_keeps_aliens() {
+        let tmp = TempDir::new("uninstall-fallback");
         let game = fake_game(&tmp);
-        let err = uninstall(&game).unwrap_err();
-        assert_eq!(err.code, ErrorCode::ManifestMissing);
+        let mod_path = mod_dir(&game);
+        fs::create_dir_all(mod_path.join(FONT_SUBDIR)).unwrap();
+        for name in FALLBACK_MOD_FILES {
+            // Манифеста нет — это и есть сценарий остатков.
+            if name == crate::MANIFEST_NAME {
+                continue;
+            }
+            fs::write(mod_path.join(name), b"our").unwrap();
+        }
+        fs::write(mod_path.join("patch_ru.dat"), b"dict").unwrap();
+        fs::write(mod_path.join("patch_de.dat"), b"dict").unwrap();
+        fs::write(
+            mod_path.join(FONT_SUBDIR).join("Rubik-Regular.ttf"),
+            b"font",
+        )
+        .unwrap();
+        fs::write(mod_path.join(FONT_SUBDIR).join("typography.json"), b"{}").unwrap();
+        let alien = mod_path.join("user-note.txt");
+        fs::write(&alien, b"mine").unwrap();
+
+        let plan = plan_uninstall(&game).unwrap();
+        assert!(plan.lang.is_none());
+        assert!(plan.warnings.is_empty(), "{:?}", plan.warnings);
+        let done = uninstall(&game).unwrap();
+
+        for name in FALLBACK_MOD_FILES {
+            assert!(!mod_path.join(name).exists(), "{name} должен быть удалён");
+        }
+        assert!(!mod_path.join("patch_ru.dat").exists());
+        assert!(!mod_path.join("patch_de.dat").exists());
+        assert!(
+            !mod_path.join(FONT_SUBDIR).exists(),
+            "fonts/ удалён целиком"
+        );
+        assert_eq!(done.deleted.len(), 12);
+        assert!(alien.is_file(), "чужой файл не тронут");
+        assert!(mod_path.is_dir(), "чужой файл держит папку мода");
+        assert_eq!(
+            done.kept,
+            vec![format!("{MODS_FOLDER}/{}/user-note.txt", crate::MOD_FOLDER)]
+        );
+        assert!(game.join("Third Crisis Neon Nights.exe").is_file());
+        assert!(!crate::manifest_path(&game).exists());
+    }
+
+    #[test]
+    fn uninstall_without_manifest_and_our_files_reports_nothing() {
+        let tmp = TempDir::new("uninstall-empty");
+        let game = fake_game(&tmp);
+        let done = uninstall(&game).unwrap();
+        assert!(done.deleted.is_empty());
+        assert!(done.kept.is_empty());
+        assert!(done.removed_dirs.is_empty());
+        assert!(!done.manifest_deleted);
         assert!(game.join("Third Crisis Neon Nights.exe").is_file());
     }
 

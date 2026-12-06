@@ -199,7 +199,6 @@ export function reduce(state: ManagerState, action: ManagerAction): ManagerState
         payloadProgress: null,
         result: null,
         verify: null,
-        shortcut: null,
         shortcutError: null,
       };
     case "progress":

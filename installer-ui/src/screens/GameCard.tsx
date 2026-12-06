@@ -236,11 +236,15 @@ export function GameCard(props: {
           <Note tone="ok">{tr("opDoneLine", { copied: props.result.copied })}</Note>
         ) : null}
 
-        {!props.busy && props.uninstall?.kept.some((path) => path.endsWith("user-config.json")) ? (
-          <Note tone="ok">{tr("uninstallSettingsKept")}</Note>
+        {!props.busy && !installed && (props.uninstall || payloadExists) ? (
+          <Note tone={props.uninstall ? "ok" : "info"}>
+            <span data-testid={`${ROOT}--${props.uninstall ? "removed" : "not-installed"}-note`}>
+              {props.uninstall ? tr("uninstallDoneNote") : tr("notInstalledNote")}
+            </span>
+          </Note>
         ) : null}
 
-        <div className={cx(styles.actions)}>
+        <div className={cx(styles.actions)} data-testid={`${ROOT}--actions`}>
           <Button
             variant="primary"
             disabled={primaryDisabled}
@@ -259,7 +263,22 @@ export function GameCard(props: {
           >
             {tr("actionUninstall")}
           </Button>
+          {props.shortcut ? (
+            <span className={cx(styles.shortcutState)} data-testid={`${ROOT}--shortcut`}>
+              {tr("shortcutCreated")}
+            </span>
+          ) : (
+            <Button variant="default" onClick={props.onCreateShortcut} testId={`${ROOT}--shortcut`}>
+              {tr("actionCreateShortcut")}
+            </Button>
+          )}
         </div>
+
+        {props.shortcutError ? (
+          <Note tone="warn">
+            <span title={props.shortcutError}>{tr("shortcutFailed")}</span>
+          </Note>
+        ) : null}
 
         {!installed ? (
           <p className={cx(styles.muted)} data-testid={`${ROOT}--uninstall-reason`}>
@@ -327,17 +346,6 @@ export function GameCard(props: {
             ) : null
           }
         />
-        <div className={cx(styles.shortcut)} data-testid={`${ROOT}--shortcut-block`}>
-          <Button variant="ghost" onClick={props.onCreateShortcut} testId={`${ROOT}--shortcut`}>
-            {tr("actionCreateShortcut")}
-          </Button>
-          {props.shortcut ? <Note tone="ok">{tr("shortcutCreated")}</Note> : null}
-          {props.shortcutError ? (
-            <Note tone="warn">
-              <span title={props.shortcutError}>{tr("shortcutFailed")}</span>
-            </Note>
-          ) : null}
-        </div>
       </Panel>
     </div>
   );

@@ -242,11 +242,16 @@ function main(argv: string[]): number {
   }
   console.log("==> обновление распаковкой: манифест пересобран, целостность OK");
 
-  // 6. Удаление: папка мода и лоадер уходят, файлы архива остаются.
+  // 6. Удаление: папка мода (вместе с user-config.json), лоадер и пустой
+  //    mods/ уходят, файлы архива остаются.
+  writeFileSync(join(modDir, "user-config.json"), '{"nameScale":1.6}');
   const removed = run(manager, ["--uninstall", game]);
   if (removed.status !== 0) throw new Error(`--uninstall: ${removed.out}`);
-  for (const leftover of [join(game, "dwmapi.dll"), join(game, "mods")]) {
+  for (const leftover of [join(game, "dwmapi.dll"), join(modDir), join(game, "mods")]) {
     if (existsSync(leftover)) throw new Error(`остался ${leftover}`);
+  }
+  if (existsSync(join(modDir, "user-config.json"))) {
+    throw new Error("user-config.json удаляется вместе с модом");
   }
   if (!existsSync(join(game, "README-INSTALL.md"))) {
     throw new Error("README-INSTALL.md из архива не должен удаляться менеджером");
@@ -254,7 +259,25 @@ function main(argv: string[]): number {
   if (!existsSync(join(game, "payload.json"))) {
     throw new Error("payload.json из архива не должен удаляться менеджером");
   }
+  const gone = run(manager, ["--status", game]);
+  if (gone.status !== 2 || !/установлен: false/.test(gone.out)) {
+    throw new Error(`--status после удаления: ${gone.out.trim()}`);
+  }
   console.log(`==> удаление: ${removed.out.trim()}`);
+
+  // 7. Постановка заново менеджером из того же пакета — и снова чистое удаление.
+  const again = run(manager, ["--install", game, "ru", "--payload", DEFAULT_PAYLOAD]);
+  if (again.status !== 0) throw new Error(`--install заново: ${again.out}`);
+  if (run(manager, ["--status", game]).status !== 0) {
+    throw new Error("--status после повторной установки");
+  }
+  writeFileSync(join(modDir, "user-config.json"), "{}");
+  const againRemoved = run(manager, ["--uninstall", game]);
+  if (againRemoved.status !== 0) throw new Error(`--uninstall заново: ${againRemoved.out}`);
+  if (existsSync(join(game, "mods")) || existsSync(join(game, "dwmapi.dll"))) {
+    throw new Error("после повторного удаления остались файлы мода");
+  }
+  console.log("==> повторная установка и удаление: чисто");
 
   if (!keep) rmSync(WORK, { recursive: true, force: true });
   console.log("MANUAL E2E PASS: архив чистый, манифест рантайма, verify/update/uninstall работают");

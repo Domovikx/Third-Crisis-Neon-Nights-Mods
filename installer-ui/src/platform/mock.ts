@@ -37,6 +37,8 @@ export interface MockOptions {
   legacy?: boolean;
   /** Копия в профиле: показать строку «менеджер сохранён». */
   copied?: boolean;
+  /** Ярлык уже существует: показать состояние «ярлык создан». */
+  shortcut?: boolean;
 }
 
 export function createMockPlatform(options: MockOptions = {}): InstallerPlatform {
@@ -221,6 +223,8 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
       failed: [],
       uninstallerStarted: true,
     }),
+    shortcutStatus: async () =>
+      options.shortcut ? "C:\\Users\\demo\\Desktop\\NeonTranslatorDX Manager.lnk" : null,
     createShortcut: async () => "C:\\Users\\demo\\Desktop\\NeonTranslatorDX Manager.lnk",
   };
 }

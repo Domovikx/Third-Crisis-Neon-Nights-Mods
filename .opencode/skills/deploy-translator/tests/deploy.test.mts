@@ -461,7 +461,7 @@ test("uninstall: словари других языков тоже удаляю�
   );
 });
 
-test("uninstall: legacy-шрифты удаляются, настройки сохраняются осознанно", () => {
+test("uninstall: legacy-шрифты и user-config.json удаляются вместе с модом", () => {
   const game = fakeGame("unin-legacy");
   const repo = fakeRepo("unin-legacy-repo");
   executeDeploy(planDeploy(game, "ru", repo), repo);
@@ -475,9 +475,10 @@ test("uninstall: legacy-шрифты удаляются, настройки со
   writeFileSync(join(mod, USER_CONFIG), '{"nameScale":1.6}');
 
   const plan = planUninstall(game);
+  assert.deepEqual(plan.warnings, []);
   assert.ok(
-    plan.warnings.some((w) => w.includes(USER_CONFIG) && w.includes("сохраня")),
-    plan.warnings.join(" | "),
+    plan.targets.some((t) => t.path.endsWith(USER_CONFIG)),
+    `настройки в плане удаления: ${plan.targets.map((t) => t.path).join(", ")}`,
   );
   const result = executeUninstall(plan);
 
@@ -485,11 +486,10 @@ test("uninstall: legacy-шрифты удаляются, настройки со
     assert.equal(existsSync(join(mod, ...name.split("/"))), false, `${name} удалён`);
   }
   assert.equal(existsSync(join(mod, FONT_SUBDIR)), false, "пустая fonts/ удалена");
-  assert.equal(readFileSync(join(mod, USER_CONFIG), "utf8"), '{"nameScale":1.6}');
-  assert.ok(
-    result.kept.some((p) => p.endsWith(USER_CONFIG)),
-    `настройки в списке сохранённого: ${result.kept.join(", ")}`,
-  );
+  assert.equal(existsSync(join(mod, USER_CONFIG)), false, "user-config.json удалён");
+  assert.equal(existsSync(mod), false, "папки мода не остаётся");
+  assert.equal(existsSync(join(game, MODS_FOLDER)), false, "пустой mods/ удалён");
+  assert.deepEqual(result.kept, []);
 });
 
 test("uninstall: чужой файл остаётся и перечисляется в результате", () => {

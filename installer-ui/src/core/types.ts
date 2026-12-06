@@ -169,6 +169,8 @@ export interface InstallerPlatform {
   legacyManager(): Promise<LegacyManagerStatus>;
   /** Удалить старый NSIS-менеджер (uninstaller `/S` + остатки). */
   removeLegacyManager(): Promise<LegacyRemoveResult>;
+  /** Путь уже существующего ярлыка на рабочем столе (`null` — нет). */
+  shortcutStatus(): Promise<string | null>;
   /** Ярлык на рабочем столе на копию в профиле; возвращает путь к `.lnk`. */
   createShortcut(): Promise<string>;
 }
