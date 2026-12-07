@@ -206,7 +206,7 @@ export function createMockPlatform(options: MockOptions = {}): InstallerPlatform
       };
     },
     managerCopy: async () => ({
-      path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+      path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\NeonTranslatorDX Manager.exe",
       copied: options.copied ?? false,
       upToDate: !options.copied,
       error: null,

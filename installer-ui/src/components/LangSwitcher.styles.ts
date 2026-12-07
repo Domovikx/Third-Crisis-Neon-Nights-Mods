@@ -68,6 +68,7 @@ export const styles = stylex.create({
     gap: 8,
     width: "100%",
     textAlign: "left",
+    fontFamily: "var(--font-text)",
     fontSize: "calc(13px * var(--cjk-scale))",
     fontWeight: 400,
     color: "var(--text-2)",

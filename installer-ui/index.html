@@ -13,6 +13,23 @@
     <title>NeonTranslatorDX — установщик</title>
   </head>
   <body>
+    <!-- CJK-плитки не должны мигать пустыми: прогреваем системные шрифты
+         (китайский/японский/корейский) до отрисовки списка языков. Узел
+         невидим, ничего не грузит из сети и не влияет на старт. -->
+    <div
+      aria-hidden="true"
+      style="
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        font-size: 12px;
+        font-family:
+          &quot;Microsoft YaHei&quot;, &quot;Yu Gothic UI&quot;, &quot;Malgun Gothic&quot;,
+          sans-serif;
+      "
+    >
+      <span lang="zh">中文</span> <span lang="ja">日本語</span> <span lang="ko">한국어</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

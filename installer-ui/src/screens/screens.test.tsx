@@ -336,7 +336,7 @@ describe("Status — одно окно", () => {
         {...base}
         status={notInstalled}
         managerCopy={{
-          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\NeonTranslatorDX Manager.exe",
           copied: true,
           upToDate: false,
           error: null,
@@ -354,7 +354,7 @@ describe("Status — одно окно", () => {
         {...base}
         status={notInstalled}
         managerCopy={{
-          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\Manager.exe",
+          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\NeonTranslatorDX Manager.exe",
           copied: false,
           upToDate: false,
           error: "access denied",
@@ -363,6 +363,30 @@ describe("Status — одно окно", () => {
     );
     expect(markup).toContain('data-testid="Status--manager-copy-failed"');
     expect(markup).toContain("Не удаляйте exe");
+  });
+
+  it("BUG-0062: копия менеджера — совет снять MotW-предупреждение", () => {
+    const markup = html(
+      <Status
+        {...base}
+        status={notInstalled}
+        managerCopy={{
+          path: "C:\\Users\\demo\\AppData\\Local\\NeonTranslatorDX\\NeonTranslatorDX Manager.exe",
+          copied: true,
+          upToDate: false,
+          error: null,
+        }}
+      />,
+    );
+    expect(markup).toContain('data-testid="Status--manager-copy-prompt"');
+    expect(markup).toContain("Всегда спрашивать");
+    expect(markup).toContain("с ярлыка");
+  });
+
+  it("BUG-0064: рядом с удалением — настройки уходят вместе с модом", () => {
+    const markup = html(<Status {...base} status={installed} />);
+    expect(markup).toContain('data-testid="GameCard--uninstall-note"');
+    expect(markup).toContain("Настройки менеджера хранятся вместе с модом");
   });
 
   it("BUG-0056: старый менеджер — предложение удалить и напоминание про F9", () => {

@@ -70,6 +70,29 @@ fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
     PathBuf::from(name)
 }
 
+/// Снять Mark-of-the-Web: удалить поток `Zone.Identifier` у файла.
+///
+/// Windows-копия (`CopyFileExW` внутри `fs::copy`) переносит ADS источника,
+/// поэтому `NeonTranslatorDX Manager.exe`, скопированный из `Downloads`, снова
+/// показывает окно «Открыть файл — предупреждение системы безопасности»
+/// (BUG-0062). Удаляем поток сразу после копирования. Ошибки (потока нет,
+/// прав не хватило) — не повод валить запуск: предупреждение покажется, но
+/// менеджер работает.
+///
+/// Возвращает `true`, если поток реально удалён. Вне Windows — no-op.
+pub fn strip_motw(path: &Path) -> bool {
+    #[cfg(windows)]
+    {
+        let stream = with_suffix(path, ":Zone.Identifier");
+        fs::remove_file(stream).is_ok()
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = path;
+        false
+    }
+}
+
 /// Все файлы дерева: пути относительно `base`, с `/`, отсортированы.
 pub fn list_files(base: &Path) -> Result<Vec<String>, CoreError> {
     let mut out = Vec::new();
@@ -175,6 +198,47 @@ mod tests {
         fs::remove_file(dir.join("alien.txt")).unwrap();
         assert!(remove_dir_if_empty(&dir));
         assert!(!dir.exists());
+    }
+
+    /// Поток `Zone.Identifier` в файле (Windows ADS). `None` — потока нет.
+    #[cfg(windows)]
+    fn motw(path: &Path) -> Option<String> {
+        let mut stream = path.as_os_str().to_os_string();
+        stream.push(":Zone.Identifier");
+        fs::read(PathBuf::from(stream))
+            .ok()
+            .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+    }
+
+    /// BUG-0062: копия наследует MotW от скачанного exe, поэтому после
+    /// `copy_atomic` её поток надо снимать. Тест доказывает и наследование
+    /// (баг воспроизводится), и лечение.
+    #[cfg(windows)]
+    #[test]
+    fn copy_inherits_motw_and_strip_removes_it() {
+        let tmp = TempDir::new("motw");
+        let from = tmp.path().join("NeonTranslatorDX-Manager-v2026.12.07.exe");
+        fs::write(&from, b"exe").unwrap();
+        let mut stream = from.as_os_str().to_os_string();
+        stream.push(":Zone.Identifier");
+        fs::write(PathBuf::from(stream), "[ZoneTransfer]\r\nZoneId=3\r\n").unwrap();
+
+        let to = tmp.path().join("NeonTranslatorDX Manager.exe");
+        copy_atomic(&from, &to).unwrap();
+        assert!(motw(&to).is_some(), "copy должен унаследовать MotW (баг)");
+
+        assert!(strip_motw(&to), "поток существует и обязан удалиться");
+        assert!(motw(&to).is_none(), "после strip_motw MotW нет");
+        assert_eq!(fs::read(&to).unwrap(), b"exe", "содержимое копии цело");
+    }
+
+    #[test]
+    fn strip_motw_without_stream_is_noop() {
+        let tmp = TempDir::new("motw-none");
+        let file = tmp.path().join("plain.exe");
+        fs::write(&file, b"exe").unwrap();
+        assert!(!strip_motw(&file));
+        assert_eq!(fs::read(&file).unwrap(), b"exe");
     }
 
     #[test]

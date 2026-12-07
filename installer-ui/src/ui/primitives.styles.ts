@@ -253,6 +253,7 @@ export const styles = stylex.create({
     paddingRight: 12,
     borderColor: "var(--line-strong)",
     color: "var(--text-2)",
+    fontFamily: "var(--font-text)",
     fontSize: "calc(12.5px * var(--cjk-scale))",
   },
   chipButton: {

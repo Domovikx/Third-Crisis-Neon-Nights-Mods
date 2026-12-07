@@ -280,6 +280,12 @@ export function GameCard(props: {
           </Note>
         ) : null}
 
+        {installed ? (
+          <p className={cx(styles.muted)} data-testid={`${ROOT}--uninstall-note`}>
+            {tr("uninstallSettingsNote")}
+          </p>
+        ) : null}
+
         {!installed ? (
           <p className={cx(styles.muted)} data-testid={`${ROOT}--uninstall-reason`}>
             {tr("unavailableNotInstalled")}

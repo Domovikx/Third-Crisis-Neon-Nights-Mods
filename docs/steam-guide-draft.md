@@ -56,20 +56,23 @@ RU-версия ниже остаётся заготовкой: для неё н
 > 1. Download the portable manager (~6 MB, no installer, no admin rights) and
 >    run it. Windows may warn about an unsigned program: in the “Security
 >    Warning — Open file” window press **Run**; if SmartScreen appears instead,
->    press **More info → Run anyway**. The manager finds the game in Steam
->    itself; the first Install downloads the full package (~5 MB), then
->    installs it. To stop the warning every time, untick “Always ask before
->    opening this file” or keep the exe in a permanent folder — the manager
->    copies itself to your profile and the shortcut points there.
+>    press **More info → Run anyway**. The warning may appear once — untick
+>    “Always ask before opening this file”, or launch the manager from the
+>    shortcut it creates (the manager copies itself to your profile, and the
+>    shortcut points there). The manager finds the game in Steam itself; the
+>    first Install downloads the full package (~5 MB), then installs it.
 > 2. No .exe: download the same full package (7z) and unpack it into the game
 >    folder. Same result, nothing to run.
 >
 > **Switch language in game**
 >
 > Click the language chip in the bottom-right corner of the game and pick a
-> language in the panel. The game restarts with the new text. All ten
-> translations arrive with the pack; it is downloaded once on first install and
-> kept in `%LOCALAPPDATA%\NeonTranslatorDX`, so later installs are offline.
+> language in the panel. The game restarts with the new text. On the first
+> launch the game starts in the manager's interface language (the manager
+> follows your system language); if you installed the 7z by hand, it starts in
+> Russian (`ru`) — change it with the same chip. The full pack with all ten
+> translations is downloaded once on the first install and kept in
+> `%LOCALAPPDATA%\NeonTranslatorDX`, so later installs are offline.
 >
 > **Remove**
 >
@@ -89,7 +92,10 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Links**
 >
-> - Landing and downloads: https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
+> - Manager (direct .exe, current v2026.12.06):
+>   https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/download/v2026.12.06/NeonTranslatorDX-Manager-v2026.12.06.exe
+> - Landing and downloads (always the latest version):
+>   https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
 > - Releases: https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases
 > - Source code: https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods
 >
@@ -117,19 +123,21 @@ RU-версия ниже остаётся заготовкой: для неё н
 >    администратора) и запустите. Windows может предупредить о неподписанной
 >    программе: в окне «Открыть файл — предупреждение системы безопасности»
 >    нажмите **«Запустить»**; если вместо него SmartScreen — **«Подробнее» →
->    «Выполнить в любом случае»**. Менеджер сам найдёт игру в Steam; при первом
->    «Установить» он скачает полный пакет (~5 МБ) и поставит его. Чтобы окно не
->    повторялось, снимите галочку «Всегда спрашивать при открытии этого файла»
->    или держите exe в постоянной папке — менеджер копирует себя в профиль, и
->    ярлык ведёт туда.
+>    «Выполнить в любом случае»**. Предупреждение может появиться один раз —
+>    снимите «Всегда спрашивать при открытии этого файла» или запускайте
+>    менеджер с ярлыка, который он создаёт (менеджер копирует себя в профиль,
+>    и ярлык ведёт туда). Менеджер сам найдёт игру в Steam; при первом
+>    «Установить» он скачает полный пакет (~5 МБ) и поставит его.
 > 2. Без .exe: скачайте тот же полный пакет (7z) и распакуйте в папку игры.
 >    Результат тот же, запускать ничего не нужно.
 >
 > **Как включить язык**
 >
 > В игре нажмите плашку языка в правом нижнем углу и выберите язык в панели.
-> Игра перезапустится с новым текстом. Все десять переводов приходят одним
-> пакетом: он скачивается один раз при первой установке и лежит в
+> Игра перезапустится с новым текстом. При первом запуске игра стартует на
+> языке интерфейса менеджера (менеджер берёт язык системы); если ставили 7z
+> вручную — на русском (`ru`), сменить можно той же плашкой. Полный пакет со
+> всеми десятью переводами скачивается один раз при установке и лежит в
 > `%LOCALAPPDATA%\NeonTranslatorDX`, дальше установка идёт без сети.
 >
 > **Удаление**
@@ -150,7 +158,10 @@ RU-версия ниже остаётся заготовкой: для неё н
 >
 > **Ссылки**
 >
-> - Лендинг и скачивание: https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
+> - Менеджер (прямой .exe, текущая v2026.12.06):
+>   https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases/download/v2026.12.06/NeonTranslatorDX-Manager-v2026.12.06.exe
+> - Лендинг и скачивание (всегда последняя версия):
+>   https://domovikx.github.io/Third-Crisis-Neon-Nights-Mods/
 > - Релизы: https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods/releases
 > - Исходный код: https://github.com/Domovikx/Third-Crisis-Neon-Nights-Mods
 >

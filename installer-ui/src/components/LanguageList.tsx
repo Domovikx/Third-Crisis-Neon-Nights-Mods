@@ -20,6 +20,7 @@ export function LanguageList(props: { codes: Locale[] }) {
         <Chip
           key={code}
           language
+          lang={code}
           testId={`${ROOT}--${code}`}
           icon={
             <img

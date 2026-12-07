@@ -1,6 +1,6 @@
 # BUG-0063 — Гайд описывает не то окно предупреждения Windows
 
-- **Статус:** NEW
+- **Статус:** FIXED
 - **Серьёзность:** major
 - **Приоритет:** P1
 - **Область:** Steam-гайд / тексты
@@ -28,3 +28,9 @@ Windows 11 показывает **«Открыть файл — предупре
 ## История
 
 - 2026-12-07 — заведён по финальному прогону.
+- 2026-12-07 — исправлено в `docs/steam-guide-draft.md` (EN + RU, раздел
+  Install): «press **Run**; if SmartScreen appears instead, press **More info
+  → Run anyway**», плюс «The warning may appear once more — untick “Always ask
+  before opening this file”, or launch the manager from the shortcut it
+  creates». Формулировка совпадает с `securitySmartScreen` менеджера и лендинга
+  (один смысл, три поверхности). Живой Steam-гайд обновляет владелец.

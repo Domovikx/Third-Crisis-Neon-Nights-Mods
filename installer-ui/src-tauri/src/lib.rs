@@ -45,10 +45,42 @@ fn exe_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// Куда портативный exe копирует себя: `%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe`.
+/// Имя копии в профиле. Именно с пробелом: диспетчер задач и Проводник
+/// показывают «NeonTranslatorDX Manager», а не безликое «Manager» (BUG-0064).
+const MANAGER_COPY_NAME: &str = "NeonTranslatorDX Manager.exe";
+
+/// Имя копии прошлых сборок: убираем, чтобы в профиле не жили две копии
+/// (удалить запущенную нельзя — дочистим при следующем старте).
+const LEGACY_MANAGER_COPY_NAME: &str = "Manager.exe";
+
+/// Куда портативный exe копирует себя:
+/// `%LOCALAPPDATA%\NeonTranslatorDX\NeonTranslatorDX Manager.exe`.
 /// Ярлык указывает на копию, поэтому чистка `Downloads` его не ломает.
 fn manager_copy_path() -> PathBuf {
-    payload::cache_base().join("Manager.exe")
+    payload::cache_base().join(MANAGER_COPY_NAME)
+}
+
+fn legacy_manager_copy_path() -> PathBuf {
+    payload::cache_base().join(LEGACY_MANAGER_COPY_NAME)
+}
+
+/// Убрать копию под старым именем, если она не запущена (Windows не даёт
+/// удалить работающий exe — тогда просто оставляем до следующего старта).
+fn remove_legacy_manager_copy(current: &Path) {
+    let legacy = legacy_manager_copy_path();
+    if !legacy.is_file() || same_file(current, &legacy) {
+        return;
+    }
+    match fs::remove_file(&legacy) {
+        Ok(()) => log(&format!(
+            "manager copy legacy removed: {}",
+            legacy.display()
+        )),
+        Err(error) => log(&format!(
+            "manager copy legacy NOT removed {}: {error}",
+            legacy.display()
+        )),
+    }
 }
 
 /// Одинаковый ли это файл (Windows: без учёта регистра; сравнение канонических
@@ -126,9 +158,12 @@ fn repair_existing_shortcut(exe: &Path) {
     }
 }
 
-/// Скопировать текущий exe в `%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe`
+/// Скопировать текущий exe в `%LOCALAPPDATA%\NeonTranslatorDX\NeonTranslatorDX Manager.exe`
 /// (atomic: `.part` → rename). Запуск из самой копии и одинаковый sha256 —
 /// без работы. Ошибка не валит менеджер: UI предупредит «не удаляйте exe».
+/// Сразу после копии снимаем `Zone.Identifier`: файл из `Downloads` несёт
+/// Mark-of-the-Web, и без этого ярлык снова показал бы предупреждение Windows
+/// (BUG-0062).
 fn install_manager_copy() -> ManagerCopyStatus {
     let target = manager_copy_path();
     let target_text = target.display().to_string();
@@ -141,6 +176,9 @@ fn install_manager_copy() -> ManagerCopyStatus {
         };
     };
     if same_file(&current, &target) {
+        // Запуск из копии: старый MotW мог остаться от прошлой сборки.
+        fsutil::strip_motw(&target);
+        remove_legacy_manager_copy(&current);
         return ManagerCopyStatus {
             path: target_text,
             copied: false,
@@ -153,6 +191,8 @@ fn install_manager_copy() -> ManagerCopyStatus {
         _ => false,
     };
     if same_bytes {
+        fsutil::strip_motw(&target);
+        remove_legacy_manager_copy(&current);
         repair_existing_shortcut(&target);
         return ManagerCopyStatus {
             path: target_text,
@@ -163,7 +203,12 @@ fn install_manager_copy() -> ManagerCopyStatus {
     }
     match fsutil::copy_atomic(&current, &target) {
         Ok(()) => {
-            log(&format!("manager copy: {}", target.display()));
+            let motw_removed = fsutil::strip_motw(&target);
+            log(&format!(
+                "manager copy: {} (motw removed: {motw_removed})",
+                target.display()
+            ));
+            remove_legacy_manager_copy(&current);
             repair_existing_shortcut(&target);
             ManagerCopyStatus {
                 path: target_text,
@@ -1309,6 +1354,17 @@ mod tests {
     #[test]
     fn powershell_quotes_apostrophes() {
         assert_eq!(ps_quote(r"C:\Games\O'Brien"), r"'C:\Games\O''Brien'");
+    }
+
+    #[test]
+    fn manager_copy_name_is_human_readable() {
+        assert_eq!(
+            manager_copy_path()
+                .file_name()
+                .and_then(|name| name.to_str()),
+            Some(MANAGER_COPY_NAME)
+        );
+        assert_eq!(MANAGER_COPY_NAME, "NeonTranslatorDX Manager.exe");
     }
 
     #[test]

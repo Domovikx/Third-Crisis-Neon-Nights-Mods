@@ -33,7 +33,12 @@
   color-scheme: dark;
   --cjk-scale: 1;
   --lh-body: 1.55;
-  --font-text: "Rubik", "Segoe UI", system-ui, sans-serif;
+  /* CJK-фолбэки стоят в базовом стеке: список языков показывает родные
+     названия (中文, 日本語, 한국어) при ЛЮБОМ языке интерфейса, и без явных
+     семейств WebView2 на первом кадре рисует плитки пустыми (BUG-0064). */
+  --font-text:
+    "Rubik", "Segoe UI", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", "Noto Sans SC",
+    "Noto Sans JP", "Noto Sans KR", system-ui, sans-serif;
   --font-display: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
 

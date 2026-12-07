@@ -135,12 +135,14 @@ export function Chip(props: {
   children: ReactNode;
   icon?: ReactNode;
   language?: boolean;
+  /** Язык содержимого: подсказывает браузеру шрифт для CJK-названий. */
+  lang?: string;
   onClick?: () => void;
   disabled?: boolean;
   testId?: string;
   title?: string;
 }) {
-  const { onClick, disabled, testId, icon, title } = props;
+  const { onClick, disabled, testId, icon, title, lang } = props;
   const className = cx(
     styles.chip,
     props.language && styles.chipLanguage,
@@ -148,7 +150,7 @@ export function Chip(props: {
   );
   if (!onClick) {
     return (
-      <span className={className} data-testid={testId} title={title}>
+      <span className={className} data-testid={testId} title={title} lang={lang}>
         {icon}
         {props.children}
       </span>
@@ -162,6 +164,7 @@ export function Chip(props: {
       disabled={disabled}
       title={title}
       data-testid={testId}
+      lang={lang}
     >
       {icon}
       {props.children}

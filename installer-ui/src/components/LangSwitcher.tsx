@@ -49,6 +49,7 @@ export const LangSwitcher = ({ lang, onChange }: Props) => {
         aria-expanded={open}
         aria-label={t(lang, "langLabel")}
         data-testid={ROOT}
+        lang={lang}
         onClick={() => setOpen((v) => !v)}
       >
         <span className={cx(styles.label)}>
@@ -68,6 +69,7 @@ export const LangSwitcher = ({ lang, onChange }: Props) => {
                 type="button"
                 className={cx(styles.item, code === lang && styles.itemActive)}
                 data-testid={`${ROOT}--${code}`}
+                lang={code}
                 onClick={() => {
                   onChange(code);
                   setOpen(false);

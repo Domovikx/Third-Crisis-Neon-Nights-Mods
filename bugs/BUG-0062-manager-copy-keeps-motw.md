@@ -1,6 +1,6 @@
 # BUG-0062 — Копия менеджера в профиле наследует Mark-of-the-Web
 
-- **Статус:** NEW
+- **Статус:** FIXED
 - **Серьёзность:** major
 - **Приоритет:** P1
 - **Область:** Менеджер / запуск
@@ -30,3 +30,18 @@
 ## История
 
 - 2026-12-07 — заведён по финальному прогону.
+- 2026-12-07 — исправлено:
+  - `installer-ui/core/src/fsutil.rs` — `strip_motw(path)`: `fs::remove_file`
+    на `<path>:Zone.Identifier` (внутри — `DeleteFileW`), ошибки игнорируются
+    (нет потока/нет прав не валят запуск). Вне Windows — no-op.
+  - `installer-ui/src-tauri/src/lib.rs` — `install_manager_copy` снимает MotW
+    после `copy_atomic`, а также при актуальной копии и при запуске из копии
+    (лечит уже сохранённые копии прошлых сборок).
+  - UI: `managerCopyPrompt` (11 языков) — «предупреждение может появиться ещё
+    раз — снимите «Всегда спрашивать» или запускайте с ярлыка», показывается
+    под строкой «Менеджер сохранён».
+  - Тесты: `fsutil::tests::copy_inherits_motw_and_strip_removes_it` (копия
+    наследует ADS — баг воспроизведён; после `strip_motw` потока нет),
+    `strip_motw_without_stream_is_noop`, `manager_copy_name_is_human_readable`.
+  - Живой прогон из temp с источником, помеченным `Zone.Identifier`: копия
+    создана, `Get-Item -Stream *` на копии показывает только `:$DATA`.

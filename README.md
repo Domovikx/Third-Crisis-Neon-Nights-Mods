@@ -215,10 +215,11 @@ npm run verify                   # полный локальный гейт: т�
   файл — предупреждение системы безопасности» («Не удается проверить издателя») —
   нажмите **«Запустить»**. В варианте SmartScreen («Windows protected your PC») —
   **More info → Run anyway**. Чтобы окно не повторялось, снимите галочку «Всегда
-  спрашивать при открытии этого файла» или держите exe в постоянной папке:
-  менеджер копирует себя в `%LOCALAPPDATA%\NeonTranslatorDX\Manager.exe` и создаёт
-  ярлык уже на копию. Админ-прав менеджер не просит (манифест `asInvoker`, UAC
-  нет), пишет только в папку игры и `%LOCALAPPDATA%\NeonTranslatorDX\`.
+  спрашивать при открытии этого файла» или запускайте с ярлыка: менеджер копирует
+  себя в `%LOCALAPPDATA%\NeonTranslatorDX\NeonTranslatorDX Manager.exe` (снимая
+  метку Mark-of-the-Web) и создаёт ярлык уже на копию. Админ-прав менеджер не
+  просит (манифест `asInvoker`, UAC нет), пишет только в папку игры и
+  `%LOCALAPPDATA%\NeonTranslatorDX\`.
 - **Менеджер локально:** `cd installer-ui && npm install && npm run tauri dev`; портативный
   exe — `npm run package` из корня (`dist/NeonTranslatorDX-Manager-v<V>.exe`).
   Браузерный мок без Tauri: `cd installer-ui && npm run dev`.

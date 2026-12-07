@@ -111,6 +111,7 @@ export function Status(props: {
           <span data-testid={`${ROOT}--manager-copy`}>
             {tr("managerCopySaved", { path: props.managerCopy.path })}
           </span>
+          <div data-testid={`${ROOT}--manager-copy-prompt`}>{tr("managerCopyPrompt")}</div>
         </Note>
       ) : null}
       {props.managerCopy?.error ? (
